@@ -1286,6 +1286,757 @@ html:lang(zh) .ring-word {font-family:"Noto Sans SC","PingFang SC","Microsoft Ya
 .matrix-accessible {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;}
 
 </style>
+<style>
+/* ==================================================================
+   7. SEAMLESS VERTICAL OPENING SEQUENCE & STICKY HEADER
+   ================================================================== */
+html[data-auto-gliding="true"] {
+  scroll-behavior: auto !important;
+}
+header.top {
+  transition: transform 0.52s var(--ease), background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+  border-bottom: 1px solid transparent;
+}
+header.top nav a {
+  white-space: nowrap;
+}
+header.top.is-scrolled {
+  background: rgba(7, 9, 12, 0.95);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: var(--page-rule);
+}
+html[data-theme="light"] header.top.is-scrolled {
+  background: rgba(236, 233, 225, 0.96);
+}
+header.top.is-scrolled :is(nav a, .u-link, .u-gh, .lang button, .brand) {
+  color: var(--page-ink);
+}
+header.top.is-scrolled .lang button.on {
+  color: var(--page-accent);
+}
+body.rsi-docked .hero-lead {
+  opacity: 0.9;
+  color: var(--ink);
+}
+@media (max-width: 1140px) and (min-width: 921px) {
+  header.top nav { gap: 11px; }
+  header.top nav a { font-size: 12.5px; }
+}
+
+.opening-sequence {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  border-bottom: 1px solid var(--page-rule);
+}
+
+.algo-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 6px;
+}
+.algo-origin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  color: var(--ink-soft);
+  background: color-mix(in srgb, var(--bg) 65%, transparent);
+}
+.algo-origin-badge[data-kind="builtin"] {
+  border-color: color-mix(in srgb, var(--up) 55%, var(--rule));
+  color: var(--up);
+}
+.algo-origin-badge[data-kind="example"] {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--rule));
+  color: var(--accent);
+}
+
+.layer-cap-live {
+  margin: 18px 0 0;
+  max-width: 40ch;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* ==================================================================
+   8. STATIC RICH TECHNICAL SPECIFICATION MONOGRAPH (#docsRoot)
+   ================================================================== */
+.readme-edition {
+  --ink: var(--page-ink);
+  --ink-soft: var(--page-ink-soft);
+  --ink-dim: var(--page-ink-dim);
+  --rule: var(--page-rule);
+  --accent: var(--page-accent);
+  position: relative;
+  z-index: 3;
+  background: var(--page-bg);
+  color: var(--page-ink);
+  padding: clamp(56px, 7vw, 96px) var(--page-edge) clamp(64px, 8vw, 108px);
+}
+.rd-wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.rd-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: clamp(36px, 5vw, 60px);
+}
+.rd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.rd-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.rd-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rd-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+  transition: border-color 0.2s, color 0.2s;
+}
+.rd-pill-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.rd-pill-btn.hi {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--rule));
+  color: var(--accent);
+}
+
+.rd-sec {
+  padding-block: clamp(44px, 5.8vw, 78px);
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 84px;
+}
+.rd-sec:first-of-type { padding-top: 0; }
+.rd-sec:last-of-type { border-bottom: 0; padding-bottom: 12px; }
+
+.rd-sec-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-bottom: clamp(26px, 3.6vw, 42px);
+}
+.rd-kicker {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.rd-h2 {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.1vw, 2.75rem);
+  line-height: 1.14;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.rd-lead {
+  margin: 4px 0 0;
+  max-width: 78ch;
+  font-size: clamp(15.5px, 1.15vw, 17.5px);
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+
+/* Key Counters Strip */
+.rd-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px 0 34px;
+}
+.rd-stat {
+  padding: 16px 16px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--ink) 2.5%, transparent);
+}
+.rd-stat strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.rd-stat span {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.rd-stat small {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: var(--ink-dim);
+}
+
+/* Three Orthogonal Axes Cards */
+.rd-axes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+.rd-card {
+  padding: 20px 22px;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--ink) 2.4%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rd-card-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.rd-card h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 620;
+  color: var(--ink);
+}
+.rd-card p {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.rd-card code, .rd-prose-code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+}
+
+/* Architecture Schematic Box */
+.rd-diagram-box {
+  border-radius: 14px;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--ink) 2%, transparent);
+  padding: clamp(18px, 2.4vw, 28px);
+}
+.rd-diagram-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.rd-diagram-title h3 {
+  margin: 0;
+  font-size: 15px;
+  font-family: var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.rd-diagram-title span {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-dim);
+}
+.rd-flow-lanes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  position: relative;
+}
+.rd-lane {
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--page-bg) 72%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rd-lane.hi {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--rule));
+}
+.rd-lane-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+.rd-lane h4 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 620;
+  color: var(--ink);
+}
+.rd-lane ul {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.6px;
+  line-height: 1.48;
+  color: var(--ink-soft);
+}
+
+/* Pure Core 11-Module Grid & 6-Plane Ecosystem Table */
+.rd-core-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.rd-mod {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--ink) 2%, transparent);
+}
+.rd-mod-path {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+.rd-mod p {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.rd-subhead {
+  margin: 28px 0 14px;
+  font-size: 18px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.rd-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ink) 1.8%, transparent);
+}
+.rd-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 13.2px;
+  line-height: 1.5;
+}
+.rd-table th,
+.rd-table td {
+  padding: 12px 15px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+.rd-table tr:last-child td { border-bottom: 0; }
+.rd-table thead th {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  background: color-mix(in srgb, var(--ink) 3.5%, transparent);
+}
+.rd-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--ink) 2.5%, transparent);
+}
+.rd-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.rd-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+.rd-tag.gold {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--rule));
+  color: var(--accent);
+}
+.rd-tag.ice {
+  border-color: color-mix(in srgb, var(--ice) 50%, var(--rule));
+  color: var(--ice);
+}
+
+/* Tabbed Annotated Config Explorer & Code Blocks */
+.rd-code-panel {
+  margin-top: 26px;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  background: #0B101B;
+  color: #E8EEF9;
+}
+html[data-theme="light"] .rd-code-panel {
+  background: #141B29;
+  color: #EEF2FA;
+}
+.rd-code-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(181, 210, 236, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+}
+.rd-code-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rd-ctab {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  color: #9BB0CE;
+  border: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.rd-ctab:hover { color: #FFFFFF; }
+.rd-ctab.on {
+  color: #F2C94C;
+  border-color: rgba(242, 201, 76, 0.45);
+  background: rgba(242, 201, 76, 0.10);
+}
+.rd-copy-btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(181, 210, 236, 0.24);
+  color: #B5D2EC;
+  transition: border-color 0.2s, color 0.2s;
+}
+.rd-copy-btn:hover {
+  border-color: #F2C94C;
+  color: #F2C94C;
+}
+.rd-code-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+}
+.rd-pre {
+  margin: 0;
+  padding: 18px 20px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 12.2px;
+  line-height: 1.58;
+  color: #DCE6F7;
+}
+.rd-code-notes {
+  padding: 18px 20px;
+  border-left: 1px solid rgba(181, 210, 236, 0.14);
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #B8C7DF;
+}
+.rd-code-notes h4 {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #F2C94C;
+}
+.rd-code-notes ul {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* Security 6-Card Grid */
+.rd-sec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+/* Results Trajectories & Ledger */
+.rd-flagship-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+.rd-traj-card {
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--ink) 2.2%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rd-traj-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.rd-traj-top h3 {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 630;
+  color: var(--ink);
+}
+.rd-traj-delta {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--up);
+  white-space: nowrap;
+}
+.rd-traj-svg {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #0B1326;
+  padding: 8px 10px;
+}
+.rd-paired-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ink) 3.5%, transparent);
+}
+.rd-pbar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rd-pbar-lbl {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+.rd-pbar-lbl strong { color: var(--ink); }
+.rd-pbar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  overflow: hidden;
+}
+.rd-pbar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.rd-pbar-fill.ref {
+  background: var(--ink-dim);
+}
+.rd-caveat {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  border-radius: 0 8px 8px 0;
+  font-size: 12.2px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.rd-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 26px 0 14px;
+}
+.rd-verdict-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.rd-verdict-pill.up {
+  color: var(--up);
+  background: color-mix(in srgb, var(--up) 12%, transparent);
+}
+.rd-verdict-pill.flat {
+  color: var(--ink-soft);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.rd-verdict-pill.down {
+  color: var(--down);
+  background: color-mix(in srgb, var(--down) 12%, transparent);
+}
+.rd-row-open {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--accent);
+  white-space: nowrap;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--rule));
+  transition: background-color 0.2s;
+}
+.rd-row-open:hover {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+/* Quickstart & Repo Layout */
+.rd-qs-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
+  gap: 20px;
+  align-items: start;
+}
+.rd-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.rd-step-box {
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  background: #0B101B;
+  color: #E8EEF9;
+}
+html[data-theme="light"] .rd-step-box {
+  background: #141B29;
+}
+.rd-step-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  border-bottom: 1px solid rgba(181, 210, 236, 0.14);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #B5D2EC;
+}
+.rd-step-box pre {
+  margin: 0;
+  padding: 13px 16px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.56;
+  color: #E8EEF9;
+}
+.rd-tree-box {
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  padding: 20px 22px;
+  background: color-mix(in srgb, var(--ink) 2.2%, transparent);
+}
+.rd-tree-box h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 620;
+}
+.rd-tree-pre {
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+.rd-tree-pre b { color: var(--ink); font-weight: 600; }
+.rd-tree-pre em { color: var(--accent); font-style: normal; }
+
+@media (max-width: 1080px) {
+  .rd-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rd-flow-lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rd-flagship-grid, .rd-qs-grid, .rd-code-body { grid-template-columns: minmax(0, 1fr); }
+  .rd-code-notes { border-left: 0; border-top: 1px solid rgba(181, 210, 236, 0.14); }
+}
+@media (max-width: 820px) {
+  .rd-axes-grid, .rd-sec-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .rd-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rd-flow-lanes { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
 </head>
 <body class="intro-is-active">
 
@@ -1300,7 +2051,7 @@ html:lang(zh) .ring-word {font-family:"Noto Sans SC","PingFang SC","Microsoft Ya
 <!-- Minimal Drop-In Header -->
 <header class="top" id="top">
   <!-- Original Multivac-RSI Spiral Mark (verbatim from assets/mark.svg) -->
-  <a class="brand" href="#hero" id="brandHomeLink" aria-label="Multivac-RSI">
+  <a class="brand" href="#openingReel" id="brandHomeLink" aria-label="Multivac-RSI">
     <svg viewBox="651 94 32 34" aria-hidden="true">
       <path d="M666.00 97.62 L667.63 97.81 L669.22 98.17 L670.76 98.71 L672.20 99.42 L673.55 100.28 L674.79 101.29 L675.89 102.43 L676.85 103.67 L677.66 105.01 L678.30 106.43 L678.78 107.89 L679.08 109.40 L679.20 110.92 L679.15 112.43 L678.93 113.92 L678.54 115.36 L678.00 116.74 L677.30 118.04 L676.46 119.24 L675.50 120.33 L674.43 121.30 L673.26 122.13 L672.01 122.82 L670.70 123.36 L669.35 123.73 L667.97 123.96 L666.59 124.02 L665.22 123.92 L663.88 123.66 L662.58 123.26 L661.35 122.72 L660.20 122.04 L659.14 121.24 L658.19 120.34 L657.36 119.33 L656.65 118.25 L656.07 117.10 L655.64 115.90 L655.34 114.67 L655.19 113.42 L655.19 112.18 L655.32 110.95 L655.60 109.75 L656.01 108.61 L656.54 107.52 L657.19 106.52 L657.94 105.60 L658.78 104.78 L659.71 104.07 L660.70 103.48 L661.75 103.01 L662.83 102.66 L663.94 102.45 L665.05 102.36 L666.16 102.40 L667.24 102.57 L668.29 102.86 L669.29 103.26 L670.23 103.77 L671.09 104.38 L671.87 105.08 L672.56 105.85 L673.15 106.70 L673.64 107.59 L674.01 108.53 L674.27 109.49 L674.42 110.47 L674.45 111.45 L674.37 112.41 L674.18 113.35 L673.89 114.25 L673.50 115.11 L673.02 115.90 L672.46 116.63 L671.82 117.28 L671.13 117.85 L670.38 118.32 L669.58 118.70 L668.76 118.99 L667.92 119.17 L667.08 119.26 L666.24 119.25 L665.41 119.14 L664.62 118.94 L663.86 118.66 L663.15 118.29 L662.49 117.85 L661.90 117.34 L661.38 116.78 L660.93 116.16 L660.56 115.51 L660.27 114.82 L660.07 114.12 L659.95 113.41 L659.92 112.70 L659.96 112.00" fill="none" stroke="#F2C94C" stroke-width="2.88" stroke-linecap="round"/>
       <circle cx="660" cy="112" r="2.9" fill="#F3EAD0"/>
@@ -1308,12 +2059,13 @@ html:lang(zh) .ring-word {font-family:"Noto Sans SC","PingFang SC","Microsoft Ya
     Multivac-RSI
   </a>
   <nav id="topNav">
-    <a href="#ch-config" data-i18n="nav.cfg">Config</a>
-    <a href="#ch-atomic" data-i18n="nav.atom">Granularity</a>
-    <a href="#ch-layers" data-i18n="nav.layers">Layers</a>
-    <a href="#ch-gate" data-i18n="nav.gate">Gate</a>
-    <a href="#forms" data-i18n="nav.forms">Forms</a>
-    <a href="#origin" data-i18n="nav.origin">Origin</a>
+    <a href="#openingReel" data-i18n="nav.stage">Stage ↑</a>
+    <a href="#sec-overview" data-i18n="nav.overview">Overview</a>
+    <a href="#sec-architecture" data-i18n="nav.arch">Architecture</a>
+    <a href="#sec-loop" data-i18n="nav.loop">Loop &amp; Config</a>
+    <a href="#sec-security" data-i18n="nav.security">Isolation</a>
+    <a href="#sec-results" data-i18n="nav.results">Results</a>
+    <a href="#sec-quickstart" data-i18n="nav.start">Quickstart</a>
   </nav>
   <div class="top-utils">
     <button type="button" class="u-link" id="replayIntroBtn" aria-label="Replay intro" title="Replay intro">↻</button>
@@ -1328,34 +2080,34 @@ html:lang(zh) .ring-word {font-family:"Noto Sans SC","PingFang SC","Microsoft Ya
   <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
 </header>
 
-<!-- 00 · MONUMENTAL SINGLE-VIEWPORT HERO (Segmented 3-Orbit RSI Ring + Live Diegetic Telemetry) -->
-<section class="hero" id="hero" data-scene="hero">
-  <div class="hero-panel" id="heroPanel">
+<!-- ==================================================================
+     CONTINUOUS AUTO-GLIDING OPENING SEQUENCE (00..06, NO PLAYBACK BAR)
+     ================================================================== -->
+<div class="opening-sequence" id="openingReel" role="region" aria-label="Multivac-RSI Opening Sequence">
+  <!-- 00 · MONUMENTAL SINGLE-VIEWPORT HERO -->
+  <section class="hero" id="hero" data-scene="hero">
+    <div class="hero-panel" id="heroPanel">
+      <p class="hero-lead" id="heroLead" lang="en">
+        <span class="hl-rsi"><b class="rsi-anchor">R</b>ecursive <b class="rsi-anchor">S</b>elf-<b class="rsi-anchor">I</b>mprovement</span>
+      </p>
+      <h1 class="hero-title">
+        <span data-i18n="hero.r1">One loop.</span>
+        <em data-i18n="hero.r3">Infinite forms.</em>
+      </h1>
+      <a class="hero-explore" href="#sec-overview"><span class="scroll-mark" aria-hidden="true">↓</span><span data-i18n="hero.explore">Explore technical specification</span></a>
+    </div>
+  </section>
 
-    <p class="hero-lead" id="heroLead" lang="en">
-      <span class="hl-rsi"><b class="rsi-anchor">R</b>ecursive <b class="rsi-anchor">S</b>elf-<b class="rsi-anchor">I</b>mprovement</span>
-    </p>
-    <h1 class="hero-title">
-      <span data-i18n="hero.r1">One loop.</span>
-      <em data-i18n="hero.r3">Infinite forms.</em>
-    </h1>
-    <a class="hero-explore" href="#ch-config"><span class="scroll-mark" aria-hidden="true">↓</span><span data-i18n="hero.explore">Explore the loop</span></a>
-  </div>
-</section>
-
-<main>
-  <!-- 01 · CONFIGURATION (5 explicit config lines wired 1-to-1 to the 5 parts of the Loop) -->
+  <!-- 01 · CONFIGURATION -->
   <section class="scene scene-left" id="ch-config" data-scene="config">
     <div class="naked-col cfg-col reveal">
       <h2 class="sc-h" data-i18n="ch1.h">Everything is configuration.</h2>
-
       <div class="swatch-bar" id="cfgSwatches" role="radiogroup" aria-label="Configuration worlds"></div>
-
-      <!-- Naked 5-line configuration ledger (hovering highlights the exact 3D joint & leader line) -->
       <div class="cfg-lines" id="cfgLines" role="group" aria-label="Configuration"></div>
     </div>
   </section>
 
+  <!-- 02 · SIX-POSITION LOOP GRANULARITY -->
   <section class="scene atomic-section" id="ch-atomic" data-scene="particles" data-algorithm="ace" aria-labelledby="algorithmHeadline">
     <div class="atomic-layout">
       <div class="atomic-stage">
@@ -1364,10 +2116,13 @@ html:lang(zh) .ring-word {font-family:"Noto Sans SC","PingFang SC","Microsoft Ya
       </div>
       <div class="atomic-panel">
         <h2 id="algorithmHeadline" class="algorithm-headline" data-i18n-html="ch2.h">Shatter the loop for any algorithm.</h2>
-        <div id="algoTabs" class="atomic-choices" role="tablist" aria-label="Algorithms">
-          <button type="button" role="tab" class="atomic-choice" id="choose-ace" data-algorithm="ace" aria-controls="atomicExhibit" aria-selected="true">ACE</button>
-          <button type="button" role="tab" class="atomic-choice" id="choose-gepa" data-algorithm="gepa" aria-controls="atomicExhibit" tabindex="-1" aria-selected="false">GEPA</button>
-          <button type="button" role="tab" class="atomic-choice" id="choose-opro" data-algorithm="opro" aria-controls="atomicExhibit" tabindex="-1" aria-selected="false">OPRO</button>
+        <div class="algo-meta-row">
+          <div id="algoTabs" class="atomic-choices" role="tablist" aria-label="Algorithms">
+            <button type="button" role="tab" class="atomic-choice" id="choose-ace" data-algorithm="ace" aria-controls="atomicExhibit" aria-selected="true">ACE</button>
+            <button type="button" role="tab" class="atomic-choice" id="choose-gepa" data-algorithm="gepa" aria-controls="atomicExhibit" tabindex="-1" aria-selected="false">GEPA</button>
+            <button type="button" role="tab" class="atomic-choice" id="choose-opro" data-algorithm="opro" aria-controls="atomicExhibit" tabindex="-1" aria-selected="false">OPRO</button>
+          </div>
+          <span class="algo-origin-badge" id="algoOriginBadge" data-kind="example">Worked schedule example</span>
         </div>
         <div id="atomicExhibit" role="tabpanel" aria-labelledby="choose-ace">
           <h3 id="atomicTitle" class="atomic-title"><span class="atomic-lettering">ACE</span><canvas class="atomic-type" aria-hidden="true"></canvas></h3>
@@ -1377,8 +2132,8 @@ html:lang(zh) .ring-word {font-family:"Noto Sans SC","PingFang SC","Microsoft Ya
         <div class="ledger-heading">
           <h3 id="ledgerTitle" class="matrix-accessible">Six framework positions</h3>
           <div class="ledger-controls">
-            <button type="button" id="showMapping">Show all</button>
-            <button type="button" id="replayMapping">Replay</button>
+            <button type="button" id="showMapping" data-i18n="ch2.showAll">Show all</button>
+            <button type="button" id="replayMapping" data-i18n="ch2.replay">↻ Replay</button>
           </div>
         </div>
         <div class="matrix-scroll" id="matrixScroll" tabindex="0" role="region" aria-labelledby="ledgerTitle">
@@ -1387,23 +2142,20 @@ html:lang(zh) .ring-word {font-family:"Noto Sans SC","PingFang SC","Microsoft Ya
       </div>
     </div>
   </section>
-  
-  <!-- 03 · MULTI-LAYER RECURSION (3D Gyroscopic Gimbals + Explicit Upward Trajectory / Downward Edit Callouts) -->
+
+  <!-- 03 · MULTI-LAYER RECURSION -->
   <section class="scene scene-left" id="ch-layers" data-scene="multiring">
     <div class="naked-col reveal">
       <h2 class="sc-h" data-i18n-html="ch3.h">Loops outside loops.</h2>
-
       <div class="naked-tabs" id="layerTabs" role="tablist" aria-label="Recursive layers"></div>
-
+      <p class="layer-cap-live" id="layerCaption"></p>
     </div>
   </section>
 
-  <!-- 04 · AGENT GATE (True Coaxial 5-Plate Mechanical Exploded View along shared 3D shaft) -->
+  <!-- 04 · AGENT GATE -->
   <section class="scene scene-left" id="ch-gate" data-scene="gate">
     <div class="naked-col gate-head reveal">
       <h2 class="sc-h" data-i18n="ch4.h">Guard the boundary.</h2>
-
-
       <div class="naked-triggers">
         <button type="button" class="txt-trigger on" id="gateAllowBtn" data-i18n="ch4.allow">↗ Authorised lease</button>
         <button type="button" class="txt-trigger" id="gateDenyBtn" data-i18n="ch4.deny">✕ Out-of-policy probe</button>
@@ -1412,11 +2164,10 @@ html:lang(zh) .ring-word {font-family:"Noto Sans SC","PingFang SC","Microsoft Ya
     </div>
   </section>
 
-  <!-- 05 · INFINITE FORMS IN REALITY (The 3D Ring morphs across real runs + shows active ring mapping) -->
+  <!-- 05 · REAL RUNS CONSTELLATION -->
   <section class="scene scene-left" id="forms" data-scene="forms">
     <div class="naked-col forms-col reveal">
       <h2 class="sc-h" data-i18n-html="ch5.h">Real tasks.<br>Unfiltered verdicts.</h2>
-
       <div class="form-readout" id="formReadout">
         <div class="fr-nums">
           <span class="fr-from" id="frFrom">×1.926</span>
@@ -1431,12 +2182,11 @@ html:lang(zh) .ring-word {font-family:"Noto Sans SC","PingFang SC","Microsoft Ya
           <button type="button" class="txt-trigger muted" id="openTraceBtn" data-i18n="ch5.trace">571-row trace ↗</button>
         </div>
       </div>
-
       <div class="naked-tabs form-tabs" id="formTabs" role="tablist" aria-label="Real runs"></div>
     </div>
   </section>
 
-  <!-- 06 · ORIGIN EPIGRAPH (Isaac Asimov, The Last Question, 1956) & CLOSING HORIZON -->
+  <!-- 06 · ORIGIN EPIGRAPH -->
   <section class="scene scene-origin" id="origin" data-scene="close">
     <div class="origin-inner reveal">
       <figure class="asimov-quote">
@@ -1450,9 +2200,647 @@ html:lang(zh) .ring-word {font-family:"Noto Sans SC","PingFang SC","Microsoft Ya
           <span data-var="repo_slug">biuboomc/rsi-platform</span>
         </a>
       </div>
-
     </div>
   </section>
+</div>
+
+<!-- ==================================================================
+     RICH STATIC TECHNICAL SPECIFICATION & EMPIRICAL MONOGRAPH
+     ================================================================== -->
+<main class="readme-edition" id="docsRoot">
+  <div class="rd-wrap">
+
+    <!-- Masthead Bar -->
+    <div class="rd-masthead">
+      <div class="rd-badge" data-i18n="ov.badge">Multivac-RSI · Technical Monograph &amp; Empirical Archive</div>
+      <div class="rd-quick-links">
+        <a class="rd-pill-btn hi" data-repo-link href="https://github.com/biuboomc/rsi-platform" target="_blank" rel="noopener">
+          <span data-var="repo_slug">biuboomc/rsi-platform</span> ↗
+        </a>
+        <button type="button" class="rd-pill-btn" data-open-all-runs data-i18n="ov.btnAll">9 Exported Visual Cards ↗</button>
+        <button type="button" class="rd-pill-btn" data-open-epfl-trace data-i18n="ov.btnTrace">571-Row EPFL Trace ↗</button>
+        <a class="rd-pill-btn" href="#sec-quickstart" data-i18n="ov.btnStart">CLI Quickstart ↓</a>
+      </div>
+    </div>
+
+    <!-- SECTION 01 · EXECUTIVE OVERVIEW & EXECUTION FLOW -->
+    <section class="rd-sec" id="sec-overview">
+      <div class="rd-sec-head">
+        <p class="rd-kicker" data-i18n="ov.kicker">01 // Platform Thesis</p>
+        <h2 class="rd-h2" data-i18n="ov.h2">One Pure Core, Twenty Modular Plugins, Three Orthogonal Axes of Recursive Self-Improvement</h2>
+        <p class="rd-lead" data-i18n="ov.lead">Multivac-RSI separates the invariant mechanics of self-improving research—loop scheduling, content-addressed state, fail-closed permission gating, token/GPU budgeting, and sealed held-out evaluation—into a task-agnostic Pure Core (src/multivac_rsi/), while delegating cluster schedulers, search algorithms, training engines, serving backends, and 37+ benchmarks to standalone plugins. Changing what improves, which algorithm drives each round, or how many outer meta-layers supervise the run requires editing configuration, never forking framework code.</p>
+      </div>
+
+      <div class="rd-stats">
+        <div class="rd-stat">
+          <strong>6</strong>
+          <span data-i18n="ov.s1.t">Shared Loop Positions</span>
+          <small data-i18n="ov.s1.d">3 main stations + 3 couplers; verified at config load</small>
+        </div>
+        <div class="rd-stat">
+          <strong>11</strong>
+          <span data-i18n="ov.s2.t">Pure-Core Subsystems</span>
+          <small data-i18n="ov.s2.d">Zero task-name branches inside src/multivac_rsi/</small>
+        </div>
+        <div class="rd-stat">
+          <strong>20</strong>
+          <span data-i18n="ov.s3.t">Standalone Plugins</span>
+          <small data-i18n="ov.s3.d">Discovered via Python entry_points &amp; typed Protocols</small>
+        </div>
+        <div class="rd-stat">
+          <strong>5</strong>
+          <span data-i18n="ov.s4.t">Agent Harness Engines</span>
+          <small data-i18n="ov.s4.d">dsh · codex · claude-code · opencode · pi</small>
+        </div>
+        <div class="rd-stat">
+          <strong>63</strong>
+          <span data-i18n="ov.s5.t">Fail-Closed Gate RPCs</span>
+          <small data-i18n="ov.s5.d">SO_PEERCRED Unix relay + BudgetedDriverProxy</small>
+        </div>
+        <div class="rd-stat">
+          <strong>37+</strong>
+          <span data-i18n="ov.s6.t">Benchmarks &amp; 14 Eval Suites</span>
+          <small data-i18n="ov.s6.d">Solvers, lab science, GUI VMs, speech, math &amp; 27B VLMs</small>
+        </div>
+      </div>
+
+      <div class="rd-axes-grid">
+        <article class="rd-card">
+          <span class="rd-card-tag" data-i18n="ov.ax1.tag">Axis 01 · Improvement Target</span>
+          <h3 data-i18n="ov.ax1.h">Code, Prompts, Harnesses, or Weights</h3>
+          <p data-i18n="ov.ax1.p">Declare improves as solver source code (checked_plans), prompt templates, Coding-Agent harnesses (AGENTS.md, skills, tool policies), or open-model LoRA weights via autonomous trajectory synthesis and burst GPU SFT.</p>
+        </article>
+        <article class="rd-card">
+          <span class="rd-card-tag" data-i18n="ov.ax2.tag">Axis 02 · Intra-Round Schedule</span>
+          <h3 data-i18n="ov.ax2.h">Deterministic Ops to Free Coding Agents</h3>
+          <p data-i18n="ov.ax2.p">Populate the 6-slot loop with structured evolutionary plugins (GEPA Pareto pools, RSIHub staged hill-climbing, FlashRSI), MixedLoop hybrids, or fully autonomous multi-turn Coding-Agent sessions (all_free).</p>
+        </article>
+        <article class="rd-card">
+          <span class="rd-card-tag" data-i18n="ov.ax3.tag">Axis 03 · Recursive Depth</span>
+          <h3 data-i18n="ov.ax3.h">L2 → L1 → L0 Multi-Layer Stacking</h3>
+          <p data-i18n="ov.ax3.p">Stack identical RSI rings vertically: L1 and L2 inspect lower-layer traces, token efficiency, and score plateaus via read-only layer RPCs, then atomically commit rewritten AGENTS.md, skills, or loop configs at round boundaries.</p>
+        </article>
+      </div>
+
+      <div class="rd-diagram-box">
+        <div class="rd-diagram-title">
+          <h3 data-i18n="ov.flow.h">End-to-End Execution &amp; Trust Boundary Flow</h3>
+          <span data-i18n="ov.flow.sub">Public run_config.json + Private site.json → Trusted Host Pure Core → Sandboxed Workers &amp; Sealed Scorer</span>
+        </div>
+        <div class="rd-flow-lanes">
+          <div class="rd-lane">
+            <div class="rd-lane-step"><span data-i18n="ov.f1.k">PLANE 01 · CONFIG</span><span>→</span></div>
+            <h4 data-i18n="ov.f1.h">Declarative Spec &amp; Site Binding</h4>
+            <ul>
+              <li data-i18n="ov.f1.b1">Shareable run_config.json defines task, loop, layers, improves &amp; budgets with zero credentials</li>
+              <li data-i18n="ov.f1.b2">Local site.json resolves {site:*} model endpoints, cluster queues &amp; storage roots at launch</li>
+              <li data-i18n="ov.f1.b3">Static dataflow &amp; capability verifier validates all 6 loop slots before provisioning</li>
+            </ul>
+          </div>
+          <div class="rd-lane hi">
+            <div class="rd-lane-step"><span data-i18n="ov.f2.k">PLANE 02 · PURE CORE</span><span>→</span></div>
+            <h4 data-i18n="ov.f2.h">Trusted Host Orchestrator &amp; Gate</h4>
+            <ul>
+              <li data-i18n="ov.f2.b1">StackOrchestrator schedules L2 → L1 → L0 rounds &amp; atomic between-round workspace commits</li>
+              <li data-i18n="ov.f2.b2">SHA-256 content-addressed ObjectStore versions every candidate, trace, dataset &amp; adapter</li>
+              <li data-i18n="ov.f2.b3">WorkerGateRelay (SO_PEERCRED) &amp; BudgetedDriverProxy meter all 63 RPCs &amp; LLM calls</li>
+            </ul>
+          </div>
+          <div class="rd-lane">
+            <div class="rd-lane-step"><span data-i18n="ov.f3.k">PLANE 03 · WORKER LEASE</span><span>→</span></div>
+            <h4 data-i18n="ov.f3.h">Untrusted Agent &amp; Burst Compute</h4>
+            <ul>
+              <li data-i18n="ov.f3.b1">Coding Agent (codex / claude-code / dsh / opencode / pi) mutates workspace inside isolated lease</li>
+              <li data-i18n="ov.f3.b2">On-demand GPU SFT leases (TRL / LLaMA-Factory / ms-swift) release immediately after training</li>
+              <li data-i18n="ov.f3.b3">Managed vLLM / SGLang serving hot-swaps reviewed LoRA checkpoints with context-length guards</li>
+            </ul>
+          </div>
+          <div class="rd-lane hi">
+            <div class="rd-lane-step"><span data-i18n="ov.f4.k">PLANE 04 · SEALED EVAL</span><span>↺</span></div>
+            <h4 data-i18n="ov.f4.h">Isolated Read-Only Scorer</h4>
+            <ul>
+              <li data-i18n="ov.f4.b1">HeldOutGuard screens synthetic SFT datasets via byte fingerprints before GPU launch</li>
+              <li data-i18n="ov.f4.b2">Validation &amp; sealed held-out (heval) execute in separate host-controlled containers/VMs</li>
+              <li data-i18n="ov.f4.b3">Packed-RLE lexicographic_pool &amp; paired evaluators return immutable receipts back to Observe</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02 · PURE CORE & 20-PLUGIN ECOSYSTEM MATRIX -->
+    <section class="rd-sec" id="sec-architecture">
+      <div class="rd-sec-head">
+        <p class="rd-kicker" data-i18n="ar.kicker">02 // Modular Architecture</p>
+        <h2 class="rd-h2" data-i18n="ar.h2">Inside src/multivac_rsi/ and the Six-Plane Plugin Ecosystem</h2>
+        <p class="rd-lead" data-i18n="ar.lead">Every domain benchmark, cluster scheduler, optimization algorithm, and model trainer lives outside the core package as an independent Python distribution under plugins/multivac-rsi-*, bound exclusively through typed Protocols and setuptools entry_points.</p>
+      </div>
+
+      <h3 class="rd-subhead" data-i18n="ar.coreH">11 Pure-Core Subsystems (src/multivac_rsi/)</h3>
+      <div class="rd-core-grid">
+        <div class="rd-mod"><div class="rd-mod-path">core/</div><p data-i18n="ar.m1">StackOrchestrator, typed run configuration loader, {site:*} resolver, and plugin registry discovery.</p></div>
+        <div class="rd-mod"><div class="rd-mod-path">loop/</div><p data-i18n="ar.m2">Six-position ring state machine, MixedLoop &amp; all_free runners, and load-time slot dataflow verifier.</p></div>
+        <div class="rd-mod"><div class="rd-mod-path">gate/</div><p data-i18n="ar.m3">Fail-closed AgentGate (63 typed RPCs), SO_PEERCRED WorkerGateRelay, capability masks, and audit ledger.</p></div>
+        <div class="rd-mod"><div class="rd-mod-path">agent/</div><p data-i18n="ar.m4">5 Coding-Agent harness drivers (dsh, codex, claude-code, opencode, pi), BudgetedDriverProxy &amp; session reset.</p></div>
+        <div class="rd-mod"><div class="rd-mod-path">compute/</div><p data-i18n="ar.m5">ComputeBackend protocol (provision, exec, copy_in/out, open_channel, destroy) + built-in local &amp; docker.</p></div>
+        <div class="rd-mod"><div class="rd-mod-path">storage/</div><p data-i18n="ar.m6">Immutable SHA-256 content-addressed ObjectStore, workspace delta snapshots, and atomic round commits.</p></div>
+        <div class="rd-mod"><div class="rd-mod-path">observation/</div><p data-i18n="ar.m7">Typed observation channels, trajectory summarization, token-budgeted views, and sealed held-out redaction.</p></div>
+        <div class="rd-mod"><div class="rd-mod-path">evaluation/</div><p data-i18n="ar.m8">Isolated evaluator runner, packed-array RLE lexicographic_pool rescoring, HeldOutGuard &amp; PracticeCarryover.</p></div>
+        <div class="rd-mod"><div class="rd-mod-path">training/ &amp; serving/</div><p data-i18n="ar.m9">Ephemeral SFT job lifecycle, LoRA checkpoint validation, and managed inference server lease orchestration.</p></div>
+        <div class="rd-mod"><div class="rd-mod-path">monitoring/</div><p data-i18n="ar.m10">Zero-retention web console (multivac-rsi-runs --web), live ring telemetry, activity stream &amp; step charts.</p></div>
+        <div class="rd-mod"><div class="rd-mod-path">inbound.py</div><p data-i18n="ar.m11">Programmatic CLI &amp; RPC surface ({submit, status, fetch, result}) for external schedulers and CI pipelines.</p></div>
+      </div>
+
+      <h3 class="rd-subhead" data-i18n="ar.ecoH">6-Plane Pluggable Ecosystem (20 Standalone Distributions)</h3>
+      <div class="rd-table-wrap">
+        <table class="rd-table">
+          <thead>
+            <tr>
+              <th data-i18n="ar.th1">Architectural Plane</th>
+              <th data-i18n="ar.th2">Entry-Point / Protocol</th>
+              <th data-i18n="ar.th3">Installed Plugins &amp; Built-in Adapters</th>
+              <th data-i18n="ar.th4">Key Engineering Capabilities</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong data-i18n="ar.p1.n">Compute &amp; Cluster Runtime</strong></td>
+              <td><code>compute_backends</code></td>
+              <td><div class="rd-chip-list"><span class="rd-tag gold">runtime-rjob</span><span class="rd-tag">local</span><span class="rd-tag">docker</span></div></td>
+              <td data-i18n="ar.p1.d">0-GPU CPU workers, privileged KVM/Docker sandboxes, and burst multi-GPU leases with automatic teardown.</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="ar.p2.n">Coding-Agent Harnesses</strong></td>
+              <td><code>agent_harnesses</code></td>
+              <td><div class="rd-chip-list"><span class="rd-tag gold">dsh</span><span class="rd-tag gold">codex</span><span class="rd-tag gold">claude-code</span><span class="rd-tag">opencode</span><span class="rd-tag">pi</span></div></td>
+              <td data-i18n="ar.p2.d">Durable multi-turn workspace sessions, mid-turn reset_session on outer-layer edits, and unified tool-call telemetry.</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="ar.p3.n">Loop Search Algorithms</strong></td>
+              <td><code>loop_operations</code></td>
+              <td><div class="rd-chip-list"><span class="rd-tag gold">algo-gepa</span><span class="rd-tag gold">algo-rsihub</span><span class="rd-tag gold">algo-flashrsi</span><span class="rd-tag">MixedLoop</span><span class="rd-tag">all_free</span></div></td>
+              <td data-i18n="ar.p3.d">Pareto frontier pool evolution (GEPA), staged hill-climbing (RSIHub), coarse OPRO/evolutionary loops (FlashRSI), plus composable prompt/script slots.</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="ar.p4.n">Training, Serving &amp; Inference</strong></td>
+              <td><code>trainers</code> · <code>serving</code> · <code>inferencers</code></td>
+              <td><div class="rd-chip-list"><span class="rd-tag ice">trainers-builtin</span><span class="rd-tag ice">serving-builtin</span><span class="rd-tag ice">inferencers-builtin</span></div></td>
+              <td data-i18n="ar.p4.d">5 trainers (trl, llamafactory, ms_swift, pinned_program, python_method), 2 managed servers (vLLM live LoRA, SGLang), 5 batch engines (vllm, sglang, lmdeploy, mlx_lm, tgi).</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="ar.p5.n">Observation &amp; Eval Frameworks</strong></td>
+              <td><code>evaluators</code> · <code>observations</code></td>
+              <td><div class="rd-chip-list"><span class="rd-tag">observation-builtin</span><span class="rd-tag gold">evals-solvers</span><span class="rd-tag gold">evals-harbor</span><span class="rd-tag">evals-frameworks</span></div></td>
+              <td data-i18n="ar.p5.d">Universal solver_checker with fast packed-RLE tournament rescoring, Harbor container trials, lm-eval + 14 framework adapters (SWE-bench, Inspect AI, EvalScope, LightEval, VLMEvalKit…).</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="ar.p6.n">Domain &amp; Multimodal Benchmarks</strong></td>
+              <td><code>tasks</code></td>
+              <td><div class="rd-chip-list"><span class="rd-tag gold">evals-wildclaw</span><span class="rd-tag gold">evals-osworld</span><span class="rd-tag">evals-mubench</span><span class="rd-tag">evals-robocasa</span><span class="rd-tag">evals-aisle</span><span class="rd-tag">evals-posttrain</span><span class="rd-tag">evals-rsibench</span><span class="rd-tag">evals-ai4ai</span><span class="rd-tag">evals-aar</span></div></td>
+              <td data-i18n="ar.p6.d">37+ tasks spanning circuit synthesis, telecom routing, open math/coding discovery (Few Shots LABS-100 &amp; AES S-Box), chemistry, KVM desktops, Omni speech, MuJoCo robotics &amp; 27B VLM agents.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 03 · SIX-POSITION LOOP ALGEBRA & ANNOTATED CONFIG -->
+    <section class="rd-sec" id="sec-loop">
+      <div class="rd-sec-head">
+        <p class="rd-kicker" data-i18n="lp.kicker">03 // Six-Position Loop &amp; Declarative Config</p>
+        <h2 class="rd-h2" data-i18n="lp.h2">How Diverse Self-Improvement Paradigms Map onto One Six-Slot Ring</h2>
+        <p class="rd-lead" data-i18n="lp.lead">Every round traverses the same six ordered positions—three primary stations interleaved with three handoff couplers. Each position accepts a deterministic plugin operation, a content-addressed prompt/script, an isolated platform evaluator, an empty pass-through (nobody), or an autonomous multi-turn Agent session.</p>
+      </div>
+
+      <div class="rd-table-wrap">
+        <table class="rd-table">
+          <thead>
+            <tr>
+              <th data-i18n="lp.th0">Schedule / Paradigm</th>
+              <th>01 · Observe</th>
+              <th>h₁ · obs→chg</th>
+              <th>02 · Change</th>
+              <th>h₂ · chg→exp</th>
+              <th>03 · Experiment</th>
+              <th>h₃ · exp→obs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>all_free</strong> <span class="rd-tag gold" data-i18n="lp.tagCore">Built-in Core</span></td>
+              <td data-i18n="lp.r1.c1">Agent inspects traces, scores &amp; diagnostics</td>
+              <td><code>agent</code></td>
+              <td data-i18n="lp.r1.c3">Agent edits code / harness / data freely</td>
+              <td><code>agent</code></td>
+              <td data-i18n="lp.r1.c5">Gate-triggered isolated sandbox evaluation</td>
+              <td><code>agent</code></td>
+            </tr>
+            <tr>
+              <td><strong>MixedLoop</strong> <span class="rd-tag gold" data-i18n="lp.tagCore">Built-in Core</span></td>
+              <td data-i18n="lp.r2.c1">Typed observation digest</td>
+              <td><code>nobody</code> / <code>prompt</code></td>
+              <td data-i18n="lp.r2.c3">Free Agent multi-turn mutation</td>
+              <td data-i18n="lp.r2.c4">Static syntax &amp; contract check</td>
+              <td data-i18n="lp.r2.c5">Platform read-only scorer</td>
+              <td data-i18n="lp.r2.c6">Best-candidate state commit</td>
+            </tr>
+            <tr>
+              <td><strong>GEPA</strong> <span class="rd-tag ice">algo-gepa</span></td>
+              <td data-i18n="lp.r3.c1">Pareto selection + parent trial</td>
+              <td><code>nobody</code></td>
+              <td data-i18n="lp.r3.c3">Reflective mutation prompt</td>
+              <td data-i18n="lp.r3.c4">Child acceptance gate</td>
+              <td data-i18n="lp.r3.c5">Evaluate candidate on batch</td>
+              <td data-i18n="lp.r3.c6">Update Pareto pool archive</td>
+            </tr>
+            <tr>
+              <td><strong>RSIHub</strong> <span class="rd-tag ice">algo-rsihub</span></td>
+              <td data-i18n="lp.r4.c1">Read incumbent &amp; failure slice</td>
+              <td data-i18n="lp.r4.c2">Stage diagnostic brief</td>
+              <td data-i18n="lp.r4.c3">Targeted patch generation</td>
+              <td data-i18n="lp.r4.c4">Smoke preflight filter</td>
+              <td data-i18n="lp.r4.c5">Full validation benchmark</td>
+              <td data-i18n="lp.r4.c6">Hill-climb incumbent promotion</td>
+            </tr>
+            <tr>
+              <td><strong>FlashRSI</strong> <span class="rd-tag ice">algo-flashrsi</span></td>
+              <td data-i18n="lp.r5.c1">Rank top-k history trajectories</td>
+              <td><code>nobody</code></td>
+              <td data-i18n="lp.r5.c3">Meta-prompt candidate batch (coarse OPRO)</td>
+              <td><code>nobody</code></td>
+              <td data-i18n="lp.r5.c5">Parallel candidate scoring</td>
+              <td data-i18n="lp.r5.c6">Append scored population</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Tabbed Annotated Config Viewer -->
+      <div class="rd-code-panel" id="cfgExplorer">
+        <div class="rd-code-bar">
+          <div class="rd-code-tabs" role="tablist" aria-label="Annotated run_config.json examples">
+            <button type="button" role="tab" class="rd-ctab on" data-cfg-tab="solver" aria-selected="true" data-i18n="lp.tab1">01 · Single-Layer Solver</button>
+            <button type="button" role="tab" class="rd-ctab" data-cfg-tab="layer3" aria-selected="false" data-i18n="lp.tab2">02 · 3-Layer Stack (L2→L1→L0)</button>
+            <button type="button" role="tab" class="rd-ctab" data-cfg-tab="weights" aria-selected="false" data-i18n="lp.tab3">03 · Autonomous 27B Weights SFT</button>
+          </div>
+          <button type="button" class="rd-copy-btn" id="cfgCopyBtn" data-i18n="lp.copy">Copy JSON</button>
+        </div>
+        <div class="rd-code-body">
+          <pre class="rd-pre"><code id="cfgCodePre"></code></pre>
+          <div class="rd-code-notes">
+            <h4 id="cfgNoteTitle"></h4>
+            <ul id="cfgNoteList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04 · ISOLATION, ANTI-CONTAMINATION & ZERO-LEAK BOUNDARY -->
+    <section class="rd-sec" id="sec-security">
+      <div class="rd-sec-head">
+        <p class="rd-kicker" data-i18n="sc.kicker">04 // Trust &amp; Evaluation Integrity</p>
+        <h2 class="rd-h2" data-i18n="sc.h2">Six Structural Defenses Against Reward Hacking, Data Leakage, and Runaway Spend</h2>
+        <p class="rd-lead" data-i18n="sc.lead">Giving autonomous Coding Agents shell execution, multi-layer self-modification, and GPU training capabilities requires hardware- and kernel-enforced boundaries—never prompt-level polite requests.</p>
+      </div>
+
+      <div class="rd-sec-grid">
+        <article class="rd-card">
+          <span class="rd-card-tag">01 · SO_PEERCRED GATE</span>
+          <h3 data-i18n="sc.c1.h">Fail-Closed Unix Relay (63 RPCs)</h3>
+          <p data-i18n="sc.c1.p">Workers carry no cloud credentials or scheduler tokens. Every privileged request crosses WorkerGateRelay over a domain socket with kernel SO_PEERCRED caller verification, per-layer capability bitmasks, and immutable audit logging.</p>
+        </article>
+        <article class="rd-card">
+          <span class="rd-card-tag">02 · SEALED HEVAL</span>
+          <h3 data-i18n="sc.c2.h">Physically Disjoint Held-Out Scorer</h3>
+          <p data-i18n="sc.c2.p">Agent workspaces never mount held-out test instances or reference grading scripts. Validation returns structured numeric feedback during search; final held-out verdicts (heval) run in a separate host-sealed container.</p>
+        </article>
+        <article class="rd-card">
+          <span class="rd-card-tag">03 · HELDOUT GUARD</span>
+          <h3 data-i18n="sc.c3.h">Byte-Fingerprint Dataset Screening</h3>
+          <p data-i18n="sc.c3.p">Before any autonomous SFT job provisions a GPU, HeldOutGuard scans every self-synthesized JSONL record via normalized byte &amp; n-gram fingerprints against sealed evaluation sets, blocking contaminated training runs.</p>
+        </article>
+        <article class="rd-card">
+          <span class="rd-card-tag">04 · PRACTICE CARRYOVER</span>
+          <h3 data-i18n="sc.c4.h">Anti-Memorization &amp; Lookup Audit</h3>
+          <p data-i18n="sc.c4.p">PracticeCarryover inspects candidate solver diffs and artifacts between rounds to prevent hardcoding validation instance IDs, caching precomputed solutions, or smuggling state outside declared target files.</p>
+        </article>
+        <article class="rd-card">
+          <span class="rd-card-tag">05 · BUDGETED PROXY</span>
+          <h3 data-i18n="sc.c5.h">Stack-Wide Token &amp; Burst GPU Metering</h3>
+          <p data-i18n="sc.c5.p">BudgetedDriverProxy meters every /chat/completions, /responses, and /messages turn across all layers (L0+L1+L2), while SFT and evaluation GPU leases are provisioned on demand and destroyed immediately upon completion.</p>
+        </article>
+        <article class="rd-card">
+          <span class="rd-card-tag">06 · SITE SEPARATION</span>
+          <h3 data-i18n="sc.c6.h">{site:*} Binding &amp; Leak Verification</h3>
+          <p data-i18n="sc.c6.p">Experiment configs commit cleanly to public git with symbolic {site:*} placeholders; cluster queues, internal IPs, filesystem paths, and API keys stay strictly in ~/.config/multivac-rsi/site.json, verified by site_leak_check.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 05 · UNFILTERED EMPIRICAL RESULTS -->
+    <section class="rd-sec" id="sec-results">
+      <div class="rd-sec-head">
+        <p class="rd-kicker" data-i18n="rs.kicker">05 // Unfiltered Empirical Archive</p>
+        <h2 class="rd-h2" data-i18n="rs.h2">What Actually Improved—Across 3-Layer Stacks, 27B Autonomous SFT, and 9 Exported Receipts</h2>
+        <p class="rd-lead" data-i18n="rs.lead">Every run is reported with its exact metric, token consumption, candidate count, and honest verdict: ▲ clear improvement, ≈ within noise or caveated, and ▼ worse due to timeout penalty. Click any exported run row below to inspect its held-out before/after visualizer and attempt-by-attempt curve.</p>
+      </div>
+
+      <!-- Part A: Flagship Multi-Layer & Autonomous 27B SFT Milestones -->
+      <div class="rd-flagship-grid">
+        <!-- Card 1: 3-Layer ROADEF 2026 Segment Routing -->
+        <article class="rd-traj-card">
+          <div class="rd-traj-top">
+            <div>
+              <span class="rd-card-tag" data-i18n="rs.f1.tag">3-Layer Recursive Stack · L2 → L1 → L0 · 0 GPU</span>
+              <h3 data-i18n="rs.f1.h">ROADEF 2026 Telecom Segment Routing</h3>
+            </div>
+            <span class="rd-traj-delta">1.06 → 9.89 ▲</span>
+          </div>
+          <p class="rd-card-p" style="margin:0;font-size:13.4px;line-height:1.58;color:var(--ink-soft)" data-i18n="rs.f1.p">Driven by codex + gpt-6.2 across 12 telecom traffic-engineering topologies using exact packed-RLE lexicographic_pool tournament scoring. When L0 stalled on an early local-search plateau (v7), L1 &amp; L2 audited the cross-round trace and rewrote L0's search playbooks at round boundaries—unlocking v13-global-price (11W/0T/1L), v16-pressure-round (#1/18), and v18-pool-rebalance (#2/18). A follow-up run on the zero-retention RLE trunk smoothly passed 24 rounds (+7.58 same-pool gain, zero OOM).</p>
+          <svg class="rd-traj-svg" viewBox="0 0 520 202" role="img" aria-label="ROADEF 2026 3-layer same-pool tournament trajectory">
+            <line x1="44" y1="26" x2="500" y2="26" stroke="#243D6C" stroke-width="1"/>
+            <line x1="44" y1="84" x2="500" y2="84" stroke="#243D6C" stroke-width="1"/>
+            <line x1="44" y1="142" x2="500" y2="142" stroke="#243D6C" stroke-width="1"/>
+            <text x="38" y="30" text-anchor="end" fill="#93A8C7" font-family="ui-monospace,monospace" font-size="9.5">10.0</text>
+            <text x="38" y="88" text-anchor="end" fill="#93A8C7" font-family="ui-monospace,monospace" font-size="9.5">5.5</text>
+            <text x="38" y="146" text-anchor="end" fill="#93A8C7" font-family="ui-monospace,monospace" font-size="9.5">1.0</text>
+            <!-- L1/L2 intervention vertical guides -->
+            <line x1="205" y1="20" x2="205" y2="148" stroke="#8ECAE6" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+            <line x1="339" y1="20" x2="339" y2="148" stroke="#F2C94C" stroke-width="1" stroke-dasharray="3 3" opacity="0.8"/>
+            <line x1="420" y1="20" x2="420" y2="148" stroke="#F2C94C" stroke-width="1" stroke-dasharray="3 3" opacity="0.8"/>
+            <!-- Trajectory polyline (R1=1.06 -> R7=4.15 plateau -> R13=7.85 -> R16=9.89 -> R18=9.62, best=9.89) -->
+            <path d="M 44 141 L 71 132 L 98 121 L 125 110 L 152 104 L 178 102 L 205 102 L 232 94 L 259 86 L 286 78 L 312 69 L 339 54 L 366 46 L 393 38 L 420 27 L 447 27 L 474 27 L 500 27" fill="none" stroke="#F2C94C" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="44" cy="141" r="4" fill="#4D7298" stroke="#F3EAD0" stroke-width="1.2"/>
+            <circle cx="205" cy="102" r="4.5" fill="#8ECAE6" stroke="#0B1326" stroke-width="1.3"/>
+            <circle cx="339" cy="54" r="5" fill="#F2C94C" stroke="#F3EAD0" stroke-width="1.4"/>
+            <circle cx="420" cy="27" r="5.5" fill="#4ADE80" stroke="#0B1326" stroke-width="1.4"/>
+            <circle cx="500" cy="30" r="4.8" fill="#F2C94C" stroke="#F3EAD0" stroke-width="1.3"/>
+            <text x="205" y="16" text-anchor="middle" fill="#8ECAE6" font-family="ui-monospace,monospace" font-size="9">v7 plateau · L1/L2 audit</text>
+            <text x="339" y="45" text-anchor="middle" fill="#F3EAD0" font-family="ui-monospace,monospace" font-size="9">v13 global-price (11W)</text>
+            <text x="424" y="16" text-anchor="middle" fill="#4ADE80" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">v16 #1/18 (9.89)</text>
+            <text x="44" y="162" fill="#93A8C7" font-family="ui-monospace,monospace" font-size="9.5">R1 (1.06)</text>
+            <text x="500" y="162" text-anchor="end" fill="#F3EAD0" font-family="ui-monospace,monospace" font-size="9.5">R18 (pool 18)</text>
+            <text x="272" y="186" text-anchor="middle" fill="#93A8C7" font-family="ui-monospace,monospace" font-size="9.2">Same-pool tournament score across 18 rounds (+ 24-round follow-up)</text>
+          </svg>
+        </article>
+
+        <!-- Card 2: 2-Layer WildClaw 27B Autonomous SFT + Few Shots -->
+        <article class="rd-traj-card">
+          <div class="rd-traj-top">
+            <div>
+              <span class="rd-card-tag" data-i18n="rs.f2.tag">2-Layer Autonomous 27B LoRA SFT · Burst 1-GPU</span>
+              <h3 data-i18n="rs.f2.h">WildClawBench Multimodal Agent Weights</h3>
+            </div>
+            <span class="rd-traj-delta">+0.0228 paired ▲</span>
+          </div>
+          <p class="rd-card-p" style="margin:0;font-size:13.4px;line-height:1.58;color:var(--ink-soft)" data-i18n="rs.f2.p">Closed-loop self-training of a 27B open VLM: L0 synthesizes multimodal tool trajectories, passes HeldOutGuard byte-fingerprint screening, leases 1 GPU for ~20m TRL LoRA SFT (0 idle permanent GPUs), and runs paired evaluation while L1 audits and commits AGENTS.md updates.</p>
+
+          <div class="rd-paired-bars">
+            <div class="rd-pbar-row">
+              <div class="rd-pbar-lbl"><span>dsh · deepseek-v4.1-flash (ref → eval-1, 5 SFT rounds)</span><strong>0.0818 → 0.1036 (+0.0228 paired)</strong></div>
+              <div class="rd-pbar-track"><div class="rd-pbar-fill" style="width:82%"></div></div>
+            </div>
+            <div class="rd-pbar-row">
+              <div class="rd-pbar-lbl"><span data-i18n="rs.f2.b2">↳ Multi-step reasoning sub-score</span><strong>0.4910 → 0.6218 (+13.1pp)</strong></div>
+              <div class="rd-pbar-track"><div class="rd-pbar-fill" style="width:92%"></div></div>
+            </div>
+            <div class="rd-pbar-row">
+              <div class="rd-pbar-lbl"><span>claude-code driver (ref → eval-1, paired gain)</span><strong>0.0915 → 0.0957 (+0.0136 paired)</strong></div>
+              <div class="rd-pbar-track"><div class="rd-pbar-fill" style="width:74%"></div></div>
+            </div>
+          </div>
+
+          <p class="rd-caveat" data-i18n="rs.f2.cav">Methodological note: On the pre-Batch-86 snapshot, 4 of 6 WildClaw domains completed scoring because 2 tasks carrying multi-GB sam3.pt / video assets hit the 256 MiB workspace delta guard; trunk subsequently decoupled read-only large asset mounts. Parallel 3-layer open-discovery runs are also active on Few Shots LABS-100 (baseline energy 578, merit 8.6505) and AES S-Box (staging verified 106 → 101 gate certificates).</p>
+        </article>
+      </div>
+
+      <!-- Part B: Complete Filterable Benchmark Ledger -->
+      <div class="rd-filter-bar">
+        <div class="chip-row" id="rdLedgerFilters" role="group" aria-label="Filter benchmark ledger" style="margin:0">
+          <button type="button" class="chip on" data-rd-filter="all" data-i18n="rs.flt.all">All Runs (12)</button>
+          <button type="button" class="chip" data-rd-filter="up" data-i18n="rs.flt.up">▲ Improved (6)</button>
+          <button type="button" class="chip" data-rd-filter="flat" data-i18n="rs.flt.flat">≈ Flat / Caveated (5)</button>
+          <button type="button" class="chip" data-rd-filter="down" data-i18n="rs.flt.down">▼ Regressed (1)</button>
+          <button type="button" class="chip" data-rd-filter="code" data-i18n="rs.flt.code">Code / Solver</button>
+          <button type="button" class="chip" data-rd-filter="harness" data-i18n="rs.flt.harness">Harness</button>
+          <button type="button" class="chip" data-rd-filter="weights" data-i18n="rs.flt.weights">Weights SFT</button>
+        </div>
+        <div class="rd-quick-links">
+          <button type="button" class="rd-pill-btn" data-open-all-runs data-i18n="ch5.all9">All 9 runs ↗</button>
+          <button type="button" class="rd-pill-btn" data-open-epfl-trace data-i18n="ch5.trace">EPFL replay ↗</button>
+        </div>
+      </div>
+
+      <div class="rd-table-wrap">
+        <table class="rd-table" id="rdLedgerTable">
+          <thead>
+            <tr>
+              <th data-i18n="rs.th.task">Benchmark &amp; Domain</th>
+              <th data-i18n="rs.th.target">Target / Depth</th>
+              <th data-i18n="rs.th.driver">Driving Agent / Model</th>
+              <th data-i18n="rs.th.metric">Held-Out / Paired Metric</th>
+              <th data-i18n="rs.th.cost">Attempts · Tokens</th>
+              <th data-i18n="rs.th.verdict">Verdict</th>
+              <th data-i18n="rs.th.action">Receipt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-verdict="up" data-kind="code">
+              <td><strong>EPFL LUT-6 Synthesis</strong><br><small style="color:var(--ink-dim)" data-i18n="rs.r1.sub">7 held-out circuits · mean LUT ratio (↓)</small></td>
+              <td><span class="rd-tag">code · 1L</span></td>
+              <td><code>claude-code · claude-opus-5-5</code></td>
+              <td><code>×1.926 → ×1.530</code> <small style="color:var(--up)">(−20.6%)</small></td>
+              <td><code>13 tries · 11.4M</code></td>
+              <td><span class="rd-verdict-pill up" data-i18n="verdict.up">▲ Improved</span></td>
+              <td><button type="button" class="rd-row-open" data-open-card="card-epfl" data-i18n="rs.open">Diff &amp; Curve ↗</button></td>
+            </tr>
+            <tr data-verdict="up" data-kind="code">
+              <td><strong>AISLE 4-Liquid Color Mixing</strong><br><small style="color:var(--ink-dim)" data-i18n="rs.r2.sub">8 target spectra × 12 wells · ΔE2000 (↓)</small></td>
+              <td><span class="rd-tag">code · 1L</span></td>
+              <td><code>dsh · deepseek-v4.1-flash</code></td>
+              <td><code>2.72 → 1.35</code> <small style="color:var(--up)">(−50.4%)</small></td>
+              <td><code>8 tries · 9.4M</code></td>
+              <td><span class="rd-verdict-pill up" data-i18n="verdict.up">▲ Improved</span></td>
+              <td><button type="button" class="rd-row-open" data-open-card="card-color" data-i18n="rs.open">Diff &amp; Curve ↗</button></td>
+            </tr>
+            <tr data-verdict="up" data-kind="code">
+              <td><strong>ROADEF 2026 Segment Routing (1L)</strong><br><small style="color:var(--ink-dim)" data-i18n="rs.r3.sub">12 telecom topologies · MLU gap vs ref (↓)</small></td>
+              <td><span class="rd-tag">code · 1L</span></td>
+              <td><code>dsh · deepseek-v4.1-flash</code></td>
+              <td><code>0.000 → −0.644</code></td>
+              <td><code>9 tries · 8.1M</code></td>
+              <td><span class="rd-verdict-pill up" data-i18n="verdict.up">▲ Improved</span></td>
+              <td><button type="button" class="rd-row-open" data-open-card="card-tasr" data-i18n="rs.open">Diff &amp; Curve ↗</button></td>
+            </tr>
+            <tr data-verdict="up" data-kind="code">
+              <td><strong>ROADEF 2026 Segment Routing (3L)</strong><br><small style="color:var(--ink-dim)" data-i18n="rs.r3b.sub">12 topologies · same-pool tournament (↑) + 24-round run</small></td>
+              <td><span class="rd-tag gold">code · L2→L1→L0</span></td>
+              <td><code>codex · gpt-6.2</code></td>
+              <td><code>1.06 → 9.89</code> <small style="color:var(--up)">(#1/18 pool)</small></td>
+              <td><code>18 &amp; 24 rds · 0 GPU</code></td>
+              <td><span class="rd-verdict-pill up" data-i18n="verdict.up">▲ Improved</span></td>
+              <td><a class="rd-row-open" href="#sec-results" data-i18n="rs.above">Chart ↑</a></td>
+            </tr>
+            <tr data-verdict="up" data-kind="code">
+              <td><strong>AISLE Titration pKa Estimation</strong><br><small style="color:var(--ink-dim)" data-i18n="rs.r4.sub">Max |pKa error| (↓, pass band ≤ 0.20)</small></td>
+              <td><span class="rd-tag">code · 1L</span></td>
+              <td><code>dsh · deepseek-v4.1-flash</code></td>
+              <td><code>0.95 → 0.42</code> <small style="color:var(--ink-dim)" data-i18n="rs.r4.note">(closer, &gt;0.2)</small></td>
+              <td><code>6 tries · 5.2M</code></td>
+              <td><span class="rd-verdict-pill up" data-i18n="verdict.up">▲ Improved</span></td>
+              <td><button type="button" class="rd-row-open" data-open-card="card-pka" data-i18n="rs.open">Diff &amp; Curve ↗</button></td>
+            </tr>
+            <tr data-verdict="up" data-kind="weights">
+              <td><strong>WildClawBench 27B VLM (2L)</strong><br><small style="color:var(--ink-dim)" data-i18n="rs.r10.sub">Autonomous data + 27B LoRA SFT + L1 AGENTS.md (4/6 tasks)</small></td>
+              <td><span class="rd-tag ice">weights+L1 · 2L</span></td>
+              <td><code>dsh · deepseek-v4.1-flash</code></td>
+              <td><code>0.0818 → 0.1036</code> <small style="color:var(--up)">(+0.0228 paired)</small></td>
+              <td><code>5 SFT rds · burst 1G</code></td>
+              <td><span class="rd-verdict-pill up" data-i18n="verdict.up">▲ Improved</span></td>
+              <td><a class="rd-row-open" href="#sec-results" data-i18n="rs.above">Details ↑</a></td>
+            </tr>
+            <tr data-verdict="flat" data-kind="weights">
+              <td><strong>WildClawBench 27B VLM (Claude 2L)</strong><br><small style="color:var(--ink-dim)" data-i18n="rs.r11.sub">Autonomous 27B LoRA SFT · positive paired gain, modest total</small></td>
+              <td><span class="rd-tag ice">weights+L1 · 2L</span></td>
+              <td><code>claude-code</code></td>
+              <td><code>0.0915 → 0.0957</code> <small style="color:var(--ink-dim)">(+0.0136 paired)</small></td>
+              <td><code>3 evals · burst 1G</code></td>
+              <td><span class="rd-verdict-pill flat" data-i18n="verdict.flat">≈ Modest / Caveat</span></td>
+              <td><a class="rd-row-open" href="#sec-results" data-i18n="rs.above">Details ↑</a></td>
+            </tr>
+            <tr data-verdict="flat" data-kind="harness">
+              <td><strong>OSWorld 30 Virtual Desktop</strong><br><small style="color:var(--ink-dim)" data-i18n="rs.r7.sub">30 real VM GUI tasks · +2/30 single run within drift</small></td>
+              <td><span class="rd-tag">harness · 1L</span></td>
+              <td><code>dsh · open VLM</code></td>
+              <td><code>0.100 → 0.167</code></td>
+              <td><code>1 try · 30 VMs</code></td>
+              <td><span class="rd-verdict-pill flat" data-i18n="verdict.flat">≈ No clear gain</span></td>
+              <td><button type="button" class="rd-row-open" data-open-card="card-osworld" data-i18n="rs.open">Diff &amp; Curve ↗</button></td>
+            </tr>
+            <tr data-verdict="flat" data-kind="harness">
+              <td><strong>RoboCasa365 Embodied Kitchen</strong><br><small style="color:var(--ink-dim)" data-i18n="rs.r6.sub">12 manipulation skills × 20 episodes · within noise</small></td>
+              <td><span class="rd-tag">harness · 1L</span></td>
+              <td><code>dsh · policy harness</code></td>
+              <td><code>0.4292 → 0.4125</code></td>
+              <td><code>3 tries · 240 eps</code></td>
+              <td><span class="rd-verdict-pill flat" data-i18n="verdict.flat">≈ No clear gain</span></td>
+              <td><button type="button" class="rd-row-open" data-open-card="card-robocasa" data-i18n="rs.open">Diff &amp; Curve ↗</button></td>
+            </tr>
+            <tr data-verdict="flat" data-kind="harness">
+              <td><strong>AIME 2026 Reasoning (Harness)</strong><br><small style="color:var(--ink-dim)" data-i18n="rs.r8.sub">30 problems × 4 = 120 trials · returned starting harness</small></td>
+              <td><span class="rd-tag">harness · 1L</span></td>
+              <td><code>dsh · minimax-m3.1-flash</code></td>
+              <td><code>0.333 → 0.333</code> <small style="color:var(--ink-dim)">(40/120)</small></td>
+              <td><code>3 tries · 7.8M</code></td>
+              <td><span class="rd-verdict-pill flat" data-i18n="verdict.flat">≈ No clear gain</span></td>
+              <td><button type="button" class="rd-row-open" data-open-card="card-aime-harness" data-i18n="rs.open">Diff &amp; Curve ↗</button></td>
+            </tr>
+            <tr data-verdict="flat" data-kind="weights">
+              <td><strong>AIME 2026 Reasoning (4B LoRA)</strong><br><small style="color:var(--ink-dim)" data-i18n="rs.r9.sub">Qwen3.5-4B-Base · raw acc up, errors 8→21/120, self-data unverified</small></td>
+              <td><span class="rd-tag ice">weights · 1L</span></td>
+              <td><code>dsh · minimax-m3.1-flash</code></td>
+              <td><code>0.333 → 0.383</code> <small style="color:var(--ink-dim)">(gain −0.017)</small></td>
+              <td><code>3 SFT rds · 44.9M</code></td>
+              <td><span class="rd-verdict-pill flat" data-i18n="verdict.flat">≈ No clear gain</span></td>
+              <td><button type="button" class="rd-row-open" data-open-card="card-aime-weights" data-i18n="rs.open">Diff &amp; Curve ↗</button></td>
+            </tr>
+            <tr data-verdict="down" data-kind="code">
+              <td><strong>IEA37 Wind Farm Layout (Smoke)</strong><br><small style="color:var(--ink-dim)" data-i18n="rs.r5.sub">3/4 fields +5% AEP, 60-turbine field timed out → full 1.0 penalty</small></td>
+              <td><span class="rd-tag">code · smoke</span></td>
+              <td><code>dsh · solver smoke</code></td>
+              <td><span data-i18n="rs.r5.val">Val 0.000 → 0.211 (not delivered)</span></td>
+              <td><code>1 try · smoke</code></td>
+              <td><span class="rd-verdict-pill down" data-i18n="verdict.down">▼ Worse</span></td>
+              <td><button type="button" class="rd-row-open" data-open-card="card-iea37" data-i18n="rs.open">Diff &amp; Curve ↗</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 06 · QUICKSTART, CLI & REPOSITORY MAP -->
+    <section class="rd-sec" id="sec-quickstart">
+      <div class="rd-sec-head">
+        <p class="rd-kicker" data-i18n="qs.kicker">06 // Getting Started &amp; Repository Layout</p>
+        <h2 class="rd-h2" data-i18n="qs.h2">Clone, Bind Local Site Infrastructure, Validate, and Launch</h2>
+        <p class="rd-lead" data-i18n="qs.lead">Multivac-RSI installs cleanly into a standard Python 3.11+ environment. Install only the core and the plugins your experiment uses, keep endpoint credentials in site.json, and verify every loop contract offline with --check-only before spending tokens or compute.</p>
+      </div>
+
+      <div class="rd-qs-grid">
+        <div class="rd-steps">
+          <div class="rd-step-box">
+            <div class="rd-step-hdr">
+              <span data-i18n="qs.s1">1 · Clone &amp; install Pure Core + selected plugins</span>
+              <button type="button" class="rd-copy-btn" data-copy-target="qsPre1" data-i18n="lp.copy">Copy</button>
+            </div>
+            <pre id="qsPre1"><code>git clone <span data-var="repo">https://github.com/biuboomc/rsi-platform</span>
+cd <span data-var="repo_dir">rsi-platform</span>
+pip install -e . \
+  -e ./plugins/multivac-rsi-evals-solvers \
+  -e ./plugins/multivac-rsi-algo-gepa \
+  -e ./plugins/multivac-rsi-observation-builtin
+python -m <span data-var="pkg">multivac_rsi</span> --check</code></pre>
+          </div>
+
+          <div class="rd-step-box">
+            <div class="rd-step-hdr">
+              <span data-i18n="qs.s2">2 · Bind local model endpoints &amp; compute in site.json (never committed)</span>
+              <button type="button" class="rd-copy-btn" data-copy-target="qsPre2" data-i18n="lp.copy">Copy</button>
+            </div>
+            <pre id="qsPre2"><code>mkdir -p <span data-var="cfg">~/.config/multivac-rsi</span>
+cat &gt; <span data-var="cfg">~/.config/multivac-rsi</span>/site.json &lt;&lt;'JSON'
+{
+  "models": {
+    "driver_default": { "base_url": "https://api.example.com/v1", "api_key_env": "DRIVER_API_KEY" }
+  },
+  "compute": { "default_backend": "local" }
+}
+JSON</code></pre>
+          </div>
+
+          <div class="rd-step-box">
+            <div class="rd-step-hdr">
+              <span data-i18n="qs.s3">3 · Preflight-verify loop &amp; launch single-layer or 3-layer stack</span>
+              <button type="button" class="rd-copy-btn" data-copy-target="qsPre3" data-i18n="lp.copy">Copy</button>
+            </div>
+            <pre id="qsPre3"><code># Dry-run verify config schema, plugins, loop slots &amp; gate permissions
+python scripts/launch_example.py examples/roadef2026_layer3.json --check-only
+
+# Submit run &amp; open the zero-retention live ring console
+python -m <span data-var="pkg">multivac_rsi</span>.inbound submit examples/roadef2026_layer3.json
+multivac-rsi-runs --web --port 8765</code></pre>
+          </div>
+        </div>
+
+        <aside class="rd-tree-box">
+          <h3 data-i18n="qs.treeH">Repository Directory Map</h3>
+          <pre class="rd-tree-pre"><code><b><span data-var="repo_dir">rsi-platform</span>/</b>
+├── <b>src/<span data-var="pkg">multivac_rsi</span>/</b>       <em># Task-agnostic Pure Core (11 modules)</em>
+│   ├── core/               <em># StackOrchestrator &amp; {site:*} config</em>
+│   ├── loop/               <em># 6-slot ring &amp; static dataflow check</em>
+│   ├── gate/               <em># SO_PEERCRED relay (63 typed RPCs)</em>
+│   ├── agent/              <em># 5 harnesses + BudgetedDriverProxy</em>
+│   ├── compute/            <em># ComputeBackend protocol + local/docker</em>
+│   ├── storage/            <em># SHA-256 content-addressed ObjectStore</em>
+│   ├── observation/        <em># Typed views &amp; trajectory digests</em>
+│   ├── evaluation/         <em># Packed-RLE pool, HeldOutGuard, heval</em>
+│   ├── training/ serving/  <em># Burst LoRA SFT &amp; managed vLLM/SGLang</em>
+│   ├── monitoring/         <em># multivac-rsi-runs web UI &amp; ring SVG</em>
+│   └── inbound.py          <em># submit / status / fetch / result CLI</em>
+├── <b>plugins/</b>                <em># 20 standalone pip distributions</em>
+│   ├── multivac-rsi-runtime-rjob/
+│   ├── multivac-rsi-algo-{gepa,rsihub,flashrsi}/
+│   ├── multivac-rsi-{trainers,serving,inferencers}-builtin/
+│   └── multivac-rsi-evals-{solvers,harbor,frameworks,
+│       wildclaw,osworld,mubench,robocasa,aisle,rsibench…}/
+├── <b>examples/</b>               <em># Public run_config.json templates</em>
+├── <b>scripts/</b>                <em># launch_example.py &amp; site_leak_check.py</em>
+└── <b>tests/</b>                  <em># Core, parity &amp; isolation test suites</em></code></pre>
+        </aside>
+      </div>
+    </section>
+
+  </div>
 </main>
 
 <footer class="site-foot">
@@ -1463,7 +2851,8 @@ html:lang(zh) .ring-word {font-family:"Noto Sans SC","PingFang SC","Microsoft Ya
     </svg>
     Multivac-RSI
   </div>
-  <a class="back-to-top" href="#hero" data-i18n="nav.top">Back to top</a>
+  <span data-i18n="foot.line">Pure Core + 20-plugin RSI platform · Unfiltered evaluation archive</span>
+  <a class="back-to-top" href="#openingReel" data-i18n="nav.top">Back to stage ↑</a>
 </footer>
 
 <!-- On-Demand Modals -->
@@ -1472,8 +2861,8 @@ html:lang(zh) .ring-word {font-family:"Noto Sans SC","PingFang SC","Microsoft Ya
 <dialog class="open-card all-runs-dlg" id="allRunsDialog">
   <div class="oc">
     <button type="button" class="x" id="allRunsClose" aria-label="Close">×</button>
-    
-    <h3 data-i18n="wall.h">Every exported run from AC002</h3>
+    <p class="eyebrow" data-i18n="wall.eyebrow">Run archive</p>
+    <h3 data-i18n="wall.h">Nine exported evaluation receipts</h3>
     <div class="chip-row" role="group" id="wallFilters" style="margin:12px 0 18px">
       <button type="button" class="chip on" data-filter="all" data-i18n="wall.f.all">All (9)</button>
       <button type="button" class="chip" data-filter="up" data-i18n="wall.f.up">▲ Better (4)</button>
@@ -1532,6 +2921,7 @@ window.MV_SITE = /*CONFIG*/{
     ["deepseek-v4.1-flash", "model-B"],
     ["minimax-m3.1-flash", "model-C"],
     ["MiniMax-M3.1-Flash", "model-C"],
+    ["gpt-6.2", "model-D"],
     ["Qwen3.5-4B-Base", "small-open-model"],
 
     ["claude-0", "engine-A-tmp"],
@@ -1547,12 +2937,14 @@ window.MV_SITE = /*CONFIG*/{
     ["epfl_lut6_synthesis", "task_a"],
     ["aisle_color_001_openloop", "task_b"],
     ["roadef2026_segment_routing", "task_c"],
+    ["roadef2026_layer3", "task_c_layer3"],
     ["aisle_pka_estimation", "task_d"],
     ["iea37_wind_layout", "task_e"],
     ["robocasa365_harness", "task_f"],
     ["osworld_harness", "task_g"],
     ["rsibench_aime26_harbor", "task_h"],
 
+    ["WildClawBench", "Agent-Bench"],
     ["ROADEF 2026", "Routing-Bench"],
     ["RoboCasa365", "Kitchen-Bench"],
     ["RoboCasa", "Kitchen-Bench"],
@@ -1561,6 +2953,9 @@ window.MV_SITE = /*CONFIG*/{
     ["AIME", "Maths-Bench"],
     ["OSWorld", "Desktop-Bench"],
     ["WildClaw", "Agent-Bench"],
+    ["Few Shots", "Discovery-Bench"],
+    ["LABS-100", "Seq-Problem"],
+    ["AES S-Box", "Circuit-Problem"],
     ["mu-bench", "Speech-Bench"],
     ["IEA37", "Wind-Bench"],
     ["AISLE", "Lab-Bench"],
@@ -1585,10 +2980,14 @@ document.addEventListener("DOMContentLoaded", () => {
   "use strict";
   const S = {
     zh: {
-      "doc.title": "Multivac-RSI · 递归自我改进",
-      "hero.explore": "探索研究环", "origin.note": "Multivac 之名", "nav.top": "回到开头", "nav.menu": "目录", "nav.replay": "重播开场",
+      "doc.title": "Multivac-RSI · 递归自我改进平台",
+      "hero.explore": "向下阅读技术主页", "origin.note": "Multivac 之名", "nav.top": "回到开屏舞台 ↑", "nav.menu": "目录", "nav.replay": "重播开场",
+      "nav.stage": "开屏舞台 ↑", "nav.overview": "核心总览", "nav.arch": "模块化架构", "nav.loop": "六槽与配置", "nav.security": "隔离边界", "nav.results": "实测结果", "nav.start": "快速上手",
       "nav.cfg": "配置", "nav.atom": "算法", "nav.layers": "层级", "nav.gate": "闸门", "nav.forms": "结果", "nav.origin": "命名",
       "motion.pause": "暂停动画", "motion.play": "继续动画",
+
+      "reel.s0": "总览", "reel.s1": "配置", "reel.s2": "算法", "reel.s3": "多层", "reel.s4": "闸门", "reel.s5": "实测", "reel.s6": "命名",
+      "reel.docs": "向下阅读完整主页", "reel.pause": "暂停轮播", "reel.play": "自动轮播",
 
       "hero.leadTop": "递归自我改进平台",
       "hero.r1": "以一环，",
@@ -1603,7 +3002,10 @@ document.addEventListener("DOMContentLoaded", () => {
       "ch2.s1": "成环",
       "ch2.s2": "拆开",
       "ch2.s3": "重组",
+      "ch2.showAll": "展开全部",
       "ch2.replay": "↻ 重播",
+      "ch2.badge.builtin": "内置插件 · multivac-rsi-algo-gepa",
+      "ch2.badge.example": "六槽编排示意 · 粗粒度 OPRO 见 algo-flashrsi",
 
       "ch3.h": "环外有环。",
       "ch3.p": "上层改写下层的算法，改动在两轮之间生效。",
@@ -1616,15 +3018,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       "ch5.h": "哪些改动有效？",
       "ch5.inspect": "对比结果 ↗",
-      "ch5.all9": "全部 9 次运行 ↗",
-      "ch5.trace": "EPFL 回放 ↗",
+      "ch5.all9": "全部 9 次导出 ↗",
+      "ch5.trace": "EPFL 571 条回放 ↗",
 
       "origin.zh": "平台名称取自阿西莫夫笔下的计算机 Multivac。",
       "origin.cite": "艾萨克·阿西莫夫，《最后的问题》（1956）",
       "close.h": "<span>让答案成为</span><span>下一问。</span>",
 
-      "wall.eyebrow": "运行记录",
-      "wall.h": "九次运行",
+      "wall.eyebrow": "评测回执归档",
+      "wall.h": "九次导出评测回执",
       "wall.f.all": "全部 (9)",
       "wall.f.up": "▲ 改善 (4)",
       "wall.f.flat": "≈ 未见明确提升 (4)",
@@ -1657,15 +3059,143 @@ document.addEventListener("DOMContentLoaded", () => {
       "card.scrub.pause": "⏸ 暂停",
       "card.rawTrace": "查看 571 条记录 ↗",
 
-      "foot.line": "数据来自九次运行。",
+      /* Rich Technical Monograph Copy (ZH) */
+      "ov.badge": "Multivac-RSI · 技术架构白皮书与实测全量归档",
+      "ov.btnAll": "9 张可视化对比卡 ↗",
+      "ov.btnTrace": "EPFL 571 条原始轨迹 ↗",
+      "ov.btnStart": "CLI 快速上手 ↓",
+      "ov.kicker": "01 // 平台核心命题",
+      "ov.h2": "一座零业务硬编码纯核、二十个可插拔生态插件、三条正交演进轴",
+      "ov.lead": "Multivac-RSI 将递归自我改进（RSI）的不变底座——六槽位环调度、SHA-256 内容寻址存储、默认拒绝（Fail-Closed）权限闸门、全栈 Token/GPU 预算计量以及物理隔离的留出集盲测——沉淀为与具体任务无关的纯核（src/multivac_rsi/）；同时将集群调度器、进化/爬山算法、训练与推理引擎以及 37+ 项基准评测解耦为独立插件。无论改写求解器代码、Agent Harness 还是模型 LoRA 权重，也无论单环运行还是三层（L2→L1→L0）递归嵌套，均只需声明配置，无需分叉框架源码。",
+      "ov.s1.t": "共享环槽位", "ov.s1.d": "3 主站 + 3 交接槽，加载期静态校验数据流",
+      "ov.s2.t": "纯核子系统", "ov.s2.d": "src/multivac_rsi/ 内零任务名分支判断",
+      "ov.s3.t": "独立分发插件", "ov.s3.d": "基于 Python entry_points 与强类型 Protocol",
+      "ov.s4.t": "Agent 驱动引擎", "ov.s4.d": "dsh · codex · claude-code · opencode · pi",
+      "ov.s5.t": "闭锁闸门 RPC", "ov.s5.d": "SO_PEERCRED 域套接字中继 + 预算代理",
+      "ov.s6.t": "任务包与 14 评测库", "ov.s6.d": "覆盖组合优化、实验化学、桌面 VM、数学与 27B 多模态",
+      "ov.ax1.tag": "正交轴 01 · 改进对象 (improves)",
+      "ov.ax1.h": "代码、提示词、Harness 或模型权重",
+      "ov.ax1.p": "通过 improves 统一声明演进目标：求解器源码（checked_plans）、提示词模板、Coding Agent 控制套件（AGENTS.md、skills、工具策略），或经由自主轨迹合成与按需 GPU LoRA 微调更新开源模型权重。",
+      "ov.ax2.tag": "正交轴 02 · 环内编排 (loop)",
+      "ov.ax2.h": "从确定性进化算子到全自主 Coding Agent",
+      "ov.ax2.p": "在同一六槽位环上自由装填结构化算法插件（GEPA 帕累托种群、RSIHub 分阶段爬山、FlashRSI）、MixedLoop 混合槽位，或全自由多轮 Coding Agent 会话（all_free）。",
+      "ov.ax3.tag": "正交轴 03 · 递归深度 (layers)",
+      "ov.ax3.h": "L2 → L1 → L0 多层自相似嵌套",
+      "ov.ax3.p": "纵向堆叠同构 RSI 环：外层 L1/L2 通过只读层级 RPC 审视下层完整轨迹、Token 效率与平台期瓶颈，并在轮次边界原子化提交重写后的 AGENTS.md、技能库或环配置。",
+      "ov.flow.h": "端到端运行流与信任边界图谱",
+      "ov.flow.sub": "公开 run_config.json + 本地 site.json → 可信宿主机纯核 → 隔离租约沙箱与只读盲测评分器",
+      "ov.f1.k": "平面 01 · 配置层", "ov.f1.h": "声明式配置与站点解耦",
+      "ov.f1.b1": "公开可复现的 run_config.json 定义任务、环、层级、改进目标与预算，不含任何密钥或内网地址",
+      "ov.f1.b2": "本地 site.json 在启动时绑定 {site:*} 模型端点、集群队列与存储根目录",
+      "ov.f1.b3": "静态数据流与权限校验器在分配算力前完成全部 6 槽位契约检查",
+      "ov.f2.k": "平面 02 · 可信纯核", "ov.f2.h": "宿主机多层编排与闭锁闸门",
+      "ov.f2.b1": "StackOrchestrator 协调 L2 → L1 → L0 轮次推进与跨轮次原子化工作区提交",
+      "ov.f2.b2": "SHA-256 内容寻址 ObjectStore 对每次候选产物、轨迹、数据集与权重做不可变版本归档",
+      "ov.f2.b3": "WorkerGateRelay (SO_PEERCRED) 与 BudgetedDriverProxy 统一审计 63 项 RPC 与模型调用",
+      "ov.f3.k": "平面 03 · 工作租约", "ov.f3.h": "非授信 Agent 沙箱与弹性算力",
+      "ov.f3.b1": "Coding Agent (codex / claude-code / dsh / opencode / pi) 在隔离工作区租约内迭代改动",
+      "ov.f3.b2": "按需申请 GPU 训练租约 (TRL / LLaMA-Factory / ms-swift)，训练结束即刻销毁释放，零常驻空转",
+      "ov.f3.b3": "受管 vLLM / SGLang 推理服务支持 LoRA 热切换与上下文窗口安全护栏",
+      "ov.f4.k": "平面 04 · 盲测裁定", "ov.f4.h": "物理隔离只读评分器",
+      "ov.f4.b1": "HeldOutGuard 在启动 GPU 训练前对自合成 SFT 数据集做字节指纹与 n-gram 去重筛查",
+      "ov.f4.b2": "验证集与密封留出集 (heval) 在宿主机独立管控的容器/虚拟机中只读运行",
+      "ov.f4.b3": "紧凑 RLE 数组同池锦标赛 (lexicographic_pool) 与配对评测生成不可篡改回执并回流至观察块",
+
+      "ar.kicker": "02 // 模块化系统架构",
+      "ar.h2": "深入 src/multivac_rsi/ 纯核与六大可插拔插件平面",
+      "ar.lead": "所有领域基准、集群作业调度器、搜索算法库与模型训练器均作为独立 Python 包位于 plugins/multivac-rsi-* 下，仅通过强类型 Protocol 与 setuptools entry_points 与纯核通信。",
+      "ar.coreH": "11 个纯核子系统 (src/multivac_rsi/)",
+      "ar.m1": "StackOrchestrator 多层编排器、强类型配置解析、{site:*} 站点绑定与插件注册发现。",
+      "ar.m2": "六槽位环状态机、MixedLoop 与 all_free 执行器，以及加载期静态数据流校验。",
+      "ar.m3": "默认拒绝 AgentGate（63 项强类型 RPC）、SO_PEERCRED 身份核验中继、权限掩码与审计日志。",
+      "ar.m4": "5 种 Coding-Agent 驱动引擎 (dsh, codex, claude-code, opencode, pi)、预算代理与跨轮次会话重置。",
+      "ar.m5": "ComputeBackend 算力协议（分配、执行、拷入拷出、通道建立、销毁）及内置 local / docker 后端。",
+      "ar.m6": "不可变 SHA-256 内容寻址 ObjectStore、工作区增量快照与轮次边界原子提交。",
+      "ar.m7": "强类型观察通道、跨轮次轨迹摘要转换、Token 预算视图裁剪与留出集敏感信息脱敏。",
+      "ar.m8": "独立只读评分器运行框架、紧凑 RLE 同池锦标赛重计分、HeldOutGuard 与 PracticeCarryover 防作弊检查。",
+      "ar.m9": "按需 SFT 训练作业生命周期管理、LoRA 权重校验，以及受管推理服务弹性租约编排。",
+      "ar.m10": "零驻留内存膨胀的 Web 监控台 (multivac-rsi-runs --web)、实时环位流与 Token 阶梯图。",
+      "ar.m11": "面向外部调度器与自动化流水线的编程入口 ({submit, status, fetch, result})。",
+      "ar.ecoH": "六大可插拔生态平面（20 个独立分发插件包）",
+      "ar.th1": "架构平面", "ar.th2": "入口点 / 协议族", "ar.th3": "已内置插件包与适配器", "ar.th4": "关键工程能力",
+      "ar.p1.n": "算力与集群运行时", "ar.p1.d": "支持 0-GPU 纯 CPU 工作节点、特权 KVM/Docker 桌面沙箱，以及训练即用即释的多卡 GPU 弹性租约。",
+      "ar.p2.n": "Coding-Agent 驱动层", "ar.p2.d": "持久化多轮代码工作区会话、上层改写触发的平滑 reset_session，以及统一的工具调用事件流。",
+      "ar.p3.n": "环内搜索与进化算法", "ar.p3.d": "涵盖帕累托前沿种群演化 (GEPA)、分阶段爬山 (RSIHub)、粗粒度进化/OPRO (FlashRSI) 及脚本/提示词混编。",
+      "ar.p4.n": "模型训练、受管服务与推理", "ar.p4.d": "5 种训练器 (trl, llamafactory, ms_swift 等)、2 种热加载服务 (vLLM 动态 LoRA, SGLang)、5 种批推理引擎。",
+      "ar.p5.n": "观察通道与通用评测框架", "ar.p5.d": "通用 solver_checker（毫秒级紧凑 RLE 同池重计分）、Harbor 容器盲测、lm-eval 及 14 套主流评测框架适配器。",
+      "ar.p6.n": "领域基准与多模态任务包", "ar.p6.d": "37+ 项任务：逻辑综合、电信分段路由、开放科学发现 (Few Shots LABS-100 / AES S-Box)、实验化学、KVM 桌面、语音与 27B 多模态智能体。",
+
+      "lp.kicker": "03 // 六槽位环代数与声明式配置",
+      "lp.h2": "不同自我改进范式如何映射到同一座六槽位环",
+      "lp.lead": "每一轮迭代都严格依序走过六个位置——三座主站与三座交接槽交替排列。每个位置既可装入确定性插件算子、内容寻址脚本/提示词、隔离平台评分器或空通槽（nobody），也可交给多轮自主决策的 Coding Agent。",
+      "lp.th0": "调度范式 / 插件", "lp.tagCore": "纯核内置",
+      "lp.r1.c1": "Agent 自主检视轨迹、得分与报错", "lp.r1.c3": "Agent 自由改写代码 / Harness / 数据", "lp.r1.c5": "经由 Gate 触发隔离沙箱评测",
+      "lp.r2.c1": "强类型观察摘要注入", "lp.r2.c3": "自由 Agent 多轮定向改写", "lp.r2.c4": "静态语法与契约预检", "lp.r2.c5": "平台隔离只读评分器", "lp.r2.c6": "最优候选状态归档提交",
+      "lp.r3.c1": "帕累托选父代 + 父代试跑", "lp.r3.c3": "反思式变异生成提示", "lp.r3.c4": "子代接纳门控校验", "lp.r3.c5": "批次验证集候选打分", "lp.r3.c6": "更新帕累托候选池归档",
+      "lp.r4.c1": "读取当前擂主与失败切片", "lp.r4.c2": "生成分阶段诊断简报", "lp.r4.c3": "定向补丁生成", "lp.r4.c4": "冒烟快速预筛", "lp.r4.c5": "全量验证集评测", "lp.r4.c6": "爬山法擂主晋升判定",
+      "lp.r5.c1": "按得分排序历史轨迹 Top-K", "lp.r5.c3": "元提示词批量提案（粗粒度 OPRO）", "lp.r5.c5": "多候选并行打分", "lp.r5.c6": "追加候选与得分历史",
+      "lp.tab1": "01 · 单层组合优化求解器", "lp.tab2": "02 · 三层递归栈 (L2→L1→L0)", "lp.tab3": "03 · 27B 权重自主合成与微调",
+      "lp.copy": "复制代码", "lp.copied": "已复制 ✓",
+
+      "sc.kicker": "04 // 信任边界与评测公信力",
+      "sc.h2": "防止奖励作弊、数据污染与预算失控的六道结构化防线",
+      "sc.lead": "当自主 Coding Agent 拥有终端执行权、多层自我改写权乃至多卡模型训练权时，安全性必须建立在操作系统内核与物理隔离边界之上，而非依赖提示词约束。",
+      "sc.c1.h": "默认拒绝域套接字中继 (63 RPCs)", "sc.c1.p": "工作沙箱内不挂载任何云端密钥或调度凭据。一切特权请求必须经由 WorkerGateRelay，通过内核 SO_PEERCRED 核验调用方身份、匹配层级权限掩码并写入不可变审计账本。",
+      "sc.c2.h": "物理隔离的密封留出集 (heval)", "sc.c2.p": "Agent 工作区永不挂载留出测试集算例或裁判源码。探索期仅返回验证集结构化反馈，最终留出集裁定（heval）在宿主机独立密封容器中完成。",
+      "sc.c3.h": "字节指纹训练数据筛查 (HeldOutGuard)", "sc.c3.p": "在任何自主 SFT 训练任务申请 GPU 之前，HeldOutGuard 会对自合成 JSONL 样本逐条执行归一化字节与 n-gram 指纹比对，阻断任何潜在留出集泄露。",
+      "sc.c4.h": "跨轮次防硬编码审计 (PracticeCarryover)", "sc.c4.p": "PracticeCarryover 在轮次之间审计求解器补丁与产物，防止针对验证集算例 ID 硬编码打表或在声明目标之外夹带缓存状态。",
+      "sc.c5.h": "全栈 Token 预算代理与弹性 GPU 租约", "sc.c5.p": "BudgetedDriverProxy 实时计量 L0+L1+L2 全栈每次模型调用；SFT 训练与评测 GPU 均按需弹性拉起、用毕即毁，杜绝常驻空转损耗。",
+      "sc.c6.h": "{site:*} 公私配置分离与防泄漏门禁", "sc.c6.p": "实验配置使用符号化 {site:*} 占位符安全提交至公开仓库；集群队列、私有端点与密钥严格保存在本地 site.json 中，并由 site_leak_check 自动校验。",
+
+      "rs.kicker": "05 // 未经筛选的实测结果全集",
+      "rs.h2": "哪些真正变强了——涵盖三层递归栈、27B 自主微调闭环与 9 份导出回执",
+      "rs.lead": "所有实验均如实披露精确指标、Token 消耗、候选次数与客观结论：▲ 留出/配对显著改善，≈ 波动范围内或带方法学附注，▼ 因超时罚分变差。点击下方任意导出行即可打开交互式前后对比与逐次尝试曲线。",
+      "rs.f1.tag": "三层递归栈 · L2 → L1 → L0 · 0 GPU 纯 CPU",
+      "rs.f1.h": "ROADEF 2026 电信网络分段路由",
+      "rs.f1.p": "由 codex + gpt-6.2 驱动，在 12 张电信流量工程拓扑上采用紧凑 RLE 同池锦标赛（lexicographic_pool）精确计分。当 L0 在第 7 轮陷入局部搜索平台期（v7）时，L1 与 L2 审视跨轮次轨迹并在轮次边界重写 L0 搜索手册，先后解锁 v13-global-price（11胜0平1负）、v16-pressure-round（全池第 1/18）与 v18-pool-rebalance（第 2/18）。在零驻留 RLE 新主干上的复现运行已平稳推进 24 轮（同池增益 +7.58，零内存溢出）。",
+      "rs.f2.tag": "双层 27B 自主微调闭环 · 按需单卡弹性租约",
+      "rs.f2.h": "WildClawBench 多模态智能体权重自演进",
+      "rs.f2.p": "27B 开源多模态大模型全闭环自训练：L0 自主合成工具交互轨迹、通过 HeldOutGuard 字节指纹筛查、按需租用 1 张 GPU 执行约 20 分钟 TRL LoRA 微调（0 常驻空转卡）并完成同轮配对盲测，同时 L1 跨轮次审计并提交 AGENTS.md 更新。",
+      "rs.f2.b2": "↳ 多步推理子项得分",
+      "rs.f2.cav": "方法学透明附注：在 Batch-86 之前的快照上，6 个任务域中有 4 个完成计分，其余 2 个因携带 GB 级 sam3.pt / 视频输入触发 256 MiB 工作区增量保护上限；主干现已解耦只读大体积资产挂载。此外，面向开放科学发现的 Few Shots LABS-100（基线能量 578，品质因子 8.6505）与 AES S-Box（复现全部 6 个历史突破电路 106→101 门）三层搜索正在并行运行。",
+      "rs.flt.all": "全部运行 (12)", "rs.flt.up": "▲ 显著改善 (6)", "rs.flt.flat": "≈ 持平 / 附注 (5)", "rs.flt.down": "▼ 变差 (1)",
+      "rs.flt.code": "求解器 / 代码", "rs.flt.harness": "Harness 控制", "rs.flt.weights": "模型权重 SFT",
+      "rs.th.task": "基准任务与领域", "rs.th.target": "目标 / 层数", "rs.th.driver": "驱动 Agent / 模型", "rs.th.metric": "留出集 / 配对指标", "rs.th.cost": "尝试轮数 · 资源", "rs.th.verdict": "裁定", "rs.th.action": "详情回执",
+      "rs.open": "对比与曲线 ↗", "rs.above": "见上方图表 ↑",
+      "rs.r1.sub": "留出 7 电路 · 平均 LUT 比值（越小越好）",
+      "rs.r2.sub": "8 目标色 × 12 孔 · 平均最优色差 ΔE2000（↓）",
+      "rs.r3.sub": "12 张电信网络拓扑 · 相对基线最忙链路利用率变化（↓）",
+      "rs.r3b.sub": "12 张拓扑 · 同池锦标赛积分（↑）及 24 轮零溢出复现",
+      "rs.r4.sub": "最大 |pKa 误差|（↓，≤ 0.20 算达标）", "rs.r4.note": "（显著逼近，仍 >0.2）",
+      "rs.r10.sub": "自主合成数据 + 27B LoRA 微调 + L1 改写 AGENTS.md（4/6 任务域）",
+      "rs.r11.sub": "自主 27B LoRA 微调 · 同轮配对正向增益，总分幅度温和",
+      "rs.r7.sub": "30 个真实虚拟机桌面任务 · 单次运行 +2/30 处于波动内",
+      "rs.r6.sub": "12 类厨房机械臂技能 × 20 回合 · 噪声范围内波动",
+      "rs.r8.sub": "30 题 × 4 = 120 次作答 · 三轮低于基线后交回起始 Harness",
+      "rs.r9.sub": "Qwen3.5-4B-Base · 原始答对数上升但异常率 8→21/120，自产数据未验源",
+      "rs.r5.sub": "4 风场中 3 个发电量 +5%，60 台风机算例超时按规则罚满 1.0", "rs.r5.val": "验证集 0.000 → 0.211（未交付）",
+
+      "qs.kicker": "06 // 快速上手与代码库导览",
+      "qs.h2": "克隆仓库、绑定本地站点配置、离线静态校验并启动运行",
+      "qs.lead": "Multivac-RSI 可直接安装于标准 Python 3.11+ 环境。按需安装纯核与实验所需的插件包，将端点与凭据保存在仓库外的 site.json 中，并在消耗任何 Token 或算力前通过 --check-only 完成全链路静态契约检查。",
+      "qs.s1": "1 · 克隆仓库并按需安装纯核与插件包",
+      "qs.s2": "2 · 在本地 site.json 中绑定模型端点与算力后端（永不入库）",
+      "qs.s3": "3 · 离线预检环契约，提交单层或三层递归运行并打开监控台",
+      "qs.treeH": "仓库目录结构导览",
+
+      "foot.line": "纯核 + 20 插件递归自我改进平台 · 真实运行与评测全量归档",
       "theme.toLight": "切换浅色", "theme.toDark": "切换深色",
       "verdict.up": "▲ 改善", "verdict.flat": "≈ 未见明确提升", "verdict.down": "▼ 变差"
     },
     en: {
-      "doc.title": "Multivac-RSI · Recursive self-improvement",
-      "hero.explore": "Explore the loop", "origin.note": "The name Multivac", "nav.top": "Back to top", "nav.menu": "Menu", "nav.replay": "Replay intro",
+      "doc.title": "Multivac-RSI · Recursive self-improvement platform",
+      "hero.explore": "Explore technical specification", "origin.note": "The name Multivac", "nav.top": "Back to stage ↑", "nav.menu": "Menu", "nav.replay": "Replay intro",
+      "nav.stage": "Stage ↑", "nav.overview": "Overview", "nav.arch": "Architecture", "nav.loop": "Loop & Config", "nav.security": "Isolation", "nav.results": "Results", "nav.start": "Quickstart",
       "nav.cfg": "Setup", "nav.atom": "Algorithms", "nav.layers": "Layers", "nav.gate": "Gate", "nav.forms": "Results", "nav.origin": "Origin",
       "motion.pause": "Pause motion", "motion.play": "Resume motion",
+
+      "reel.s0": "Hero", "reel.s1": "Config", "reel.s2": "Algorithms", "reel.s3": "Layers", "reel.s4": "Gate", "reel.s5": "Verdicts", "reel.s6": "Origin",
+      "reel.docs": "Technical Specification", "reel.pause": "Pause reel", "reel.play": "Auto-play reel",
 
       "hero.leadTop": "A PLATFORM FOR",
       "hero.r1": "One loop.",
@@ -1680,7 +3210,10 @@ document.addEventListener("DOMContentLoaded", () => {
       "ch2.s1": "Loop",
       "ch2.s2": "Split",
       "ch2.s3": "Reassemble",
+      "ch2.showAll": "Show all",
       "ch2.replay": "↻ Replay",
+      "ch2.badge.builtin": "Built-in plugin · multivac-rsi-algo-gepa",
+      "ch2.badge.example": "Worked schedule example · coarse OPRO in algo-flashrsi",
 
       "ch3.h": "Loops outside loops.",
       "ch3.p": "An outer loop rewrites the inner algorithm between rounds.",
@@ -1701,7 +3234,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "close.h": "Turn each answer into the next question.",
 
       "wall.eyebrow": "Run archive",
-      "wall.h": "Nine runs",
+      "wall.h": "Nine exported evaluation receipts",
       "wall.f.all": "All (9)",
       "wall.f.up": "▲ Improved (4)",
       "wall.f.flat": "≈ No clear gain (4)",
@@ -1734,7 +3267,131 @@ document.addEventListener("DOMContentLoaded", () => {
       "card.scrub.pause": "⏸ Pause",
       "card.rawTrace": "View 571 events ↗",
 
-      "foot.line": "Data from nine runs.",
+      /* Rich Technical Monograph Copy (EN) */
+      "ov.badge": "Multivac-RSI · Technical Monograph & Empirical Archive",
+      "ov.btnAll": "9 Exported Visual Cards ↗",
+      "ov.btnTrace": "571-Row EPFL Trace ↗",
+      "ov.btnStart": "CLI Quickstart ↓",
+      "ov.kicker": "01 // Platform Thesis",
+      "ov.h2": "One Pure Core, Twenty Modular Plugins, Three Orthogonal Axes of Recursive Self-Improvement",
+      "ov.lead": "Multivac-RSI separates the invariant mechanics of self-improving research—loop scheduling, content-addressed state, fail-closed permission gating, token/GPU budgeting, and sealed held-out evaluation—into a task-agnostic Pure Core (src/multivac_rsi/), while delegating cluster schedulers, search algorithms, training engines, serving backends, and 37+ benchmarks to standalone plugins. Changing what improves, which algorithm drives each round, or how many outer meta-layers supervise the run requires editing configuration, never forking framework code.",
+      "ov.s1.t": "Shared Loop Positions", "ov.s1.d": "3 main stations + 3 couplers; verified at config load",
+      "ov.s2.t": "Pure-Core Subsystems", "ov.s2.d": "Zero task-name branches inside src/multivac_rsi/",
+      "ov.s3.t": "Standalone Plugins", "ov.s3.d": "Discovered via Python entry_points & typed Protocols",
+      "ov.s4.t": "Agent Harness Engines", "ov.s4.d": "dsh · codex · claude-code · opencode · pi",
+      "ov.s5.t": "Fail-Closed Gate RPCs", "ov.s5.d": "SO_PEERCRED Unix relay + BudgetedDriverProxy",
+      "ov.s6.t": "Benchmarks & 14 Eval Suites", "ov.s6.d": "Solvers, lab science, GUI VMs, speech, math & 27B VLMs",
+      "ov.ax1.tag": "Axis 01 · Improvement Target",
+      "ov.ax1.h": "Code, Prompts, Harnesses, or Weights",
+      "ov.ax1.p": "Declare improves as solver source code (checked_plans), prompt templates, Coding-Agent harnesses (AGENTS.md, skills, tool policies), or open-model LoRA weights via autonomous trajectory synthesis and burst GPU SFT.",
+      "ov.ax2.tag": "Axis 02 · Intra-Round Schedule",
+      "ov.ax2.h": "Deterministic Ops to Free Coding Agents",
+      "ov.ax2.p": "Populate the 6-slot loop with structured evolutionary plugins (GEPA Pareto pools, RSIHub staged hill-climbing, FlashRSI), MixedLoop hybrids, or fully autonomous multi-turn Coding-Agent sessions (all_free).",
+      "ov.ax3.tag": "Axis 03 · Recursive Depth",
+      "ov.ax3.h": "L2 → L1 → L0 Multi-Layer Stacking",
+      "ov.ax3.p": "Stack identical RSI rings vertically: L1 and L2 inspect lower-layer traces, token efficiency, and score plateaus via read-only layer RPCs, then atomically commit rewritten AGENTS.md, skills, or loop configs at round boundaries.",
+      "ov.flow.h": "End-to-End Execution & Trust Boundary Flow",
+      "ov.flow.sub": "Public run_config.json + Private site.json → Trusted Host Pure Core → Sandboxed Workers & Sealed Scorer",
+      "ov.f1.k": "PLANE 01 · CONFIG", "ov.f1.h": "Declarative Spec & Site Binding",
+      "ov.f1.b1": "Shareable run_config.json defines task, loop, layers, improves & budgets with zero credentials",
+      "ov.f1.b2": "Local site.json resolves {site:*} model endpoints, cluster queues & storage roots at launch",
+      "ov.f1.b3": "Static dataflow & capability verifier validates all 6 loop slots before provisioning",
+      "ov.f2.k": "PLANE 02 · PURE CORE", "ov.f2.h": "Trusted Host Orchestrator & Gate",
+      "ov.f2.b1": "StackOrchestrator schedules L2 → L1 → L0 rounds & atomic between-round workspace commits",
+      "ov.f2.b2": "SHA-256 content-addressed ObjectStore versions every candidate, trace, dataset & adapter",
+      "ov.f2.b3": "WorkerGateRelay (SO_PEERCRED) & BudgetedDriverProxy meter all 63 RPCs & LLM calls",
+      "ov.f3.k": "PLANE 03 · WORKER LEASE", "ov.f3.h": "Untrusted Agent & Burst Compute",
+      "ov.f3.b1": "Coding Agent (codex / claude-code / dsh / opencode / pi) mutates workspace inside isolated lease",
+      "ov.f3.b2": "On-demand GPU SFT leases (TRL / LLaMA-Factory / ms-swift) release immediately after training",
+      "ov.f3.b3": "Managed vLLM / SGLang serving hot-swaps reviewed LoRA checkpoints with context-length guards",
+      "ov.f4.k": "PLANE 04 · SEALED EVAL", "ov.f4.h": "Isolated Read-Only Scorer",
+      "ov.f4.b1": "HeldOutGuard screens synthetic SFT datasets via byte fingerprints before GPU launch",
+      "ov.f4.b2": "Validation & sealed held-out (heval) execute in separate host-controlled containers/VMs",
+      "ov.f4.b3": "Packed-RLE lexicographic_pool & paired evaluators return immutable receipts back to Observe",
+
+      "ar.kicker": "02 // Modular Architecture",
+      "ar.h2": "Inside src/multivac_rsi/ and the Six-Plane Plugin Ecosystem",
+      "ar.lead": "Every domain benchmark, cluster scheduler, optimization algorithm, and model trainer lives outside the core package as an independent Python distribution under plugins/multivac-rsi-*, bound exclusively through typed Protocols and setuptools entry_points.",
+      "ar.coreH": "11 Pure-Core Subsystems (src/multivac_rsi/)",
+      "ar.m1": "StackOrchestrator, typed run configuration loader, {site:*} resolver, and plugin registry discovery.",
+      "ar.m2": "Six-position ring state machine, MixedLoop & all_free runners, and load-time slot dataflow verifier.",
+      "ar.m3": "Fail-closed AgentGate (63 typed RPCs), SO_PEERCRED WorkerGateRelay, capability masks, and audit ledger.",
+      "ar.m4": "5 Coding-Agent harness drivers (dsh, codex, claude-code, opencode, pi), BudgetedDriverProxy & session reset.",
+      "ar.m5": "ComputeBackend protocol (provision, exec, copy_in/out, open_channel, destroy) + built-in local & docker.",
+      "ar.m6": "Immutable SHA-256 content-addressed ObjectStore, workspace delta snapshots, and atomic round commits.",
+      "ar.m7": "Typed observation channels, trajectory summarization, token-budgeted views, and sealed held-out redaction.",
+      "ar.m8": "Isolated evaluator runner, packed-array RLE lexicographic_pool rescoring, HeldOutGuard & PracticeCarryover.",
+      "ar.m9": "Ephemeral SFT job lifecycle, LoRA checkpoint validation, and managed inference server lease orchestration.",
+      "ar.m10": "Zero-retention web console (multivac-rsi-runs --web), live ring telemetry, activity stream & step charts.",
+      "ar.m11": "Programmatic CLI & RPC surface ({submit, status, fetch, result}) for external schedulers and CI pipelines.",
+      "ar.ecoH": "6-Plane Pluggable Ecosystem (20 Standalone Distributions)",
+      "ar.th1": "Architectural Plane", "ar.th2": "Entry-Point / Protocol", "ar.th3": "Installed Plugins & Built-in Adapters", "ar.th4": "Key Engineering Capabilities",
+      "ar.p1.n": "Compute & Cluster Runtime", "ar.p1.d": "0-GPU CPU workers, privileged KVM/Docker sandboxes, and burst multi-GPU leases with automatic teardown.",
+      "ar.p2.n": "Coding-Agent Harnesses", "ar.p2.d": "Durable multi-turn workspace sessions, mid-turn reset_session on outer-layer edits, and unified tool-call telemetry.",
+      "ar.p3.n": "Loop Search Algorithms", "ar.p3.d": "Pareto frontier pool evolution (GEPA), staged hill-climbing (RSIHub), coarse OPRO/evolutionary loops (FlashRSI), plus composable prompt/script slots.",
+      "ar.p4.n": "Training, Serving & Inference", "ar.p4.d": "5 trainers (trl, llamafactory, ms_swift, pinned_program, python_method), 2 managed servers (vLLM live LoRA, SGLang), 5 batch engines (vllm, sglang, lmdeploy, mlx_lm, tgi).",
+      "ar.p5.n": "Observation & Eval Frameworks", "ar.p5.d": "Universal solver_checker with fast packed-RLE tournament rescoring, Harbor container trials, lm-eval + 14 framework adapters (SWE-bench, Inspect AI, EvalScope, LightEval, VLMEvalKit…).",
+      "ar.p6.n": "Domain & Multimodal Benchmarks", "ar.p6.d": "37+ tasks spanning circuit synthesis, telecom routing, open math/coding discovery (Few Shots LABS-100 & AES S-Box), chemistry, KVM desktops, Omni speech, MuJoCo robotics & 27B VLM agents.",
+
+      "lp.kicker": "03 // Six-Position Loop & Declarative Config",
+      "lp.h2": "How Diverse Self-Improvement Paradigms Map onto One Six-Slot Ring",
+      "lp.lead": "Every round traverses the same six ordered positions—three primary stations interleaved with three handoff couplers. Each position accepts a deterministic plugin operation, a content-addressed prompt/script, an isolated platform evaluator, an empty pass-through (nobody), or an autonomous multi-turn Agent session.",
+      "lp.th0": "Schedule / Paradigm", "lp.tagCore": "Built-in Core",
+      "lp.r1.c1": "Agent inspects traces, scores & diagnostics", "lp.r1.c3": "Agent edits code / harness / data freely", "lp.r1.c5": "Gate-triggered isolated sandbox evaluation",
+      "lp.r2.c1": "Typed observation digest", "lp.r2.c3": "Free Agent multi-turn mutation", "lp.r2.c4": "Static syntax & contract check", "lp.r2.c5": "Platform read-only scorer", "lp.r2.c6": "Best-candidate state commit",
+      "lp.r3.c1": "Pareto selection + parent trial", "lp.r3.c3": "Reflective mutation prompt", "lp.r3.c4": "Child acceptance gate", "lp.r3.c5": "Evaluate candidate on batch", "lp.r3.c6": "Update Pareto pool archive",
+      "lp.r4.c1": "Read incumbent & failure slice", "lp.r4.c2": "Stage diagnostic brief", "lp.r4.c3": "Targeted patch generation", "lp.r4.c4": "Smoke preflight filter", "lp.r4.c5": "Full validation benchmark", "lp.r4.c6": "Hill-climb incumbent promotion",
+      "lp.r5.c1": "Rank top-k history trajectories", "lp.r5.c3": "Meta-prompt candidate batch (coarse OPRO)", "lp.r5.c5": "Parallel candidate scoring", "lp.r5.c6": "Append scored population",
+      "lp.tab1": "01 · Single-Layer Solver", "lp.tab2": "02 · 3-Layer Stack (L2→L1→L0)", "lp.tab3": "03 · Autonomous 27B Weights SFT",
+      "lp.copy": "Copy JSON", "lp.copied": "Copied ✓",
+
+      "sc.kicker": "04 // Trust & Evaluation Integrity",
+      "sc.h2": "Six Structural Defenses Against Reward Hacking, Data Leakage, and Runaway Spend",
+      "sc.lead": "Giving autonomous Coding Agents shell execution, multi-layer self-modification, and GPU training capabilities requires hardware- and kernel-enforced boundaries—never prompt-level polite requests.",
+      "sc.c1.h": "Fail-Closed Unix Relay (63 RPCs)", "sc.c1.p": "Workers carry no cloud credentials or scheduler tokens. Every privileged request crosses WorkerGateRelay over a domain socket with kernel SO_PEERCRED caller verification, per-layer capability bitmasks, and immutable audit logging.",
+      "sc.c2.h": "Physically Disjoint Held-Out Scorer", "sc.c2.p": "Agent workspaces never mount held-out test instances or reference grading scripts. Validation returns structured numeric feedback during search; final held-out verdicts (heval) run in a separate host-sealed container.",
+      "sc.c3.h": "Byte-Fingerprint Dataset Screening", "sc.c3.p": "Before any autonomous SFT job provisions a GPU, HeldOutGuard scans every self-synthesized JSONL record via normalized byte & n-gram fingerprints against sealed evaluation sets, blocking contaminated training runs.",
+      "sc.c4.h": "Anti-Memorization & Lookup Audit", "sc.c4.p": "PracticeCarryover inspects candidate solver diffs and artifacts between rounds to prevent hardcoding validation instance IDs, caching precomputed solutions, or smuggling state outside declared target files.",
+      "sc.c5.h": "Stack-Wide Token & Burst GPU Metering", "sc.c5.p": "BudgetedDriverProxy meters every /chat/completions, /responses, and /messages turn across all layers (L0+L1+L2), while SFT and evaluation GPU leases are provisioned on demand and destroyed immediately upon completion.",
+      "sc.c6.h": "{site:*} Binding & Leak Verification", "sc.c6.p": "Experiment configs commit cleanly to public git with symbolic {site:*} placeholders; cluster queues, internal IPs, filesystem paths, and API keys stay strictly in ~/.config/multivac-rsi/site.json, verified by site_leak_check.",
+
+      "rs.kicker": "05 // Unfiltered Empirical Archive",
+      "rs.h2": "What Actually Improved—Across 3-Layer Stacks, 27B Autonomous SFT, and 9 Exported Receipts",
+      "rs.lead": "Every run is reported with its exact metric, token consumption, candidate count, and honest verdict: ▲ clear improvement, ≈ within noise or caveated, and ▼ worse due to timeout penalty. Click any exported run row below to inspect its held-out before/after visualizer and attempt-by-attempt curve.",
+      "rs.f1.tag": "3-Layer Recursive Stack · L2 → L1 → L0 · 0 GPU",
+      "rs.f1.h": "ROADEF 2026 Telecom Segment Routing",
+      "rs.f1.p": "Driven by codex + gpt-6.2 across 12 telecom traffic-engineering topologies using exact packed-RLE lexicographic_pool tournament scoring. When L0 stalled on an early local-search plateau (v7), L1 & L2 audited the cross-round trace and rewrote L0's search playbooks at round boundaries—unlocking v13-global-price (11W/0T/1L), v16-pressure-round (#1/18), and v18-pool-rebalance (#2/18). A follow-up run on the zero-retention RLE trunk smoothly passed 24 rounds (+7.58 same-pool gain, zero OOM).",
+      "rs.f2.tag": "2-Layer Autonomous 27B LoRA SFT · Burst 1-GPU",
+      "rs.f2.h": "WildClawBench Multimodal Agent Weights",
+      "rs.f2.p": "Closed-loop self-training of a 27B open VLM: L0 synthesizes multimodal tool trajectories, passes HeldOutGuard byte-fingerprint screening, leases 1 GPU for ~20m TRL LoRA SFT (0 idle permanent GPUs), and runs paired evaluation while L1 audits and commits AGENTS.md updates.",
+      "rs.f2.b2": "↳ Multi-step reasoning sub-score",
+      "rs.f2.cav": "Methodological note: On the pre-Batch-86 snapshot, 4 of 6 WildClaw domains completed scoring because 2 tasks carrying multi-GB sam3.pt / video assets hit the 256 MiB workspace delta guard; trunk subsequently decoupled read-only large asset mounts. Parallel 3-layer open-discovery runs are also active on Few Shots LABS-100 (baseline energy 578, merit 8.6505) and AES S-Box (staging verified 106 → 101 gate certificates).",
+      "rs.flt.all": "All Runs (12)", "rs.flt.up": "▲ Improved (6)", "rs.flt.flat": "≈ Flat / Caveated (5)", "rs.flt.down": "▼ Regressed (1)",
+      "rs.flt.code": "Code / Solver", "rs.flt.harness": "Harness", "rs.flt.weights": "Weights SFT",
+      "rs.th.task": "Benchmark & Domain", "rs.th.target": "Target / Depth", "rs.th.driver": "Driving Agent / Model", "rs.th.metric": "Held-Out / Paired Metric", "rs.th.cost": "Attempts · Tokens", "rs.th.verdict": "Verdict", "rs.th.action": "Receipt",
+      "rs.open": "Diff & Curve ↗", "rs.above": "Chart ↑",
+      "rs.r1.sub": "7 held-out circuits · mean LUT ratio (↓)",
+      "rs.r2.sub": "8 target spectra × 12 wells · ΔE2000 (↓)",
+      "rs.r3.sub": "12 telecom topologies · MLU gap vs ref (↓)",
+      "rs.r3b.sub": "12 topologies · same-pool tournament (↑) + 24-round run",
+      "rs.r4.sub": "Max |pKa error| (↓, pass band ≤ 0.20)", "rs.r4.note": "(closer, >0.2)",
+      "rs.r10.sub": "Autonomous data + 27B LoRA SFT + L1 AGENTS.md (4/6 tasks)",
+      "rs.r11.sub": "Autonomous 27B LoRA SFT · positive paired gain, modest total",
+      "rs.r7.sub": "30 real VM GUI tasks · +2/30 single run within drift",
+      "rs.r6.sub": "12 manipulation skills × 20 episodes · within noise",
+      "rs.r8.sub": "30 problems × 4 = 120 trials · returned starting harness",
+      "rs.r9.sub": "Qwen3.5-4B-Base · raw acc up, errors 8→21/120, self-data unverified",
+      "rs.r5.sub": "3/4 fields +5% AEP, 60-turbine field timed out → full 1.0 penalty", "rs.r5.val": "Val 0.000 → 0.211 (not delivered)",
+
+      "qs.kicker": "06 // Getting Started & Repository Layout",
+      "qs.h2": "Clone, Bind Local Site Infrastructure, Validate, and Launch",
+      "qs.lead": "Multivac-RSI installs cleanly into a standard Python 3.11+ environment. Install only the core and the plugins your experiment uses, keep endpoint credentials in site.json, and verify every loop contract offline with --check-only before spending tokens or compute.",
+      "qs.s1": "1 · Clone & install Pure Core + selected plugins",
+      "qs.s2": "2 · Bind local model endpoints & compute in site.json (never committed)",
+      "qs.s3": "3 · Preflight-verify loop & launch single-layer or 3-layer stack",
+      "qs.treeH": "Repository Directory Map",
+
+      "foot.line": "Pure Core + 20-plugin RSI platform · Unfiltered evaluation archive",
       "theme.toLight": "Use light theme", "theme.toDark": "Use dark theme",
       "verdict.up": "▲ Improved", "verdict.flat": "≈ No clear gain", "verdict.down": "▼ Worse"
     }
@@ -3653,7 +5310,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       protoTxt: "PROTOTYPE // 03 EXPERIMENT",
       code: "03 // EXPERIMENT_BLOCK",
       l1: { zh: "// 执行: 隔离沙箱试跑 · 独立留出集盲测裁定", en: "// RUNS: ISOLATED SANDBOX TRIAL · HELD-OUT SCORER" },
-      l2: { zh: "配置字段 task 驱动 · 评测器对内环只读不可篡改", en: "DRIVEN BY CONFIG: task · READ-ONLY UN-GAMEABLE SCORER" }
+      l2: { zh: "配置字段 task 驱动 · 评测器处于独立隔离只读边界", en: "DRIVEN BY CONFIG: task · ISOLATED READ-ONLY SCORER" }
     },
     {
       idx: 5, short: "h₃ · COUPLER",
@@ -3739,11 +5396,11 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       grooveCol: [1.0, 0.84, 0.32],
       words: ["SOLVER", "API", "HELD-OUT", "CODE", "SANDBOX"],
       fields: [
-        { k: "task",       v: { zh: "EPFL LUT-6 逻辑综合", en: "EPFL LUT-6 synthesis" },   zone: 4, jLbl: { zh: "→ [03] 实验块", en: "→ [03] EXPERIMENT" } },
-        { k: "model",      v: { zh: "claude-opus-5-5",     en: "claude-opus-5-5" },        zone: 6, jLbl: { zh: "→ [CORE] 驱动核", en: "→ [CORE] ROTOR" } },
-        { k: "evaluation", v: { zh: "留出 7 电路 LUT 比",  en: "Held-out 7-circuit LUT" }, zone: 0, jLbl: { zh: "→ [01] 观察块", en: "→ [01] OBSERVE" } },
-        { k: "improves",   v: { zh: "求解器源码 (code)",   en: "Synthesis solver code" },  zone: 2, jLbl: { zh: "→ [02] 改动块", en: "→ [02] CHANGE" } },
-        { k: "compute",    v: { zh: "隔离 CPU 沙箱租约",   en: "CPU sandbox lease" },      zone: 7, jLbl: { zh: "→ [GATE] 算力外环", en: "→ [GATE] COMPUTE" } }
+        { k: "task",       v: { zh: "EPFL LUT-6 逻辑综合", en: "EPFL LUT-6 synthesis" },      zone: 4, jLbl: { zh: "→ [03] 实验块", en: "→ [03] EXPERIMENT" } },
+        { k: "model",      v: { zh: "claude-opus-5-5",     en: "claude-opus-5-5" },           zone: 6, jLbl: { zh: "→ [CORE] 驱动核", en: "→ [CORE] ROTOR" } },
+        { k: "evaluation", v: { zh: "留出 7 电路 LUT 比",  en: "Held-out 7-circuit LUT" },    zone: 0, jLbl: { zh: "→ [01] 观察块", en: "→ [01] OBSERVE" } },
+        { k: "improves",   v: { zh: "综合寻优脚本 (code)", en: "Synthesis search script" },   zone: 2, jLbl: { zh: "→ [02] 改动块", en: "→ [02] CHANGE" } },
+        { k: "compute",    v: { zh: "隔离 CPU 沙箱租约",   en: "CPU sandbox lease" },         zone: 7, jLbl: { zh: "→ [GATE] 算力外环", en: "→ [GATE] COMPUTE" } }
       ]
     },
     {
@@ -3754,11 +5411,11 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       grooveCol: [0.76, 0.50, 0.08],
       words: ["PROTOCOL", "AGENT", "SPECTRA", "MIX", "LAB-SIM"],
       fields: [
-        { k: "task",       v: { zh: "AISLE 四液调色配比",  en: "AISLE 4-liquid mixing" },  zone: 4, jLbl: { zh: "→ [03] 实验块", en: "→ [03] EXPERIMENT" } },
-        { k: "model",      v: { zh: "Claude Code 驱动",    en: "Claude Code driver" },     zone: 6, jLbl: { zh: "→ [CORE] 驱动核", en: "→ [CORE] ROTOR" } },
-        { k: "evaluation", v: { zh: "留出色差 ΔE2000",     en: "Held-out ΔE2000" },        zone: 0, jLbl: { zh: "→ [01] 观察块", en: "→ [01] OBSERVE" } },
-        { k: "improves",   v: { zh: "实验寻优协议",        en: "Lab mixing strategy" },    zone: 2, jLbl: { zh: "→ [02] 改动块", en: "→ [02] CHANGE" } },
-        { k: "compute",    v: { zh: "实验仿真 / 仪器接口", en: "Lab simulator lease" },    zone: 7, jLbl: { zh: "→ [GATE] 算力外环", en: "→ [GATE] COMPUTE" } }
+        { k: "task",       v: { zh: "AISLE 四液调色配比",      en: "AISLE 4-liquid mixing" },     zone: 4, jLbl: { zh: "→ [03] 实验块", en: "→ [03] EXPERIMENT" } },
+        { k: "model",      v: { zh: "dsh · deepseek-v4.1-flash", en: "dsh · deepseek-v4.1-flash" }, zone: 6, jLbl: { zh: "→ [CORE] 驱动核", en: "→ [CORE] ROTOR" } },
+        { k: "evaluation", v: { zh: "留出色差 ΔE2000",         en: "Held-out ΔE2000" },           zone: 0, jLbl: { zh: "→ [01] 观察块", en: "→ [01] OBSERVE" } },
+        { k: "improves",   v: { zh: "实验寻优协议",            en: "Lab mixing strategy" },       zone: 2, jLbl: { zh: "→ [02] 改动块", en: "→ [02] CHANGE" } },
+        { k: "compute",    v: { zh: "实验仿真沙箱租约",        en: "Lab simulation sandbox" },    zone: 7, jLbl: { zh: "→ [GATE] 算力外环", en: "→ [GATE] COMPUTE" } }
       ]
     },
     {
@@ -3816,11 +5473,11 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       base: [0.12, 0.16, 0.26], spec: [1.00, 0.86, 0.42], groove: [1.00, 0.84, 0.32],
       domainTag: { zh: "EPFL · 逻辑综合分形环", en: "EPFL · LOGIC SYNTHESIS RING" },
       subTags: [
-        { zh: "观察: 7 电路 LUT", en: "Obs: 7-circuit LUT" },
-        { zh: "改动: 综合器 C++", en: "Chg: Solver C++" },
-        { zh: "实验: 留出集盲测", en: "Exp: Held-out" }
+        { zh: "观察: 7 电路 LUT",   en: "Obs: 7-circuit LUT" },
+        { zh: "改动: 综合寻优脚本", en: "Chg: Synthesis script" },
+        { zh: "实验: 留出集盲测",   en: "Exp: Held-out" }
       ],
-      meta: { zh: "逻辑综合 · 改写求解器代码 · 留出 7 电路盲测提升 20.6%", en: "LUT-6 logic synthesis · rewrites solver code · 20.6% held-out reduction" }
+      meta: { zh: "逻辑综合 · 改写综合寻优脚本 · 留出 7 电路盲测降低 20.6%", en: "LUT-6 logic synthesis · rewrites synthesis search script · 20.6% held-out reduction" }
     },
     {
       runId: "aisle_color_mixing", wallIdx: 1, code: "02 AISLE", from: "2.72", to: "1.35", verdict: "▲", cls: "up",
@@ -3834,15 +5491,15 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       meta: { zh: "自动化科学调色 · 改写寻优协议 · 色差 ΔE2000 减半", en: "Automated lab color mixing · rewrites protocol · ΔE2000 cut in half" }
     },
     {
-      runId: "roadef_2026_grid", wallIdx: 2, code: "03 ROADEF 2026", from: "0.000", to: "-0.644", verdict: "▲", cls: "up",
+      runId: "roadef2026_segment_routing", wallIdx: 2, code: "03 ROADEF 2026", from: "0.000", to: "-0.644", verdict: "▲", cls: "up",
       base: [0.07, 0.20, 0.22], spec: [0.76, 1.00, 0.92], groove: [0.46, 0.96, 0.80],
-      domainTag: { zh: "ROADEF 2026 · 电网路由分形环", en: "ROADEF 2026 · GRID ROUTING RING" },
+      domainTag: { zh: "ROADEF 2026 · 网络分段路由分形环", en: "ROADEF 2026 · SEGMENT ROUTING RING" },
       subTags: [
-        { zh: "观察: 链路过载",   en: "Obs: Link load" },
-        { zh: "改动: 启发式调度", en: "Chg: Heuristic" },
-        { zh: "实验: 12 算例检验",en: "Exp: 12 grids" }
+        { zh: "观察: 最忙链路负载", en: "Obs: Link load" },
+        { zh: "改动: 流量启发式",   en: "Chg: Heuristic" },
+        { zh: "实验: 12 网络拓扑",  en: "Exp: 12 topologies" }
       ],
-      meta: { zh: "ROADEF 2026 工业运筹 · 改写启发式算法 · 成本显著下降", en: "ROADEF 2026 grid routing · rewrites solver · -0.644 held-out gain" }
+      meta: { zh: "ROADEF 2026 电信分段路由 · 改写求解器（三层栈同池进一步升至 9.89）", en: "ROADEF 2026 telecom segment routing · rewrites solver (3-layer stack climbs to 9.89)" }
     },
     {
       runId: "osworld_30", wallIdx: 6, code: "04 OSWORLD", from: "0.100", to: "0.167", verdict: "≈", cls: "flat",
@@ -3864,7 +5521,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         { zh: "改动: LoRA 权重",  en: "Chg: LoRA rank-8" },
         { zh: "实验: 120 次盲测", en: "Exp: 120 trials" }
       ],
-      meta: { zh: "AIME 2026 数学竞赛 · 更新 Qwen3.5-4B 权重 · 120 次盲测 +5.0pp", en: "AIME 2026 math · updates Qwen3.5-4B LoRA weights · +5.0pp over 120 trials" }
+      meta: { zh: "AIME 2026 · LoRA 训 4B 权重 · 0.333→0.383 但异常率 8→21/120（记 ≈，自产数据未验源）", en: "AIME 2026 · Qwen3.5-4B LoRA · 0.333→0.383, errors 8→21/120 (recorded ≈, self-data unverified)" }
     }
   ];
 
@@ -3872,7 +5529,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
      3. UI STATE & INTERACTION CONTROLLERS
      ================================================================== */
   const INTRO_END = 4.18;
-  const skipOpening = sysReduce || window.scrollY > 80 || (location.hash && location.hash !== "#hero");
+  const skipOpening = sysReduce || window.scrollY > 80 || (location.hash && location.hash !== "#hero" && location.hash !== "#openingReel");
   let paused = !!sysReduce;
   let introSettled = !!skipOpening;
   let introAge = introSettled ? INTRO_END : 0;
@@ -3960,7 +5617,13 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       lastTs = 0;
       requestAnimationFrame(tick);
     }
-    window.scrollTo({ top: 0, behavior: "auto" });
+    if (stageSleeping) {
+      stageSleeping = false;
+      if (!paused && !document.hidden) { lastTs = 0; requestAnimationFrame(tick); }
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+    armAutoGlide(0.85);
+    syncStageScroll();
     introAge = 0;
     lastTs = 0;
     sceneTime = 0;
@@ -5302,14 +6965,115 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
 
   const sceneElements = ["hero","ch-config","ch-atomic","ch-layers","ch-gate","forms","origin"]
     .map(id => document.getElementById(id));
+  const docsRootEl = document.getElementById("docsRoot");
+  const chronoStageEl = document.getElementById("chronoStage");
   const atomicStage = document.querySelector(".atomic-stage");
   const halfFovTangent = Math.tan(.66 * .5);
   let sceneLayout;
 
+  /* Automatic Downward Glide Controller (no playback bar; yields immediately to manual input) */
+  const autoGlide = {
+    armed: !sysReduce && (window.scrollY || 0) < 80 && (!location.hash || location.hash === "#hero" || location.hash === "#openingReel"),
+    active: false,
+    delay: 0.85,
+    elapsed: 0,
+    y: window.scrollY || 0,
+    lastSetY: window.scrollY || 0
+  };
+
+  function stopAutoGlide() {
+    if (!autoGlide.armed && !autoGlide.active) return;
+    autoGlide.armed = false;
+    autoGlide.active = false;
+    delete document.documentElement.dataset.autoGliding;
+  }
+
+  function armAutoGlide(delaySec = 0.85) {
+    if (sysReduce) return;
+    autoGlide.armed = true;
+    autoGlide.active = false;
+    autoGlide.delay = delaySec;
+    autoGlide.elapsed = 0;
+    autoGlide.y = 0;
+    autoGlide.lastSetY = 0;
+  }
+
+  function advanceAutoGlide(dt) {
+    if (!introSettled || sysReduce || document.querySelector("dialog[open]")) return;
+    if (autoGlide.armed && !autoGlide.active) {
+      autoGlide.delay -= dt;
+      if (autoGlide.delay <= 0) {
+        autoGlide.active = true;
+        autoGlide.armed = false;
+        autoGlide.elapsed = 0;
+        autoGlide.y = window.scrollY || 0;
+        autoGlide.lastSetY = autoGlide.y;
+        document.documentElement.dataset.autoGliding = "true";
+      } else {
+        return;
+      }
+    }
+    if (!autoGlide.active) return;
+
+    const curY = window.scrollY || document.documentElement.scrollTop || 0;
+    if (Math.abs(curY - autoGlide.lastSetY) > 22) {
+      stopAutoGlide();
+      return;
+    }
+
+    const layout = measureSceneLayout();
+    const targetY = docsRootEl
+      ? Math.max(0, curY + docsRootEl.getBoundingClientRect().top - 52)
+      : Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    const remaining = targetY - autoGlide.y;
+    if (remaining <= 1.5) {
+      window.scrollTo({ top: targetY, behavior: "instant" });
+      stopAutoGlide();
+      return;
+    }
+
+    autoGlide.elapsed += dt;
+    const h = Math.max(540, innerHeight || vh || 800);
+    const midY = autoGlide.y + h * 0.5;
+
+    /* Cruise smoothly between scenes, decelerating gently across each chapter's focal center */
+    let factor = 0.285;
+    for (let i = 1; i < layout.centers.length; i++) {
+      const dist = Math.abs(midY - layout.centers[i]) / h;
+      if (dist < 0.28) {
+        const w = 1 - dist / 0.28;
+        const slowTo = i === 2 ? 0.115 : 0.165;
+        factor = Math.min(factor, factor - (factor - slowTo) * (w * w * (3 - 2 * w)));
+      }
+    }
+    const rampIn = easeRange(0, 0.75, autoGlide.elapsed);
+    const rampOut = Math.max(0.16, Math.min(1, remaining / (h * 0.45)));
+    const speed = h * factor * (0.22 + 0.78 * rampIn) * rampOut;
+
+    autoGlide.y = Math.min(targetY, autoGlide.y + speed * dt);
+    autoGlide.lastSetY = autoGlide.y;
+    window.scrollTo({ top: autoGlide.y, behavior: "instant" });
+  }
+
+  /* Yield auto-glide immediately on any user scroll/touch/keyboard/interactive click (except theme/lang/pause) */
+  window.addEventListener("wheel", stopAutoGlide, { passive: true });
+  window.addEventListener("touchstart", stopAutoGlide, { passive: true });
+  window.addEventListener("touchmove", stopAutoGlide, { passive: true });
+  window.addEventListener("keydown", e => {
+    if (["ArrowDown","ArrowUp","PageDown","PageUp","Home","End"," "].includes(e.key)) stopAutoGlide();
+  });
+  window.addEventListener("pointerdown", e => {
+    if (e.clientX >= document.documentElement.clientWidth - 18) { stopAutoGlide(); return; }
+    const t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest("#motionBtn, #themeBtn, .lang, #replayIntroBtn, #brandHomeLink")) return;
+    if (t.closest("a, button, [role='tab'], [role='radio'], summary, dialog")) stopAutoGlide();
+  }, { passive: true });
+
   function invalidateSceneLayout() { sceneLayout = null; }
   if ("ResizeObserver" in window) {
     const observer = new ResizeObserver(invalidateSceneLayout);
-    for (const element of [atomicStage, ...sceneElements]) if (element) observer.observe(element);
+    for (const element of [docsRootEl, atomicStage, ...sceneElements]) if (element) observer.observe(element);
   }
   window.addEventListener("resize", invalidateSceneLayout, {passive:true});
   function measureSceneLayout() {
@@ -5319,7 +7083,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const centers = rects.map(rect => y + rect.top + rect.height / 2);
     const stage = atomicStage.getBoundingClientRect();
     const restY = innerHeight / 2 + y + stage.top + stage.height / 2 - centers[2];
-    sceneLayout = {centers, stage, restY, restX:stage.left + stage.width / 2,
+    const docsTop = docsRootEl ? (y + docsRootEl.getBoundingClientRect().top) : (centers[centers.length - 1] + innerHeight);
+    sceneLayout = {centers, stage, restY, restX:stage.left + stage.width / 2, docsTop,
       dockRadius:Math.min(stage.width * .478, stage.height * .545)};
     return sceneLayout;
   }
@@ -5329,15 +7094,12 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     return {tx:compact ? 0 : .56, ty:compact ? .28 : .02, tz:layers ? -3.22 : -3.05,
       scale:compact ? (layers ? layerScale : .42) : (layers ? .50 : .52)};
   }
-  // Both renderers follow this screen-space rail, including while the DOM stage
-  // scrolls out of view. The return animation has no authority over its position.
   function readChapterCamera() {
     const layout = measureSceneLayout();
     const mid = window.scrollY + innerHeight / 2, centers = layout.centers;
     const side = mid < centers[2] ? "config" : "layers", other = side === "config" ? 1 : 3;
     const distance = Math.abs(mid - centers[2]);
     const travel = Math.min(1, distance / Math.max(1, Math.abs(centers[other] - centers[2])));
-    // Retain a finite tangent at the dock and decelerate into the neighbouring composition.
     const t = travel + travel * travel * (1 - travel);
     const end = adjacentCamera(side), span = -end.tz * halfFovTangent;
     const endX = innerWidth * .5 * (1 + end.tx * .85 / span);
@@ -5436,8 +7198,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       });
     }
 
-    const midY = (window.scrollY || 0) + vh * 0.5;
     const anchors = layout.centers;
+    const midY = Math.min(anchors[anchors.length - 1], (window.scrollY || 0) + vh * 0.5);
 
     let i0 = 0;
     for (let i = 0; i < anchors.length - 1; i++) {
@@ -5536,7 +7298,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   function drawCalloutPin(sx, sy, ox, oy, label, subLabel, isHi, minXBound, maxXBound, parent, hub) {
     const wEst = Math.max(estTextW(label, false), estTextW(subLabel, true)) + 16;
     const alignRight = ox >= 0;
-    let ex = sx + ox, ey = Math.max(22, Math.min(vh - (subLabel ? 32 : 20), sy + oy));
+    let ex = sx + ox, ey = Math.max(22, Math.min(vh - (subLabel ? 96 : 84), sy + oy));
     const minB = minXBound != null ? minXBound : 12;
     const maxB = maxXBound != null ? maxXBound : vw - 12;
 
@@ -5680,7 +7442,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
           const wpBot = transformVec3(mPl, 0, -1.16, 0);
           const sp = worldToScreen(projMat, wpBot[0], wpBot[1], wpBot[2]);
           if (!sp) return;
-          const stemY = Math.min(vh - 48, sp[1] + (idx % 2 === 0 ? 44 : 74));
+          const stemOff = [34, 62, 92, 50, 78][idx] || 56;
+          const stemY = Math.min(vh - 96, sp[1] + stemOff);
           drawCrosshair(sp[0], sp[1], pl.hi, g);
           svgEl("line", { x1: sp[0].toFixed(1), y1: sp[1].toFixed(1), x2: sp[0].toFixed(1), y2: stemY.toFixed(1), class: "hud-line" + (pl.hi ? " hi" : "") }, null, g);
           svgEl("text", { x: sp[0].toFixed(1), y: (stemY + 15).toFixed(1), "text-anchor": "middle", class: "hud-txt" + (pl.hi ? " hi" : "") }, L(pl.lbl), g);
@@ -6306,8 +8069,39 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
 
   let lastTs = 0;
   let queuedDraw = 0;
+  let stageScrollFade = 1;
+  let stageSleeping = false;
+  function syncStageScroll() {
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    const h = Math.max(1, window.innerHeight || vh || 800);
+    const docsTop = docsRootEl ? (y + docsRootEl.getBoundingClientRect().top) : (h * 7);
+    const fadeStart = docsTop - h * 0.95;
+    const fadeSpan = Math.max(1, h * 0.82);
+    const fade = y <= fadeStart ? 1 : Math.max(0, Math.min(1, 1 - (y - fadeStart) / fadeSpan));
+    stageScrollFade = fade;
+    if (chronoStageEl) {
+      chronoStageEl.style.opacity = fade.toFixed(3);
+      chronoStageEl.style.visibility = fade <= 0.005 ? "hidden" : "visible";
+    }
+    if (introAvailable) {
+      syncWorldPalette(pose.wConfig * fade);
+    }
+    const shouldSleep = y >= docsTop - h * 0.08;
+    if (shouldSleep !== stageSleeping) {
+      stageSleeping = shouldSleep;
+      if (stageSleeping) {
+        window.MVImpactType?.clear?.();
+      } else if (!paused && !document.hidden) {
+        lastTs = 0;
+        requestAnimationFrame(tick);
+      } else if (paused) {
+        requestSceneDraw();
+      }
+    }
+  }
+
   function requestSceneDraw() {
-    if (!paused || queuedDraw || !introAvailable) return;
+    if (!paused || queuedDraw || !introAvailable || stageSleeping) return;
     queuedDraw = requestAnimationFrame(() => {
       queuedDraw = 0;
       drawScene(sceneTime, 0);
@@ -6316,20 +8110,23 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   document.addEventListener("mv-atomic-ready", requestSceneDraw);
   new MutationObserver(requestSceneDraw).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
   function tick(ts) {
-    if (paused || document.hidden) { lastTs = 0; return; }
+    if (paused || document.hidden || stageSleeping) { lastTs = 0; return; }
     const nowSec = ts * 0.001;
     const dt = lastTs ? Math.min(0.05, nowSec - lastTs) : 0.016;
     lastTs = nowSec;
     sceneTime += dt;
+    advanceAutoGlide(dt);
     drawScene(sceneTime, dt);
+    if (stageScrollFade < 1 && introAvailable) syncWorldPalette(pose.wConfig * stageScrollFade);
     requestAnimationFrame(tick);
   }
 
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && !paused) { lastTs = 0; requestAnimationFrame(tick); }
+    if (!document.hidden && !paused && !stageSleeping) { lastTs = 0; requestAnimationFrame(tick); }
   });
   window.addEventListener("scroll", () => {
-    if (paused) requestSceneDraw();
+    syncStageScroll();
+    if (paused && !stageSleeping) requestSceneDraw();
   }, { passive: true });
 
   function useStaticStage() {
@@ -6439,13 +8236,20 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     buildLayerTabs();
     buildFormTabs();
     syncMotionUI();
-    if (paused) drawScene(sceneTime, 0);
+    if (paused && !stageSleeping) drawScene(sceneTime, 0);
   });
 
-  if (!paused) requestAnimationFrame(tick);
+  syncStageScroll();
+  if (!paused && !stageSleeping) requestAnimationFrame(tick);
   else drawScene(0, 0.016);
 
-  window.MVChrono = { openTrace, triggerIntroReplay };
+  function openAllRuns() {
+    if (!allRunsDlg) return;
+    if (typeof allRunsDlg.showModal === "function") allRunsDlg.showModal();
+    else allRunsDlg.setAttribute("open", "");
+  }
+
+  window.MVChrono = { openTrace, openAllRuns, triggerIntroReplay, stopAutoGlide };
 })();
 
 </script>
@@ -8970,17 +10774,32 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   scroll.addEventListener("touchmove",()=>{manualPanUntil=performance.now()+2200;},{passive:true});
   byId("showMapping").addEventListener("click",()=>engine.showAll());
   byId("replayMapping").addEventListener("click",()=>{lastPanKey="";manualPanUntil=0;scroll.scrollLeft=0;engine.replay();});
-  document.addEventListener("mv-atomic-state",e=>sync(e.detail));
+  const algoBadge = byId("algoOriginBadge");
+  function syncAlgoBadge(st) {
+    if (!algoBadge) return;
+    const curId = (st && st.id) || root.dataset.algorithm || "ace";
+    const isBuiltin = curId === "gepa";
+    algoBadge.dataset.kind = isBuiltin ? "builtin" : "example";
+    const key = isBuiltin ? "ch2.badge.builtin" : "ch2.badge.example";
+    const tVal = window.I18N ? window.I18N.T(key) : "";
+    algoBadge.textContent = tVal && tVal !== key
+      ? tVal
+      : (isBuiltin ? "Built-in plugin · multivac-rsi-algo-gepa" : "Worked schedule example · coarse OPRO in algo-flashrsi");
+  }
+  tabs.forEach(b => b.addEventListener("click", () => syncAlgoBadge({ id: b.dataset.algorithm })));
+  document.addEventListener("mv-atomic-state",e=>{sync(e.detail);syncAlgoBadge(e.detail);});
   document.addEventListener("mv-atomic-frame",updateFrame);
   document.addEventListener("mv-motion-change",()=>sync(engine.getState()));
-  window.I18N?.on(()=>sync(engine.getState()));
+  window.I18N?.on(()=>{const st=engine.getState();sync(st);syncAlgoBadge(st);});
   labels.hidden=true;
-  sync(engine.getState());
+  const initSt = engine.getState();
+  sync(initSt);
+  syncAlgoBadge(initSt);
 })();
 
 </script>
 <script>
-/* Transfer material to the shared camera while the document scrolls normally. */
+/* Transfer material to the shared camera while the document scrolls (both auto-glide and manual scroll, zero scroll-snap). */
 (() => {
   "use strict";
   const chapter = document.getElementById("ch-atomic");
@@ -8988,75 +10807,22 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   if (!chapter || !engine || !camera) return;
 
   const joinAt = .62;
-  const sections = [...document.querySelectorAll("#hero, main > section")];
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const nativeScrollEnd = "onscrollend" in document;
   let previous = null, previousY = window.scrollY, watching = false;
   let departure = null, parked = false;
 
-  // For an oversized chapter the whole readable range is a valid resting place.
   function restOffset(rect) {
     const bottom = rect.bottom - innerHeight;
     if (rect.height <= innerHeight) return (rect.top + bottom) / 2;
     return rect.top > 0 ? rect.top : Math.min(0, bottom);
   }
 
-  let settledSection = null, snapY = null, settleTimer = 0, direction = 0;
-  let pointerDown = false, touching = false, dragged = false;
-  function settle() {
-    if (pointerDown || touching || document.hidden || document.querySelector('dialog[open]')) return;
-    const y = window.scrollY;
-    snapY = null;
-    let nearest = null, offset = Infinity;
-    for (const section of sections) {
-      const distance = restOffset(section.getBoundingClientRect());
-      if (Math.abs(distance) < Math.abs(offset)) { nearest = section; offset = distance; }
-    }
-    if (Math.abs(offset) <= 2) { settledSection = nearest; return; }
-    if (y + innerHeight >= document.documentElement.scrollHeight - 2 || Math.abs(offset) > innerHeight * .4) return;
-    // Small wheel ticks and short swipes can always leave the last aligned chapter.
-    if (nearest === settledSection && Math.sign(offset) !== direction) return;
-    settledSection = nearest;
-    snapY = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, y + offset));
-    window.scrollTo({top:snapY, behavior:reduced.matches ? "instant" : "smooth"});
-  }
-  function afterGesture(delay = 180) {
-    clearTimeout(settleTimer);
-    settleTimer = setTimeout(settle, delay);
-  }
-  function interruptSnap() {
-    clearTimeout(settleTimer);
-    if (snapY === null) return;
-    snapY = null;
-    window.scrollTo({top:window.scrollY, behavior:"instant"});
-  }
-  window.addEventListener("wheel", event => {
-    if (!event.ctrlKey && Math.abs(event.deltaY) > Math.abs(event.deltaX)) interruptSnap();
-  }, {passive:true});
-  function releasePointer() {
-    pointerDown = false;
-    if (!touching && dragged) { afterGesture(); dragged = false; }
-  }
-  window.addEventListener("pointerdown", () => { pointerDown = true; dragged = false; interruptSnap(); }, {passive:true});
-  window.addEventListener("pointerup", releasePointer, {passive:true});
-  window.addEventListener("pointercancel", releasePointer, {passive:true});
-  // Browsers cancel pointer events when they take over a pan. A finger can still
-  // be on the glass, holding the camera at a chosen intermediate position.
-  window.addEventListener("touchstart", () => { touching = true; interruptSnap(); }, {passive:true});
-  function releaseTouch(event) { touching = event.touches.length > 0; if (!touching) releasePointer(); }
-  window.addEventListener("touchend", releaseTouch, {passive:true});
-  window.addEventListener("touchcancel", releaseTouch, {passive:true});
-  window.addEventListener("keydown", event => {
-    if (["PageUp","PageDown","Home","End","ArrowUp","ArrowDown"," "].includes(event.key)) interruptSnap();
-  });
-  // Drive each wrapper's opacity on the compositor. The airborne canvas lives
-  // outside these wrappers, and the sampled glyph canvases retain their pixels.
   const chrome = [".atomic-panel", ".slot-ledger"].map(selector => {
-    const fade = chapter.querySelector(selector).animate([{opacity:1},{opacity:0}],
-      {duration:1000,fill:"both"});
+    const el = chapter.querySelector(selector);
+    if (!el || !el.animate) return null;
+    const fade = el.animate([{opacity:1},{opacity:0}], {duration:1000,fill:"both"});
     fade.pause();
     return fade;
-  });
+  }).filter(Boolean);
   let lastFade = -1;
 
   function setMode(value) {
@@ -9066,7 +10832,6 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const track = camera.read(), y = window.scrollY;
     const move = y - previousY;
     const restDistance = Math.abs(restOffset(chapter.getBoundingClientRect()));
-    // A reader can scroll through a tall ledger before crossing its outgoing edge.
     const travel = track.distance > 0 ? track.travel * restDistance / track.distance : 0;
     const fade = Math.min(1, Math.max(0, (travel - .10) / .295));
     if (fade !== lastFade) {
@@ -9110,15 +10875,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     }
     previous = {active:track.active, side:track.side, travel};
     previousY = y;
-    if (move) {
-      direction = Math.sign(move);
-      if (pointerDown || touching) dragged = true;
-      if (snapY !== null && Math.abs(snapY - y) < 1) snapY = null;
-      afterGesture(nativeScrollEnd ? 420 : 180);
-    }
   }
-  // Someone can stop partway into the section before a first operation arrives.
-  // Arm the outward route once they have actually seen the winding begin.
   document.addEventListener("mv-atomic-state", event => {
     if (!parked && !departure && previous?.active && previous.travel < .24 &&
         (event.detail.phase === "winding" || event.detail.completedCount > 0)) watching = true;
@@ -9131,16 +10888,15 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     setMode("outgoing");
   });
   window.addEventListener("scroll", sample, {passive:true});
-  window.addEventListener("scrollend", () => afterGesture(), {passive:true});
   window.addEventListener("resize", sample, {passive:true});
   if (window.ResizeObserver) new ResizeObserver(sample).observe(chapter);
-  window.addEventListener("pageshow", () => { sample(); afterGesture(); });
+  window.addEventListener("pageshow", sample);
   sample();
 })();
 
 </script>
 <script>
-/* Scroll-triggered .reveal arrivals, top scroll-progress hairline, and active nav scroll-spy. */
+/* Scroll-spy, sticky header backdrop, annotated run_config.json viewer, copy buttons & benchmark ledger filters. */
 (function () {
   "use strict";
   const items = [...document.querySelectorAll(".reveal")];
@@ -9192,15 +10948,214 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
     const y = window.scrollY || doc.scrollTop || 0;
     if (bar) bar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max)).toFixed(4)})`;
-    let activeId = "";
+    if (header) header.classList.toggle("is-scrolled", y > 48);
+    let activeId = "#openingReel";
     for (const s of secs) {
-      if (s.getBoundingClientRect().top <= 180) activeId = "#" + s.id;
+      if (s.getBoundingClientRect().top <= 160) activeId = "#" + s.id;
     }
     navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === activeId));
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll, { passive: true });
   onScroll();
+
+  /* Annotated run_config.json Explorer */
+  const CFG_SPECS = {
+    solver: {
+      code: `{
+  "task": "roadef2026_segment_routing",
+  "improves": "checked_plans",
+  "loop": "all_free",
+  "agent": {
+    "harness": "dsh",
+    "model": "{site:models.driver_flash}"
+  },
+  "evaluation": {
+    "scorer": "solver_checker",
+    "pool_mode": "lexicographic_pool",
+    "sealed_heldout": true
+  },
+  "compute": {
+    "worker": { "backend": "{site:compute.cpu_pool}", "gpus": 0 }
+  },
+  "budget": { "max_rounds": 12, "max_stack_tokens": 10000000 }
+}`,
+      title: { zh: "单层求解器配置要点", en: "Single-Layer Solver Highlights" },
+      notes: {
+        zh: [
+          "improves: \"checked_plans\" 将 Agent 改动严格限定在声明的求解器目录内，交由 PracticeCarryover 防打表检查。",
+          "pool_mode: \"lexicographic_pool\" 使用紧凑 RLE 数组在同一候选池上执行精确两两锦标赛计分。",
+          "所有端点与算力队列均通过 {site:*} 符号引用，配置文件可零修改跨集群复现并安全开源。"
+        ],
+        en: [
+          "improves: \"checked_plans\" scopes workspace mutations to declared solver targets, audited by PracticeCarryover.",
+          "pool_mode: \"lexicographic_pool\" runs fast packed-RLE pairwise tournament scoring across all candidates.",
+          "Symbolic {site:*} bindings keep API URLs, credentials, and queue names completely outside version control."
+        ]
+      }
+    },
+    layer3: {
+      code: `{
+  "task": "roadef2026_segment_routing",
+  "layers": [
+    {
+      "id": "L0",
+      "improves": "checked_plans",
+      "loop": "all_free",
+      "agent": { "harness": "codex", "model": "{site:models.gpt_solver}" }
+    },
+    {
+      "id": "L1",
+      "improves": ["L0:AGENTS.md", "L0:skills/*.md"],
+      "cadence_rounds": 3,
+      "agent": { "harness": "codex", "model": "{site:models.gpt_solver}" }
+    },
+    {
+      "id": "L2",
+      "improves": ["L1:AGENTS.md", "L0:loop"],
+      "cadence_rounds": 6,
+      "agent": { "harness": "codex", "model": "{site:models.gpt_solver}" }
+    }
+  ],
+  "compute": { "worker": { "backend": "{site:compute.cpu_pool}", "gpus": 0 } }
+}`,
+      title: { zh: "三层递归嵌套 (L2→L1→L0) 要点", en: "3-Layer Recursive Stack Highlights" },
+      notes: {
+        zh: [
+          "三层全部复用同一套六槽位环：L1 每 3 轮读取 L0 轨迹并改写其搜索手册，L2 每 6 轮跨周期重塑全局策略。",
+          "上层改动仅在轮次边界原子提交，并通过 reset_session 平滑刷新下层持久会话，绝不破坏正在运行的评测。",
+          "在 ROADEF 2026 实测中，该配置以 0 GPU 纯 CPU 突破 L0 第 7 轮平台期，将同池积分从 1.06 推升至 9.89。"
+        ],
+        en: [
+          "Every layer runs the exact same 6-slot engine: L1 audits L0 every 3 rounds; L2 governs L1 & L0 every 6 rounds.",
+          "Outer edits commit atomically between rounds with clean reset_session handoffs—never mid-evaluation.",
+          "In ROADEF 2026, this 0-GPU stack broke L0's v7 plateau and drove same-pool score from 1.06 to 9.89."
+        ]
+      }
+    },
+    weights: {
+      code: `{
+  "task": "wildclaw_multimodal_agent",
+  "layers": [
+    {
+      "id": "L0",
+      "improves": "weights",
+      "base_model": "{site:models.open_vlm_27b}",
+      "trainer": { "plugin": "trl", "lora_rank": 16, "lease_gpus": 1 },
+      "serving": { "plugin": "managed-vllm", "hot_reload_lora": true },
+      "guards": ["heldout_byte_fingerprint", "context_window_bounds"]
+    },
+    {
+      "id": "L1",
+      "improves": ["L0:AGENTS.md"],
+      "cadence_rounds": 2,
+      "agent": { "harness": "dsh", "model": "{site:models.driver_flash}" }
+    }
+  ]
+}`,
+      title: { zh: "27B 多模态权重自主微调闭环要点", en: "Autonomous 27B Weights SFT Highlights" },
+      notes: {
+        zh: [
+          "L0 自主合成多模态交互数据 → HeldOutGuard 字节指纹防泄露筛查 → 按需拉起单卡执行约 20 分钟 TRL LoRA 微调。",
+          "微调完成后立即释放训练 GPU（0 常驻闲置卡），由 managed-vllm 热加载新 LoRA 权重并完成同轮配对评测。",
+          "L1 同步监控验证增益与异常率，在轮次边界修订 L0 的数据合成分布与超参策略。"
+        ],
+        en: [
+          "L0 synthesizes trajectories → HeldOutGuard screens byte fingerprints → leases 1 burst GPU (~20m TRL LoRA SFT).",
+          "Training GPUs release immediately on completion (0 idle permanent GPUs); managed-vllm hot-swaps LoRA for paired eval.",
+          "L1 audits paired gains and error rates across rounds, updating L0's synthesis curriculum via AGENTS.md."
+        ]
+      }
+    }
+  };
+
+  let curCfgTab = "solver";
+  const cfgCodePre = document.getElementById("cfgCodePre");
+  const cfgNoteTitle = document.getElementById("cfgNoteTitle");
+  const cfgNoteList = document.getElementById("cfgNoteList");
+  const cfgTabs = [...document.querySelectorAll("#cfgExplorer .rd-ctab")];
+  const cfgCopyBtn = document.getElementById("cfgCopyBtn");
+
+  function renderCfgTab() {
+    const spec = CFG_SPECS[curCfgTab] || CFG_SPECS.solver;
+    if (cfgCodePre) cfgCodePre.textContent = spec.code;
+    if (cfgNoteTitle) cfgNoteTitle.textContent = I18N.L(spec.title);
+    if (cfgNoteList) {
+      const itemsArr = spec.notes[I18N.lang] || spec.notes.en;
+      cfgNoteList.innerHTML = itemsArr.map(txt => `<li>${txt}</li>`).join("");
+    }
+    cfgTabs.forEach(btn => {
+      const on = btn.dataset.cfgTab === curCfgTab;
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-selected", String(on));
+    });
+  }
+  cfgTabs.forEach(btn => {
+    btn.addEventListener("click", () => {
+      curCfgTab = btn.dataset.cfgTab || "solver";
+      renderCfgTab();
+    });
+  });
+  I18N.on(renderCfgTab);
+  renderCfgTab();
+
+  function copyWithFeedback(btn, getText) {
+    if (!btn) return;
+    btn.addEventListener("click", async () => {
+      const txt = getText();
+      if (!txt) return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        const orig = btn.textContent;
+        btn.textContent = I18N.T("lp.copied");
+        setTimeout(() => { btn.textContent = I18N.T("lp.copy") || orig; }, 1400);
+      } catch (_) {}
+    });
+  }
+  copyWithFeedback(cfgCopyBtn, () => (CFG_SPECS[curCfgTab] || CFG_SPECS.solver).code);
+  document.querySelectorAll("[data-copy-target]").forEach(btn => {
+    copyWithFeedback(btn, () => {
+      const el = document.getElementById(btn.dataset.copyTarget);
+      return el ? el.innerText.trim() : "";
+    });
+  });
+
+  /* Filterable Benchmark Ledger & Modal Openers */
+  const ledgerBtns = [...document.querySelectorAll("#rdLedgerFilters .chip")];
+  const ledgerRows = [...document.querySelectorAll("#rdLedgerTable tbody tr")];
+  ledgerBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const f = btn.dataset.rdFilter || "all";
+      ledgerBtns.forEach(b => b.classList.toggle("on", b === btn));
+      ledgerRows.forEach(row => {
+        const match = f === "all" || row.dataset.verdict === f || row.dataset.kind === f;
+        row.hidden = !match;
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-open-card]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.openCard;
+      if (key && window.MVWall && typeof window.MVWall.openByKey === "function") {
+        window.MVWall.openByKey(key);
+      }
+    });
+  });
+  document.querySelectorAll("[data-open-all-runs]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (window.MVChrono && typeof window.MVChrono.openAllRuns === "function") {
+        window.MVChrono.openAllRuns();
+      }
+    });
+  });
+  document.querySelectorAll("[data-open-epfl-trace]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (window.MVChrono && typeof window.MVChrono.openTrace === "function") {
+        window.MVChrono.openTrace();
+      }
+    });
+  });
 })();
 
 </script>
