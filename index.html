@@ -1446,6 +1446,7 @@ header.top.on-paper .brand svg circle {
 
   position: relative;
   z-index: 3;
+  contain: layout style;
   background: #FFFFFF;
   color: #0F172A;
   border-top: 1px solid #E2E8F0;
@@ -1531,6 +1532,7 @@ footer.site-foot .back-to-top { color: #B45309; }
 }
 
 .rm-mod {
+  contain: layout style;
   padding-top: clamp(56px, 6.8vw, 92px);
   scroll-margin-top: 84px;
 }
@@ -4580,7 +4582,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
            + (smoke === "smoke" ? L({ zh: "（冒烟运行）", en: " (smoke run)" }) : "");
   }
 
-  let curFilter = "all", curView = "reel", modalTimer = null;
+  let curFilter = "all", curView = "reel", modalTimer = null, gridRendered = false, wallIo = null;
   const COPIES = 3;
 
   function tile(def, card, container, copy, popDelay) {
@@ -4641,6 +4643,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   function renderGrid() {
     const grid = document.getElementById("wallGrid"), reel = document.getElementById("reel");
     if (!grid) return;
+    gridRendered = true;
     const defs = DEF.filter(def => D[def.key]);
     const useGrid = !reel || curView === "grid" || curFilter !== "all";
     if (reel) reel.hidden = useGrid;
@@ -4669,24 +4672,33 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     watchSubset(live.filter(s => grid.contains(s.b)));
   }
 
+  function ensureGridRendered() {
+    if (!gridRendered) renderGrid();
+  }
+
   function build() {
     live.forEach(st => { if (st.timer) clearTimeout(st.timer); });
     live.length = 0;
+    gridRendered = false;
     const defs = DEF.filter(def => D[def.key]);
-    document.querySelectorAll(".reel-track").forEach(row => {
-      clear(row);
-      const idx = (row.dataset.cards || "").split(",").map(Number).filter(i => defs[i]);
-      for (let copy = 0; copy < COPIES; copy++) idx.forEach(i => tile(defs[i], D[defs[i].key], row, copy));
-    });
-    watchSubset(live);
-    renderGrid();
+    const rows = document.querySelectorAll(".reel-track");
+    if (rows.length) {
+      rows.forEach(row => {
+        clear(row);
+        const idx = (row.dataset.cards || "").split(",").map(Number).filter(i => defs[i]);
+        for (let copy = 0; copy < COPIES; copy++) idx.forEach(i => tile(defs[i], D[defs[i].key], row, copy));
+      });
+      watchSubset(live);
+    }
+    if (document.getElementById("allRunsDialog")?.open) renderGrid();
     window.MVWall = {
       runs: defs.map(def => {
         const card = D[def.key], vs = views(def, card), scope = scopeOf(def, card, vs);
         return { def, card, vs, scope, head: def.head(card) };
       }),
-      open(i) { const st = live.find(x => x.def === defs[i]); if (st) openCard(st); },
-      openByKey(key) { const st = live.find(x => x.def.key === key); if (st) openCard(st); },
+      ensureGridRendered,
+      open(i) { ensureGridRendered(); const st = live.find(x => x.def === defs[i]); if (st) openCard(st); },
+      openByKey(key) { ensureGridRendered(); const st = live.find(x => x.def.key === key); if (st) openCard(st); },
       setFilter(f) { curFilter = f || "all"; if (curFilter !== "all") curView = "grid"; renderGrid(); },
       drawMini(svg, runIdx, attemptPoint) {
         const defsNow = DEF.filter(def => D[def.key]);
@@ -4739,12 +4751,16 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   }
   function watchSubset(items) {
     if (reduce || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      const st = live.find(s => s.b === e.target); if (!st) return;
-      if (e.isIntersecting && !st.timer && !st.scrubbing) st.timer = setTimeout(() => tick(st), 900);
-      if (!e.isIntersecting && st.timer) { clearTimeout(st.timer); st.timer = null; }
-    }), { threshold: 0.25 });
-    items.forEach(st => io.observe(st.b));
+    if (!wallIo) {
+      wallIo = new IntersectionObserver(es => es.forEach(e => {
+        const st = live.find(s => s.b === e.target); if (!st) return;
+        if (e.isIntersecting && !st.timer && !st.scrubbing) st.timer = setTimeout(() => tick(st), 900);
+        if (!e.isIntersecting && st.timer) { clearTimeout(st.timer); st.timer = null; }
+      }), { threshold: 0.25 });
+    } else {
+      wallIo.disconnect();
+    }
+    items.forEach(st => wallIo.observe(st.b));
   }
 
   /* wire wall filter & view controls */
@@ -5912,10 +5928,12 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const natW = Math.max(120, introMultivacEl.offsetWidth || 600);
     const natH = Math.max(40, introMultivacEl.offsetHeight || 160);
     if (b.width < 10) { dockRects = null; return; }
+    const victimH = Math.max(120, introVictimEl ? (introVictimEl.offsetHeight || Math.min(240, vh * 0.25)) : Math.min(240, vh * 0.25));
     const sc = b.width / natW;
     dockRects = {
       natW,
       natH,
+      victimH,
       impactX: vw * 0.5 - natW * 0.5,
       impactY: vh * 0.52 - natH,
       targetX: b.left,
@@ -5924,6 +5942,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     };
   }
 
+  let lastShockOp = "";
   function drawAnchor(age) {
     if (!introVictimEl || !introMultivacEl) return;
     if (!dockRects && vw > 0) refreshDockTargets();
@@ -5936,7 +5955,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const tgtY = dockRects ? dockRects.targetY : (vh * 0.68);
     const tgtSc = dockRects ? dockRects.sc : 0.62;
 
-    const victimH = Math.max(120, introVictimEl.offsetHeight || Math.min(240, vh * 0.25));
+    const victimH = dockRects ? dockRects.victimH : Math.max(120, Math.min(240, vh * 0.25));
     let curY = -vh * 1.1;
 
     /* 1. Colossal MULTIVAC Slamming Down from Above (0.82s -> 1.24s), then Continuous Glide (1.46s -> 2.66s) */
@@ -6000,10 +6019,12 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         const su = (age - 1.20) / 0.58;
         const sScale = 0.10 + 1.04 * (1 - Math.pow(1 - su, 3));
         const sOp = (1 - su) * (1 - su);
-        introShockEl.style.opacity = sOp.toFixed(3);
+        const sOpStr = sOp.toFixed(3);
+        if (lastShockOp !== sOpStr) { introShockEl.style.opacity = sOpStr; lastShockOp = sOpStr; }
         introShockEl.style.transform = `translate(-50%, -50%) scaleX(${sScale.toFixed(3)})`;
-      } else {
+      } else if (lastShockOp !== "0") {
         introShockEl.style.opacity = "0";
+        lastShockOp = "0";
       }
     }
     if (canvas) {
@@ -6046,7 +6067,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
 
   function triggerIntroReplay() {
     if (!introAvailable || sysReduce) return;
-    if (hudSvg) hudSvg.replaceChildren();
+    hideAllHud();
     if (paused) {
       paused = false;
       syncMotionUI();
@@ -6121,21 +6142,26 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   const cfgLines = document.getElementById("cfgLines");
   const cfgBgType = document.getElementById("cfgBgType");
 
-  let lastWorldWeight = -1;
+  let stageScrollFade = 1, stageSleeping = false;
+  let lastWorldWeight = -1, lastWorldId = "";
   function syncWorldPalette(weight) {
     const body = document.body;
     const world = WORLDS[worldIdx].id;
-    if (body.dataset.world !== world) body.dataset.world = world;
+    const worldChanged = lastWorldId !== world;
+    if (worldChanged) {
+      body.dataset.world = world;
+      lastWorldId = world;
+    }
     const step = Math.round(Math.min(1, Math.max(0, weight)) * 500);
-    if (step === lastWorldWeight) return;
+    if (step === lastWorldWeight && !worldChanged) return;
     lastWorldWeight = step;
     body.style.setProperty("--config-weight", String(step / 500));
     body.classList.toggle("world-in-transit", step > 0 && step < 500);
   }
 
   function syncBodyWorld() {
-    document.body.dataset.scene = activeScene;
-    if (introAvailable) syncWorldPalette(pose.wConfig);
+    if (document.body.dataset.scene !== activeScene) document.body.dataset.scene = activeScene;
+    if (introAvailable) syncWorldPalette(pose.wConfig * stageScrollFade);
   }
 
   function renderCfgSection() {
@@ -6304,6 +6330,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   const allRunsClose = document.getElementById("allRunsClose");
   if (frOpenAll && allRunsDlg) {
     frOpenAll.addEventListener("click", () => {
+      window.MVWall?.ensureGridRendered?.();
       if (typeof allRunsDlg.showModal === "function") allRunsDlg.showModal();
       else allRunsDlg.setAttribute("open", "");
     });
@@ -6404,17 +6431,17 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     return prog;
   }
 
-  function matPerspective(fovRad, aspect, near, far) {
+  function matPerspective(fovRad, aspect, near, far, out) {
+    const m = out || new Float32Array(16);
     const f = 1.0 / Math.tan(fovRad * 0.5), nf = 1.0 / (near - far);
-    return new Float32Array([
-      f / aspect, 0, 0, 0,
-      0, f, 0, 0,
-      0, 0, (far + near) * nf, -1,
-      0, 0, 2 * far * near * nf, 0
-    ]);
+    m[0] = f / aspect; m[1] = 0; m[2] = 0; m[3] = 0;
+    m[4] = 0; m[5] = f; m[6] = 0; m[7] = 0;
+    m[8] = 0; m[9] = 0; m[10] = (far + near) * nf; m[11] = -1;
+    m[12] = 0; m[13] = 0; m[14] = 2 * far * near * nf; m[15] = 0;
+    return m;
   }
 
-  function matModelBlock(tx, ty, tz, rx, ry, localRotZ, scale, localZOff, radialPush) {
+  function matModelBlock(tx, ty, tz, rx, ry, localRotZ, scale, localZOff, radialPush, out) {
     const cx = Math.cos(rx), sx = Math.sin(rx);
     const cy = Math.cos(ry), sy = Math.sin(ry);
     const cz = Math.cos(localRotZ), sz = Math.sin(localRotZ);
@@ -6433,19 +6460,19 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
 
     const zOff = localZOff || 0;
     const rPush = (radialPush || 0) * scale;
-    return new Float32Array([
-      r00 * scale, r10 * scale, r20 * scale, 0,
-      r01 * scale, r11 * scale, r21 * scale, 0,
-      v02 * scale, v12 * scale, v22 * scale, 0,
-      tx + v02 * zOff + r00 * rPush,
-      ty + v12 * zOff + r10 * rPush,
-      tz + v22 * zOff + r20 * rPush,
-      1
-    ]);
+    const m = out || new Float32Array(16);
+    m[0] = r00 * scale; m[1] = r10 * scale; m[2] = r20 * scale; m[3] = 0;
+    m[4] = r01 * scale; m[5] = r11 * scale; m[6] = r21 * scale; m[7] = 0;
+    m[8] = v02 * scale; m[9] = v12 * scale; m[10] = v22 * scale; m[11] = 0;
+    m[12] = tx + v02 * zOff + r00 * rPush;
+    m[13] = ty + v12 * zOff + r10 * rPush;
+    m[14] = tz + v22 * zOff + r20 * rPush;
+    m[15] = 1;
+    return m;
   }
 
-  function cameraModelMatrix(projection, model) {
-    const clip = new Float32Array(16);
+  function cameraModelMatrix(projection, model, out) {
+    const clip = out || new Float32Array(16);
     for (let column = 0; column < 16; column += 4) {
       for (let row = 0; row < 4; row++) {
         clip[column + row] = projection[row] * model[column]
@@ -6457,23 +6484,26 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     return clip;
   }
 
-  function transformVec3(m, x, y, z) {
-    return [
-      m[0] * x + m[4] * y + m[8] * z + m[12],
-      m[1] * x + m[5] * y + m[9] * z + m[13],
-      m[2] * x + m[6] * y + m[10] * z + m[14]
-    ];
+  function transformVec3(m, x, y, z, out) {
+    const v = out || [0, 0, 0];
+    v[0] = m[0] * x + m[4] * y + m[8] * z + m[12];
+    v[1] = m[1] * x + m[5] * y + m[9] * z + m[13];
+    v[2] = m[2] * x + m[6] * y + m[10] * z + m[14];
+    return v;
   }
 
-  function worldToScreen(proj, wx, wy, wz) {
+  function worldToScreen(proj, wx, wy, wz, out) {
     const cx = proj[0] * wx + proj[4] * wy + proj[8] * wz + proj[12];
     const cy = proj[1] * wx + proj[5] * wy + proj[9] * wz + proj[13];
     const cw = proj[3] * wx + proj[7] * wy + proj[11] * wz + proj[15];
     if (cw <= 0.05) return null;
-    return [(cx / cw * 0.5 + 0.5) * vw, (0.5 - cy / cw * 0.5) * vh];
+    const p = out || [0, 0];
+    p[0] = (cx / cw * 0.5 + 0.5) * vw;
+    p[1] = (0.5 - cy / cw * 0.5) * vh;
+    return p;
   }
 
-  function raycastRingPlane(projMat, baseModel, nx, ny) {
+  function raycastRingPlane(projMat, baseModel, nx, ny, out) {
     const invFovX = 1.0 / projMat[0];
     const invFovY = 1.0 / projMat[5];
     const dirX = nx * invFovX, dirY = ny * invFovY, dirZ = -1.0;
@@ -6488,7 +6518,12 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     if (s2 < 1e-5) return null;
     const lx = (wx * baseModel[0] + wy * baseModel[1] + wz * baseModel[2]) / s2;
     const ly = (wx * baseModel[4] + wy * baseModel[5] + wz * baseModel[6]) / s2;
-    return { r: Math.hypot(lx, ly), deg: Math.atan2(ly, lx) * 180.0 / HALF_TURN, lx, ly };
+    const hit = out || { r: 0, deg: 0, lx: 0, ly: 0 };
+    hit.r = Math.hypot(lx, ly);
+    hit.deg = Math.atan2(ly, lx) * 180.0 / HALF_TURN;
+    hit.lx = lx;
+    hit.ly = ly;
+    return hit;
   }
 
   function buildArcBlockMesh(spanDeg, rCenter, halfW, halfH, uSegs) {
@@ -6600,6 +6635,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     gl.bindBuffer(gl.ARRAY_BUFFER, dialBuf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(dialVerts), gl.STATIC_DRAW);
     const dynFractalBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, dynFractalBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, 120 * 4, gl.DYNAMIC_DRAW);
     return { dialBuf, dialCount: dialVerts.length / 3, slotCages, dynFractalBuf };
   }
 
@@ -7472,11 +7509,11 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     }
 
     const layout = measureSceneLayout();
-    const h = Math.max(520, innerHeight || vh || 800);
-    const hdrH = (document.getElementById("top") && document.getElementById("top").offsetHeight) || 72;
+    const h = Math.max(520, vh || layout.docClientH || 800);
+    const hdrH = layout.hdrH;
     const targetY = docsRootEl
-      ? Math.max(0, curY + docsRootEl.getBoundingClientRect().top - hdrH + 4)
-      : Math.max(0, document.documentElement.scrollHeight - h);
+      ? Math.max(0, layout.docsTop - hdrH + 4)
+      : Math.max(0, layout.docScrollH - h);
 
     const sY = idx => Math.max(0, Math.min(targetY, (layout.centers[idx] || 0) - h * 0.5));
     const S1 = sY(1), S2 = sY(2), S3 = sY(3), S4 = sY(4), S5 = sY(5);
@@ -7618,126 +7655,177 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     if (t.closest("a, button, [role='tab'], [role='radio'], summary, dialog")) stopAutoGlide();
   }, { passive: true });
 
+  const topHeaderEl = document.getElementById("top");
+  const openingReelEl = document.getElementById("openingReel");
+  const algoNameElRef = document.getElementById("atomicAlgoName");
+  const navTargetEls = [...document.querySelectorAll("#topNav a[href^='#']")]
+    .map(a => ({ id: a.getAttribute("href"), el: document.querySelector(a.getAttribute("href")) }))
+    .filter(x => x.el);
+
   function invalidateSceneLayout() { sceneLayout = null; }
   if ("ResizeObserver" in window) {
     const observer = new ResizeObserver(invalidateSceneLayout);
-    for (const element of [docsRootEl, atomicStage, ...sceneElements]) if (element) observer.observe(element);
+    for (const element of [docsRootEl, openingReelEl, atomicStage, topHeaderEl, algoNameElRef, ...sceneElements]) {
+      if (element) observer.observe(element);
+    }
   }
-  window.addEventListener("resize", invalidateSceneLayout, {passive:true});
+  window.addEventListener("resize", invalidateSceneLayout, { passive: true });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      dockRects = null;
+      invalidateSceneLayout();
+    });
+  }
   function measureSceneLayout() {
     if (sceneLayout) return sceneLayout;
-    const y = window.scrollY;
+    const doc = document.documentElement;
+    const y = window.scrollY || doc.scrollTop || 0;
+    const curVw = window.innerWidth || vw || 1440;
+    const curVh = window.innerHeight || vh || 800;
     const rects = sceneElements.map(element => element.getBoundingClientRect());
     const centers = rects.map(rect => y + rect.top + rect.height / 2);
-    const stage = atomicStage ? atomicStage.getBoundingClientRect() : { left: innerWidth * 0.1, top: innerHeight * 0.25, width: innerWidth * 0.8, height: innerHeight * 0.5 };
-    const restX = innerWidth * 0.5;
-    const restY = innerHeight * 0.375;
-    const docsTop = docsRootEl ? (y + docsRootEl.getBoundingClientRect().top) : (centers[centers.length - 1] + innerHeight);
-    sceneLayout = {centers, stage, restY, restX, docsTop,
-      dockRadius: Math.min(innerWidth * 0.16, innerHeight * 0.21)};
+    const stage = atomicStage ? atomicStage.getBoundingClientRect() : { left: curVw * 0.1, top: curVh * 0.25, width: curVw * 0.8, height: curVh * 0.5 };
+    const restX = curVw * 0.5;
+    const restY = curVh * 0.375;
+    const docsTop = docsRootEl ? (y + docsRootEl.getBoundingClientRect().top) : (centers[centers.length - 1] + curVh);
+    const hdrH = (topHeaderEl && topHeaderEl.offsetHeight) || 72;
+    const docScrollH = doc.scrollHeight;
+    const docClientH = doc.clientHeight || curVh;
+    const scrollMax = Math.max(1, docScrollH - docClientH);
+    const sectionTops = navTargetEls.map(item => ({
+      id: item.id,
+      top: y + item.el.getBoundingClientRect().top
+    }));
+    let algoRect = null;
+    if (algoNameElRef) {
+      const ar = algoNameElRef.getBoundingClientRect();
+      algoRect = { top: y + ar.top, left: ar.left, right: ar.right, width: ar.width, height: ar.height };
+    }
+    sceneLayout = {
+      centers, stage, restY, restX, docsTop,
+      hdrH, docScrollH, docClientH, scrollMax, sectionTops, algoRect,
+      dockRadius: Math.min(curVw * 0.16, curVh * 0.21)
+    };
     return sceneLayout;
   }
-  function adjacentCamera(side) {
-    const compact = innerWidth < 920, layers = side === "layers";
-    const layerScale = Math.min(.42, .72 * innerWidth / innerHeight);
-    return {tx:compact ? 0 : .34, ty:compact ? .28 : .02, tz:layers ? -3.12 : -3.00,
-      scale:compact ? (layers ? layerScale : .44) : (layers ? .56 : .57)};
+  const SCRATCH_ADJ_CAM = { tx: 0, ty: 0, tz: -3.0, scale: 0.57 };
+  function adjacentCamera(side, out) {
+    const curVw = vw || window.innerWidth || 1440;
+    const curVh = vh || window.innerHeight || 800;
+    const compact = curVw < 920, layers = side === "layers";
+    const layerScale = Math.min(.42, .72 * curVw / curVh);
+    const target = out || { tx: 0, ty: 0, tz: 0, scale: 0 };
+    target.tx = compact ? 0 : .34;
+    target.ty = compact ? .28 : .02;
+    target.tz = layers ? -3.12 : -3.00;
+    target.scale = compact ? (layers ? layerScale : .44) : (layers ? .56 : .57);
+    return target;
   }
-  function readChapterCamera() {
+  const SCRATCH_CHAP_CAM = { side: "config", travel: 0, distance: 0, active: false, x: 0, y: 0, scale: 0 };
+  function readChapterCameraInto(out) {
     const layout = measureSceneLayout();
-    const mid = window.scrollY + innerHeight / 2, centers = layout.centers;
+    const curVw = vw || window.innerWidth || 1440;
+    const curVh = vh || window.innerHeight || 800;
+    const mid = (window.scrollY || 0) + curVh / 2, centers = layout.centers;
     const side = mid < centers[2] ? "config" : "layers", other = side === "config" ? 1 : 3;
     const distance = Math.abs(mid - centers[2]);
     const travel = Math.min(1, distance / Math.max(1, Math.abs(centers[other] - centers[2])));
     const t = travel + travel * travel * (1 - travel);
-    const end = adjacentCamera(side), span = -end.tz * halfFovTangent;
-    const rawAsp = Math.max(0.4, innerWidth / Math.max(1, innerHeight));
+    const end = adjacentCamera(side, SCRATCH_ADJ_CAM), span = -end.tz * halfFovTangent;
+    const rawAsp = Math.max(0.4, curVw / Math.max(1, curVh));
     const clampRatio = Math.min(rawAsp, 1.58) / rawAsp;
-    const endX = innerWidth * .5 * (1 + end.tx * clampRatio * .85 / span);
-    const endY = innerHeight * .5 * (1 - end.ty / span);
-    const radius = end.scale * (side === "layers" ? .56 : 1) * innerHeight / (2 * span * .845);
-    return {side, travel, distance, active:mid >= centers[1] - 2 && mid <= centers[3] + 2,
-      x:layout.restX + (endX - layout.restX) * t, y:layout.restY + (endY - layout.restY) * t,
-      scale:layout.dockRadius + (radius - layout.dockRadius) * t};
+    const endX = curVw * .5 * (1 + end.tx * clampRatio * .85 / span);
+    const endY = curVh * .5 * (1 - end.ty / span);
+    const radius = end.scale * (side === "layers" ? .56 : 1) * curVh / (2 * span * .845);
+    out.side = side;
+    out.travel = travel;
+    out.distance = distance;
+    out.active = mid >= centers[1] - 2 && mid <= centers[3] + 2;
+    out.x = layout.restX + (endX - layout.restX) * t;
+    out.y = layout.restY + (endY - layout.restY) * t;
+    out.scale = layout.dockRadius + (radius - layout.dockRadius) * t;
+    return out;
+  }
+  function readChapterCamera() {
+    return Object.assign({}, readChapterCameraInto(SCRATCH_CHAP_CAM));
   }
   window.MVChapterCamera = {read:readChapterCamera, latePose() {
-    if (scrollY + innerHeight/2 <= measureSceneLayout().centers[3]) return null;
+    if ((window.scrollY || 0) + (vh || innerHeight) / 2 <= measureSceneLayout().centers[3]) return null;
     return getScrollTarget(true);
   }};
+
+  const SCROLL_SECS = [
+    { id: "hero", tx: 0.28, ty: 0.08, tz: -2.82, rx: -0.72, ry: -0.22, spinOff: -0.49, scale: 0.76, solidAlpha: 0.96, quantaAlpha: 0.92, wHero: 1, wConfig: 0, wAtomic: 0, wGimbal: 0, wGate: 0, explodeFactor: 0, wForms: 0, wOrigin: 0, baseCol: [0.11, 0.15, 0.25], specCol: [0.99, 0.86, 0.46], grooveCol: [1.0, 0.84, 0.32] },
+    { id: "config", tx: 0.34, ty: 0.02, tz: -3.00, rx: -0.44, ry: -0.30, spinOff: 0.0, scale: 0.57, solidAlpha: 1.0, quantaAlpha: 0.78, wHero: 0, wConfig: 1, wAtomic: 0, wGimbal: 0, wGate: 0, explodeFactor: 0, wForms: 0, wOrigin: 0, baseCol: [0, 0, 0], specCol: [0, 0, 0], grooveCol: [0, 0, 0] },
+    { id: "particles", tx: 0, ty: 0.25, tz: -3.05, rx: -0.30, ry: 0.12, spinOff: 0.0, scale: 0.38, solidAlpha: 1, quantaAlpha: 0, wHero: 0, wConfig: 0, wAtomic: 1, wGimbal: 0, wGate: 0, explodeFactor: 0, wForms: 0, wOrigin: 0, baseCol: [0.12, 0.17, 0.28], specCol: [0.96, 0.84, 0.42], grooveCol: [1.0, 0.84, 0.32] },
+    { id: "multiring", tx: 0.34, ty: 0.02, tz: -3.12, rx: -0.54, ry: -0.30, spinOff: 0.0, scale: 0.56, solidAlpha: 1.0, quantaAlpha: 0.90, wHero: 0, wConfig: 0, wAtomic: 0, wGimbal: 1, wGate: 0, explodeFactor: 0, wForms: 0, wOrigin: 0, baseCol: [0.13, 0.19, 0.31], specCol: [0.88, 0.94, 1.0], grooveCol: [1.0, 0.84, 0.32] },
+    { id: "gate", tx: 0.28, ty: 0.04, tz: -3.4, rx: -0.18, ry: 1.06, spinOff: 0.0, scale: 0.47, solidAlpha: 1.0, quantaAlpha: 0.98, wHero: 0, wConfig: 0, wAtomic: 0, wGimbal: 0, wGate: 1, explodeFactor: 1.0, wForms: 0, wOrigin: 0, baseCol: [0.14, 0.20, 0.33], specCol: [1.0, 0.88, 0.45], grooveCol: [1.0, 0.84, 0.32] },
+    { id: "close", tx: 0, ty: 0, tz: -3.05, rx: -0.68, ry: 0.0, spinOff: 0.0, scale: 0.69, solidAlpha: 0.78, quantaAlpha: 0.62, wHero: 0, wConfig: 0, wAtomic: 0, wGimbal: 0, wGate: 0, explodeFactor: 0, wForms: 0, wOrigin: 1, baseCol: [0.12, 0.17, 0.27], specCol: [0.98, 0.86, 0.48], grooveCol: [1.0, 0.84, 0.32] }
+  ];
+  const DARK_SEC_COLS = [
+    [[0.11, 0.15, 0.25], [0.99, 0.86, 0.46], [1.0, 0.84, 0.32]],
+    null,
+    [[0.12, 0.17, 0.28], [0.96, 0.84, 0.42], [1.0, 0.84, 0.32]],
+    [[0.13, 0.19, 0.31], [0.88, 0.94, 1.0],  [1.0, 0.84, 0.32]],
+    [[0.14, 0.20, 0.33], [1.0, 0.88, 0.45],  [1.0, 0.84, 0.32]],
+    [[0.12, 0.17, 0.27], [0.98, 0.86, 0.48], [1.0, 0.84, 0.32]]
+  ];
+  const LIGHT_BASE_COL = [0.74, 0.75, 0.79];
+  const LIGHT_SPEC_COL = [1.0, 0.99, 0.95];
+  const LIGHT_GROOVE_COL = [0.74, 0.48, 0.06];
+  function makeScrollTargetBuf() {
+    return {
+      chapterCamera: null, tz: 0, tx: 0, ty: 0, rx: 0, ry: 0, spinOff: 0, scale: 0,
+      solidAlpha: 0, quantaAlpha: 0, wHero: 0, wConfig: 0, wAtomic: 0, wGimbal: 0,
+      wGate: 0, explodeFactor: 0, wForms: 0, wOrigin: 0,
+      baseCol: [0, 0, 0], specCol: [0, 0, 0], grooveCol: [0, 0, 0]
+    };
+  }
+  const TARGET_MAIN = makeScrollTargetBuf();
+  const TARGET_RO = makeScrollTargetBuf();
 
   function getScrollTarget(readOnly = false) {
     const mobile = vw < 920;
     const gateDistance = mobile ? Math.max(3.4,.45 + 2.25*vh/vw) : 3.4;
     const w = WORLDS[worldIdx];
-    const f = FORMS[formIdx];
-    const layout = measureSceneLayout(), algorithmStage = layout.stage;
-    const cameraSpan = 3.05 * halfFovTangent;
-    const atomicX = 0;
-    const atomicY = 0.25;
-    const atomicScale = 0.38;
+    const layout = measureSceneLayout();
 
-    const secs = [
-      { // 0: HERO
-        id: "hero",
-        tx: mobile ? 0 : 0.28, ty: mobile ? 0.30 : 0.08, tz: -2.82,
-        rx: -0.72, ry: -0.22, spinOff: -0.49,
-        scale: mobile ? Math.min(0.52, 0.57 * vw / vh) : Math.min(0.76, 0.37 * vw / vh),
-        solidAlpha: 0.96, quantaAlpha: 0.92,
-        wHero: 1, wConfig: 0, wAtomic: 0, wGimbal: 0, wGate: 0, explodeFactor: 0, wForms: 0, wOrigin: 0,
-        baseCol: [0.11, 0.15, 0.25], specCol: [0.99, 0.86, 0.46], grooveCol: [1.0, 0.84, 0.32]
-      },
-      { // 1: CONFIGURATION
-        id: "config",
-        ...adjacentCamera("config"),
-        rx: -0.44, ry: -0.30, spinOff: 0.0,
-        solidAlpha: 1.0, quantaAlpha: 0.78,
-        wHero: 0, wConfig: 1, wAtomic: 0, wGimbal: 0, wGate: 0, explodeFactor: 0, wForms: 0, wOrigin: 0,
-        baseCol: w.metalBase, specCol: w.metalSpec, grooveCol: w.grooveCol
-      },
-      { // At the resting pose the camera frames the algorithm controls' viewport.
-        id: "particles",
-        tx: atomicX, ty: atomicY, tz: -3.05, rx: -0.30, ry: 0.12, spinOff: 0.0,
-        scale: atomicScale, solidAlpha: 1, quantaAlpha: 0,
-        wHero: 0, wConfig: 0, wAtomic: 1, wGimbal: 0, wGate: 0, explodeFactor: 0, wForms: 0, wOrigin: 0,
-        baseCol: [0.12, 0.17, 0.28], specCol: [0.96, 0.84, 0.42], grooveCol: [1.0, 0.84, 0.32]
-      },
-      { // 3: MULTI-LAYER RECURSION (3 Nested Segmented RSI Gimbals)
-        id: "multiring",
-        ...adjacentCamera("layers"),
-        rx: -0.54, ry: -0.30, spinOff: 0.0,
-        solidAlpha: 1.0, quantaAlpha: 0.90,
-        wHero: 0, wConfig: 0, wAtomic: 0, wGimbal: 1, wGate: 0, explodeFactor: 0, wForms: 0, wOrigin: 0,
-        baseCol: [0.13, 0.19, 0.31], specCol: [0.88, 0.94, 1.0], grooveCol: [1.0, 0.84, 0.32]
-      },
-      { // 4: AGENT GATE (Coaxial 5-Assembly Mechanical Explosion)
-        id: "gate",
-        tx: mobile ? 0 : 0.28, ty: mobile ? .26*gateDistance/3.4 : .04, tz: -gateDistance,
-        rx: -0.18, ry: 1.06, spinOff: 0.0,
-        scale: mobile ? 0.35 : 0.47,
-        solidAlpha: 1.0, quantaAlpha: 0.98,
-        wHero: 0, wConfig: 0, wAtomic: 0, wGimbal: 0, wGate: 1, explodeFactor: gatePulse.collapsed ? 0.06 : 1.0, wForms: 0, wOrigin: 0,
-        baseCol: [0.14, 0.20, 0.33], specCol: [1.0, 0.88, 0.45], grooveCol: [1.0, 0.84, 0.32]
-      },
-      { // 5: ORIGIN EPIGRAPH — Serene planetary core and orbit
-        id: "close",
-        tx: 0, ty: 0, tz: -3.05,
-        rx: -0.68, ry: 0.0, spinOff: 0.0,
-        scale: mobile ? Math.min(.62,.95*vw/vh) : .69,
-        solidAlpha: .78, quantaAlpha: .62,
-        wHero: 0, wConfig: 0, wAtomic: 0, wGimbal: 0, wGate: 0, explodeFactor: 0, wForms: 0, wOrigin: 1,
-        baseCol: [0.12, 0.17, 0.27], specCol: [0.98, 0.86, 0.48], grooveCol: [1.0, 0.84, 0.32]
-      }
-    ];
+    const s0 = SCROLL_SECS[0];
+    s0.tx = mobile ? 0 : 0.28;
+    s0.ty = mobile ? 0.30 : 0.08;
+    s0.scale = mobile ? Math.min(0.52, 0.57 * vw / vh) : Math.min(0.76, 0.37 * vw / vh);
+
+    const s1 = SCROLL_SECS[1];
+    adjacentCamera("config", s1);
+    s1.baseCol = w.metalBase; s1.specCol = w.metalSpec; s1.grooveCol = w.grooveCol;
+
+    const s3 = SCROLL_SECS[3];
+    adjacentCamera("layers", s3);
+
+    const s4 = SCROLL_SECS[4];
+    s4.tx = mobile ? 0 : 0.28;
+    s4.ty = mobile ? .26 * gateDistance / 3.4 : .04;
+    s4.tz = -gateDistance;
+    s4.scale = mobile ? 0.35 : 0.47;
+    s4.explodeFactor = gatePulse.collapsed ? 0.06 : 1.0;
+
+    const s5 = SCROLL_SECS[5];
+    s5.scale = mobile ? Math.min(.62,.95*vw/vh) : .69;
 
     const isLight = document.documentElement.dataset.theme === "light";
-    if (isLight) {
-      secs.forEach((s, idx) => {
-        if (idx !== 1) {
-          s.baseCol = [0.74, 0.75, 0.79];
-          s.specCol = [1.0, 0.99, 0.95];
-          s.grooveCol = [0.74, 0.48, 0.06];
-        }
-      });
+    for (let idx = 0; idx < 6; idx++) {
+      if (idx === 1) continue;
+      const s = SCROLL_SECS[idx];
+      if (isLight) {
+        s.baseCol = LIGHT_BASE_COL;
+        s.specCol = LIGHT_SPEC_COL;
+        s.grooveCol = LIGHT_GROOVE_COL;
+      } else {
+        const dc = DARK_SEC_COLS[idx];
+        s.baseCol = dc[0];
+        s.specCol = dc[1];
+        s.grooveCol = dc[2];
+      }
     }
 
     const anchors = layout.centers;
@@ -7747,13 +7835,13 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     for (let i = 0; i < anchors.length - 1; i++) {
       if (midY >= anchors[i]) i0 = i;
     }
-    const i1 = Math.min(secs.length - 1, i0 + 1);
+    const i1 = Math.min(SCROLL_SECS.length - 1, i0 + 1);
     const span = Math.max(1, anchors[i1] - anchors[i0]);
     const raw = i0 === i1 ? 0 : Math.max(0, Math.min(1, (midY - anchors[i0]) / span));
-    const chapterCamera = midY >= anchors[1] - 2 && midY <= anchors[3] + 2 ? readChapterCamera() : null;
+    const chapterCamera = midY >= anchors[1] - 2 && midY <= anchors[3] + 2 ? readChapterCameraInto(SCRATCH_CHAP_CAM) : null;
     const t = raw * raw * (3 - 2 * raw);
 
-    const nowScene = raw < 0.5 ? secs[i0].id : secs[i1].id;
+    const nowScene = raw < 0.5 ? SCROLL_SECS[i0].id : SCROLL_SECS[i1].id;
     if (!readOnly && nowScene !== activeScene) {
       if (nowScene !== "gate" && gatePulse.collapsed) {
         requestChannel.setCollapsed(false);
@@ -7764,62 +7852,94 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     }
 
     let expOverride = null;
-    if (secs[i0].id === "multiring" && secs[i1].id === "gate" && !gatePulse.collapsed) {
+    if (SCROLL_SECS[i0].id === "multiring" && SCROLL_SECS[i1].id === "gate" && !gatePulse.collapsed) {
       expOverride = Math.max(0, (raw - 0.25) / 0.75);
       expOverride = expOverride * expOverride * (3 - 2 * expOverride);
     }
 
-    const A = secs[i0], B = secs[i1];
-    const m = (a, b) => a + (b - a) * t;
-    const m3 = (a, b) => [m(a[0], b[0]), m(a[1], b[1]), m(a[2], b[2])];
-    const tz = m(A.tz, B.tz), spanAtCamera = -tz * halfFovTangent;
-    // Camera translation starts with the scroll. The neighbouring hardware
-    // takes its surface from the restored ring later on the same trajectory.
+    const A = SCROLL_SECS[i0], B = SCROLL_SECS[i1];
+    const tz = A.tz + (B.tz - A.tz) * t, spanAtCamera = -tz * halfFovTangent;
     const adjacent = chapterCamera
       ? (chapterCamera.side === "layers"
           ? easeRange(.64, .96, chapterCamera.travel)
           : easeRange(.58, .94, chapterCamera.travel))
       : 0;
 
-    return {
-      chapterCamera, tz,
-      tx: chapterCamera ? (chapterCamera.x / vw * 2 - 1) * spanAtCamera / (.85 * (Math.min(Math.max(0.4, vw / Math.max(1, vh)), 1.58) / Math.max(0.4, vw / Math.max(1, vh)))) : m(A.tx, B.tx),
-      ty: chapterCamera ? (1 - chapterCamera.y / vh * 2) * spanAtCamera : m(A.ty, B.ty),
-      rx: m(A.rx, B.rx), ry: m(A.ry, B.ry), spinOff: m(A.spinOff, B.spinOff),
-      scale: m(A.scale, B.scale),
-      solidAlpha: m(A.solidAlpha, B.solidAlpha),
-      quantaAlpha: m(A.quantaAlpha, B.quantaAlpha),
-      wHero: m(A.wHero, B.wHero),
-      wConfig: chapterCamera ? (chapterCamera.side === "config" ? adjacent : 0) : m(A.wConfig, B.wConfig),
-      wAtomic: chapterCamera ? 1 - adjacent : m(A.wAtomic, B.wAtomic),
-      wGimbal: chapterCamera ? (chapterCamera.side === "layers" ? adjacent : 0) : m(A.wGimbal, B.wGimbal),
-      wGate: m(A.wGate, B.wGate),
-      explodeFactor: expOverride != null ? expOverride : m(A.explodeFactor, B.explodeFactor),
-      wForms: m(A.wForms, B.wForms),
-      wOrigin: m(A.wOrigin, B.wOrigin),
-      baseCol: m3(A.baseCol, B.baseCol),
-      specCol: m3(A.specCol, B.specCol),
-      grooveCol: m3(A.grooveCol, B.grooveCol)
-    };
+    const out = readOnly ? TARGET_RO : TARGET_MAIN;
+    out.chapterCamera = chapterCamera;
+    out.tz = tz;
+    if (chapterCamera) {
+      const rawAsp = Math.max(0.4, vw / Math.max(1, vh));
+      const clampRatio = Math.min(rawAsp, 1.58) / rawAsp;
+      out.tx = (chapterCamera.x / vw * 2 - 1) * spanAtCamera / (.85 * clampRatio);
+      out.ty = (1 - chapterCamera.y / vh * 2) * spanAtCamera;
+    } else {
+      out.tx = A.tx + (B.tx - A.tx) * t;
+      out.ty = A.ty + (B.ty - A.ty) * t;
+    }
+    out.rx = A.rx + (B.rx - A.rx) * t;
+    out.ry = A.ry + (B.ry - A.ry) * t;
+    out.spinOff = A.spinOff + (B.spinOff - A.spinOff) * t;
+    out.scale = A.scale + (B.scale - A.scale) * t;
+    out.solidAlpha = A.solidAlpha + (B.solidAlpha - A.solidAlpha) * t;
+    out.quantaAlpha = A.quantaAlpha + (B.quantaAlpha - A.quantaAlpha) * t;
+    out.wHero = A.wHero + (B.wHero - A.wHero) * t;
+    out.wConfig = chapterCamera ? (chapterCamera.side === "config" ? adjacent : 0) : (A.wConfig + (B.wConfig - A.wConfig) * t);
+    out.wAtomic = chapterCamera ? 1 - adjacent : (A.wAtomic + (B.wAtomic - A.wAtomic) * t);
+    out.wGimbal = chapterCamera ? (chapterCamera.side === "layers" ? adjacent : 0) : (A.wGimbal + (B.wGimbal - A.wGimbal) * t);
+    out.wGate = A.wGate + (B.wGate - A.wGate) * t;
+    out.explodeFactor = expOverride != null ? expOverride : (A.explodeFactor + (B.explodeFactor - A.explodeFactor) * t);
+    out.wForms = A.wForms + (B.wForms - A.wForms) * t;
+    out.wOrigin = A.wOrigin + (B.wOrigin - A.wOrigin) * t;
+    for (let c = 0; c < 3; c++) {
+      out.baseCol[c] = A.baseCol[c] + (B.baseCol[c] - A.baseCol[c]) * t;
+      out.specCol[c] = A.specCol[c] + (B.specCol[c] - A.specCol[c]) * t;
+      out.grooveCol[c] = A.grooveCol[c] + (B.grooveCol[c] - A.grooveCol[c]) * t;
+    }
+    return out;
   }
 
   /* ==================================================================
      6. DIEGETIC SVG OVERLAY (Smooth Cross-Fade + Prototype Blur Watermarks!)
      ================================================================== */
-  function svgEl(tag, attrs, text, parent) {
-    const e = document.createElementNS(SVG_NS, tag);
-    for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
-    if (text != null) e.textContent = text;
-    (parent || hudSvg).appendChild(e);
-    return e;
+  const HUD_NS = SVG_NS;
+  function hudMake(tag, attrs, parent) {
+    const el = document.createElementNS(HUD_NS, tag);
+    el._c = Object.create(null);
+    el._t = "";
+    el._disp = "";
+    if (attrs) {
+      for (const k in attrs) {
+        if (attrs[k] != null) {
+          const v = String(attrs[k]);
+          el.setAttribute(k, v);
+          el._c[k] = v;
+        }
+      }
+    }
+    if (parent) parent.appendChild(el);
+    return el;
   }
-
-  function drawCrosshair(sx, sy, isHi, parent) {
-    const d = isHi ? 5.2 : 3.6;
-    svgEl("path", {
-      d: `M ${(sx - d).toFixed(1)} ${sy.toFixed(1)} L ${(sx + d).toFixed(1)} ${sy.toFixed(1)} M ${sx.toFixed(1)} ${(sy - d).toFixed(1)} L ${sx.toFixed(1)} ${(sy + d).toFixed(1)}`,
-      class: "hud-cross" + (isHi ? " hi" : "")
-    }, null, parent);
+  function hudAttr(el, k, v) {
+    const s = String(v);
+    if (el._c[k] !== s) {
+      el.setAttribute(k, s);
+      el._c[k] = s;
+    }
+  }
+  function hudText(el, t) {
+    const s = t == null ? "" : String(t);
+    if (el._t !== s) {
+      el.textContent = s;
+      el._t = s;
+    }
+  }
+  function hudShow(el, show) {
+    const d = show ? "" : "none";
+    if (el._disp !== d) {
+      el.style.display = d;
+      el._disp = d;
+    }
   }
 
   function estTextW(str, isSub, bigCfg) {
@@ -7843,257 +7963,524 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     return top+height/2 < hub.y ? hub.y-radius-height : hub.y+radius;
   }
 
-  function drawCalloutPin(sx, sy, ox, oy, label, subLabel, isHi, minXBound, maxXBound, parent, hub, bigCfg = false) {
-    const padX = bigCfg ? 26 : 16;
-    const wEst = Math.max(estTextW(label, false, bigCfg), estTextW(subLabel, true, bigCfg)) + padX;
-    const alignRight = ox >= 0;
-    let ex = sx + ox, ey = Math.max(32, Math.min(vh - (subLabel ? 108 : 88), sy + oy));
-    const minB = minXBound != null ? minXBound : 12;
-    const maxB = maxXBound != null ? maxXBound : vw - 14;
-    const arm = bigCfg ? 26 : 21;
-
-    if (alignRight && ex + arm + wEst > maxB) {
-      ex = maxB - arm - wEst;
-    } else if (!alignRight && ex - arm - wEst < minB) {
-      ex = minB + arm + wEst;
-    }
-
-    const tx = ex + (alignRight ? arm : -arm);
-    const padIn = bigCfg ? 12 : 6;
-    const left = alignRight ? tx - padIn : tx - wEst + padIn;
-    const height = bigCfg ? (subLabel ? 48 : 30) : (subLabel ? 30 : 19);
-    const topOff = bigCfg ? 18 : 11;
-    ey = clearHub(left, ey - topOff, wEst, height, hub) + topOff;
-
-    const d = bigCfg ? 7.0 : (isHi ? 5.2 : 3.6);
-    svgEl("path", {
-      d: `M ${(sx - d).toFixed(1)} ${sy.toFixed(1)} L ${(sx + d).toFixed(1)} ${sy.toFixed(1)} M ${sx.toFixed(1)} ${(sy - d).toFixed(1)} L ${sx.toFixed(1)} ${(sy + d).toFixed(1)}`,
-      class: bigCfg ? "hud-cross cfg-hi" : ("hud-cross" + (isHi ? " hi" : ""))
-    }, null, parent);
-    svgEl("polyline", {
-      points: `${sx.toFixed(1)},${sy.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)} ${(ex + (alignRight ? (arm - 5) : -(arm - 5))).toFixed(1)},${ey.toFixed(1)}`,
-      class: bigCfg ? "hud-line cfg-hi" : ("hud-line" + (isHi ? " hi" : ""))
-    }, null, parent);
-    const anchor = alignRight ? "start" : "end";
-    svgEl("rect", {
-      x: left.toFixed(1),
-      y: (ey - topOff).toFixed(1),
-      width: wEst.toFixed(1),
-      height,
-      class: bigCfg ? "hud-bg cfg-hi" : "hud-bg"
-    }, null, parent);
-    svgEl("text", {
-      x: tx.toFixed(1),
-      y: (ey + (bigCfg ? 4 : 3)).toFixed(1),
-      "text-anchor": anchor,
-      class: bigCfg ? "hud-txt cfg-hi" : ("hud-txt" + (isHi ? " hi" : ""))
-    }, label, parent);
-    if (subLabel) {
-      svgEl("text", {
-        x: tx.toFixed(1),
-        y: (ey + (bigCfg ? 23 : 15)).toFixed(1),
-        "text-anchor": anchor,
-        class: bigCfg ? "hud-txt cfg-sub" : "hud-txt sub"
-      }, subLabel, parent);
-    }
+  function createCrosshairSlot(parent) {
+    const el = hudMake("path", null, parent);
+    return {
+      el,
+      update(sx, sy, cls) {
+        const isHi = cls.indexOf("hi") >= 0;
+        const d = cls.indexOf("cfg-hi") >= 0 ? 7.0 : (isHi ? 5.2 : 3.6);
+        hudAttr(el, "d", `M ${(sx - d).toFixed(1)} ${sy.toFixed(1)} L ${(sx + d).toFixed(1)} ${sy.toFixed(1)} M ${sx.toFixed(1)} ${(sy - d).toFixed(1)} L ${sx.toFixed(1)} ${(sy + d).toFixed(1)}`);
+        hudAttr(el, "class", cls);
+        hudShow(el, true);
+      }
+    };
   }
 
-  function drawCurvedArcLabel(defs, id, projMat, modelMat, deg0, deg1, rad, text, cls, parent) {
-    const steps = 16;
-    const pts = [];
-    for (let s = 0; s <= steps; s++) {
-      const deg = deg0 + (s / steps) * (deg1 - deg0);
-      const a = (deg * HALF_TURN) / 180.0;
-      const wp = transformVec3(modelMat, Math.cos(a) * rad, Math.sin(a) * rad, 0.045);
-      const sp = worldToScreen(projMat, wp[0], wp[1], wp[2]);
-      if (!sp) return;
-      pts.push(sp);
-    }
-    if (pts[pts.length - 1][0] < pts[0][0]) pts.reverse();
-    let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
-    for (let s = 1; s < pts.length; s++) {
-      d += ` L ${pts[s][0].toFixed(1)} ${pts[s][1].toFixed(1)}`;
-    }
-    svgEl("path", { id, d, fill: "none" }, null, defs);
-    const txtEl = svgEl("text", { class: cls }, null, parent);
-    const tp = svgEl("textPath", { href: `#${id}`, startOffset: "50%", "text-anchor": "middle" }, text, txtEl);
+  function createPinSlot(parent) {
+    const g = hudMake("g", null, parent);
+    const cross = hudMake("path", null, g);
+    const line = hudMake("polyline", null, g);
+    const rect = hudMake("rect", null, g);
+    const txt = hudMake("text", null, g);
+    const sub = hudMake("text", null, g);
+    return {
+      g,
+      update(sx, sy, ox, oy, label, subLabel, isHi, minXBound, maxXBound, hub, bigCfg = false) {
+        const padX = bigCfg ? 26 : 16;
+        const wEst = Math.max(estTextW(label, false, bigCfg), estTextW(subLabel, true, bigCfg)) + padX;
+        const alignRight = ox >= 0;
+        let ex = sx + ox, ey = Math.max(32, Math.min(vh - (subLabel ? 108 : 88), sy + oy));
+        const minB = minXBound != null ? minXBound : 12;
+        const maxB = maxXBound != null ? maxXBound : vw - 14;
+        const arm = bigCfg ? 26 : 21;
+
+        if (alignRight && ex + arm + wEst > maxB) {
+          ex = maxB - arm - wEst;
+        } else if (!alignRight && ex - arm - wEst < minB) {
+          ex = minB + arm + wEst;
+        }
+
+        const tx = ex + (alignRight ? arm : -arm);
+        const padIn = bigCfg ? 12 : 6;
+        const left = alignRight ? tx - padIn : tx - wEst + padIn;
+        const height = bigCfg ? (subLabel ? 48 : 30) : (subLabel ? 30 : 19);
+        const topOff = bigCfg ? 18 : 11;
+        ey = clearHub(left, ey - topOff, wEst, height, hub) + topOff;
+
+        const d = bigCfg ? 7.0 : (isHi ? 5.2 : 3.6);
+        hudAttr(cross, "d", `M ${(sx - d).toFixed(1)} ${sy.toFixed(1)} L ${(sx + d).toFixed(1)} ${sy.toFixed(1)} M ${sx.toFixed(1)} ${(sy - d).toFixed(1)} L ${sx.toFixed(1)} ${(sy + d).toFixed(1)}`);
+        hudAttr(cross, "class", bigCfg ? "hud-cross cfg-hi" : ("hud-cross" + (isHi ? " hi" : "")));
+
+        hudAttr(line, "points", `${sx.toFixed(1)},${sy.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)} ${(ex + (alignRight ? (arm - 5) : -(arm - 5))).toFixed(1)},${ey.toFixed(1)}`);
+        hudAttr(line, "class", bigCfg ? "hud-line cfg-hi" : ("hud-line" + (isHi ? " hi" : "")));
+
+        const anchor = alignRight ? "start" : "end";
+        hudAttr(rect, "x", left.toFixed(1));
+        hudAttr(rect, "y", (ey - topOff).toFixed(1));
+        hudAttr(rect, "width", wEst.toFixed(1));
+        hudAttr(rect, "height", height);
+        hudAttr(rect, "class", bigCfg ? "hud-bg cfg-hi" : "hud-bg");
+
+        hudAttr(txt, "x", tx.toFixed(1));
+        hudAttr(txt, "y", (ey + (bigCfg ? 4 : 3)).toFixed(1));
+        hudAttr(txt, "text-anchor", anchor);
+        hudAttr(txt, "class", bigCfg ? "hud-txt cfg-hi" : ("hud-txt" + (isHi ? " hi" : "")));
+        hudText(txt, label);
+
+        if (subLabel) {
+          hudShow(sub, true);
+          hudAttr(sub, "x", tx.toFixed(1));
+          hudAttr(sub, "y", (ey + (bigCfg ? 23 : 15)).toFixed(1));
+          hudAttr(sub, "text-anchor", anchor);
+          hudAttr(sub, "class", bigCfg ? "hud-txt cfg-sub" : "hud-txt sub");
+          hudText(sub, subLabel);
+        } else {
+          hudShow(sub, false);
+        }
+        hudShow(g, true);
+      }
+    };
+  }
+
+  const ARC_PTS_X = new Float32Array(17);
+  const ARC_PTS_Y = new Float32Array(17);
+  const SCRATCH_ARC_V3 = new Float32Array(3);
+  const SCRATCH_ARC_V2 = new Float32Array(2);
+  function createArcSlot(defs, parent, id) {
+    const pathEl = hudMake("path", { id, fill: "none" }, defs);
+    const txtEl = hudMake("text", null, parent);
+    const tp = hudMake("textPath", { href: `#${id}`, startOffset: "50%", "text-anchor": "middle" }, txtEl);
     tp.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", `#${id}`);
+    return {
+      txtEl,
+      update(projMat, modelMat, deg0, deg1, rad, text, cls) {
+        const steps = 16;
+        for (let s = 0; s <= steps; s++) {
+          const deg = deg0 + (s / steps) * (deg1 - deg0);
+          const a = (deg * HALF_TURN) / 180.0;
+          const wp = transformVec3(modelMat, Math.cos(a) * rad, Math.sin(a) * rad, 0.045, SCRATCH_ARC_V3);
+          const sp = worldToScreen(projMat, wp[0], wp[1], wp[2], SCRATCH_ARC_V2);
+          if (!sp) {
+            hudShow(txtEl, false);
+            return;
+          }
+          ARC_PTS_X[s] = sp[0];
+          ARC_PTS_Y[s] = sp[1];
+        }
+        const rev = ARC_PTS_X[steps] < ARC_PTS_X[0];
+        let d;
+        if (rev) {
+          d = `M ${ARC_PTS_X[steps].toFixed(1)} ${ARC_PTS_Y[steps].toFixed(1)}`;
+          for (let s = steps - 1; s >= 0; s--) {
+            d += ` L ${ARC_PTS_X[s].toFixed(1)} ${ARC_PTS_Y[s].toFixed(1)}`;
+          }
+        } else {
+          d = `M ${ARC_PTS_X[0].toFixed(1)} ${ARC_PTS_Y[0].toFixed(1)}`;
+          for (let s = 1; s <= steps; s++) {
+            d += ` L ${ARC_PTS_X[s].toFixed(1)} ${ARC_PTS_Y[s].toFixed(1)}`;
+          }
+        }
+        hudAttr(pathEl, "d", d);
+        hudAttr(txtEl, "class", cls);
+        hudText(tp, text);
+        hudShow(txtEl, true);
+      }
+    };
   }
 
   let hudEmpty = true;
+  let hudPool = null;
+  let lastHudVbW = 0, lastHudVbH = 0;
+  function ensureHudPool() {
+    if (hudPool && hudPool.root === hudSvg && hudSvg.childElementCount > 0) return hudPool;
+    hudSvg.replaceChildren();
+    const defs = hudMake("defs", null, hudSvg);
+
+    const gHero = hudMake("g", null, hudSvg);
+    const heroArcs = [];
+    for (let i = 0; i < 6; i++) heroArcs.push(createArcSlot(defs, gHero, `mvArc${i}`));
+    heroArcs.push(createArcSlot(defs, gHero, "mvArcGate"));
+    const heroPin = createPinSlot(gHero);
+
+    const gConfig = hudMake("g", null, hudSvg);
+    const cfgHubCircle = hudMake("circle", { class: "hud-line cfg-hi" }, gConfig);
+    const cfgPin = createPinSlot(gConfig);
+    const cfgCrosses = [];
+    for (let i = 0; i < 5; i++) cfgCrosses.push(createCrosshairSlot(gConfig));
+
+    const gLayers = hudMake("g", null, hudSvg);
+    const layerRows = [];
+    for (let i = 0; i < 3; i++) {
+      const rg = hudMake("g", null, gLayers);
+      layerRows.push({ g: rg, pin: createPinSlot(rg) });
+    }
+
+    const gGate = hudMake("g", null, hudSvg);
+    const gateAxisLine = hudMake("line", { class: "hud-line dashed" }, gGate);
+    const gateItems = [];
+    for (let i = 0; i < 5; i++) {
+      const ig = hudMake("g", null, gGate);
+      gateItems.push({
+        g: ig,
+        cross: createCrosshairSlot(ig),
+        line: hudMake("line", null, ig),
+        txt: hudMake("text", { "text-anchor": "middle" }, ig)
+      });
+    }
+
+    const gForms = hudMake("g", null, hudSvg);
+    const formsSpotPin = createPinSlot(gForms);
+    const formsBg = [];
+    for (let i = 0; i < 5; i++) {
+      const bg = hudMake("g", null, gForms);
+      formsBg.push({
+        g: bg,
+        cross: createCrosshairSlot(bg),
+        txt: hudMake("text", { "text-anchor": "middle", class: "hud-txt sub" }, bg)
+      });
+    }
+    const formsSubPins = [];
+    for (let i = 0; i < 3; i++) formsSubPins.push(createPinSlot(gForms));
+
+    hudPool = {
+      root: hudSvg,
+      gHero, heroArcs, heroPin,
+      gConfig, cfgHubCircle, cfgPin, cfgCrosses,
+      gLayers, layerRows,
+      gGate, gateAxisLine, gateItems,
+      gForms, formsSpotPin, formsBg, formsSubPins
+    };
+    return hudPool;
+  }
+
+  function hideAllHud() {
+    if (!hudPool) { hudEmpty = true; return; }
+    hudShow(hudPool.gHero, false);
+    hudShow(hudPool.gConfig, false);
+    hudShow(hudPool.gLayers, false);
+    hudShow(hudPool.gGate, false);
+    hudShow(hudPool.gForms, false);
+    hudEmpty = true;
+  }
+
+  const SCRATCH_HUD_V3 = new Float32Array(3);
+  const SCRATCH_HUD_V2 = new Float32Array(2);
+  const SCRATCH_HUD_V2_B = new Float32Array(2);
+  const SCRATCH_HUD_MAT_A = new Float32Array(16);
+  const SCRATCH_HUD_MAT_B = new Float32Array(16);
+  const HERO_TRIAD = [
+    { z: 0, deg: 112, ox: -34, oy: -22, lbl: "[01] OBSERVE",    sub: "trace · held-out eval" },
+    { z: 2, deg: -30, ox:  32, oy:  18, lbl: "[02] CHANGE",     sub: "code · prompt · weights" },
+    { z: 4, deg:-154, ox:  26, oy: -26, lbl: "[03] EXPERIMENT", sub: "sandboxed trial" }
+  ];
+  const CFG_JOINTS = [
+    { z: 0, deg:  90, rad: 1.06, hiRad: 0.085, ox:  34, oy: -32, name: { zh: "观察 · OBSERVE", en: "01 · OBSERVE" },       sub: { zh: "→ evaluation（评测与反馈）", en: "→ config: evaluation" } },
+    { z: 2, deg: -30, rad: 1.06, hiRad: 0.085, ox:  34, oy:  26, name: { zh: "改动 · CHANGE", en: "02 · CHANGE" },         sub: { zh: "→ improves（代码/权重/手册）", en: "→ config: improves" } },
+    { z: 4, deg:-150, rad: 1.06, hiRad: 0.085, ox: -34, oy:  34, name: { zh: "实验 · EXPERIMENT", en: "03 · EXPERIMENT" }, sub: { zh: "→ task（基准任务与盲测）", en: "→ config: task" } },
+    { z: 6, deg:   0, rad: 0.0,  hiRad: 0.0,   ox:  42, oy: -40, name: { zh: "智能体核 · AGENT", en: "AGENT CORE" },       sub: { zh: "→ agent · model（中心模型）", en: "→ config: agent · model" } },
+    { z: 7, deg:  26, rad: 1.32, hiRad: 0.065, ox:  34, oy: -12, name: { zh: "算力与闸门 · GATE", en: "COMPUTE & GATE" },  sub: { zh: "→ compute · layers（算力栈）", en: "→ config: compute · layers" } }
+  ];
+  const GATE_STEM_OFFS = [34, 62, 92, 50, 78];
+  const FORMS_SUB_OFFS = [[28, -10], [26, 20], [-24, 22]];
+
   function renderHudOverlay(projMat, baseModel, cxStage, effZone, spotlightFractalInfo, layerState, layerModels, hub) {
     if (!hudSvg || vw < 920 || !introSettled) return;
     const anyHud = (pose.wHero > 0.50 && effZone >= 0) ||
       pose.wConfig > 0.50 ||
       (layerModels[0] && layerState.progress > .16 && pose.wGimbal > .04) ||
-      pose.wGate > 0.50;
+      pose.wGate > 0.50 ||
+      (pose.wForms > 0.50 && spotlightFractalInfo);
     if (!anyHud) {
-      if (!hudEmpty) { hudSvg.replaceChildren(); hudEmpty = true; }
+      if (!hudEmpty) hideAllHud();
       return;
     }
     hudEmpty = false;
-    hudSvg.replaceChildren();
-    hudSvg.setAttribute("viewBox", `0 0 ${vw} ${vh}`);
-    const defs = svgEl("defs", {});
+    if (vw !== lastHudVbW || vh !== lastHudVbH) {
+      hudSvg.setAttribute("viewBox", `0 0 ${vw} ${vh}`);
+      lastHudVbW = vw;
+      lastHudVbH = vh;
+    }
+    const pool = ensureHudPool();
 
-    const pin3D = (m, deg, rad, zOff) => {
+    const pin3D = (m, deg, rad, zOff, out) => {
       const a = (deg * HALF_TURN) / 180.0;
-      const wp = transformVec3(m, Math.cos(a) * rad, Math.sin(a) * rad, zOff || 0);
-      return worldToScreen(projMat, wp[0], wp[1], wp[2]);
+      const wp = transformVec3(m, Math.cos(a) * rad, Math.sin(a) * rad, zOff || 0, SCRATCH_HUD_V3);
+      return worldToScreen(projMat, wp[0], wp[1], wp[2], out || SCRATCH_HUD_V2);
     };
 
     const fadeAlpha = w => Math.max(0, Math.min(1, (w - 0.50) / 0.38));
 
     if (pose.wHero > 0.50 && effZone >= 0) {
-      const g = svgEl("g", { opacity: fadeAlpha(pose.wHero).toFixed(2) });
-      RING_MODULES.forEach((mod, i) => {
-        if (i !== effZone) return;
-        const half = mod.span * 0.44;
-        const push = effZone === i ? 0.075 : 0;
-        drawCurvedArcLabel(defs, `mvArc${i}`, projMat, baseModel, mod.deg + half, mod.deg - half, 1.00 + push, mod.arcTxt, "hud-arc-txt" + ((effZone === i || (heroFocus === 1 && mod.isMain)) ? " hi" : ""), g);
-      });
-      if (effZone === 7) drawCurvedArcLabel(defs, "mvArcGate", projMat, baseModel, -6, -64, 1.35 + (effZone === 7 ? 0.05 : 0), "FAIL-CLOSED GATE // PLUGGABLE COMPUTE", "hud-arc-txt" + (effZone === 7 ? " hi" : ""), g);
+      hudShow(pool.gHero, true);
+      hudAttr(pool.gHero, "opacity", fadeAlpha(pose.wHero).toFixed(2));
+      for (let i = 0; i < RING_MODULES.length; i++) {
+        if (i === effZone) {
+          const mod = RING_MODULES[i];
+          const half = mod.span * 0.44;
+          pool.heroArcs[i].update(projMat, baseModel, mod.deg + half, mod.deg - half, 1.075, mod.arcTxt, "hud-arc-txt hi");
+        } else {
+          hudShow(pool.heroArcs[i].txtEl, false);
+        }
+      }
+      if (effZone === 7) {
+        pool.heroArcs[6].update(projMat, baseModel, -6, -64, 1.40, "FAIL-CLOSED GATE // PLUGGABLE COMPUTE", "hud-arc-txt hi");
+      } else {
+        hudShow(pool.heroArcs[6].txtEl, false);
+      }
 
-      const triad = [
-        { z: 0, deg: 112, ox: -34, oy: -22, lbl: "[01] OBSERVE",    sub: "trace · held-out eval" },
-        { z: 2, deg: -30, ox:  32, oy:  18, lbl: "[02] CHANGE",     sub: "code · prompt · weights" },
-        { z: 4, deg:-154, ox:  26, oy: -26, lbl: "[03] EXPERIMENT", sub: "sandboxed trial" }
-      ];
-      triad.forEach(t => {
-        if (effZone !== t.z) return;
-        const push = 0.075;
-        const p = pin3D(baseModel, t.deg, 1.06 + push, 0.03);
-        if (p) drawCalloutPin(p[0], p[1], t.ox, t.oy, t.lbl, t.sub, effZone === t.z || heroFocus === 1, 14, vw - 14, g);
-      });
-      const pCore = pin3D(baseModel, 0, 0, 0);
-      if (pCore && effZone === 6) drawCalloutPin(pCore[0], pCore[1], 24, 14, "[CORE] AGENT", "driving model + orbit", effZone === 6, 14, vw - 14, g);
+      let pinShown = false;
+      for (let ti = 0; ti < HERO_TRIAD.length; ti++) {
+        const t = HERO_TRIAD[ti];
+        if (effZone !== t.z) continue;
+        const p = pin3D(baseModel, t.deg, 1.135, 0.03);
+        if (p) {
+          pool.heroPin.update(p[0], p[1], t.ox, t.oy, t.lbl, t.sub, effZone === t.z || heroFocus === 1, 14, vw - 14);
+          pinShown = true;
+        }
+        break;
+      }
+      if (!pinShown && effZone === 6) {
+        const pCore = pin3D(baseModel, 0, 0, 0);
+        if (pCore) {
+          pool.heroPin.update(pCore[0], pCore[1], 24, 14, "[CORE] AGENT", "driving model + orbit", true, 14, vw - 14);
+          pinShown = true;
+        }
+      }
+      if (!pinShown) hudShow(pool.heroPin.g, false);
+    } else {
+      hudShow(pool.gHero, false);
     }
 
     if (pose.wConfig > 0.50) {
-      const g = svgEl("g", { opacity: fadeAlpha(pose.wConfig).toFixed(2) });
+      hudShow(pool.gConfig, true);
+      hudAttr(pool.gConfig, "opacity", fadeAlpha(pose.wConfig).toFixed(2));
       const leftGuard = vw * 0.36;
-      const joints = [
-        { z: 0, p: pin3D(baseModel,  90, 1.06 + (effZone === 0 ? 0.085 : 0)), ox:  34, oy: -32, name: L({zh:"观察 · OBSERVE", en:"01 · OBSERVE"}),       sub: L({zh:"→ evaluation（评测与反馈）", en:"→ config: evaluation"}) },
-        { z: 2, p: pin3D(baseModel, -30, 1.06 + (effZone === 2 ? 0.085 : 0)), ox:  34, oy:  26, name: L({zh:"改动 · CHANGE", en:"02 · CHANGE"}),         sub: L({zh:"→ improves（代码/权重/手册）", en:"→ config: improves"}) },
-        { z: 4, p: pin3D(baseModel,-150, 1.06 + (effZone === 4 ? 0.085 : 0)), ox: -34, oy:  34, name: L({zh:"实验 · EXPERIMENT", en:"03 · EXPERIMENT"}), sub: L({zh:"→ task（基准任务与盲测）", en:"→ config: task"}) },
-        { z: 6, p: pin3D(baseModel,   0, 0.0),                                ox:  42, oy: -40, name: L({zh:"智能体核 · AGENT", en:"AGENT CORE"}),       sub: L({zh:"→ agent · model（中心模型）", en:"→ config: agent · model"}) },
-        { z: 7, p: pin3D(baseModel,  26, 1.32 + (effZone === 7 ? 0.065 : 0)), ox:  34, oy: -12, name: L({zh:"算力与闸门 · GATE", en:"COMPUTE & GATE"}),  sub: L({zh:"→ compute · layers（算力栈）", en:"→ config: compute · layers"}) }
-      ];
       if (effZone === 6 && hub) {
-        svgEl("circle", { cx: hub.x.toFixed(1), cy: hub.y.toFixed(1), r: (hub.r * 1.42).toFixed(1), class: "hud-line cfg-hi" }, null, g);
+        hudAttr(pool.cfgHubCircle, "cx", hub.x.toFixed(1));
+        hudAttr(pool.cfgHubCircle, "cy", hub.y.toFixed(1));
+        hudAttr(pool.cfgHubCircle, "r", (hub.r * 1.42).toFixed(1));
+        hudShow(pool.cfgHubCircle, true);
+      } else {
+        hudShow(pool.cfgHubCircle, false);
       }
-      joints.forEach(jt => {
-        if (!jt.p) return;
+      let cfgPinDrawn = false;
+      let crossIdx = 0;
+      for (let ji = 0; ji < CFG_JOINTS.length; ji++) {
+        const jt = CFG_JOINTS[ji];
+        const p = pin3D(baseModel, jt.deg, jt.rad + (effZone === jt.z ? jt.hiRad : 0), 0);
+        if (!p) continue;
         if (jt.z === effZone) {
-          drawCalloutPin(jt.p[0], jt.p[1], jt.ox, jt.oy, jt.name, jt.sub, true, leftGuard, vw - 16, g, hub, true);
-        } else {
-          drawCrosshair(jt.p[0], jt.p[1], false, g);
+          pool.cfgPin.update(p[0], p[1], jt.ox, jt.oy, L(jt.name), L(jt.sub), true, leftGuard, vw - 16, hub, true);
+          cfgPinDrawn = true;
+        } else if (crossIdx < pool.cfgCrosses.length) {
+          pool.cfgCrosses[crossIdx++].update(p[0], p[1], "hud-cross");
         }
-      });
+      }
+      if (!cfgPinDrawn) hudShow(pool.cfgPin.g, false);
+      while (crossIdx < pool.cfgCrosses.length) hudShow(pool.cfgCrosses[crossIdx++].el, false);
+    } else {
+      hudShow(pool.gConfig, false);
     }
 
     if (layerModels[0] && layerState.progress > .16 && pose.wGimbal > .04) {
       const strength = easeRange(.16,.42,layerState.progress) * easeRange(.04,.45,pose.wGimbal);
-      const g = svgEl("g", { opacity: strength.toFixed(2) });
+      hudShow(pool.gLayers, true);
+      hudAttr(pool.gLayers, "opacity", strength.toFixed(2));
       const leftGuard = vw * .34;
-      function pin(index, sweep, degrees, ox, oy, label, sub) {
-        if (!layerModels[index] || sweep <= .82) return;
-        const point = pin3D(layerModels[index], degrees, 1.06);
-        if (!point) return;
-        const row = svgEl("g", {opacity:easeRange(.82,.98,sweep).toFixed(2)}, null, g);
-        drawCalloutPin(point[0], point[1], ox, oy, label, sub,
-          true, leftGuard, vw - 16, row, hub, true);
-      }
-      pin(2, layerState.l2, -24,  30,  26, L({zh:"L2 · 外层元环", en:"L2 · META LOOP"}),    L({zh:"跨轮审计并调控 L1", en:"audits & governs L1"}));
-      pin(1, layerState.l1,  88,  28, -28, L({zh:"L1 · 中层策略环", en:"L1 · HARNESS LOOP"}), L({zh:"改写 L0 手册与算子", en:"rewrites L0 playbook"}));
-      pin(0, 1,             196, -32,  24, L({zh:"L0 · 内层任务环", en:"L0 · TASK LOOP"}),    L({zh:"执行观察·改动·实验", en:"runs task trials"}));
+      const updateLayerPin = (slotIdx, modelIdx, sweep, degrees, ox, oy, label, sub) => {
+        const row = pool.layerRows[slotIdx];
+        if (!layerModels[modelIdx] || sweep <= .82) {
+          hudShow(row.g, false);
+          return;
+        }
+        const point = pin3D(layerModels[modelIdx], degrees, 1.06);
+        if (!point) {
+          hudShow(row.g, false);
+          return;
+        }
+        hudShow(row.g, true);
+        hudAttr(row.g, "opacity", easeRange(.82,.98,sweep).toFixed(2));
+        row.pin.update(point[0], point[1], ox, oy, label, sub, true, leftGuard, vw - 16, hub, true);
+      };
+      updateLayerPin(0, 2, layerState.l2, -24,  30,  26, L({zh:"L2 · 外层元环", en:"L2 · META LOOP"}),    L({zh:"跨轮审计并调控 L1", en:"audits & governs L1"}));
+      updateLayerPin(1, 1, layerState.l1,  88,  28, -28, L({zh:"L1 · 中层策略环", en:"L1 · HARNESS LOOP"}), L({zh:"改写 L0 手册与算子", en:"rewrites L0 playbook"}));
+      updateLayerPin(2, 0, 1,             196, -32,  24, L({zh:"L0 · 内层任务环", en:"L0 · TASK LOOP"}),    L({zh:"执行观察·改动·实验", en:"runs task trials"}));
+    } else {
+      hudShow(pool.gLayers, false);
     }
 
     if (pose.wGate > 0.50) {
-      const g = svgEl("g", { opacity: fadeAlpha(pose.wGate).toFixed(2) });
+      hudShow(pool.gGate, true);
+      hudAttr(pool.gGate, "opacity", fadeAlpha(pose.wGate).toFixed(2));
       const exp = pose.explodeFactor * pose.wGate;
       const route = requestChannel.geometry(pose.explodeFactor,pose.scale,PEARL_RADIUS,pose.wGate,PEARL_RADIUS*(1-.44*pose.wGimbal));
-      const mC0 = matModelBlock(cxStage, pose.ty, pose.tz, pose.rx, pose.ry, 0, pose.scale, route.launchZ * pose.scale, 0);
-      const mC1 = matModelBlock(cxStage, pose.ty, pose.tz, pose.rx, pose.ry, 0, pose.scale, route.exitZ * pose.scale, 0);
-      const pAxL = worldToScreen(projMat, mC0[12], mC0[13], mC0[14]);
-      const pAxR = worldToScreen(projMat, mC1[12], mC1[13], mC1[14]);
+      const mC0 = matModelBlock(cxStage, pose.ty, pose.tz, pose.rx, pose.ry, 0, pose.scale, route.launchZ * pose.scale, 0, SCRATCH_HUD_MAT_A);
+      const mC1 = matModelBlock(cxStage, pose.ty, pose.tz, pose.rx, pose.ry, 0, pose.scale, route.exitZ * pose.scale, 0, SCRATCH_HUD_MAT_B);
+      const pAxL = worldToScreen(projMat, mC0[12], mC0[13], mC0[14], SCRATCH_HUD_V2);
+      const pAxR = worldToScreen(projMat, mC1[12], mC1[13], mC1[14], SCRATCH_HUD_V2_B);
       if (pAxL && pAxR) {
-        svgEl("line", { x1: pAxL[0].toFixed(1), y1: pAxL[1].toFixed(1), x2: pAxR[0].toFixed(1), y2: pAxR[1].toFixed(1), class: "hud-line dashed" }, null, g);
+        hudAttr(pool.gateAxisLine, "x1", pAxL[0].toFixed(1));
+        hudAttr(pool.gateAxisLine, "y1", pAxL[1].toFixed(1));
+        hudAttr(pool.gateAxisLine, "x2", pAxR[0].toFixed(1));
+        hudAttr(pool.gateAxisLine, "y2", pAxR[1].toFixed(1));
+        hudShow(pool.gateAxisLine, true);
+      } else {
+        hudShow(pool.gateAxisLine, false);
       }
-      if (exp > 0.30) {
-        GATE_PLATES.forEach((pl, idx) => {
-          const mPl = matModelBlock(cxStage, pose.ty, pose.tz, pose.rx, pose.ry, 0, pose.scale * pl.scale, pl.z * exp * 0.56, 0);
-          const wpBot = transformVec3(mPl, 0, -1.16, 0);
-          const sp = worldToScreen(projMat, wpBot[0], wpBot[1], wpBot[2]);
-          if (!sp) return;
-          const stemOff = [34, 62, 92, 50, 78][idx] || 56;
-          const stemY = Math.min(vh - 96, sp[1] + stemOff);
-          drawCrosshair(sp[0], sp[1], pl.hi, g);
-          svgEl("line", { x1: sp[0].toFixed(1), y1: sp[1].toFixed(1), x2: sp[0].toFixed(1), y2: stemY.toFixed(1), class: "hud-line" + (pl.hi ? " hi" : "") }, null, g);
-          svgEl("text", { x: sp[0].toFixed(1), y: (stemY + 15).toFixed(1), "text-anchor": "middle", class: "hud-txt" + (pl.hi ? " hi" : "") }, L(pl.lbl), g);
-        });
+      for (let idx = 0; idx < GATE_PLATES.length; idx++) {
+        const item = pool.gateItems[idx];
+        if (exp <= 0.30) {
+          hudShow(item.g, false);
+          continue;
+        }
+        const pl = GATE_PLATES[idx];
+        const mPl = matModelBlock(cxStage, pose.ty, pose.tz, pose.rx, pose.ry, 0, pose.scale * pl.scale, pl.z * exp * 0.56, 0, SCRATCH_HUD_MAT_A);
+        const wpBot = transformVec3(mPl, 0, -1.16, 0, SCRATCH_HUD_V3);
+        const sp = worldToScreen(projMat, wpBot[0], wpBot[1], wpBot[2], SCRATCH_HUD_V2);
+        if (!sp) {
+          hudShow(item.g, false);
+          continue;
+        }
+        const stemOff = GATE_STEM_OFFS[idx] || 56;
+        const stemY = Math.min(vh - 96, sp[1] + stemOff);
+        hudShow(item.g, true);
+        item.cross.update(sp[0], sp[1], "hud-cross" + (pl.hi ? " hi" : ""));
+        hudAttr(item.line, "x1", sp[0].toFixed(1));
+        hudAttr(item.line, "y1", sp[1].toFixed(1));
+        hudAttr(item.line, "x2", sp[0].toFixed(1));
+        hudAttr(item.line, "y2", stemY.toFixed(1));
+        hudAttr(item.line, "class", "hud-line" + (pl.hi ? " hi" : ""));
+        hudAttr(item.txt, "x", sp[0].toFixed(1));
+        hudAttr(item.txt, "y", (stemY + 15).toFixed(1));
+        hudAttr(item.txt, "class", "hud-txt" + (pl.hi ? " hi" : ""));
+        hudText(item.txt, L(pl.lbl));
       }
+    } else {
+      hudShow(pool.gGate, false);
     }
 
     if (pose.wForms > 0.50 && spotlightFractalInfo) {
-      /* Chapter 05: Fractal Constellation Labels (Mother Hub + Spotlight Domain Ring + 3 Sub-Rings + Background Domain Badges!) */
-      const g = svgEl("g", { opacity: fadeAlpha(pose.wForms).toFixed(2) });
+      hudShow(pool.gForms, true);
+      hudAttr(pool.gForms, "opacity", fadeAlpha(pose.wForms).toFixed(2));
       const f = FORMS[formIdx];
       const leftGuard = vw * 0.41;
 
-      /* Subtle tags on all 5 orbiting Domain Rings so user sees every task in the fractal! */
-      fractalScreenNodes.forEach(nd => {
+      let spotShown = false;
+      let bgIdx = 0;
+      for (let ni = 0; ni < fractalScreenNodes.length; ni++) {
+        const nd = fractalScreenNodes[ni];
         if (nd.k === formIdx) {
-          drawCalloutPin(nd.sx - nd.radPx * 0.35, nd.sy - nd.radPx * 0.85, -36, -34, L(f.domainTag), L({ zh: "包含 3 座自相似子环", en: "3 self-similar station sub-rings" }), true, leftGuard - 60, vw - 14, g, hub);
-        } else {
-          drawCrosshair(nd.sx, nd.sy, false, g);
-          const width=estTextW(FORMS[nd.k].code,true);
-          const top=clearHub(nd.sx-width/2,nd.sy-nd.radPx-19,width,13,hub);
-          svgEl("text", {
-            x: nd.sx.toFixed(1), y: (top+11).toFixed(1),
-            "text-anchor": "middle", class: "hud-txt sub"
-          }, FORMS[nd.k].code, g);
+          pool.formsSpotPin.update(nd.sx - nd.radPx * 0.35, nd.sy - nd.radPx * 0.85, -36, -34, L(f.domainTag), L({ zh: "包含 3 座自相似子环", en: "3 self-similar station sub-rings" }), true, leftGuard - 60, vw - 14, hub);
+          spotShown = true;
+        } else if (bgIdx < pool.formsBg.length) {
+          const bg = pool.formsBg[bgIdx++];
+          hudShow(bg.g, true);
+          bg.cross.update(nd.sx, nd.sy, "hud-cross");
+          const width = estTextW(FORMS[nd.k].code, true);
+          const top = clearHub(nd.sx - width / 2, nd.sy - nd.radPx - 19, width, 13, hub);
+          hudAttr(bg.txt, "x", nd.sx.toFixed(1));
+          hudAttr(bg.txt, "y", (top + 11).toFixed(1));
+          hudText(bg.txt, FORMS[nd.k].code);
         }
-      });
+      }
+      if (!spotShown) hudShow(pool.formsSpotPin.g, false);
+      while (bgIdx < pool.formsBg.length) hudShow(pool.formsBg[bgIdx++].g, false);
 
-      /* Label the 3 Generation-2 Sub-Rings on the spotlighted Domain Ring */
-      (spotlightFractalInfo.subs || []).forEach((sb, sIdx) => {
-        const sp = worldToScreen(projMat, sb[0], sb[1], sb[2]);
-        if (!sp) return;
-        const offs = [[28, -10], [26, 20], [-24, 22]];
-        drawCalloutPin(sp[0], sp[1], offs[sIdx][0], offs[sIdx][1], L(f.subTags[sIdx]), null, false, leftGuard, vw - 14, g, hub);
-      });
+      const subs = spotlightFractalInfo.subs || [];
+      for (let sIdx = 0; sIdx < pool.formsSubPins.length; sIdx++) {
+        const sb = subs[sIdx];
+        if (!sb) {
+          hudShow(pool.formsSubPins[sIdx].g, false);
+          continue;
+        }
+        const sp = worldToScreen(projMat, sb[0], sb[1], sb[2], SCRATCH_HUD_V2);
+        if (!sp) {
+          hudShow(pool.formsSubPins[sIdx].g, false);
+          continue;
+        }
+        pool.formsSubPins[sIdx].update(sp[0], sp[1], FORMS_SUB_OFFS[sIdx][0], FORMS_SUB_OFFS[sIdx][1], L(f.subTags[sIdx]), null, false, leftGuard, vw - 14, hub);
+      }
+    } else {
+      hudShow(pool.gForms, false);
     }
   }
 
   /* ==================================================================
      7. WEBGL DRAW HELPERS & CONTINUOUS PERSISTENT ASSEMBLY RENDER LOOP
      ================================================================== */
+  const glState = { prog: null, mesh: null, lineBuf: null, depthMask: true };
+  function setDepthMask(val) {
+    if (glState.depthMask !== val) {
+      gl.depthMask(val);
+      glState.depthMask = val;
+    }
+  }
+  const SCRATCH_PROJ = new Float32Array(16);
+  const SCRATCH_BASE_MODEL = new Float32Array(16);
+  const SCRATCH_BLK_MAT = new Float32Array(16);
+  const SCRATCH_CAGE_MAT = new Float32Array(16);
+  const SCRATCH_GATE_MAT = new Float32Array(16);
+  const SCRATCH_PART_MAT = new Float32Array(16);
+  const SCRATCH_DOM_MAT = new Float32Array(16);
+  const SCRATCH_ID_MAT = new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]);
+  const LAYER_MODEL_POOL = [new Float32Array(16), new Float32Array(16), new Float32Array(16)];
+  const SCRATCH_V3_HUB = new Float32Array(3);
+  const SCRATCH_V3_DOM = new Float32Array(3);
+  const SCRATCH_V3_SUB = new Float32Array(3);
+  const SCRATCH_V2_DOM = new Float32Array(2);
+  const SCRATCH_V2_EDGE = new Float32Array(2);
+  const SCRATCH_HIT = { r: 0, deg: 0, lx: 0, ly: 0 };
+  const SCRATCH_BAR_MORPH = new Float32Array(3);
+  const COL_KEYSTONE = [0.64, 0.86, 1.0];
+  const COL_L1_BASE = [0.12, 0.21, 0.35], COL_L1_SPEC = [0.82, 0.93, 1.0], COL_L1_GROOVE = [0.68, 0.90, 1.0];
+  const COL_L2_BASE = [0.15, 0.18, 0.28], COL_L2_SPEC = [0.98, 0.95, 0.88], COL_L2_GROOVE = [0.96, 0.90, 0.76];
+  const COL_SHELL_HI = [0.16, 0.27, 0.42], COL_SHELL_BASE = [0.13, 0.21, 0.34], COL_SHELL_SPEC_HI = [0.85, 0.96, 1.0];
+  const COL_SHELL_GR_WARM = [0.95, 0.82, 0.42], COL_SHELL_GR_COOL = [0.64, 0.90, 1.0];
+  const COL_GATE_ALERT_BASE = [0.48, 0.09, 0.09], COL_GATE_ALERT_SPEC = [1.0, 0.42, 0.36], COL_GATE_ALERT_GR = [1.0, 0.32, 0.28];
+  const COL_GATE_OK_BASE = [0.22, 0.16, 0.05], COL_GATE_OK_SPEC = [1.0, 0.88, 0.42], COL_GATE_OK_GR = [1.0, 0.85, 0.30];
+  const COL_PLATE4_BASE = [0.14, 0.18, 0.26], COL_PLATE4_SPEC = [0.90, 0.92, 0.96], COL_PLATE4_GR = [0.94, 0.84, 0.54];
+  const COL_PLATE5_BASE = [0.10, 0.20, 0.34], COL_PLATE5_SPEC = [0.76, 0.94, 1.00], COL_PLATE5_GR = [0.58, 0.90, 1.00];
+  const COL_CORE_HI = [0.34, 0.24, 0.05], COL_CORE_SPEC = [1.0, 0.90, 0.50], COL_CORE_GR = [1.0, 0.86, 0.34];
+  const FRACTAL_LINES = new Float32Array(120);
+  const FRACTAL_NODE_POOL = Array.from({ length: 5 }, () => ({ k: 0, sx: 0, sy: 0, radPx: 48 }));
+  const SPOTLIGHT_DOM = new Float32Array(3);
+  const SPOTLIGHT_SUBS = [new Float32Array(3), new Float32Array(3), new Float32Array(3)];
+  const SPOTLIGHT_INFO = { domW: SPOTLIGHT_DOM, subs: SPOTLIGHT_SUBS };
+  const RING_BATCH_ORDER = [0, 2, 4, 1, 3, 5];
+
   function drawMesh(mesh, projMat, modelMat, baseCol, specCol, grooveCol, alpha, nowSec, pulseSpeed, hiBoost, phaseOff, waveAmp, ghostMode, facePeel = 0, growth = 1, halfSpan = 0, barMorph = null) {
     if (!gl || !ringProg || !mesh || alpha < 0.006) return;
-    gl.depthMask(alpha > 0.45 && (ghostMode || 0) < 0.35);
-    gl.useProgram(ringProg);
+    setDepthMask(alpha > 0.45 && (ghostMode || 0) < 0.35);
+    if (glState.prog !== ringProg) {
+      gl.useProgram(ringProg);
+      glState.prog = ringProg;
+      glState.mesh = null;
+      glState.lineBuf = null;
+    }
+    if (glState.mesh !== mesh) {
+      const bind = (buf, loc, size) => {
+        if (loc < 0) return;
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+      };
+      bind(mesh.pos, meshInputs.aPos, 3);
+      bind(mesh.norm, meshInputs.aNorm, 3);
+      bind(mesh.uv, meshInputs.aUv, 2);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.idx);
+      glState.mesh = mesh;
+    }
     gl.uniform1f(meshInputs.uFacePeel, facePeel);
     gl.uniform2f(meshInputs.uBuildArc, growth, halfSpan);
     if (barMorph) gl.uniform3f(meshInputs.uBarMorph, barMorph[0], barMorph[1], barMorph[2]);
     else gl.uniform3f(meshInputs.uBarMorph, 0, 0, 0);
 
-    const bind = (buf, name, size) => {
-      const loc = meshInputs[name];
-      if (loc < 0) return;
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-      gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
-    };
-    bind(mesh.pos, "aPos", 3);
-    bind(mesh.norm, "aNorm", 3);
-    bind(mesh.uv, "aUv", 2);
-
     gl.uniformMatrix4fv(meshInputs.uProj, false, projMat);
     gl.uniformMatrix4fv(meshInputs.uModel, false, modelMat);
-    gl.uniform3fv(meshInputs.uBaseCol, baseCol);
-    gl.uniform3fv(meshInputs.uSpecCol, specCol);
-    gl.uniform3fv(meshInputs.uGrooveCol, grooveCol);
+    gl.uniform3f(meshInputs.uBaseCol, baseCol[0], baseCol[1], baseCol[2]);
+    gl.uniform3f(meshInputs.uSpecCol, specCol[0], specCol[1], specCol[2]);
+    gl.uniform3f(meshInputs.uGrooveCol, grooveCol[0], grooveCol[1], grooveCol[2]);
     gl.uniform1f(meshInputs.uTime, nowSec);
     gl.uniform1f(meshInputs.uAlpha, alpha);
     gl.uniform1f(meshInputs.uPulseSpeed, pulseSpeed);
@@ -8102,50 +8489,74 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     gl.uniform1f(meshInputs.uWaveAmp, waveAmp || 0);
     gl.uniform1f(meshInputs.uGhostMode, ghostMode || 0);
 
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.idx);
     gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
-    gl.depthMask(true);
   }
 
   function drawWire(buf, count, projMat, modelMat, r, g, b, a) {
     if (!gl || !lineProg || !buf || a < 0.005) return;
-    gl.depthMask(false);
-    gl.useProgram(lineProg);
-    const loc = wireInputs.aPos;
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+    setDepthMask(false);
+    if (glState.prog !== lineProg) {
+      gl.useProgram(lineProg);
+      glState.prog = lineProg;
+      glState.mesh = null;
+      glState.lineBuf = null;
+    }
+    if (glState.lineBuf !== buf) {
+      const loc = wireInputs.aPos;
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+      glState.lineBuf = buf;
+    }
     gl.uniformMatrix4fv(wireInputs.uProj, false, projMat);
     gl.uniformMatrix4fv(wireInputs.uModel, false, modelMat);
     gl.uniform4f(wireInputs.uLineCol, r, g, b, a);
     gl.drawArrays(gl.LINES, 0, count);
-    gl.depthMask(true);
   }
 
   function drawSegmentedInnerRing(projMat, tx, ty, tz, rx, ry, baseSpin, scale, zOff, baseCol, specCol, grooveCol, alpha, nowSec, pulseSpeed, effZone, splitNine, ghostMode, facePeel = 0, sweep = 1) {
     if (alpha < 0.006) return;
-    RING_MODULES.forEach((mod, i) => {
+    if (splitNine) {
+      for (let i = 0; i < RING_MODULES.length; i++) {
+        const mod = RING_MODULES[i];
+        const start = 2.34 + i / 6 * .68;
+        const assembled = introSettled ? 1 : easeRange(start, start + .34, introAge);
+        const segmentAlpha = alpha * assembled;
+        const angRad = baseSpin + (mod.deg * HALF_TURN) / 180.0;
+        const isHi = effZone === i || (heroFocus === 1 && mod.isMain && pose.wHero > 0.5);
+        const push = isHi ? 0.078 : 0.0;
+        if (mod.isMain) {
+          for (let s = -1; s <= 1; s++) {
+            const subRad = angRad + (s * 24.0 * HALF_TURN) / 180.0;
+            const mSub = matModelBlock(tx, ty, tz, rx, ry, subRad, scale, zOff, push, SCRATCH_BLK_MAT);
+            drawMesh(meshSubStage, projMat, mSub, baseCol, specCol, grooveCol, segmentAlpha, nowSec, pulseSpeed, isHi ? 1.0 : 0.15, (i + s * 0.25) * 0.18, 0, ghostMode);
+          }
+        } else {
+          const span = window.MVRingModel.modules[i].spanDeg;
+          const growth = sweep >= 1 ? 1 : window.MVLayerBuild.segmentGrowth(sweep, i, span);
+          if (growth <= .0001) continue;
+          const mBlk = matModelBlock(tx, ty, tz, rx, ry, angRad, scale, zOff, push, SCRATCH_BLK_MAT);
+          drawMesh(meshKeystone, projMat, mBlk, baseCol, specCol, COL_KEYSTONE, segmentAlpha, nowSec, pulseSpeed, isHi ? 1.0 : 0.0, i * 0.17, 0, ghostMode, facePeel, growth, span * Math.PI / 360);
+        }
+      }
+      return;
+    }
+    for (let k = 0; k < 6; k++) {
+      const i = RING_BATCH_ORDER[k];
+      const mod = RING_MODULES[i];
       const start = 2.34 + i / 6 * .68;
       const assembled = introSettled ? 1 : easeRange(start, start + .34, introAge);
       const segmentAlpha = alpha * assembled;
       const angRad = baseSpin + (mod.deg * HALF_TURN) / 180.0;
       const isHi = effZone === i || (heroFocus === 1 && mod.isMain && pose.wHero > 0.5);
       const push = isHi ? 0.078 : 0.0;
-      if (splitNine && mod.isMain) {
-        for (let s = -1; s <= 1; s++) {
-          const subRad = angRad + (s * 24.0 * HALF_TURN) / 180.0;
-          const mSub = matModelBlock(tx, ty, tz, rx, ry, subRad, scale, zOff, push);
-          drawMesh(meshSubStage, projMat, mSub, baseCol, specCol, grooveCol, segmentAlpha, nowSec, pulseSpeed, isHi ? 1.0 : 0.15, (i + s * 0.25) * 0.18, 0, ghostMode);
-        }
-      } else {
-        const span = window.MVRingModel.modules[i].spanDeg;
-        const growth = sweep >= 1 ? 1 : window.MVLayerBuild.segmentGrowth(sweep, i, span);
-        if (growth <= .0001) return;
-        const mBlk = matModelBlock(tx, ty, tz, rx, ry, angRad, scale, zOff, push);
-        const cCol = mod.isMain ? grooveCol : [0.64, 0.86, 1.0];
-        drawMesh(mod.isMain ? meshMainBlock : meshKeystone, projMat, mBlk, baseCol, specCol, cCol, segmentAlpha, nowSec, pulseSpeed, isHi ? 1.0 : 0.0, i * 0.17, 0, ghostMode, facePeel, growth, span * Math.PI / 360);
-      }
-    });
+      const span = window.MVRingModel.modules[i].spanDeg;
+      const growth = sweep >= 1 ? 1 : window.MVLayerBuild.segmentGrowth(sweep, i, span);
+      if (growth <= .0001) continue;
+      const mBlk = matModelBlock(tx, ty, tz, rx, ry, angRad, scale, zOff, push, SCRATCH_BLK_MAT);
+      const cCol = mod.isMain ? grooveCol : COL_KEYSTONE;
+      drawMesh(mod.isMain ? meshMainBlock : meshKeystone, projMat, mBlk, baseCol, specCol, cCol, segmentAlpha, nowSec, pulseSpeed, isHi ? 1.0 : 0.0, i * 0.17, 0, ghostMode, facePeel, growth, span * Math.PI / 360);
+    }
   }
 
   /* Compact 3-Block Micro-Ring for Generation-2 Fractal Sub-Rings (fast & crisp!) */
@@ -8153,7 +8564,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     if (alpha < 0.008) return;
     for (let m = 0; m < 3; m++) {
       const angRad = baseSpin + ((90 - m * 120) * HALF_TURN) / 180.0;
-      const mSub = matModelBlock(tx, ty, tz, rx, ry, angRad, scale, 0, 0);
+      const mSub = matModelBlock(tx, ty, tz, rx, ry, angRad, scale, 0, 0, SCRATCH_BLK_MAT);
       drawMesh(meshMainBlock, projMat, mSub, baseCol, specCol, grooveCol, alpha, nowSec, 0.55, 0.25, m * 0.33, 0, 0);
     }
   }
@@ -8163,7 +8574,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const push = isHi ? 0.055 : 0.0;
     for (let k = 0; k < hardware.casing.count; k++) {
       const angRad = baseSpin + (k / hardware.casing.count) * FULL_TURN;
-      const mSeg = matModelBlock(cxStageGlobal, ty, tz, rx, ry, angRad, scale, zOff, push);
+      const mSeg = matModelBlock(cxStageGlobal, ty, tz, rx, ry, angRad, scale, zOff, push, SCRATCH_BLK_MAT);
       mSeg[12] += (tx - cxStageGlobal);
       const start = 2.46 + ((15-k)%12) / 12 * .68;
       const assembled = introSettled ? 1 : easeRange(start, start+.34, introAge);
@@ -8189,6 +8600,10 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   let cxStageGlobal = 0;
   const layerDriver = window.MVLayerBuild.createDriver();
   let lastLayerL1 = 0, lastLayerL2 = 0;
+  const hubProjection = { x: 0, y: 0, r: 0 };
+  const layerModels = [null, null, null];
+  const atomStepArgs = { weight: 0, track: null, side: "config", agentHub: hubProjection, paused: false, dt: 0, nowSec: 0, lightMix: 0, vw: 0, vh: 0 };
+  const layerBuildDetail = { l1: 0, l2: 0, progress: 0, travel: 0 };
 
   function drawScene(nowSec, dt) {
     if (!gl || !introAvailable) return;
@@ -8242,7 +8657,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     pose.quantaAlpha += (tgt.quantaAlpha - pose.quantaAlpha) * k;
     pose.wHero += (tgt.wHero - pose.wHero) * k;
     pose.wConfig += (tgt.wConfig - pose.wConfig) * k;
-    syncWorldPalette(pose.wConfig);
+    syncWorldPalette(pose.wConfig * stageScrollFade);
     pose.wAtomic += (tgt.wAtomic - pose.wAtomic) * k;
     pose.wGimbal += (tgt.wGimbal - pose.wGimbal) * k;
     pose.wGate += (tgt.wGate - pose.wGate) * k;
@@ -8287,43 +8702,44 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     }
 
     const aspect = Math.max(0.4, vw / Math.max(1, vh));
-    const projMat = matPerspective(0.66, aspect, 0.1, 25.0);
+    const projMat = matPerspective(0.66, aspect, 0.1, 25.0, SCRATCH_PROJ);
     const cxStage = pose.tx * Math.min(aspect, 1.58) * 0.85;
     cxStageGlobal = cxStage;
 
     /* Continuous ringSpin: pose.spinOff smoothly handles Hero (-0.49) -> Config/Atomic/Forms (0.0) with ZERO snap! */
     const continuousSpinWeight = Math.max(0, pose.wGimbal + pose.wGate * 0.5 + pose.wOrigin);
     const ringSpin = pose.spinOff + .34 * Math.sin(spinAngle * .42) * continuousSpinWeight;
-    const baseModel = matModelBlock(cxStage, pose.ty, pose.tz, pose.rx, pose.ry, ringSpin, pose.scale, 0, 0);
+    const baseModel = matModelBlock(cxStage, pose.ty, pose.tz, pose.rx, pose.ry, ringSpin, pose.scale, 0, 0, SCRATCH_BASE_MODEL);
     // One Agent follows the shared axle. The gate moves its origin onto the intake
     // plate; leaving the gate brings the source back to the results junction.
     const gateZ = pose.wGate > .0001
       ? pose.wGate * window.MVGateRequest.sourceZ(pose.explodeFactor,pose.scale,PEARL_RADIUS) : 0;
-    const hubCenter=transformVec3(baseModel,0,0,gateZ);
+    const hubCenter=transformVec3(baseModel,0,0,gateZ, SCRATCH_V3_HUB);
     const nativeRadius=PEARL_RADIUS*pose.scale*(1-.44*pose.wGimbal)*(1+.18*pose.wConfig*(hoverConfigZone===6||hoverRayZone===6?1:0));
     const dockBlend=tgt.chapterCamera?easeRange(.42,.84,pose.wAtomic):0;
     const localRadius=window.MVAtomicScene?.hubRadius ?? PEARL_RADIUS*.845;
     const fromStage=tgt.chapterCamera ? localRadius*tgt.chapterCamera.scale*(-2*pose.tz*halfFovTangent)/vh : nativeRadius;
     const bodyRadius=nativeRadius+(fromStage-nativeRadius)*dockBlend;
-    const hubProjection={x:vw/2 + hubCenter[0]*projMat[0]*vw/(-2*hubCenter[2]),
-      y:vh/2 - hubCenter[1]*projMat[5]*vh/(-2*hubCenter[2]),
-      r:bodyRadius*projMat[5]*vh/(-2*hubCenter[2])};
+    hubProjection.x = vw/2 + hubCenter[0]*projMat[0]*vw/(-2*hubCenter[2]);
+    hubProjection.y = vh/2 - hubCenter[1]*projMat[5]*vh/(-2*hubCenter[2]);
+    hubProjection.r = bodyRadius*projMat[5]*vh/(-2*hubCenter[2]);
 
     hoverRayZone = -1;
     if (pointer.active && introSettled && (pose.wHero > 0.5 || pose.wConfig > 0.5 || pose.wAtomic > 0.5)) {
-      const hit = raycastRingPlane(projMat, baseModel, pointer.nx, pointer.ny);
+      const hit = raycastRingPlane(projMat, baseModel, pointer.nx, pointer.ny, SCRATCH_HIT);
       if (hit) {
         if (hit.r < 0.46) {
           hoverRayZone = 6;
         } else if (hit.r >= 0.78 && hit.r <= 1.16) {
           let bestIdx = -1, bestDist = 999;
-          RING_MODULES.forEach((mod, idx) => {
+          for (let idx = 0; idx < RING_MODULES.length; idx++) {
+            const mod = RING_MODULES[idx];
             let d = ((hit.deg - mod.deg + 540) % 360) - 180;
             if (Math.abs(d) <= mod.span * 0.55 && Math.abs(d) < bestDist) {
               bestDist = Math.abs(d);
               bestIdx = idx;
             }
-          });
+          }
           hoverRayZone = bestIdx;
         } else if (hit.r > 1.17 && hit.r <= 1.46 && pose.wAtomic < 0.5) {
           hoverRayZone = 7;
@@ -8350,27 +8766,29 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    glState.prog = null;
+    glState.mesh = null;
+    glState.lineBuf = null;
+    setDepthMask(true);
 
     let spotlightFractalInfo = null;
-    const layerModels = [];
-    let algorithmModel = baseModel, casing = null;
-    const facePeel = 0;
-    fractalScreenNodes = [];
+    layerModels[0] = null; layerModels[1] = null; layerModels[2] = null;
+    let algorithmModel = baseModel;
+    fractalScreenNodes.length = 0;
 
-    const atomMorph = (introSettled && window.MVAtomicScene && window.MVAtomicScene.stepFrame)
-      ? window.MVAtomicScene.stepFrame({
-          weight: pose.wAtomic,
-          track: tgt.chapterCamera,
-          side: tgt.chapterCamera?.side || (pose.wGimbal > pose.wConfig ? "layers" : "config"),
-          agentHub: hubProjection,
-          paused,
-          dt,
-          nowSec,
-          lightMix: lightBlend,
-          vw,
-          vh
-        })
-      : null;
+    let atomMorph = null;
+    if (introSettled && window.MVAtomicScene && window.MVAtomicScene.stepFrame) {
+      atomStepArgs.weight = pose.wAtomic;
+      atomStepArgs.track = tgt.chapterCamera;
+      atomStepArgs.side = tgt.chapterCamera?.side || (pose.wGimbal > pose.wConfig ? "layers" : "config");
+      atomStepArgs.paused = paused;
+      atomStepArgs.dt = dt;
+      atomStepArgs.nowSec = nowSec;
+      atomStepArgs.lightMix = lightBlend;
+      atomStepArgs.vw = vw;
+      atomStepArgs.vh = vh;
+      atomMorph = window.MVAtomicScene.stepFrame(atomStepArgs);
+    }
 
     /* ================================================================
        A. UNIFIED PERSISTENT 3-ORBIT ARCHITECTURAL HARDWARE (NEVER BALD!)
@@ -8391,19 +8809,20 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       const mainRx    = pose.rx + Math.sin(nowSec * 1.0) * 0.18 * gGmb;
       const mainSpin  = ringSpin + Math.sin(spinAngle * .72) * (.45 * gGmb + .25 * gFrm);
       const splitNine = false;
-      algorithmModel = matModelBlock(cxStage, pose.ty, pose.tz, mainRx, pose.ry, mainSpin, mainScale, mainZOff, 0);
+      algorithmModel = matModelBlock(cxStage, pose.ty, pose.tz, mainRx, pose.ry, mainSpin, mainScale, mainZOff, 0, LAYER_MODEL_POOL[0]);
       layerModels[0] = algorithmModel;
-      const shellPeel = 0;
 
       if (atomMorph && atomMorph.maxSlam > 0.0005) {
         /* Per-module 3D WebGL Ring-to-Header-Bar unbending, shatter peel, & re-fusion docking! */
         const halfHWorld = (-pose.tz) / projMat[5];
         const halfWWorld = (-pose.tz) / projMat[0];
-        RING_MODULES.forEach((mod, i) => {
+        for (let k = 0; k < 6; k++) {
+          const i = RING_BATCH_ORDER[k];
+          const mod = RING_MODULES[i];
           const s = atomMorph.slots[i];
           const sl = s ? s.slam : 0;
           const pl = s ? s.peel : 0;
-          if (pl >= 0.996) return;
+          if (pl >= 0.996) continue;
           const angRad = mainSpin + (mod.deg * HALF_TURN) / 180.0;
           let rz0 = ((angRad % FULL_TURN) + FULL_TURN) % FULL_TURN;
           if (rz0 > HALF_TURN) rz0 -= FULL_TURN;
@@ -8426,17 +8845,20 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
           const barHalfLen = s ? ((Math.max(24, s.wPx - 8) / Math.max(1, vw)) * halfWWorld) / Math.max(0.05, mainScale) : halfSpanRad;
           const barRadScale = s ? ((Math.max(18, s.hPx - 6) / Math.max(1, vh)) * halfHWorld) / Math.max(0.01, mainScale * hwMod.halfWidth) : 1.0;
 
-          const mBlk = matModelBlock(txB, tyB, pose.tz, rxB, ryB, rzB, mainScale, zOffB, 0);
-          const cCol = mod.isMain ? pose.grooveCol : [0.64, 0.86, 1.0];
+          const mBlk = matModelBlock(txB, tyB, pose.tz, rxB, ryB, rzB, mainScale, zOffB, 0, SCRATCH_BLK_MAT);
+          const cCol = mod.isMain ? pose.grooveCol : COL_KEYSTONE;
           const hi = sl * (1 - pl) * 0.55;
+          SCRATCH_BAR_MORPH[0] = sl;
+          SCRATCH_BAR_MORPH[1] = barHalfLen;
+          SCRATCH_BAR_MORPH[2] = barRadScale;
           drawMesh(
             mod.isMain ? meshMainBlock : meshKeystone,
             projMat, mBlk,
             pose.baseCol, pose.specCol, cCol,
             mainAlpha * dimL0, nowSec, 0.28, hi, i * 0.17, 0, 0,
-            pl, 1, halfSpanRad, [sl, barHalfLen, barRadScale]
+            pl, 1, halfSpanRad, SCRATCH_BAR_MORPH
           );
-        });
+        }
       } else {
         drawSegmentedInnerRing(
           projMat, cxStage, pose.ty, pose.tz, mainRx, pose.ry, mainSpin,
@@ -8469,11 +8891,11 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         // Leave daylight between the first two rings until the outer ring seats them.
         const clearance = layersPass ? .12 * (1 - easeRange(.18,.88,layerState.l2)) : 0;
         const scale = mainScale + (pose.scale * (.88 + clearance) - mainScale) * peel;
-        layerModels[1] = matModelBlock(cxStage, pose.ty, pose.tz, rx, ry, spin, scale, orbBZOff, 0);
+        layerModels[1] = matModelBlock(cxStage, pose.ty, pose.tz, rx, ry, spin, scale, orbBZOff, 0, LAYER_MODEL_POOL[1]);
         drawSegmentedInnerRing(
           projMat, cxStage, pose.ty, pose.tz,
           rx, ry, spin, scale, orbBZOff,
-          [0.12, 0.21, 0.35], [0.82, 0.93, 1.0], [0.68, 0.90, 1.0],
+          COL_L1_BASE, COL_L1_SPEC, COL_L1_GROOVE,
           solidA * dimL1, nowSec, 0.32, -1, false, 0, 0, layerState.l1
         );
       }
@@ -8487,13 +8909,13 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         const baseGuardScale = guardOnTask ? mainScale : orbBScale;
         const guardScale = baseGuardScale * (1.0 - 0.63 * avgSlam);
         const guardTilt = (guardOnTask ? mainRx : pose.rx) * (1.0 - 0.35 * avgSlam) - 0.22 * avgSlam;
-        const shellBase = gateHi ? [.16,.27,.42] : [.13,.21,.34];
-        const shellSpec = gateHi ? [.85,.96,1] : pose.specCol;
+        const shellBase = gateHi ? COL_SHELL_HI : COL_SHELL_BASE;
+        const shellSpec = gateHi ? COL_SHELL_SPEC_HI : pose.specCol;
         const collarBoost = 1.0 + 0.32 * avgSlam;
         const shellAlpha = Math.min(solidA, (guardOnTask ? solidA*.68*dimL0 : orbBAlpha) * collarBoost) * guardVisibility;
         drawOuterCasing(projMat,cxStage,pose.ty,pose.tz,guardTilt,pose.ry,
           shellSpin,guardScale,shellZ,shellBase,shellSpec,
-          avgSlam > 0.15 ? [.95,.82,.42] : [.64,.90,1.],
+          avgSlam > 0.15 ? COL_SHELL_GR_WARM : COL_SHELL_GR_COOL,
           shellAlpha,nowSec,gateHi || avgSlam > 0.35,protoGhost,0);
       }
 
@@ -8505,27 +8927,27 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         const ry = orbBRy + (pose.ry + .46 - orbBRy) * peel;
         const spin = mainSpin - .40 * peel * Math.cos(spinAngle*.38);
         const scale = pose.scale * (.88 + (.34-.22*gGat) * peel), zOff = 1.16 * exp * .56;
-        layerModels[2] = matModelBlock(cxStage, pose.ty, pose.tz, rx, ry, spin, scale, zOff, 0);
+        layerModels[2] = matModelBlock(cxStage, pose.ty, pose.tz, rx, ry, spin, scale, zOff, 0, LAYER_MODEL_POOL[2]);
         drawSegmentedInnerRing(
           projMat, cxStage, pose.ty, pose.tz,
           rx, ry, spin, scale, zOff,
-          [0.15, 0.18, 0.28], [0.98, 0.95, 0.88], [0.96, 0.90, 0.76],
+          COL_L2_BASE, COL_L2_SPEC, COL_L2_GROOVE,
           solidA * dimL2, nowSec, 0.14, -1, false, 0, 0, layerState.l2
         );
       }
       if (gGat > 0.02) {
         /* Plates 03 (Fail-Closed Gate), 04 (Budget Ledger), 05 (Compute Adapter) glide smoothly out of coaxial stack! */
         const gateAlert = !gatePulse.allow && gatePulse.phase >= .46 && gatePulse.phase < .80;
-        const mGate = matModelBlock(cxStage, pose.ty, pose.tz, pose.rx, pose.ry, spinAngle * 0.22, pose.scale * (0.28 + 0.76 * gGat), 0, 0);
+        const mGate = matModelBlock(cxStage, pose.ty, pose.tz, pose.rx, pose.ry, spinAngle * 0.22, pose.scale * (0.28 + 0.76 * gGat), 0, 0, SCRATCH_GATE_MAT);
         drawMesh(
           meshGateWave, projMat, mGate,
-          gateAlert ? [0.48, 0.09, 0.09] : [0.22, 0.16, 0.05],
-          gateAlert ? [1.0, 0.42, 0.36] : [1.0, 0.88, 0.42],
-          gateAlert ? [1.0, 0.32, 0.28] : [1.0, 0.85, 0.30],
+          gateAlert ? COL_GATE_ALERT_BASE : COL_GATE_OK_BASE,
+          gateAlert ? COL_GATE_ALERT_SPEC : COL_GATE_OK_SPEC,
+          gateAlert ? COL_GATE_ALERT_GR : COL_GATE_OK_GR,
           solidA * gGat, nowSec, 0.25, gateAlert ? 1.0 : 0.35, 0, 0.042 * gGat, 0
         );
-        drawOuterCasing(projMat, cxStage, pose.ty, pose.tz, pose.rx, pose.ry, -spinAngle * 0.25, pose.scale * 0.72, 0.58 * exp * 0.56, [0.14, 0.18, 0.26], [0.90, 0.92, 0.96], [0.94, 0.84, 0.54], solidA * gGat, nowSec + 2, false, 0);
-        drawOuterCasing(projMat, cxStage, pose.ty, pose.tz, pose.rx, pose.ry, spinAngle * 0.20, pose.scale * 0.77, 1.16 * exp * 0.56, [0.10, 0.20, 0.34], [0.76, 0.94, 1.00], [0.58, 0.90, 1.00], solidA * gGat, nowSec + 4, false, 0);
+        drawOuterCasing(projMat, cxStage, pose.ty, pose.tz, pose.rx, pose.ry, -spinAngle * 0.25, pose.scale * 0.72, 0.58 * exp * 0.56, COL_PLATE4_BASE, COL_PLATE4_SPEC, COL_PLATE4_GR, solidA * gGat, nowSec + 2, false, 0);
+        drawOuterCasing(projMat, cxStage, pose.ty, pose.tz, pose.rx, pose.ry, spinAngle * 0.20, pose.scale * 0.77, 1.16 * exp * 0.56, COL_PLATE5_BASE, COL_PLATE5_SPEC, COL_PLATE5_GR, solidA * gGat, nowSec + 4, false, 0);
       }
 
       // Layer and form diagrams have their own three-part mechanical hub.
@@ -8535,8 +8957,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         const cScale = pose.scale * (coreHi ? 0.265 : 0.24) * (1.0 - 0.32 * gGmb - 0.30 * gFrm);
         for (let c = 0; c < 3; c++) {
           const cRad = spinAngle * 0.90 + (c / 3) * FULL_TURN;
-          const mCore = matModelBlock(cxStage, pose.ty, pose.tz, pose.rx, pose.ry, cRad, cScale, 0, 0);
-          drawMesh(meshOuterSeg, projMat, mCore, coreHi ? [0.34, 0.24, 0.05] : pose.baseCol, [1.0, 0.90, 0.50], [1.0, 0.86, 0.34], solidA * coreVis * 0.92, nowSec + c, 0.40, coreHi ? 1.0 : 0.2, c * 0.33, 0, protoGhost);
+          const mCore = matModelBlock(cxStage, pose.ty, pose.tz, pose.rx, pose.ry, cRad, cScale, 0, 0, SCRATCH_BLK_MAT);
+          drawMesh(meshOuterSeg, projMat, mCore, coreHi ? COL_CORE_HI : pose.baseCol, COL_CORE_SPEC, COL_CORE_GR, solidA * coreVis * 0.92, nowSec + c, 0.40, coreHi ? 1.0 : 0.2, c * 0.33, 0, protoGhost);
         }
       }
 
@@ -8544,7 +8966,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
             Buds continuously outward from the Mother Hub as gFrm goes 0 -> 1 and folds continuously back on 1 -> 0! */
       if (gFrm > 0.01) {
         const fEase = gFrm * gFrm * (3.0 - 2.0 * gFrm);
-        const fLines = [];
+        let fLineIdx = 0;
 
         for (let kIdx = 0; kIdx < 5; kIdx++) {
           const fm = FORMS[kIdx];
@@ -8553,7 +8975,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
           const locX = Math.cos(cAng) * 1.16 * fEase;
           const locY = Math.sin(cAng) * 0.94 * fEase;
           const locZ = Math.sin(cAng - 1.0) * 0.34 * fEase;
-          const domW = transformVec3(baseModel, locX, locY, locZ);
+          const domW = transformVec3(baseModel, locX, locY, locZ, SCRATCH_V3_DOM);
 
           /* Smooth spotlight proximity weight (peaks at 1.0 when kIdx === formWheel) */
           const dW = Math.abs(formWheelDelta(kIdx, formWheel));
@@ -8571,21 +8993,34 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
           );
 
           /* Record screen position for interactive 3D click selection & HUD badges */
-          const spDom = worldToScreen(projMat, domW[0], domW[1], domW[2]);
-          const spEdge = worldToScreen(projMat, domW[0] + dScale, domW[1], domW[2]);
+          const spDom = worldToScreen(projMat, domW[0], domW[1], domW[2], SCRATCH_V2_DOM);
+          const spEdge = worldToScreen(projMat, domW[0] + dScale, domW[1], domW[2], SCRATCH_V2_EDGE);
           if (spDom) {
-            fractalScreenNodes.push({ k: kIdx, sx: spDom[0], sy: spDom[1], radPx: spEdge ? Math.abs(spEdge[0] - spDom[0]) : 48 });
+            const node = FRACTAL_NODE_POOL[kIdx];
+            node.k = kIdx;
+            node.sx = spDom[0];
+            node.sy = spDom[1];
+            node.radPx = spEdge ? Math.abs(spEdge[0] - spDom[0]) : 48;
+            fractalScreenNodes.push(node);
           }
 
           /* Fractal conduit line: Mother Hub -> Gen-1 Domain Ring */
-          fLines.push(hubCenter[0], hubCenter[1], hubCenter[2], domW[0], domW[1], domW[2]);
+          FRACTAL_LINES[fLineIdx++] = hubCenter[0];
+          FRACTAL_LINES[fLineIdx++] = hubCenter[1];
+          FRACTAL_LINES[fLineIdx++] = hubCenter[2];
+          FRACTAL_LINES[fLineIdx++] = domW[0];
+          FRACTAL_LINES[fLineIdx++] = domW[1];
+          FRACTAL_LINES[fLineIdx++] = domW[2];
 
           /* Draw 3 Generation-2 Micro-Satellite RSI Sub-Rings around Observe (90°), Change (-30°), Experiment (-150°)! */
-          const mDom = matModelBlock(domW[0], domW[1], domW[2], dRx, dRy, dSpin * 0.25, dScale, 0, 0);
-          const subPositions = [];
+          const mDom = matModelBlock(domW[0], domW[1], domW[2], dRx, dRy, dSpin * 0.25, dScale, 0, 0, SCRATCH_DOM_MAT);
+          const isSpot = kIdx === formIdx;
+          if (isSpot) {
+            SPOTLIGHT_DOM[0] = domW[0]; SPOTLIGHT_DOM[1] = domW[1]; SPOTLIGHT_DOM[2] = domW[2];
+          }
           for (let sIdx = 0; sIdx < 3; sIdx++) {
             const stAng = ((90 - sIdx * 120) * HALF_TURN) / 180.0;
-            const subW = transformVec3(mDom, Math.cos(stAng) * 1.18, Math.sin(stAng) * 1.18, 0.08 * Math.sin(nowSec + sIdx * 2.1));
+            const subW = transformVec3(mDom, Math.cos(stAng) * 1.18, Math.sin(stAng) * 1.18, 0.08 * Math.sin(nowSec + sIdx * 2.1), SCRATCH_V3_SUB);
             const subSc = dScale * (0.30 + 0.06 * spot);
             drawMicroFractalRing(
               projMat, subW[0], subW[1], subW[2],
@@ -8594,32 +9029,44 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
               fm.base, fm.spec, fm.groove,
               solidA * fEase * (0.52 + 0.45 * spot), nowSec + sIdx
             );
-            fLines.push(domW[0], domW[1], domW[2], subW[0], subW[1], subW[2]);
-            subPositions.push(subW);
+            FRACTAL_LINES[fLineIdx++] = domW[0];
+            FRACTAL_LINES[fLineIdx++] = domW[1];
+            FRACTAL_LINES[fLineIdx++] = domW[2];
+            FRACTAL_LINES[fLineIdx++] = subW[0];
+            FRACTAL_LINES[fLineIdx++] = subW[1];
+            FRACTAL_LINES[fLineIdx++] = subW[2];
+            if (isSpot) {
+              const dst = SPOTLIGHT_SUBS[sIdx];
+              dst[0] = subW[0]; dst[1] = subW[1]; dst[2] = subW[2];
+            }
           }
-          if (kIdx === formIdx) {
-            spotlightFractalInfo = { domW, subs: subPositions };
-          }
+          if (isSpot) spotlightFractalInfo = SPOTLIGHT_INFO;
         }
 
         /* Render glowing geodesic fractal tree lines */
-        if (wireBuffers && wireBuffers.dynFractalBuf && fLines.length > 0) {
+        if (wireBuffers && wireBuffers.dynFractalBuf && fLineIdx > 0) {
           gl.bindBuffer(gl.ARRAY_BUFFER, wireBuffers.dynFractalBuf);
-          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(fLines), gl.DYNAMIC_DRAW);
-          const idMat = new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]);
-          const lc = [0.96 - 0.74 * lightBlend, 0.84 - 0.54 * lightBlend, 0.42 + 0.02 * lightBlend];
-          drawWire(wireBuffers.dynFractalBuf, fLines.length / 3, projMat, idMat, lc[0], lc[1], lc[2], 0.34 * fEase * introSolidFade);
+          gl.bufferSubData(gl.ARRAY_BUFFER, 0, FRACTAL_LINES.subarray(0, fLineIdx));
+          glState.lineBuf = null;
+          drawWire(
+            wireBuffers.dynFractalBuf, fLineIdx / 3, projMat, SCRATCH_ID_MAT,
+            0.96 - 0.74 * lightBlend, 0.84 - 0.54 * lightBlend, 0.42 + 0.02 * lightBlend,
+            0.34 * fEase * introSolidFade
+          );
         }
       }
 
       /* 6. GEODESIC DEGREE RETICLE & PROTOTYPE WIREFRAME SLOT CAGES */
       if (wireBuffers) {
         const dialVis = easeRange(3.54,4.12,introAge) * Math.max(0, 1.0 - gGmb - gGat - gFrm * 0.6);
-        const dc = [0.76 - 0.64 * lightBlend, 0.84 - 0.68 * lightBlend, 0.96 - 0.72 * lightBlend];
-        drawWire(wireBuffers.dialBuf, wireBuffers.dialCount, projMat, baseModel, dc[0], dc[1], dc[2], 0.25 * dialVis * introSolidFade * (1 - gAtm));
+        drawWire(
+          wireBuffers.dialBuf, wireBuffers.dialCount, projMat, baseModel,
+          0.76 - 0.64 * lightBlend, 0.84 - 0.68 * lightBlend, 0.96 - 0.72 * lightBlend,
+          0.25 * dialVis * introSolidFade * (1 - gAtm)
+        );
         if (effZone >= 0 && effZone < wireBuffers.slotCages.length && gAtm < 0.5) {
           const cg = wireBuffers.slotCages[effZone];
-          const mCage = matModelBlock(cxStage, pose.ty, pose.tz, pose.rx, pose.ry, ringSpin, pose.scale, 0, 0.078);
+          const mCage = matModelBlock(cxStage, pose.ty, pose.tz, pose.rx, pose.ry, ringSpin, pose.scale, 0, 0.078, SCRATCH_CAGE_MAT);
           drawWire(cg.buf, cg.count, projMat, mCage, 0.96, 0.80, 0.30, 0.62 * introSolidFade);
         }
       }
@@ -8630,24 +9077,33 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
        ================================================================ */
     const bodyAlpha=easeRange(2.05,2.75,introAge);
     if(pearlMesh && bodyAlpha>.002){
-      gl.depthMask(bodyAlpha>.5);
-      gl.useProgram(pearlProgram);
+      setDepthMask(bodyAlpha>.5);
+      if (glState.prog !== pearlProgram) {
+        gl.useProgram(pearlProgram);
+        glState.prog = pearlProgram;
+        glState.mesh = null;
+        glState.lineBuf = null;
+      }
       gl.bindBuffer(gl.ARRAY_BUFFER,pearlMesh);
       gl.enableVertexAttribArray(pearlInputs.aDome);
       gl.vertexAttribPointer(pearlInputs.aDome,3,gl.FLOAT,false,0,0);
       gl.uniformMatrix4fv(pearlInputs.uProj,false,projMat);
-      gl.uniform4f(pearlInputs.uCenterRadius,...hubCenter,bodyRadius);
+      gl.uniform4f(pearlInputs.uCenterRadius,hubCenter[0],hubCenter[1],hubCenter[2],bodyRadius);
       gl.uniform2f(pearlInputs.uDockDepth,dockBlend,localRadius);
       gl.uniform2f(pearlInputs.uFinish,bodyAlpha,lightBlend);
       gl.uniform1f(pearlInputs.uMaterialTime,nowSec);
       gl.drawArrays(gl.TRIANGLES,0,pearlVertexCount);
       gl.disableVertexAttribArray(pearlInputs.aDome);
-      gl.depthMask(true);
     }
     if (partProg && partVbo && pose.quantaAlpha > 0.01) {
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-      gl.depthMask(false);
-      gl.useProgram(partProg);
+      setDepthMask(false);
+      if (glState.prog !== partProg) {
+        gl.useProgram(partProg);
+        glState.prog = partProg;
+        glState.mesh = null;
+        glState.lineBuf = null;
+      }
 
       const bindP = (buf, name, size) => {
         const loc = particleInputs[name];
@@ -8660,7 +9116,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       bindP(partVbo.word, "aWord", 3);
       bindP(partVbo.slot, "aSlot", 4);
       /* Continuous pose.spinOff ensures particles & solid Ring NEVER jump angles across Hero -> Config -> Atomic -> Forms! */
-      const pModel = matModelBlock(cxStage, pose.ty, pose.tz, pose.rx, pose.ry, pose.spinOff, pose.scale, 0, 0);
+      const pModel = matModelBlock(cxStage, pose.ty, pose.tz, pose.rx, pose.ry, pose.spinOff, pose.scale, 0, 0, SCRATCH_PART_MAT);
       gl.uniformMatrix4fv(particleInputs.uProj, false, projMat);
       gl.uniformMatrix4fv(particleInputs.uModel, false, pModel);
       gl.uniform1f(particleInputs.uTime, nowSec);
@@ -8697,34 +9153,40 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       gl.uniform4fv(particleInputs["uWake[0]"], wakeUniform);
 
       gl.drawArrays(gl.POINTS, 0, N_QUANTA);
-      gl.depthMask(true);
     }
+    setDepthMask(true);
 
     /* MVAtomicScene.stepFrame already executed synchronously for 0-frame WebGL + Particle lock! */
     if (introInk && introAge < 2.15) introInk(introAge);
     renderHudOverlay(projMat, baseModel, cxStage, effZone, spotlightFractalInfo, layerState, layerModels, hubProjection);
-    if (layersPass) document.dispatchEvent(new CustomEvent("mv-layer-build-frame", {
-      detail:{...layerState, travel:tgt.chapterCamera.travel}
-    }));
+    if (layersPass) {
+      layerBuildDetail.l1 = layerState.l1;
+      layerBuildDetail.l2 = layerState.l2;
+      layerBuildDetail.progress = layerState.progress;
+      layerBuildDetail.travel = tgt.chapterCamera.travel;
+      document.dispatchEvent(new CustomEvent("mv-layer-build-frame", { detail: layerBuildDetail }));
+    }
   }
 
   let lastTs = 0;
   let queuedDraw = 0;
-  let stageScrollFade = 1;
-  let stageSleeping = false;
+  let lastStageOp = "", lastStageVis = "";
   function syncStageScroll() {
     const y = window.scrollY || document.documentElement.scrollTop || 0;
-    const h = Math.max(1, window.innerHeight || vh || 800);
-    const docsTop = docsRootEl ? (y + docsRootEl.getBoundingClientRect().top) : (h * 7);
+    const layout = measureSceneLayout();
+    const h = Math.max(1, vh || layout.docClientH || 800);
+    const docsTop = layout.docsTop;
     const fadeStart = docsTop - h * 0.62;
     const fadeSpan = Math.max(1, h * 0.54);
     const fade = y <= fadeStart ? 1 : Math.max(0, Math.min(1, 1 - (y - fadeStart) / fadeSpan));
     stageScrollFade = fade;
     if (chronoStageEl) {
-      chronoStageEl.style.opacity = fade.toFixed(3);
-      chronoStageEl.style.visibility = fade <= 0.005 ? "hidden" : "visible";
+      const opStr = fade.toFixed(3);
+      const visStr = fade <= 0.005 ? "hidden" : "visible";
+      if (lastStageOp !== opStr) { chronoStageEl.style.opacity = opStr; lastStageOp = opStr; }
+      if (lastStageVis !== visStr) { chronoStageEl.style.visibility = visStr; lastStageVis = visStr; }
     }
-    if (introAvailable) {
+    if (introAvailable && (paused || stageSleeping)) {
       syncWorldPalette(pose.wConfig * fade);
     }
     const shouldSleep = y >= docsTop - h * 0.08;
@@ -8759,7 +9221,6 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     sceneTime += dt;
     advanceAutoGlide(dt);
     drawScene(sceneTime, dt);
-    if (stageScrollFade < 1 && introAvailable) syncWorldPalette(pose.wConfig * stageScrollFade);
     requestAnimationFrame(tick);
   }
 
@@ -8874,6 +9335,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
 
   I18N.on(() => {
     lastTeleKey = "";
+    dockRects = null;
+    invalidateSceneLayout();
     renderCfgSection();
     buildLayerTabs();
     buildFormTabs();
@@ -8887,11 +9350,12 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
 
   function openAllRuns() {
     if (!allRunsDlg) return;
+    window.MVWall?.ensureGridRendered?.();
     if (typeof allRunsDlg.showModal === "function") allRunsDlg.showModal();
     else allRunsDlg.setAttribute("open", "");
   }
 
-  window.MVChrono = { openTrace, openAllRuns, triggerIntroReplay, stopAutoGlide };
+  window.MVChrono = { openTrace, openAllRuns, triggerIntroReplay, stopAutoGlide, getLayout: measureSceneLayout, invalidateLayout: invalidateSceneLayout };
 })();
 
 </script>
@@ -9251,6 +9715,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       restAlgo = {
         x: ar.right - sampled.textW,
         y: (ar.top - deltaY) + ar.height * 0.5,
+        docTop: (window.scrollY || 0) + ar.top,
         w: sampled.textW,
         h: ar.height,
         grains: sampled.grains
@@ -9267,13 +9732,46 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       seed: 1337,
       accentProb: 0.20
     });
+    lastMeasureW = W;
+    lastMeasureH = H;
+    lastMeasureLang = lang;
   }
 
   let animTime = 0;
   let hasTriggered = false;
   let phase = "framework";
   let completedCount = 0;
-  let lastMeasureW = 0, lastMeasureH = 0;
+  let lastMeasureW = 0, lastMeasureH = 0, lastMeasureLang = "";
+  let canvasHasPaint = false;
+  const slotFwdSlam = new Float32Array(6);
+  const slotFwdPeel = new Float32Array(6);
+
+  function makeBucket(cap = 8192) {
+    return { data: new Float32Array(cap * 3), len: 0 };
+  }
+  function pushBucket(b, x, y, r) {
+    const idx = b.len;
+    if (idx + 3 > b.data.length) {
+      const next = new Float32Array(b.data.length * 2);
+      next.set(b.data);
+      b.data = next;
+    }
+    b.data[idx] = x;
+    b.data[idx + 1] = y;
+    b.data[idx + 2] = r;
+    b.len = idx + 3;
+  }
+  const bGold = makeBucket(8192);
+  const bGoldHi = makeBucket(4096);
+  const bIce = makeBucket(4096);
+  const bPlat = makeBucket(8192);
+  const bMuted = makeBucket(2048);
+
+  function clearCanvasOnce() {
+    if (!canvasHasPaint) return;
+    ctx.clearRect(0, 0, W, H);
+    canvasHasPaint = false;
+  }
 
   const morphState = {
     active: false,
@@ -9310,9 +9808,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     if (!ctx) return morphState;
     const vwNow = f.vw || window.innerWidth || 1440;
     const vhNow = f.vh || window.innerHeight || 900;
-    if (!restSlots.length || Math.abs(vwNow - lastMeasureW) > 2 || Math.abs(vhNow - lastMeasureH) > 2) {
-      lastMeasureW = vwNow;
-      lastMeasureH = vhNow;
+    if (!restSlots.length || Math.abs(vwNow - lastMeasureW) > 2 || Math.abs(vhNow - lastMeasureH) > 2 || lang !== lastMeasureLang) {
       measureAndSample();
     }
 
@@ -9329,21 +9825,20 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       hasTriggered = true;
       animTime = 0;
       section.dataset.v4Active = "true";
-      measureAndSample();
     }
 
     /* Reset cleanly once scrolled past re-docking completion (travel > 0.82) or outside chapter band so next visit replays fresh! */
     if (!inBand || (hasTriggered && travel > 0.82)) {
       if (hasTriggered || morphState.maxSlam > 0) {
         resetAnimation();
-        ctx.clearRect(0, 0, W, H);
+        clearCanvasOnce();
       }
       return morphState;
     }
 
     if (!hasTriggered) {
       /* Approaching #ch-atomic from 01 Config or 03 Layers: 3D Ring glides in 100% intact (slam=0, peel=0)! */
-      ctx.clearRect(0, 0, W, H);
+      clearCanvasOnce();
       return morphState;
     }
 
@@ -9364,8 +9859,6 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
 
     /* Compute per-slot 3D WebGL slam (0=on ring, 1=horizontal bar) & peel (0=solid 3D bar, 1=shattered into particles) */
     let sumSlam = 0, maxSlam = 0;
-    const slotFwdSlam = new Float32Array(6);
-    const slotFwdPeel = new Float32Array(6);
 
     for (let i = 0; i < 6; i++) {
       const box = restSlots[i];
@@ -9426,11 +9919,14 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     /* ==============================================================
        RENDER 100% MICRO-PARTICLE TYPOGRAPHY & RE-FUSION STREAMS
        ============================================================== */
-    ctx.clearRect(0, 0, W, H);
-
-    /* Particle fade-out once re-fused inside the solidified 3D WebGL bars (uRet 0.36..0.52) */
     const postFuseFade = 1 - smooth01((uRet - 0.36) / 0.16);
-    if (postFuseFade <= 0.004) return morphState;
+    if (postFuseFade <= 0.004) {
+      clearCanvasOnce();
+      return morphState;
+    }
+
+    if (canvasHasPaint) ctx.clearRect(0, 0, W, H);
+    canvasHasPaint = true;
 
     /* 1. Hairline Table Column Guides & Header Rule (ONLY appear during/after shatter, dissolve first on re-fusion!) */
     const gridFwd = smooth01((animTime - (SHATTER_T0 + 0.08)) / 0.42);
@@ -9446,14 +9942,16 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       ctx.save();
       ctx.lineWidth = 1;
       /* Top gold accent hairline */
-      ctx.strokeStyle = isLight ? `rgba(180, 120, 18, ${(0.34 * gridAlpha).toFixed(3)})` : `rgba(255, 210, 76, ${(0.36 * gridAlpha).toFixed(3)})`;
+      ctx.strokeStyle = isLight ? "#B47812" : "#FFD24C";
+      ctx.globalAlpha = (isLight ? 0.34 : 0.36) * gridAlpha;
       ctx.beginPath();
       ctx.moveTo(xLeft, yHeadTop + 0.5);
       ctx.lineTo(xRight, yHeadTop + 0.5);
       ctx.stroke();
 
       /* Header-to-ops divider + bottom border + 5 inner column dividers */
-      ctx.strokeStyle = isLight ? `rgba(15, 23, 42, ${(0.14 * gridAlpha).toFixed(3)})` : `rgba(148, 163, 184, ${(0.18 * gridAlpha).toFixed(3)})`;
+      ctx.strokeStyle = isLight ? "#0F172A" : "#94A3B8";
+      ctx.globalAlpha = (isLight ? 0.14 : 0.18) * gridAlpha;
       ctx.beginPath();
       ctx.moveTo(xLeft, yHeadBot + 0.5);
       ctx.lineTo(xRight, yHeadBot + 0.5);
@@ -9483,7 +9981,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         const bx = box.x + 8 + shiftX;
         const by = ms.cyPx - 12;
         const bw = Math.min(box.w - 14, box.textW + 14);
-        ctx.fillStyle = isLight ? `rgba(255, 255, 255, ${(0.82 * barSolid).toFixed(3)})` : `rgba(6, 9, 16, ${(0.78 * barSolid).toFixed(3)})`;
+        ctx.fillStyle = isLight ? "#FFFFFF" : "#060910";
+        ctx.globalAlpha = (isLight ? 0.82 : 0.78) * barSolid;
         ctx.fillRect(bx, by, bw, 24);
       }
       const headLock = smooth01((slotFwdSlam[i] - 0.72) / 0.24) * fuseDissolve;
@@ -9514,11 +10013,11 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     ctx.restore();
 
     /* Color buckets for ultra-fast batched Canvas2D particle rendering (< 0.6ms/frame for ~2,600 particles!) */
-    const bGold = [];      /* #FFD24C */
-    const bGoldHi = [];    /* #FFF5C0 */
-    const bIce = [];       /* #BAE6FD */
-    const bPlat = [];      /* #F8FAFC */
-    const bMuted = [];     /* #94A3B8 */
+    bGold.len = 0;
+    bGoldHi.len = 0;
+    bIce.len = 0;
+    bPlat.len = 0;
+    bMuted.len = 0;
 
     /* 3. AGENT micro-particle tag beneath 。's 12-segment 3D collar */
     if (agentLabelGrains && f.agentHub && uRet < 0.30) {
@@ -9531,15 +10030,19 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
           const g = gs[k];
           const jx = Math.cos(nowSec * g.freq + g.phase) * 0.25;
           const jy = Math.sin(nowSec * g.freq + g.phase) * 0.25;
-          (g.accent ? bGold : bMuted).push(ax0 + g.dx + jx, ay0 + g.dy + jy, g.r * agIn);
+          pushBucket(g.accent ? bGold : bMuted, ax0 + g.dx + jx, ay0 + g.dy + jy, g.r * agIn);
         }
       }
     }
 
     /* 4. GEPA Display Title Micro-Particles (locked 1:1 to live headline baseline at any manual scroll offset!) */
     if (restAlgo && uRet < 0.38) {
-      const liveAr = algoNameEl ? algoNameEl.getBoundingClientRect() : null;
-      const algoBaseY = liveAr ? (liveAr.top + liveAr.height * 0.5) : (restAlgo.y + shiftY);
+      const layout = window.MVChrono?.getLayout?.();
+      const cachedAr = layout && layout.algoRect;
+      const curScrollY = window.scrollY || 0;
+      const algoBaseY = cachedAr
+        ? (cachedAr.top - curScrollY + cachedAr.height * 0.5)
+        : (restAlgo.docTop - curScrollY + restAlgo.h * 0.5);
       const algoIn = smooth01((animTime - 0.04) / 0.50);
       const algoFuse = smooth01(uRet / 0.34);
       const algoAlpha = algoIn * (1 - smooth01((uRet - 0.26) / 0.12));
@@ -9560,7 +10063,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
           const shimmer = 0.42 * (1 - algoFuse);
           px += Math.cos(nowSec * g.freq + g.phase) * shimmer;
           py += Math.sin(nowSec * g.freq * 0.9 + g.phase) * shimmer;
-          (g.accent ? bGoldHi : bGold).push(px, py, g.r * (0.35 + 0.65 * algoAlpha));
+          pushBucket(g.accent ? bGoldHi : bGold, px, py, g.r * (0.35 + 0.65 * algoAlpha));
         }
       }
     }
@@ -9603,9 +10106,9 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         if (rad < 0.18) continue;
 
         if (box.isMain) {
-          (g.accent ? bGoldHi : bGold).push(px, py, rad);
+          pushBucket(g.accent ? bGoldHi : bGold, px, py, rad);
         } else {
-          (g.accent ? bPlat : bIce).push(px, py, rad);
+          pushBucket(g.accent ? bPlat : bIce, px, py, rad);
         }
       }
     }
@@ -9665,11 +10168,11 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         if (rad < 0.18) continue;
 
         if (op.empty) {
-          bMuted.push(px, py, rad);
+          pushBucket(bMuted, px, py, rad);
         } else if (g.accent) {
-          (box.isMain ? bGold : bIce).push(px, py, rad);
+          pushBucket(box.isMain ? bGold : bIce, px, py, rad);
         } else {
-          bPlat.push(px, py, rad);
+          pushBucket(bPlat, px, py, rad);
         }
       }
     }
@@ -9699,16 +10202,18 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
           rad = sp.r * (1 - u * u);
         }
         if (rad < 0.2) continue;
-        (sp.warm ? bGold : bIce).push(px, py, rad);
+        pushBucket(sp.warm ? bGold : bIce, px, py, rad);
       }
     }
 
     /* Flush all 5 particle color buckets in 5 ultra-fast batched GPU/Skia paths */
-    const drawBucket = (arr, color) => {
-      if (!arr.length) return;
+    const drawBucket = (bucket, color) => {
+      const n = bucket.len;
+      if (!n) return;
+      const arr = bucket.data;
       ctx.fillStyle = color;
       ctx.beginPath();
-      for (let i = 0; i < arr.length; i += 3) {
+      for (let i = 0; i < n; i += 3) {
         const x = arr[i], y = arr[i + 1], r = arr[i + 2];
         ctx.moveTo(x + r, y);
         ctx.arc(x, y, r, 0, 6.2831853);
@@ -9736,6 +10241,14 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   buildDomTable();
   measureAndSample();
 
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      const wasSettled = phase === "settled";
+      lastMeasureW = 0;
+      measureAndSample();
+      if (wasSettled) finishInstant();
+    });
+  }
   window.I18N?.on(() => {
     const wasSettled = phase === "settled";
     buildDomTable();
@@ -9827,24 +10340,61 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   I18N.on(syncLabels);
   syncLabels();
 
+  let lastBarScale = "", lastScrolled = null, lastOnPaper = null, lastActiveNavId = "";
   function onScroll() {
     const doc = document.documentElement;
-    const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+    const layout = window.MVChrono?.getLayout?.();
+    const max = layout ? layout.scrollMax : Math.max(1, doc.scrollHeight - doc.clientHeight);
     const y = window.scrollY || doc.scrollTop || 0;
-    if (bar) bar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max)).toFixed(4)})`;
+    if (bar) {
+      const scaleStr = Math.min(1, Math.max(0, y / max)).toFixed(4);
+      if (scaleStr !== lastBarScale) {
+        bar.style.transform = `scaleX(${scaleStr})`;
+        lastBarScale = scaleStr;
+      }
+    }
     if (header) {
-      header.classList.toggle("is-scrolled", y > 48);
-      const dr = document.getElementById("docsRoot");
-      header.classList.toggle("on-paper", !!dr && dr.getBoundingClientRect().top <= 80);
+      const scrolled = y > 48;
+      if (scrolled !== lastScrolled) {
+        header.classList.toggle("is-scrolled", scrolled);
+        lastScrolled = scrolled;
+      }
+      const docsTop = layout ? layout.docsTop : (Infinity);
+      const onPaper = docsTop !== Infinity && (docsTop - y) <= 80;
+      if (onPaper !== lastOnPaper) {
+        header.classList.toggle("on-paper", onPaper);
+        lastOnPaper = onPaper;
+      }
     }
     let activeId = "#openingReel";
-    for (const s of secs) {
-      if (s.getBoundingClientRect().top <= 160) activeId = "#" + s.id;
+    const tops = layout && layout.sectionTops;
+    if (tops && tops.length) {
+      for (let i = 0; i < tops.length; i++) {
+        if (tops[i].top - y <= 160) activeId = tops[i].id;
+      }
     }
-    navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === activeId));
+    if (activeId !== lastActiveNavId) {
+      lastActiveNavId = activeId;
+      for (let i = 0; i < navLinks.length; i++) {
+        navLinks[i].classList.toggle("on", navLinks[i].getAttribute("href") === activeId);
+      }
+    }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll, { passive: true });
+  window.addEventListener("resize", () => {
+    window.MVChrono?.invalidateLayout?.();
+    onScroll();
+  }, { passive: true });
+  I18N.on(() => {
+    window.MVChrono?.invalidateLayout?.();
+    onScroll();
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      window.MVChrono?.invalidateLayout?.();
+      onScroll();
+    });
+  }
   onScroll();
 
   /* Annotated run_config.json Explorer */
@@ -10060,18 +10610,32 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     if (!UI || !rep || !stream || !ringSvg || !stepSvg || !playBtn) return;
 
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const conv = new UI.Conversation(stream, { hideReasoning: true, collapseTools: true });
-    conv.apply(rep.activity);
-    const order = conv.order.slice();
     const points = rep.chart.points || [];
+    const totalScored = points.filter(p => p.kind !== "reference").length;
     const toTime = s => (s ? Date.parse(s) : NaN);
 
+    let conv = null, order = [], hydrated = false;
     let idx = 0, timer = null, playing = false, userPaused = false, lastPlace = null;
+    let lastRingKey = "", lastChartKey = "", lastStatusText = "", boxVisible = false;
 
-    function chartUpTo(t) {
+    function ensureHydrated() {
+      if (hydrated) return;
+      hydrated = true;
+      conv = new UI.Conversation(stream, { hideReasoning: true, collapseTools: true });
+      conv.apply(rep.activity);
+      order = conv.order.slice();
+      if (reduce) {
+        showAll();
+      } else {
+        hideAll();
+        paint(conv.rows.get(order[0]));
+      }
+    }
+
+    function chartUpTo(t, refDone) {
       const shown = points.filter(p =>
         p.kind === "reference"
-          ? toTime(p.completed_at) <= t || idx >= order.length
+          ? toTime(p.completed_at) <= t || refDone
           : toTime(p.completed_at) <= t
       );
       return Object.assign({}, rep.chart, {
@@ -10083,20 +10647,40 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     function paint(row) {
       const t = row ? toTime(row.started_at || row.ended_at) : Infinity;
       const scored = points.filter(p => p.kind !== "reference" && toTime(p.completed_at) <= t);
-      const place = row ? UI.placeOf(row, conv.calls.get(order[Math.max(0, idx - 1)])) : null;
+      const place = row && conv ? UI.placeOf(row, conv.calls.get(order[Math.max(0, idx - 1)])) : null;
       if (place && place.block) {
         lastPlace = { block: place.block, how_known: place.how_known === "inferred" ? "inferred" : "recorded" };
       }
       if (!row && idx === 0) lastPlace = null;
-      UI.ring(ringSvg, {
-        ring: lastPlace,
-        lap: scored.length,
-        laps: scored.map(p => ({ n: p.index, scored: true }))
-      });
-      UI.stepChart(stepSvg, chartUpTo(t), {});
+      const ringKey = (lastPlace ? (lastPlace.block + ":" + lastPlace.how_known) : "none") + "|" + scored.length;
+      if (ringKey !== lastRingKey) {
+        lastRingKey = ringKey;
+        UI.ring(ringSvg, {
+          ring: lastPlace,
+          lap: scored.length,
+          laps: scored.map(p => ({ n: p.index, scored: true }))
+        });
+      }
+      const refDone = idx >= order.length;
+      let refShown = false;
+      for (let i = 0; i < points.length; i++) {
+        if (points[i].kind === "reference" && (toTime(points[i].completed_at) <= t || refDone)) {
+          refShown = true;
+          break;
+        }
+      }
+      const chartKey = scored.length + ":" + (refShown ? 1 : 0);
+      if (chartKey !== lastChartKey) {
+        lastChartKey = chartKey;
+        UI.stepChart(stepSvg, chartUpTo(t, refDone), {});
+      }
       if (status) {
-        const totalScored = points.filter(p => p.kind !== "reference").length;
-        status.innerHTML = `${I18N.T("replay.row")} <b>${Math.min(idx, order.length)}</b>/${order.length} · ${I18N.T("replay.lap")} <b>${scored.length}</b>/${totalScored}`;
+        const curRow = Math.min(idx, order.length);
+        const stHtml = `${I18N.T("replay.row")} <b>${curRow}</b>/${order.length} · ${I18N.T("replay.lap")} <b>${scored.length}</b>/${totalScored}`;
+        if (stHtml !== lastStatusText) {
+          lastStatusText = stHtml;
+          status.innerHTML = stHtml;
+        }
       }
     }
 
@@ -10105,6 +10689,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       stream.scrollTop = 0;
     }
     function showAll() {
+      ensureHydrated();
       for (const e of stream.children) e.style.display = "";
       idx = order.length;
       paint(null);
@@ -10119,7 +10704,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         before = before.previousElementSibling;
       }
       e.style.display = "";
-      stream.scrollTop = stream.scrollHeight;
+      if (boxVisible) stream.scrollTop = stream.scrollHeight;
     }
     function step() {
       if (idx >= order.length) { pause(); showAll(); return; }
@@ -10131,6 +10716,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       timer = setTimeout(step, wait);
     }
     function play() {
+      ensureHydrated();
       if (playing) return;
       if (idx >= order.length) restart(false);
       playing = true;
@@ -10144,6 +10730,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       playBtn.textContent = I18N.T("replay.play");
     }
     function restart(go) {
+      ensureHydrated();
       pause();
       idx = 0;
       lastPlace = null;
@@ -10162,6 +10749,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const blockBtns = [...document.querySelectorAll("[data-irp-block]")];
     blockBtns.forEach(btn => {
       btn.addEventListener("click", () => {
+        ensureHydrated();
         conv.setFilter(btn.dataset.irpBlock || null);
         blockBtns.forEach(b => b.classList.toggle("on", b === btn));
       });
@@ -10169,21 +10757,27 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
 
     I18N.on(() => {
       playBtn.textContent = I18N.T(playing ? "replay.pause" : "replay.play");
-      paint(idx ? conv.rows.get(order[Math.min(idx, order.length) - 1]) : null);
+      lastStatusText = "";
+      if (hydrated) paint(idx ? conv.rows.get(order[Math.min(idx, order.length) - 1]) : null);
     });
 
-    if (reduce) {
-      showAll();
+    if ("IntersectionObserver" in window && box) {
+      const preIo = new IntersectionObserver(es => {
+        if (es[0].isIntersecting) {
+          ensureHydrated();
+          preIo.disconnect();
+        }
+      }, { rootMargin: "400px 0px", threshold: 0 });
+      preIo.observe(box);
+
+      new IntersectionObserver(es => {
+        const vis = es[0].isIntersecting;
+        boxVisible = vis;
+        if (vis && !userPaused) play();
+        else if (!vis && playing) pause();
+      }, { threshold: 0.3 }).observe(box);
     } else {
-      hideAll();
-      paint(conv.rows.get(order[0]));
-      if ("IntersectionObserver" in window && box) {
-        new IntersectionObserver(es => {
-          const vis = es[0].isIntersecting;
-          if (vis && !userPaused) play();
-          else if (!vis && playing) pause();
-        }, { threshold: 0.3 }).observe(box);
-      }
+      ensureHydrated();
     }
   })();
 })();
