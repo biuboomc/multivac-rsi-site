@@ -1029,7 +1029,8 @@ html.reveal-on .reveal.in { opacity: 1; transform: none; }
 .dot-grid-bg { opacity: .065; }
 body.intro-is-active .dot-grid-bg, body.intro-is-active .ambient-veil { opacity: 0; }
 header.top {
-  height: 70px;
+  --hdr-h: 70px;
+  height: var(--hdr-h);
   padding-inline: var(--page-edge);
   background: linear-gradient(to bottom, var(--bg), transparent);
 }
@@ -1128,7 +1129,7 @@ html:lang(zh) .close-cta-block .close-h { max-width: 100%; font-size: clamp(32px
 .back-to-top { font-size: 14px; color: var(--ink-soft); }
 
 @media (max-width: 920px) {
-  header.top { height: 60px; padding-inline: 20px; background: var(--bg); }
+  header.top { --hdr-h: 60px; height: var(--hdr-h); padding-inline: 20px; background: var(--bg); }
   .menu-toggle { display: inline-flex; width: 32px; height: 42px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
   .menu-toggle span { width: 19px; height: 1px; background: var(--ink); }
   header.top.menu-open { background: var(--bg); }
@@ -1186,10 +1187,14 @@ body.intro-is-active .chrono-hud-svg { opacity: 0; transition: none; }
 }
 body.intro-is-complete .intro-anchor { display: none; }
 body.intro-is-active header.top {
-  transform: none; transition: none; visibility: hidden; pointer-events: none;
+  transform: translateY(-100%); visibility: hidden; pointer-events: none;
+}
+#motionBtn {
+  transition: transform 0.52s var(--ease), color 0.25s ease, opacity 0.22s;
 }
 body.intro-is-active #motionBtn {
   visibility: visible; pointer-events: auto; color: #c7c5bd;
+  transform: translateY(var(--hdr-h, 70px));
 }
 .intro-static-ring {
   position: absolute; top: 50%; left: 68%;
@@ -1838,13 +1843,15 @@ details.rm-details[open] > summary::after { content: "−"; }
 #inlineRpStream {
   height: 430px;
   overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain;
   padding-right: 6px;
   display: flex;
   flex-direction: column;
   gap: 7px;
 }
-#inlineRpStream .row { display: grid; grid-template-columns: 3px 1fr; gap: 10px; padding: 3px 0; }
+#inlineRpStream .row { display: grid; grid-template-columns: 3px minmax(0, 1fr); gap: 10px; padding: 3px 0; }
+#inlineRpStream .body { min-width: 0; }
 #inlineRpStream .row.hide, #inlineRpStream .row.model_turn { display: none !important; }
 #inlineRpStream .host { display: flex; justify-content: center; }
 #inlineRpStream .host span {
@@ -1933,6 +1940,8 @@ details.rm-details[open] > summary::after { content: "−"; }
   color: #334155;
   white-space: pre-wrap;
   word-break: break-word;
+  overflow-x: auto;
+  max-width: 100%;
 }
 
 /* Terminal & Inbound Blocks (#sec-quickstart, Crisp Light Academic Style) */
@@ -2227,6 +2236,29 @@ html:lang(zh) .hero-title .ht-sub {
   opacity: 1 !important;
   transform: none !important;
   filter: none !important;
+}
+@media (max-width: 760px) {
+  .atomic-v4-table-wrap {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+  #slotMatrixV4 {
+    min-width: 0;
+    width: 100%;
+  }
+  #slotMatrixV4 th,
+  #slotMatrixV4 td {
+    padding: 0 4px;
+  }
+  #slotMatrixV4 thead th {
+    height: 38px;
+    font-size: 9.5px;
+    letter-spacing: 0.02em;
+  }
+  #slotMatrixV4 tbody td {
+    height: 38px;
+    font-size: 11px;
+  }
 }
 
 /* Minimalist Visual-First White-Paper Monograph (#docsRoot) */
@@ -5888,10 +5920,11 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
      3. UI STATE & INTERACTION CONTROLLERS
      ================================================================== */
   const INTRO_END = 3.08;
+  const INTRO_SETTLE_MAX = 4.50;
   const skipOpening = sysReduce || window.scrollY > 80 || (location.hash && location.hash !== "#hero" && location.hash !== "#openingReel");
   let paused = !!sysReduce;
   let introSettled = !!skipOpening;
-  let introAge = introSettled ? INTRO_END : 0;
+  let introAge = introSettled ? INTRO_SETTLE_MAX : 0;
   let sceneTime = introSettled ? INTRO_END : 0;
   let introAvailable = true;
   const easeRange = (start, end, value) => {
@@ -8177,9 +8210,9 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   const CFG_JOINTS = [
     { z: 0, deg:  90, rad: 1.06, hiRad: 0.085, ox:  34, oy: -32, name: { zh: "观察 · OBSERVE", en: "01 · OBSERVE" },       sub: { zh: "→ evaluation（评测与反馈）", en: "→ config: evaluation" } },
     { z: 2, deg: -30, rad: 1.06, hiRad: 0.085, ox:  34, oy:  26, name: { zh: "改动 · CHANGE", en: "02 · CHANGE" },         sub: { zh: "→ improves（代码/权重/手册）", en: "→ config: improves" } },
-    { z: 4, deg:-150, rad: 1.06, hiRad: 0.085, ox: -34, oy:  34, name: { zh: "实验 · EXPERIMENT", en: "03 · EXPERIMENT" }, sub: { zh: "→ task（基准任务与盲测）", en: "→ config: task" } },
+    { z: 4, deg:-150, rad: 1.06, hiRad: 0.085, ox:  34, oy:  36, name: { zh: "实验 · EXPERIMENT", en: "03 · EXPERIMENT" }, sub: { zh: "→ task（基准任务与盲测）", en: "→ config: task" } },
     { z: 6, deg:   0, rad: 0.0,  hiRad: 0.0,   ox:  42, oy: -40, name: { zh: "智能体核 · AGENT", en: "AGENT CORE" },       sub: { zh: "→ agent · model（中心模型）", en: "→ config: agent · model" } },
-    { z: 7, deg:  26, rad: 1.32, hiRad: 0.065, ox:  34, oy: -12, name: { zh: "算力与闸门 · GATE", en: "COMPUTE & GATE" },  sub: { zh: "→ compute · layers（算力栈）", en: "→ config: compute · layers" } }
+    { z: 7, deg:  64, rad: 1.32, hiRad: 0.065, ox:  26, oy: -48, name: { zh: "算力与闸门 · GATE", en: "COMPUTE & GATE" },  sub: { zh: "→ compute · layers（算力栈）", en: "→ config: compute · layers" } }
   ];
   const GATE_STEM_OFFS = [34, 62, 92, 50, 78];
   const FORMS_SUB_OFFS = [[28, -10], [26, 20], [-24, 22]];
@@ -8609,12 +8642,14 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     if (!gl || !introAvailable) return;
 
     if (!introSettled) {
-      introAge = Math.min(INTRO_END, introAge + (paused ? 0 : dt));
+      introAge = Math.min(INTRO_SETTLE_MAX, introAge + (paused ? 0 : dt));
       drawAnchor(introAge);
       if (introAge >= INTRO_END) {
         introSettled = true;
         applyIntroClasses(true);
       }
+    } else if (introAge < INTRO_SETTLE_MAX) {
+      introAge = Math.min(INTRO_SETTLE_MAX, introAge + (paused ? 0 : dt));
     }
 
     for (let i = 0; i < wakeUniform.length; i += 4) {
@@ -8636,7 +8671,12 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const layerGoal = layersPass ? window.MVLayerBuild.target(tgt.chapterCamera.travel,
       window.MVAtomV9?.getChapterReturnProgress?.() ?? 1) : tgt.wGimbal;
     const layerState = layerDriver.update(layerGoal, dt, paused || sysReduce); lastLayerL1 = layerState.l1; lastLayerL2 = layerState.l2;
-    const k = tgt.chapterCamera || paused || !introSettled ? 1.0 : Math.min(1.0, dt * 6.2);
+    const baseK = Math.min(1.0, dt * 6.2);
+    const k = (paused || !introSettled)
+      ? 1.0
+      : tgt.chapterCamera
+        ? (baseK + (1.0 - baseK) * (1 - easeRange(0.75, 1.0, tgt.chapterCamera.travel)))
+        : baseK;
     const after = easeRange(0,.64,sceneTime-INTRO_END);
     const effTx = tgt.tx;
     const effTy = tgt.ty;
@@ -9236,7 +9276,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     if (!introAvailable) return;
     introAvailable = false;
     introSettled = true;
-    introAge = INTRO_END;
+    introAge = INTRO_SETTLE_MAX;
     paused = true;
     applyIntroClasses(true);
     document.body.classList.add("intro-no-webgl");
@@ -9518,7 +9558,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
      Every letter is sampled into individual living circular micro-particles with organic hex jitter! */
   function sampleGlyphGrains(text, cfg) {
     if (!text || !mCtx) return { grains: [], textW: 0, textH: 0 };
-    const scale = cfg.scale || 3;
+    const scale = cfg.scale || 4;
     const fontPx = cfg.fontPx || 15;
     const weight = cfg.weight || 700;
     const family = cfg.family || 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
@@ -9526,8 +9566,9 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const baseR = cfg.radius || 0.78;
     const maxW = Math.max(24, cfg.maxWidth || 320);
 
-    mCtx.font = `${weight} ${Math.round(fontPx * scale)}px ${family}`;
-    const rawW = Math.ceil(mCtx.measureText(text).width / scale) + 6;
+    mCtx.setTransform(1, 0, 0, 1, 0, 0);
+    mCtx.font = `${weight} ${fontPx}px ${family}`;
+    const rawW = Math.ceil(mCtx.measureText(text).width) + 6;
     const cssW = Math.min(maxW, Math.max(14, rawW));
     const cssH = Math.ceil(fontPx * 1.55) + 6;
     const mw = Math.max(8, Math.ceil(cssW * scale));
@@ -9535,12 +9576,14 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
 
     if (maskCanvas.width < mw) maskCanvas.width = mw + 64;
     if (maskCanvas.height < mh) maskCanvas.height = mh + 32;
+    mCtx.setTransform(1, 0, 0, 1, 0, 0);
     mCtx.clearRect(0, 0, mw, mh);
+    mCtx.setTransform(scale, 0, 0, scale, 0, 0);
     mCtx.fillStyle = "#FFFFFF";
-    mCtx.font = `${weight} ${Math.round(fontPx * scale)}px ${family}`;
+    mCtx.font = `${weight} ${fontPx}px ${family}`;
     mCtx.textBaseline = "middle";
     mCtx.textAlign = "left";
-    mCtx.fillText(text, 2 * scale, mh * 0.52, Math.max(8, (cssW - 4) * scale));
+    mCtx.fillText(text, 2, cssH * 0.50, Math.max(8, cssW - 4));
 
     const data = mCtx.getImageData(0, 0, mw, mh).data;
     const out = [];
@@ -9628,8 +9671,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const secRect = section.getBoundingClientRect();
     const deltaY = (secRect.top + secRect.height * 0.5) - H * 0.5;
 
-    const headFontPx = Math.max(12.5, Math.min(14.5, W * 0.0102));
-    const opFontPx = Math.max(15.5, Math.min(17.5, W * 0.012));
+    const headFontPx = Math.round(Math.max(10, Math.min(14.5, W * 0.0102)) * 2) / 2;
+    const opFontPx = Math.round(Math.max(11, Math.min(17.5, W * 0.012)) * 2) / 2;
     const monoFam = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
     const sansFam = 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     const dispFam = '"Loop Display", "Arial Narrow", Impact, sans-serif';
@@ -9638,17 +9681,18 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       const r = th.getBoundingClientRect();
       const x = r.left;
       const y = r.top - deltaY;
-      const w = Math.max(60, r.width);
-      const h = Math.max(42, r.height || 46);
+      const w = Math.max(44, r.width);
+      const h = Math.max(38, r.height || 46);
       const label = (th.textContent || "").toUpperCase();
       const isMain = i % 2 === 0;
+      const maxTw = Math.max(28, w - 16);
       const sampled = sampleGlyphGrains(label, {
         fontPx: headFontPx,
         weight: 800,
         family: monoFam,
         pitch: 1.50,
         radius: 0.72,
-        maxWidth: Math.max(36, w - 18),
+        maxWidth: maxTw,
         seed: 100 + i * 37,
         accentProb: 0.28
       });
@@ -9658,8 +9702,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         cy: y + h * 0.5,
         label,
         isMain,
-        fontSpec: `800 ${headFontPx.toFixed(1)}px ${monoFam}`,
-        maxTextW: Math.max(36, w - 18),
+        fontSpec: `800 ${headFontPx}px ${monoFam}`,
+        maxTextW: maxTw,
         textW: sampled.textW,
         headGrains: sampled.grains
       };
@@ -9672,15 +9716,16 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       const ox = pr.left;
       const oy = (pr.top - deltaY) + pr.height * 0.5;
       restTableBottom = Math.max(restTableBottom, (tdR.top - deltaY) + tdR.height);
-      const fPx = op.empty ? 16 : opFontPx;
+      const fPx = op.empty ? Math.min(16, opFontPx + 1) : opFontPx;
       const fFam = op.empty ? monoFam : sansFam;
+      const maxTw = Math.max(28, tdR.width - 12);
       const sampled = sampleGlyphGrains(op.text, {
         fontPx: fPx,
-        weight: 650,
+        weight: 600,
         family: fFam,
         pitch: 1.52,
         radius: op.empty ? 0.68 : 0.74,
-        maxWidth: Math.max(40, tdR.width - 20),
+        maxWidth: maxTw,
         seed: 500 + idx * 71,
         accentProb: op.empty ? 0.0 : 0.30
       });
@@ -9692,8 +9737,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         revealAt: op.revealAt,
         ox,
         oy,
-        fontSpec: `600 ${fPx.toFixed(1)}px ${fFam}`,
-        maxTextW: Math.max(40, tdR.width - 20),
+        fontSpec: `600 ${fPx}px ${fFam}`,
+        maxTextW: maxTw,
         grains: sampled.grains
       };
     });
@@ -9827,8 +9872,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       section.dataset.v4Active = "true";
     }
 
-    /* Reset cleanly once scrolled past re-docking completion (travel > 0.82) or outside chapter band so next visit replays fresh! */
-    if (!inBand || (hasTriggered && travel > 0.82)) {
+    /* Reset cleanly once scrolled past re-docking completion (travel > 0.86) or outside chapter band so next visit replays fresh! */
+    if (!inBand || (hasTriggered && travel > 0.86)) {
       if (hasTriggered || morphState.maxSlam > 0) {
         resetAnimation();
         clearCanvasOnce();
@@ -9842,18 +9887,18 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       return morphState;
     }
 
-    /* Advance forward clock throughout the entire docked viewing band (travel <= 0.24);
-       re-fusion & 3D re-docking unfold smoothly across travel 0.20 -> 0.78! */
+    /* Advance forward clock throughout the entire docked viewing band (travel <= 0.28);
+       manual scroll re-fusion & 3D re-docking unfold smoothly across travel 0.28 -> 0.78 (hits uRet = 1.0 before 0.86 reset)! */
     const isAutoGlidingOut = !!(window.__mvAutoGlideActive && travel > 0.035);
-    const retStart = isAutoGlidingOut ? 0.035 : 0.22;
-    const retSpan  = isAutoGlidingOut ? 0.64  : 0.56;
+    const retStart = isAutoGlidingOut ? 0.035 : 0.28;
+    const retSpan  = isAutoGlidingOut ? 0.64  : 0.50;
     const uRet = travel > retStart ? clamp01((travel - retStart) / retSpan) : 0;
     if (!f.paused && uRet < 0.02) {
       animTime += dt;
     }
 
     /* Keep re-fusing particle stage & 3D solidifying bars centered inside the live viewport during S2 -> S3 / S2 -> S1! */
-    const rawTravel = travel > retStart ? (travel - retStart) : 0;
+    const rawTravel = travel > retStart ? (travel - retStart) * smooth01((travel - retStart) / 0.12) : 0;
     const shiftY = side === "layers" ? (-rawTravel * H * 0.16) : (rawTravel * H * 0.16);
     const shiftX = 0;
 
@@ -9988,11 +10033,11 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       const headLock = smooth01((slotFwdSlam[i] - 0.72) / 0.24) * fuseDissolve;
       if (headLock > 0.02) {
         ctx.font = box.fontSpec;
-        ctx.globalAlpha = 0.86 * headLock;
+        ctx.globalAlpha = 0.58 * headLock;
         ctx.fillStyle = isLight
           ? (box.isMain ? "#92400E" : "#1E40AF")
           : (box.isMain ? "#FFE066" : "#BAE6FD");
-        ctx.fillText(box.label, box.x + 14 + shiftX, ms.cyPx + 1, box.maxTextW);
+        ctx.fillText(box.label, box.x + 12 + shiftX, ms.cyPx, box.maxTextW);
       }
     }
     if (fuseDissolve > 0.02) {
@@ -10003,11 +10048,11 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         const opLock = smooth01(lockT / 0.28) * fuseDissolve;
         if (opLock <= 0.02) continue;
         ctx.font = op.fontSpec;
-        ctx.globalAlpha = (op.empty ? 0.72 : 0.90) * opLock;
+        ctx.globalAlpha = (op.empty ? 0.52 : 0.60) * opLock;
         ctx.fillStyle = isLight
           ? (op.empty ? "#64748B" : "#0F172A")
           : (op.empty ? "#94A3B8" : "#FFFFFF");
-        ctx.fillText(op.text, op.ox + 2 + shiftX, op.oy + 1 + shiftY, op.maxTextW);
+        ctx.fillText(op.text, op.ox + shiftX, op.oy + shiftY, op.maxTextW);
       }
     }
     ctx.restore();
