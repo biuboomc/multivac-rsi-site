@@ -2119,10 +2119,10 @@ html:lang(zh) .hero-title .ht-sub {
 /* Direct 6-Block Slam -> 6 Headers -> Shatter-into-Ops (#ch-atomic) */
 #ch-atomic.atomic-section {
   min-height: 100svh;
-  padding: clamp(82px, 10svh, 112px) var(--page-edge) clamp(36px, 5svh, 64px);
+  padding: clamp(76px, 9svh, 96px) var(--page-edge) clamp(32px, 4svh, 52px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
 }
 .atomic-v4-wrap {
   position: relative;
@@ -2152,7 +2152,7 @@ html:lang(zh) .hero-title .ht-sub {
 .atomic-v4-arena {
   position: relative;
   width: 100%;
-  padding-top: clamp(190px, 29svh, 270px);
+  padding-top: clamp(295px, 38.5svh, 365px);
 }
 #atomicShatterCanvas {
   position: absolute;
@@ -2160,29 +2160,21 @@ html:lang(zh) .hero-title .ht-sub {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 4;
+  z-index: 2;
+}
+.atomic-v4-algo {
+  color: transparent !important;
+  user-select: none;
 }
 .atomic-v4-hub-lbl {
-  position: absolute;
-  left: 50%;
-  top: clamp(122px, 19svh, 178px);
-  transform: translate(-50%, 0);
-  font: 700 11px/1 var(--mono);
-  letter-spacing: 0.18em;
-  color: var(--ink-soft);
-  text-transform: uppercase;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-#ch-atomic[data-v4-active="true"] .atomic-v4-hub-lbl {
-  opacity: 0.85;
+  display: none !important;
 }
 .atomic-v4-table-wrap {
   position: relative;
   z-index: 2;
   width: 100%;
-  overflow-x: auto;
+  overflow-x: visible;
+  pointer-events: none;
 }
 #slotMatrixV4 {
   width: 100%;
@@ -2190,73 +2182,33 @@ html:lang(zh) .hero-title .ht-sub {
   table-layout: fixed;
   border-collapse: collapse;
 }
-/* Initially table does NOT exist at all! */
+/* Pure layout measurement skeleton: 100% of dynamic typography & grid lines render as micro-particles! */
 #slotMatrixV4 th,
 #slotMatrixV4 td {
   padding: 0 12px;
   text-align: left;
   vertical-align: middle;
-  border-left: 1px solid transparent;
-  transition: border-color 0.28s ease;
-}
-#slotMatrixV4 th:first-child,
-#slotMatrixV4 td:first-child {
-  border-left: 0 !important;
+  border: 0 !important;
+  color: transparent !important;
+  background: transparent !important;
+  user-select: none;
 }
 #slotMatrixV4 thead th {
   height: 46px;
   font: 700 clamp(11px, 0.92vw, 13.5px)/1.2 var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #FFD24C;
-  border-top: 1px solid transparent;
-  border-bottom: 1px solid transparent;
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity 0.18s ease, transform 0.18s ease, border-color 0.28s ease, color 0.3s ease;
-}
-#slotMatrixV4 thead th.is-coupler {
-  color: #93C5FD;
 }
 #slotMatrixV4 tbody td {
-  height: 44px;
-  font: 500 15px/1.3 var(--sans);
-  color: #F4F5F8;
-  border-bottom: 1px solid transparent;
+  height: 48px;
+  font: 600 16px/1.3 var(--sans);
 }
 #slotMatrixV4 .op-pill {
   display: inline-block;
-  opacity: 0;
-  transform: translateY(-10px);
-  filter: blur(3px);
-  transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.2, 0.9, 0.2, 1), filter 0.26s ease;
-}
-#slotMatrixV4 .op-pill.is-empty {
-  color: var(--ink-dim);
-  font-family: var(--mono);
-}
-#slotMatrixV4 .op-pill.on {
-  opacity: 1;
-  transform: translateY(0);
-  filter: blur(0);
-}
-/* Stage: headers-landed -> still no tbody grid, header text appears synced with blocks */
-#slotMatrixV4[data-stage="shatter"] thead th,
-#slotMatrixV4[data-stage="settled"] thead th {
-  opacity: 1;
-  transform: translateY(0);
-  border-top-color: rgba(255, 210, 76, 0.38);
-  border-bottom-color: var(--rule);
-}
-#slotMatrixV4[data-stage="shatter"] th,
-#slotMatrixV4[data-stage="shatter"] td,
-#slotMatrixV4[data-stage="settled"] th,
-#slotMatrixV4[data-stage="settled"] td {
-  border-left-color: var(--rule);
-}
-#slotMatrixV4[data-stage="shatter"] tbody tr:last-child td,
-#slotMatrixV4[data-stage="settled"] tbody tr:last-child td {
-  border-bottom-color: var(--rule);
+  color: transparent !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
 }
 
 /* Minimalist Visual-First White-Paper Monograph (#docsRoot) */
@@ -2309,6 +2261,7 @@ html:lang(zh) .hero-title .ht-sub {
   <div class="dot-grid-bg"></div>
   <div class="ambient-veil" id="ambientVeil"></div>
   <canvas id="mvChronoCanvas"></canvas>
+  <canvas id="atomicShatterCanvas" aria-hidden="true"></canvas>
   <div class="intro-slam-stage" id="introSlamStage" aria-hidden="true">
     <div class="is-victim" id="introVictim">
       <div class="is-rsi-big">RSI</div>
@@ -2384,7 +2337,6 @@ html:lang(zh) .hero-title .ht-sub {
         <span class="atomic-v4-algo" id="atomicAlgoName">GEPA</span>
       </div>
       <div class="atomic-v4-arena atomic-stage" id="atomicArenaV4">
-        <canvas id="atomicShatterCanvas" aria-hidden="true"></canvas>
         <span class="atomic-v4-hub-lbl">AGENT</span>
         <div class="atomic-v4-table-wrap">
           <table id="slotMatrixV4" data-stage="hidden" aria-label="Six framework positions">
@@ -4815,7 +4767,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   }
 
   function target(travel) {
-    return clamp((travel - .14) / .68);
+    return clamp((travel - .56) / .42);
   }
   function createDriver() {
     let progress = 0;
@@ -6539,6 +6491,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       uniform float uTime;
       uniform float uWaveAmp;
       uniform vec2 uBuildArc;
+      uniform vec3 uBarMorph;
       varying vec3 vWorldPos;
       varying vec3 vWorldNorm;
       varying float vArcU;
@@ -6558,6 +6511,18 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         if (uWaveAmp > 0.001) {
           float ang = atan(aPos.y, aPos.x);
           pos.xy *= (1.0 + uWaveAmp * sin(ang * 12.0 - uTime * 1.2));
+        }
+        if (uBarMorph.x > 0.0005) {
+          float theta = atan(pos.y, pos.x);
+          float sNorm = clamp(theta / max(0.02, uBuildArc.y), -1.0, 1.0);
+          float dr = length(aPos.xy) - 1.0;
+          vec3 barPos = vec3(dr * uBarMorph.z, sNorm * uBarMorph.y, pos.z * 0.92);
+          float c = cos(theta), s = sin(theta);
+          float nRad = norm.x * c + norm.y * s;
+          float nTan = -norm.x * s + norm.y * c;
+          vec3 barNorm = normalize(vec3(nRad, nTan, norm.z));
+          pos = mix(pos, barPos, uBarMorph.x);
+          norm = normalize(mix(norm, barNorm, uBarMorph.x));
         }
         vec4 wp = uModel * vec4(pos, 1.0);
         vWorldPos = wp.xyz;
@@ -7022,7 +6987,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
     }
     meshInputs = shaderLocations(ringProg, ["aPos", "aNorm", "aUv"], [
-      "uFacePeel", "uBuildArc", "uProj", "uModel", "uBaseCol", "uSpecCol", "uGrooveCol",
+      "uFacePeel", "uBuildArc", "uBarMorph", "uProj", "uModel", "uBaseCol", "uSpecCol", "uGrooveCol",
       "uTime", "uAlpha", "uPulseSpeed", "uHiBoost", "uPhaseOffset", "uWaveAmp",
       "uGhostMode"
     ]);
@@ -7294,9 +7259,9 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         enterStage(5, S2, S3);
       }
     } else if (st === 5) {
-      /* Glide 02 Atomic -> 03 Loops outside loops (smoothly reassembling ring along the path) */
+      /* Glide 02 Atomic -> 03 Loops outside loops (particles re-fuse -> 6 3D bars solidify -> curve & dock onto 。 -> L1/L2 peel out!) */
       autoGlide.toY = S3;
-      glideStep(1.30, () => {
+      glideStep(2.35, () => {
         autoGlide.layersExtra = 0;
         enterStage(6, S3, S3);
       });
@@ -7402,7 +7367,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const centers = rects.map(rect => y + rect.top + rect.height / 2);
     const stage = atomicStage ? atomicStage.getBoundingClientRect() : { left: innerWidth * 0.1, top: innerHeight * 0.25, width: innerWidth * 0.8, height: innerHeight * 0.5 };
     const restX = innerWidth * 0.5;
-    const restY = innerHeight * 0.42;
+    const restY = innerHeight * 0.375;
     const docsTop = docsRootEl ? (y + docsRootEl.getBoundingClientRect().top) : (centers[centers.length - 1] + innerHeight);
     sceneLayout = {centers, stage, restY, restX, docsTop,
       dockRadius: Math.min(innerWidth * 0.16, innerHeight * 0.21)};
@@ -7442,8 +7407,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const layout = measureSceneLayout(), algorithmStage = layout.stage;
     const cameraSpan = 3.05 * halfFovTangent;
     const atomicX = 0;
-    const atomicY = 0.16;
-    const atomicScale = 0.44;
+    const atomicY = 0.25;
+    const atomicScale = 0.38;
 
     const secs = [
       { // 0: HERO
@@ -7544,7 +7509,11 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const tz = m(A.tz, B.tz), spanAtCamera = -tz * halfFovTangent;
     // Camera translation starts with the scroll. The neighbouring hardware
     // takes its surface from the restored ring later on the same trajectory.
-    const adjacent = chapterCamera ? easeRange(.18, .82, chapterCamera.travel) : 0;
+    const adjacent = chapterCamera
+      ? (chapterCamera.side === "layers"
+          ? easeRange(.54, .94, chapterCamera.travel)
+          : easeRange(.46, .90, chapterCamera.travel))
+      : 0;
 
     return {
       chapterCamera, tz,
@@ -7834,12 +7803,14 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   /* ==================================================================
      7. WEBGL DRAW HELPERS & CONTINUOUS PERSISTENT ASSEMBLY RENDER LOOP
      ================================================================== */
-  function drawMesh(mesh, projMat, modelMat, baseCol, specCol, grooveCol, alpha, nowSec, pulseSpeed, hiBoost, phaseOff, waveAmp, ghostMode, facePeel = 0, growth = 1, halfSpan = 0) {
+  function drawMesh(mesh, projMat, modelMat, baseCol, specCol, grooveCol, alpha, nowSec, pulseSpeed, hiBoost, phaseOff, waveAmp, ghostMode, facePeel = 0, growth = 1, halfSpan = 0, barMorph = null) {
     if (!gl || !ringProg || !mesh || alpha < 0.006) return;
     gl.depthMask(alpha > 0.45 && (ghostMode || 0) < 0.35);
     gl.useProgram(ringProg);
     gl.uniform1f(meshInputs.uFacePeel, facePeel);
     gl.uniform2f(meshInputs.uBuildArc, growth, halfSpan);
+    if (barMorph) gl.uniform3f(meshInputs.uBarMorph, barMorph[0], barMorph[1], barMorph[2]);
+    else gl.uniform3f(meshInputs.uBarMorph, 0, 0, 0);
 
     const bind = (buf, name, size) => {
       const loc = meshInputs[name];
@@ -8026,9 +7997,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         const step = -dt * (heroFocus === 1 ? .52 : .18);
         spinAngle += step;
         // Register each moving guard rail with its working sector before it winds in.
-        const pitch = FULL_TURN / hardware.casing.count;
-        housingPhase += step*.14*(1-pose.wAtomic);
-        housingPhase += (Math.round(housingPhase/pitch)*pitch - housingPhase) * (1-Math.exp(-7*dt*pose.wAtomic));
+        housingPhase += step * 0.18;
       }
 
       if (pose.wForms > 0.5 && !userPickedForm) {
@@ -8110,11 +8079,26 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     let spotlightFractalInfo = null;
     const layerModels = [];
     let algorithmModel = baseModel, casing = null;
-    const facePeel = easeRange(.08, .53, pose.wAtomic);
+    const facePeel = 0;
     fractalScreenNodes = [];
 
+    const atomMorph = (introSettled && window.MVAtomicScene && window.MVAtomicScene.stepFrame)
+      ? window.MVAtomicScene.stepFrame({
+          weight: pose.wAtomic,
+          track: tgt.chapterCamera,
+          side: tgt.chapterCamera?.side || (pose.wGimbal > pose.wConfig ? "layers" : "config"),
+          agentHub: hubProjection,
+          paused,
+          dt,
+          nowSec,
+          lightMix: lightBlend,
+          vw,
+          vh
+        })
+      : null;
+
     /* ================================================================
-       A. UNIFIED PERSISTENT 3-ORBIT ARCHITECTURAL HARDWARE (ZERO POPS!)
+       A. UNIFIED PERSISTENT 3-ORBIT ARCHITECTURAL HARDWARE (NEVER BALD!)
        ================================================================ */
     if (introSolidFade > 0.01) {
       const solidA = pose.solidAlpha * introSolidFade;
@@ -8124,7 +8108,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       const gFrm = pose.wForms;
       const exp  = pose.explodeFactor * gGat;
 
-      const mainAlpha = solidA * (1.0 - easeRange(0.32, 0.62, gAtm));
+      const mainAlpha = solidA;
       const protoGhost = 0;
       const dimL0 = gGmb > 0.2 && (layerIdx === 2 || layerIdx === 3) ? (1.0 - 0.72 * gGmb) : 1.0;
       const mainScale = pose.scale * (1.0 - 0.44 * gGmb - 0.14 * gGat - 0.50 * gFrm);
@@ -8134,16 +8118,60 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       const splitNine = false;
       algorithmModel = matModelBlock(cxStage, pose.ty, pose.tz, mainRx, pose.ry, mainSpin, mainScale, mainZOff, 0);
       layerModels[0] = algorithmModel;
-      const shellPeel = easeRange(.08,.38,gAtm);
+      const shellPeel = 0;
 
-      drawSegmentedInnerRing(
-        projMat, cxStage, pose.ty, pose.tz, mainRx, pose.ry, mainSpin,
-        mainScale, mainZOff,
-        pose.baseCol, pose.specCol, pose.grooveCol,
-        mainAlpha * dimL0, nowSec, heroFocus === 1 ? 0.68 : 0.28,
-        (gAtm < .01 && gGmb < 0.3 && gGat < 0.3 && gFrm < 0.3) ? effZone : -1,
-        splitNine, protoGhost, facePeel
-      );
+      if (atomMorph && atomMorph.maxSlam > 0.0005) {
+        /* Per-module 3D WebGL Ring-to-Header-Bar unbending, shatter peel, & re-fusion docking! */
+        const halfHWorld = (-pose.tz) / projMat[5];
+        const halfWWorld = (-pose.tz) / projMat[0];
+        RING_MODULES.forEach((mod, i) => {
+          const s = atomMorph.slots[i];
+          const sl = s ? s.slam : 0;
+          const pl = s ? s.peel : 0;
+          if (pl >= 0.996) return;
+          const angRad = mainSpin + (mod.deg * HALF_TURN) / 180.0;
+          let rz0 = ((angRad % FULL_TURN) + FULL_TURN) % FULL_TURN;
+          if (rz0 > HALF_TURN) rz0 -= FULL_TURN;
+          const rz1 = rz0 >= -0.001 ? (HALF_TURN * 0.5) : (-HALF_TURN * 0.5);
+
+          const tx1 = s ? (((s.cxPx / Math.max(1, vw)) * 2 - 1) * halfWWorld) : cxStage;
+          const ty1 = s ? ((1 - (s.cyPx / Math.max(1, vh)) * 2) * halfHWorld) : pose.ty;
+          const rx1 = -0.09, ry1 = 0.0;
+
+          const txB = cxStage + (tx1 - cxStage) * sl;
+          const tyB = pose.ty + (ty1 - pose.ty) * sl;
+          const rxB = mainRx + (rx1 - mainRx) * sl;
+          const ryB = pose.ry + (ry1 - pose.ry) * sl;
+          const rzB = rz0 + (rz1 - rz0) * sl;
+          const zOffB = mainZOff * (1 - sl);
+
+          const hwMod = window.MVRingModel.modules[i];
+          const spanDeg = hwMod.spanDeg;
+          const halfSpanRad = (spanDeg * Math.PI) / 360;
+          const barHalfLen = s ? ((Math.max(24, s.wPx - 8) / Math.max(1, vw)) * halfWWorld) / Math.max(0.05, mainScale) : halfSpanRad;
+          const barRadScale = s ? ((Math.max(18, s.hPx - 6) / Math.max(1, vh)) * halfHWorld) / Math.max(0.01, mainScale * hwMod.halfWidth) : 1.0;
+
+          const mBlk = matModelBlock(txB, tyB, pose.tz, rxB, ryB, rzB, mainScale, zOffB, 0);
+          const cCol = mod.isMain ? pose.grooveCol : [0.64, 0.86, 1.0];
+          const hi = sl * (1 - pl) * 0.55;
+          drawMesh(
+            mod.isMain ? meshMainBlock : meshKeystone,
+            projMat, mBlk,
+            pose.baseCol, pose.specCol, cCol,
+            mainAlpha * dimL0, nowSec, 0.28, hi, i * 0.17, 0, 0,
+            pl, 1, halfSpanRad, [sl, barHalfLen, barRadScale]
+          );
+        });
+      } else {
+        drawSegmentedInnerRing(
+          projMat, cxStage, pose.ty, pose.tz, mainRx, pose.ry, mainSpin,
+          mainScale, mainZOff,
+          pose.baseCol, pose.specCol, pose.grooveCol,
+          mainAlpha * dimL0, nowSec, heroFocus === 1 ? 0.68 : 0.28,
+          (gAtm < .01 && gGmb < 0.3 && gGat < 0.3 && gFrm < 0.3) ? effZone : -1,
+          splitNine, protoGhost, 0
+        );
+      }
 
       /* 2. PERSISTENT ORBIT B (Outer Casing in Hero/Config/Atomic -> L1 Gimbal in Ch 03 -> Permission Ring in Ch 04):
             Smoothly transitions between 12-seg outer casing and L1 gimbal without ever vanishing! */
@@ -8180,20 +8208,18 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         const gateHi = effZone === 7 && gGat < .3;
         const shellZ = (guardOnTask ? mainZOff : orbBZOff) - .01*(1-gGat);
         const shellSpin = (guardOnTask ? mainSpin : ringSpin) + housingPhase;
-        const guardScale = guardOnTask ? mainScale : orbBScale;
-        const guardTilt = guardOnTask ? mainRx : pose.rx;
-        const shellBase = gateHi ? [.16,.27,.42] : [.13,.20,.32];
+        const avgSlam = atomMorph ? atomMorph.avgSlam : 0;
+        const baseGuardScale = guardOnTask ? mainScale : orbBScale;
+        const guardScale = baseGuardScale * (1.0 - 0.63 * avgSlam);
+        const guardTilt = (guardOnTask ? mainRx : pose.rx) * (1.0 - 0.35 * avgSlam) - 0.22 * avgSlam;
+        const shellBase = gateHi ? [.16,.27,.42] : [.13,.21,.34];
         const shellSpec = gateHi ? [.85,.96,1] : pose.specCol;
-        const shellAlpha = (guardOnTask ? solidA*.62*dimL0 : orbBAlpha)*guardVisibility*(1.0 - easeRange(0.22, 0.54, gAtm));
-        if(gAtm>.06) {
-          const model = matModelBlock(cxStage,pose.ty,pose.tz,guardTilt,pose.ry,shellSpin,guardScale,shellZ,gateHi ? .055 : 0);
-          const pitch = FULL_TURN/hardware.casing.count;
-          casing = {model, matrix:cameraModelMatrix(projMat,model), alpha:shellAlpha, peel:shellPeel,
-            phase:housingPhase-Math.round(housingPhase/pitch)*pitch};
-        }
-        if(shellPeel<1) drawOuterCasing(projMat,cxStage,pose.ty,pose.tz,guardTilt,pose.ry,
-          shellSpin,guardScale,shellZ,shellBase,shellSpec,[.64,.90,1.],
-          shellAlpha,nowSec,gateHi,protoGhost,shellPeel);
+        const collarBoost = 1.0 + 0.32 * avgSlam;
+        const shellAlpha = Math.min(solidA, (guardOnTask ? solidA*.68*dimL0 : orbBAlpha) * collarBoost) * guardVisibility;
+        drawOuterCasing(projMat,cxStage,pose.ty,pose.tz,guardTilt,pose.ry,
+          shellSpin,guardScale,shellZ,shellBase,shellSpec,
+          avgSlam > 0.15 ? [.95,.82,.42] : [.64,.90,1.],
+          shellAlpha,nowSec,gateHi || avgSlam > 0.35,protoGhost,0);
       }
 
       /* 3. PERSISTENT ORBIT C (Subtle Outer Bezel -> L2 Outer Gimbal in Ch 03 -> Plate 05 Compute Adapter in Ch 04): */
@@ -8399,17 +8425,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       gl.depthMask(true);
     }
 
-    if (introSettled && window.MVAtomicScene) {
-      window.MVAtomicScene.update({
-        casing,
-        gl, weight: pose.wAtomic, side: tgt.chapterCamera?.side || (pose.wGimbal > pose.wConfig ? "layers" : "config"),
-        ballAnchor:tgt.chapterCamera,
-        agentHub:hubProjection,
-        matrix: cameraModelMatrix(projMat, algorithmModel), model: algorithmModel,
-        color: {base: pose.baseCol, spec: pose.specCol, groove: pose.grooveCol},
-        paused, dt, faceFade: facePeel, lightMix: lightBlend, requestDraw: requestSceneDraw
-      });
-    }
+    /* MVAtomicScene.stepFrame already executed synchronously for 0-frame WebGL + Particle lock! */
     if (introInk && introAge < 2.15) introInk(introAge);
     renderHudOverlay(projMat, baseModel, cxStage, effZone, spotlightFractalInfo, layerState, layerModels, hubProjection);
     if (layersPass) document.dispatchEvent(new CustomEvent("mv-layer-build-frame", {
@@ -8658,17 +8674,23 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
 </script>
 <script>
 /* ==================================================================
-   V4 DIRECT 6-BLOCK SLAM -> 6 COLUMN HEADERS -> SHATTER-INTO-OPS ENGINE (60FPS!)
+   V5 CONTINUOUS 3D RING UNBEND + 100% MICRO-PARTICLE TYPOGRAPHY + RE-FUSION ENGINE (60FPS!)
    Choreography:
-     0) At rest / before arrival: bottom table (#slotMatrixV4) does NOT exist (opacity: 0, no borders).
-        The 6 ring segments orbit around the central Agent pearl `。`.
-     1) Beat 1 (0.00s .. 0.68s): The 6 ring blocks detach from around `。` and slam straight down
-        into 6 aligned horizontal metallic blocks (`----`) right at the 6 table column header slots!
-     2) Beat 2 (0.68s .. 1.08s): Before shattering, those 6 horizontal metallic blocks ARE the 6 column
-        titles (`OBSERVE | AFTER OBSERVATION | CHANGE | BEFORE EVALUATION | EXPERIMENT | AFTER EVALUATION`)!
-     3) Beat 3 (1.08s .. 2.05s): SHATTER (`震碎`)! All 6 blocks fracture into ~900 golden/titanium micro-particles
-        that sift/rain downward (`漏到下面`) into each column, materializing the clean table grid and
-        crystallizing directly into each operation (`每个 op`)!
+     0) Arrival from 01 Config (or 03 Layers): The full 3D WebGL Ring (6 machined blocks + 12 outer
+        guard rails + central Agent pearl `。`) glides smoothly into upper-center 100% INTACT (never bald!).
+     1) Beat 1 (0.00..0.64s): The 6 actual 3D WebGL inner blocks detach from `。`, unbend from curved
+        arcs into 6 horizontal 3D metallic bars (`----`), and slam into the 6 column header positions
+        below `。`, while the 12 outer rails tighten into a rotating 3D precision collar around `。`.
+     2) Beat 2 (0.64..1.08s): Before shattering, zero table exists underneath; the 6 landed 3D WebGL
+        bars shimmer with stippled micro-particle column titles (`OBSERVE` .. `AFTER EVALUATION`).
+     3) Beat 3 (1.08..2.04s): SHATTER (`震碎`)! `uFacePeel` sweeps 0 -> 1 across the 6 3D WebGL bars
+        as micro-particles erupt from each bar, sift downward (`漏到下面`), draw hairline column guides,
+        and coalesce directly into 100% micro-particle glyphs for every operation (`每个 op`)!
+     4) Downward (or upward) scroll away from 02 Atomic (`uRet = track.travel: 0.035 -> 0.66`):
+        - `0.035..0.34`: All operation & header micro-particles lift off the dissolving table and stream
+          upward back into the 6 bar slots, re-fusing (`uFacePeel: 1 -> 0`) into the 6 solid 3D WebGL bars!
+        - `0.30..0.64`: Those 6 re-fused 3D WebGL bars curve back into 60° ring arcs (`uBarMorph: 1 -> 0`)
+          and fly/dock right back onto `。` as the 12-segment collar opens back out and L1 + L2 peel out!
    ================================================================== */
 (function () {
   "use strict";
@@ -8682,6 +8704,9 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   if (!section || !arena || !canvas || !table || !headRow || !tbody) return;
 
   const ctx = canvas.getContext("2d");
+  const maskCanvas = document.createElement("canvas");
+  const mCtx = maskCanvas.getContext("2d", { willReadFrequently: true });
+
   const rawSpecs = window.MVLoopSchedules;
   const schedules = Array.isArray(rawSpecs) ? rawSpecs : (rawSpecs?.schedules || []);
   let curId = "gepa";
@@ -8691,8 +8716,17 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     return schedules.find(s => String(s.id).toLowerCase() === String(id).toLowerCase()) || schedules[1] || schedules[0];
   }
 
+  function hash01(n) {
+    n = Math.imul(n ^ (n >>> 16), 0x45d9f3b);
+    n = Math.imul(n ^ (n >>> 16), 0x45d9f3b);
+    return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+  }
+
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const smooth01 = v => { const t = clamp01(v); return t * t * (3 - 2 * t); };
+
   let thEls = [];
-  let opEntries = []; /* { slot, sub, el, pill, empty, revealAt } */
+  let opEntries = []; /* { slot, sub, pill, text, empty, revealAt } */
   let totalOps = 6;
 
   function buildDomTable() {
@@ -8705,7 +8739,10 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     thEls = [];
     opEntries = [];
 
-    const slots = Array.from({ length: 6 }, (_, i) => spec.slots?.find((s, k) => (s.index ?? k) === i) || { role: { en: "SLOT " + (i + 1), zh: "槽位 " + (i + 1) }, operations: [] });
+    const slots = Array.from({ length: 6 }, (_, i) =>
+      spec.slots?.find((s, k) => (s.index ?? k) === i) ||
+      { role: { en: "SLOT " + (i + 1), zh: "槽位 " + (i + 1) }, operations: [] }
+    );
     slots.forEach((slot, i) => {
       const th = document.createElement("th");
       if (i % 2 === 1) th.className = "is-coupler";
@@ -8724,12 +8761,12 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         if (opObj) {
           const span = document.createElement("span");
           const isEmpty = !ops[r];
+          const txt = typeof opObj === "string" ? opObj : (opObj[lang] || opObj.en || "—");
           span.className = "op-pill" + (isEmpty ? " is-empty" : "");
-          span.textContent = typeof opObj === "string" ? opObj : (opObj[lang] || opObj.en || "—");
+          span.textContent = txt;
           td.appendChild(span);
-          /* Staggered reveal as shattered grains rain down through row 0, row 1... */
-          const revealAt = 1.28 + c * 0.045 + r * 0.18;
-          opEntries.push({ slot: c, sub: r, td, pill: span, empty: isEmpty, revealAt, revealed: false });
+          const revealAt = 1.14 + c * 0.042 + r * 0.16;
+          opEntries.push({ slot: c, sub: r, td, pill: span, text: txt, empty: isEmpty, revealAt });
         }
         tr.appendChild(td);
       });
@@ -8738,288 +8775,662 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     totalOps = opEntries.length;
   }
 
-  /* Pre-allocated organic stardust pool (900 grains, true 32-bit hash, zero lattice lines!) */
-  const hubLblEl = section.querySelector(".atomic-v4-hub-lbl");
-  function hash01(n) {
-    n = Math.imul(n ^ (n >>> 16), 0x45d9f3b);
-    n = Math.imul(n ^ (n >>> 16), 0x45d9f3b);
-    return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+  /* Oversampled stippled micro-particle glyph rasterizer:
+     Every letter is sampled into individual living circular micro-particles with organic hex jitter! */
+  function sampleGlyphGrains(text, cfg) {
+    if (!text || !mCtx) return { grains: [], textW: 0, textH: 0 };
+    const scale = cfg.scale || 3;
+    const fontPx = cfg.fontPx || 15;
+    const weight = cfg.weight || 700;
+    const family = cfg.family || 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    const pitch = cfg.pitch || 1.85;
+    const baseR = cfg.radius || 0.78;
+    const maxW = Math.max(24, cfg.maxWidth || 320);
+
+    mCtx.font = `${weight} ${Math.round(fontPx * scale)}px ${family}`;
+    const rawW = Math.ceil(mCtx.measureText(text).width / scale) + 6;
+    const cssW = Math.min(maxW, Math.max(14, rawW));
+    const cssH = Math.ceil(fontPx * 1.55) + 6;
+    const mw = Math.max(8, Math.ceil(cssW * scale));
+    const mh = Math.max(8, Math.ceil(cssH * scale));
+
+    if (maskCanvas.width < mw) maskCanvas.width = mw + 64;
+    if (maskCanvas.height < mh) maskCanvas.height = mh + 32;
+    mCtx.clearRect(0, 0, mw, mh);
+    mCtx.fillStyle = "#FFFFFF";
+    mCtx.font = `${weight} ${Math.round(fontPx * scale)}px ${family}`;
+    mCtx.textBaseline = "middle";
+    mCtx.textAlign = "left";
+    mCtx.fillText(text, 2 * scale, mh * 0.52, Math.max(8, (cssW - 4) * scale));
+
+    const data = mCtx.getImageData(0, 0, mw, mh).data;
+    const out = [];
+    const stepY = pitch * 0.88;
+    let row = 0;
+    let seedBase = (cfg.seed || 17) * 7919;
+
+    for (let gy = pitch * 0.5; gy < cssH - pitch * 0.3; gy += stepY, row++) {
+      const rowOff = (row & 1) ? pitch * 0.5 : 0;
+      for (let gx = pitch * 0.5 + rowOff; gx < cssW - pitch * 0.3; gx += pitch) {
+        seedBase += 31;
+        const h1 = hash01(seedBase);
+        const h2 = hash01(seedBase + 1013);
+        const px = gx + (h1 - 0.5) * pitch * 0.18;
+        const py = gy + (h2 - 0.5) * pitch * 0.18;
+        const sx = Math.round(px * scale);
+        const sy = Math.round(py * scale);
+        if (sx < 1 || sx >= mw - 1 || sy < 1 || sy >= mh - 1) continue;
+        const idx = (sy * mw + sx) * 4 + 3;
+        const aC = data[idx];
+        if (aC < 102) continue;
+
+        const h3 = hash01(seedBase + 2029);
+        const h4 = hash01(seedBase + 3067);
+        const h5 = hash01(seedBase + 4093);
+        out.push({
+          dx: px - 2,
+          dy: py - cssH * 0.5,
+          r: baseR * (0.84 + 0.34 * h3),
+          ux: 0.06 + 0.88 * clamp01(px / Math.max(1, cssW)),
+          uy: 0.14 + 0.72 * h4,
+          vx: (h3 - 0.5) * 44,
+          vy: -18 + h5 * 52,
+          swirl: (h4 - 0.5) * 34,
+          delay: h5 * 0.13,
+          phase: h1 * 6.283185,
+          freq: 2.1 + h2 * 2.4,
+          accent: h3 < (cfg.accentProb ?? 0.24)
+        });
+      }
+    }
+    return { grains: out, textW: cssW, textH: cssH };
   }
-  const PARTICLES_PER_SLOT = 148;
-  const grains = [];
+
+  /* Ambient shatter dust sparks (extra free micro-grains flying during shatter & re-fusion) */
+  const ambientSparks = [];
   for (let s = 0; s < 6; s++) {
-    for (let k = 0; k < PARTICLES_PER_SLOT; k++) {
-      const seed = s * 4099 + k * 37 + 17;
-      const h1 = hash01(seed);
-      const h2 = hash01(seed + 1013);
-      const h3 = hash01(seed + 2027);
-      const h4 = hash01(seed + 3049);
-      grains.push({
+    for (let k = 0; k < 44; k++) {
+      const sd = s * 3571 + k * 53 + 19;
+      const h1 = hash01(sd), h2 = hash01(sd + 701), h3 = hash01(sd + 1409), h4 = hash01(sd + 2111);
+      ambientSparks.push({
         slot: s,
-        ux: 0.03 + 0.94 * h1,
-        uy: 0.08 + 0.84 * h2,
-        vx: (h3 - 0.5) * 48,
-        vy: 28 + h4 * 140,
-        grav: 250 + h1 * 220,
-        delay: h3 * 0.15,
-        life: 0.50 + h4 * 0.36,
-        sz: 1.0 + h2 * 1.75,
-        warm: (s % 2 === 0) ? (h3 > 0.22) : (h3 > 0.68)
+        ux: 0.04 + 0.92 * h1,
+        uy: 0.10 + 0.80 * h2,
+        vx: (h3 - 0.5) * 62,
+        vy: 34 + h4 * 145,
+        grav: 230 + h1 * 190,
+        delay: h2 * 0.14,
+        life: 0.44 + h3 * 0.34,
+        r: 0.65 + h4 * 0.85,
+        warm: (s % 2 === 0) ? (h3 > 0.25) : (h3 > 0.68)
       });
     }
   }
 
   let W = 0, H = 0, dpr = 1;
-  let slotBoxes = []; /* { x, y, w, h, label, isMain } relative to arena */
-  function measureBoxes() {
-    const aRect = arena.getBoundingClientRect();
-    W = Math.max(1, aRect.width);
-    H = Math.max(1, aRect.height);
+  /* Layout boxes measured at #ch-atomic docked center (independent of current window.scrollY!) */
+  let restSlots = [];   /* { x, y, w, h, cx, cy, label, isMain, textW, headGrains } */
+  let restOps = [];     /* { slot, sub, empty, revealAt, ox, oy, grains } */
+  let restAlgo = null;  /* { x, y, w, h, grains } */
+  let agentLabelGrains = null;
+  let restTableBottom = 0;
+
+  function measureAndSample() {
+    W = Math.max(1, window.innerWidth || 1440);
+    H = Math.max(1, window.innerHeight || 900);
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    slotBoxes = thEls.map((th, i) => {
+
+    /* Convert any element's live rect into its exact viewport rect when #ch-atomic is docked at viewport center! */
+    const secRect = section.getBoundingClientRect();
+    const deltaY = (secRect.top + secRect.height * 0.5) - H * 0.5;
+
+    const headFontPx = Math.max(11.5, Math.min(13.8, W * 0.0096));
+    const monoFam = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+    const sansFam = 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    const dispFam = '"Loop Display", "Arial Narrow", Impact, sans-serif';
+
+    restSlots = thEls.map((th, i) => {
       const r = th.getBoundingClientRect();
+      const x = r.left;
+      const y = r.top - deltaY;
+      const w = Math.max(60, r.width);
+      const h = Math.max(40, r.height || 46);
+      const label = (th.textContent || "").toUpperCase();
+      const isMain = i % 2 === 0;
+      const sampled = sampleGlyphGrains(label, {
+        fontPx: headFontPx,
+        weight: 700,
+        family: monoFam,
+        pitch: 1.38,
+        radius: 0.56,
+        maxWidth: Math.max(36, w - 18),
+        seed: 100 + i * 37,
+        accentProb: 0.22
+      });
       return {
-        x: r.left - aRect.left,
-        y: r.top - aRect.top,
-        w: r.width,
-        h: r.height || 46,
-        label: (th.textContent || "").toUpperCase(),
-        isMain: i % 2 === 0
+        x, y, w, h,
+        cx: x + w * 0.5,
+        cy: y + h * 0.5,
+        label,
+        isMain,
+        textW: sampled.textW,
+        headGrains: sampled.grains
       };
+    });
+
+    restTableBottom = restSlots.length ? (restSlots[0].y + restSlots[0].h) : (H * 0.6);
+    restOps = opEntries.map((op, idx) => {
+      const pr = op.pill.getBoundingClientRect();
+      const tdR = op.td.getBoundingClientRect();
+      const ox = pr.left;
+      const oy = (pr.top - deltaY) + pr.height * 0.5;
+      restTableBottom = Math.max(restTableBottom, (tdR.top - deltaY) + tdR.height);
+      const sampled = sampleGlyphGrains(op.text, {
+        fontPx: op.empty ? 15 : 16.5,
+        weight: op.empty ? 600 : 600,
+        family: op.empty ? monoFam : sansFam,
+        pitch: 1.40,
+        radius: op.empty ? 0.56 : 0.58,
+        maxWidth: Math.max(40, tdR.width - 20),
+        seed: 500 + idx * 71,
+        accentProb: op.empty ? 0.0 : 0.25
+      });
+      return {
+        slot: op.slot,
+        sub: op.sub,
+        empty: op.empty,
+        revealAt: op.revealAt,
+        ox,
+        oy,
+        grains: sampled.grains
+      };
+    });
+
+    if (algoNameEl) {
+      const ar = algoNameEl.getBoundingClientRect();
+      const algoPx = Math.max(36, Math.min(68, W * 0.044));
+      const txt = (algoNameEl.textContent || "GEPA").toUpperCase();
+      const sampled = sampleGlyphGrains(txt, {
+        fontPx: algoPx,
+        weight: 700,
+        family: dispFam,
+        pitch: 2.65,
+        radius: 1.06,
+        maxWidth: Math.max(80, ar.width + 24),
+        seed: 911,
+        accentProb: 0.30
+      });
+      restAlgo = {
+        x: ar.right - sampled.textW,
+        y: (ar.top - deltaY) + ar.height * 0.5,
+        w: sampled.textW,
+        h: ar.height,
+        grains: sampled.grains
+      };
+    }
+
+    agentLabelGrains = sampleGlyphGrains("AGENT", {
+      fontPx: 11.5,
+      weight: 700,
+      family: monoFam,
+      pitch: 1.34,
+      radius: 0.54,
+      maxWidth: 80,
+      seed: 1337,
+      accentProb: 0.20
     });
   }
 
   let animTime = 0;
-  let active = false;
+  let hasTriggered = false;
   let phase = "framework";
   let completedCount = 0;
-  let hubScreen = { x: 0, y: 0, r: 28 };
+  let lastMeasureW = 0, lastMeasureH = 0;
 
-  const clamp01 = v => Math.max(0, Math.min(1, v));
-  const smooth01 = v => { const t = clamp01(v); return t * t * (3 - 2 * t); };
+  const morphState = {
+    active: false,
+    avgSlam: 0,
+    maxSlam: 0,
+    slots: Array.from({ length: 6 }, () => ({ slam: 0, peel: 0, cxPx: 0, cyPx: 0, wPx: 180, hPx: 46 }))
+  };
 
   function resetAnimation() {
     animTime = 0;
+    hasTriggered = false;
     phase = "framework";
     completedCount = 0;
-    table.dataset.stage = "hidden";
-    opEntries.forEach(op => {
-      op.revealed = false;
-      op.pill.classList.remove("on");
-    });
+    section.dataset.v4Active = "false";
+    morphState.active = false;
+    morphState.avgSlam = 0;
+    morphState.maxSlam = 0;
+    for (let i = 0; i < 6; i++) {
+      morphState.slots[i].slam = 0;
+      morphState.slots[i].peel = 0;
+    }
   }
 
   function finishInstant() {
-    animTime = 2.4;
+    hasTriggered = true;
+    animTime = 2.45;
     phase = "settled";
     completedCount = totalOps;
-    table.dataset.stage = "settled";
-    opEntries.forEach(op => {
-      op.revealed = true;
-      op.pill.classList.add("on");
-    });
-    if (ctx && W > 0) ctx.clearRect(0, 0, W, H);
   }
 
-  /* Ring slot rest angles (12 o'clock clockwise: 90, 30, -30, -90, -150, 150 deg) */
-  const RING_DEGS = [90, 30, -30, -90, -150, 150];
+  const SHATTER_T0 = 1.08;
 
-  function renderShatterStage(weight, dt, paused) {
-    if (!ctx) return;
-    if (weight < 0.55) {
-      if (active) {
-        active = false;
-        section.dataset.v4Active = "false";
+  function stepFrame(f) {
+    if (!ctx) return morphState;
+    const vwNow = f.vw || window.innerWidth || 1440;
+    const vhNow = f.vh || window.innerHeight || 900;
+    if (!restSlots.length || Math.abs(vwNow - lastMeasureW) > 2 || Math.abs(vhNow - lastMeasureH) > 2) {
+      lastMeasureW = vwNow;
+      lastMeasureH = vhNow;
+      measureAndSample();
+    }
+
+    const track = f.track;
+    const inBand = !!(track && track.active);
+    const travel = track ? track.travel : 1.0;
+    const side = f.side || (track ? track.side : "config");
+    const dt = Math.min(0.05, Math.max(0, f.dt || 0.016));
+    const nowSec = f.nowSec || (performance.now() * 0.001);
+    const isLight = (f.lightMix || 0) > 0.5 || document.documentElement.dataset.theme === "light";
+
+    /* Trigger slam + shatter once docked at #ch-atomic (travel <= 0.065) */
+    if (inBand && travel <= 0.065 && !hasTriggered) {
+      hasTriggered = true;
+      animTime = 0;
+      section.dataset.v4Active = "true";
+      measureAndSample();
+    }
+
+    /* Reset cleanly once user/auto-glide has scrolled past re-docking completion (travel > 0.72) or left band */
+    if (!inBand || (hasTriggered && travel > 0.72)) {
+      if (hasTriggered || morphState.maxSlam > 0) {
         resetAnimation();
         ctx.clearRect(0, 0, W, H);
       }
-      return;
+      return morphState;
     }
-    if (!active) {
-      active = true;
-      section.dataset.v4Active = "true";
-      measureBoxes();
-      resetAnimation();
-    }
-    if (!slotBoxes.length || Math.abs(arena.clientWidth - W) > 2) measureBoxes();
-    if (!paused) animTime += Math.min(0.05, Math.max(0, dt));
 
-    const aRect = arena.getBoundingClientRect();
-    const cx = hubScreen.x ? (hubScreen.x - aRect.left) : (W * 0.5);
-    const cy = hubScreen.y ? (hubScreen.y - aRect.top) : 108;
-    if (hubLblEl) {
-      hubLblEl.style.left = `${cx.toFixed(1)}px`;
-      hubLblEl.style.top = `${(cy + (hubScreen.r || 24) + 12).toFixed(1)}px`;
+    if (!hasTriggered) {
+      /* Approaching #ch-atomic from 01 Config or 03 Layers: 3D Ring glides in 100% intact (slam=0, peel=0)! */
+      ctx.clearRect(0, 0, W, H);
+      return morphState;
     }
-    const ringR = Math.max(66, Math.min(118, W * 0.088));
 
-    /* Update table stage & operation reveals (wait until blocks finish shattering at 1.24s before revealing DOM th so zero double-text!) */
-    const SHATTER_T0 = 1.06;
-    if (animTime < SHATTER_T0 + 0.20) {
-      if (table.dataset.stage !== "hidden") table.dataset.stage = "hidden";
-      phase = animTime < 0.72 ? "slam" : "headers";
-    } else if (animTime < 2.08) {
-      if (table.dataset.stage !== "shatter") table.dataset.stage = "shatter";
+    /* Advance forward clock while docked near #ch-atomic; pause forward clock while scrolling away into re-fusion */
+    const uRet = travel > 0.032 ? clamp01((travel - 0.032) / 0.64) : 0;
+    if (!f.paused && uRet < 0.02) {
+      animTime += dt;
+    }
+
+    /* Keep re-fusing particle stage & 3D solidifying bars centered inside the live viewport during S2 -> S3 / S2 -> S1! */
+    const rawTravel = travel > 0.032 ? (travel - 0.032) : 0;
+    const shiftY = side === "layers" ? (-rawTravel * H * 0.16) : (rawTravel * H * 0.16);
+    const shiftX = 0;
+
+    /* Compute per-slot 3D WebGL slam (0=on ring, 1=horizontal bar) & peel (0=solid 3D bar, 1=shattered into particles) */
+    let sumSlam = 0, maxSlam = 0;
+    const slotFwdSlam = new Float32Array(6);
+    const slotFwdPeel = new Float32Array(6);
+
+    for (let i = 0; i < 6; i++) {
+      const box = restSlots[i];
+      if (!box) continue;
+      const tFly = clamp01((animTime - i * 0.042) / 0.48);
+      const fwdSlam = 1 - Math.pow(1 - tFly, 3);
+      const thud = (tFly >= 0.90 && animTime < SHATTER_T0 && uRet < 0.02)
+        ? Math.sin((animTime - (i * 0.042 + 0.44)) * 38) * Math.exp(-Math.max(0, animTime - (i * 0.042 + 0.44)) * 12) * 3.5
+        : 0;
+      const fwdPeel = smooth01((animTime - (SHATTER_T0 + i * 0.038)) / 0.28);
+
+      slotFwdSlam[i] = fwdSlam;
+      slotFwdPeel[i] = fwdPeel;
+
+      /* Re-fusion & Re-docking along uRet (0 -> 1 covers travel 0.032 -> 0.672):
+         - Sub-phase A (uRet 0.18..0.46): peel drops fwdPeel -> 0 (6 solid 3D WebGL bars re-materialize out of fusing particles!)
+         - Sub-phase B (uRet 0.42..0.96): slam drops fwdSlam -> 0 (6 solid 3D bars curve back into 60° arcs & dock onto 。!) */
+      const reSolidify = smooth01((uRet - (0.18 + i * 0.014)) / 0.26);
+      const reDock = smooth01((uRet - (0.42 + i * 0.022)) / 0.48);
+
+      const curPeel = fwdPeel * (1 - reSolidify);
+      const curSlam = fwdSlam * (1 - reDock);
+
+      const ms = morphState.slots[i];
+      ms.slam = curSlam;
+      ms.peel = curPeel;
+      ms.cxPx = box.cx + shiftX;
+      ms.cyPx = box.cy + shiftY + thud;
+      ms.wPx = box.w;
+      ms.hPx = box.h;
+
+      sumSlam += curSlam;
+      if (curSlam > maxSlam) maxSlam = curSlam;
+    }
+
+    morphState.active = maxSlam > 0.0005;
+    morphState.avgSlam = sumSlam / 6;
+    morphState.maxSlam = maxSlam;
+
+    /* Update forward phase & completed operation count for autoGlide completion check */
+    let landedNow = 0;
+    for (let i = 0; i < restOps.length; i++) {
+      if (animTime >= restOps[i].revealAt + 0.34) landedNow++;
+    }
+    completedCount = landedNow;
+    if (uRet > 0.05) {
+      phase = uRet < 0.46 ? "refuse" : "redock";
+    } else if (animTime < 0.68) {
+      phase = "slam";
+    } else if (animTime < SHATTER_T0) {
+      phase = "headers";
+    } else if (animTime < 2.04) {
       phase = "shatter";
     } else {
-      if (table.dataset.stage !== "settled") table.dataset.stage = "settled";
       phase = "settled";
     }
 
-    let landedNow = 0;
-    for (let i = 0; i < opEntries.length; i++) {
-      const op = opEntries[i];
-      if (animTime >= op.revealAt) {
-        landedNow++;
-        if (!op.revealed) {
-          op.revealed = true;
-          op.pill.classList.add("on");
-        }
-      }
-    }
-    completedCount = landedNow;
-
+    /* ==============================================================
+       RENDER 100% MICRO-PARTICLE TYPOGRAPHY & RE-FUSION STREAMS
+       ============================================================== */
     ctx.clearRect(0, 0, W, H);
-    const visAlpha = smooth01((weight - 0.55) / 0.30);
-    ctx.save();
 
-    /* 1. Draw the 6 Solid Machined Blocks flying from Ring (`- / | 。 | / -`) -> 6 Header Slots (`----`) */
-    for (let i = 0; i < 6; i++) {
-      const box = slotBoxes[i];
-      if (!box) continue;
-      const tFly = clamp01((animTime - i * 0.042) / 0.52);
-      /* Crisp slam curve with tiny settle thud on landing */
-      const easeFly = 1 - Math.pow(1 - tFly, 3);
-      const thud = (tFly >= 0.92 && animTime < SHATTER_T0)
-        ? Math.sin(((animTime - (i * 0.042 + 0.48)) * 38)) * Math.exp(-(animTime - (i * 0.042 + 0.48)) * 12) * 3.5
+    /* Particle fade-out once re-fused inside the solidified 3D WebGL bars (uRet 0.36..0.52) */
+    const postFuseFade = 1 - smooth01((uRet - 0.36) / 0.16);
+    if (postFuseFade <= 0.004) return morphState;
+
+    /* 1. Hairline Table Column Guides & Header Rule (ONLY appear during/after shatter, dissolve first on re-fusion!) */
+    const gridFwd = smooth01((animTime - (SHATTER_T0 + 0.08)) / 0.42);
+    const gridRet = 1 - smooth01(uRet / 0.20);
+    const gridAlpha = gridFwd * gridRet;
+    if (gridAlpha > 0.01 && restSlots.length === 6) {
+      const xLeft = restSlots[0].x + shiftX;
+      const xRight = restSlots[5].x + restSlots[5].w + shiftX;
+      const yHeadTop = restSlots[0].y + shiftY;
+      const yHeadBot = restSlots[0].y + restSlots[0].h + shiftY;
+      const yBot = yHeadBot + (restTableBottom - (restSlots[0].y + restSlots[0].h)) * gridFwd;
+
+      ctx.save();
+      ctx.lineWidth = 1;
+      /* Top gold accent hairline */
+      ctx.strokeStyle = isLight ? `rgba(180, 120, 18, ${(0.34 * gridAlpha).toFixed(3)})` : `rgba(255, 210, 76, ${(0.36 * gridAlpha).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.moveTo(xLeft, yHeadTop + 0.5);
+      ctx.lineTo(xRight, yHeadTop + 0.5);
+      ctx.stroke();
+
+      /* Header-to-ops divider + bottom border + 5 inner column dividers */
+      ctx.strokeStyle = isLight ? `rgba(15, 23, 42, ${(0.14 * gridAlpha).toFixed(3)})` : `rgba(148, 163, 184, ${(0.18 * gridAlpha).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.moveTo(xLeft, yHeadBot + 0.5);
+      ctx.lineTo(xRight, yHeadBot + 0.5);
+      ctx.moveTo(xLeft, yBot + 0.5);
+      ctx.lineTo(xRight, yBot + 0.5);
+      for (let c = 1; c < 6; c++) {
+        const vx = restSlots[c].x + shiftX + 0.5;
+        ctx.moveTo(vx, yHeadTop + 4);
+        ctx.lineTo(vx, yBot);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* 2. Dark Etched Nameplate Backing Window on Solid 3D WebGL Bars (gives 15:1 contrast for particle titles before shatter!) */
+    for (let i = 0; i < restSlots.length; i++) {
+      const box = restSlots[i];
+      const ms = morphState.slots[i];
+      const barSolid = smooth01((ms.slam - 0.62) / 0.30) * (1 - ms.peel);
+      if (barSolid > 0.03) {
+        const bx = box.x + 8 + shiftX;
+        const by = ms.cyPx - 11;
+        const bw = Math.min(box.w - 16, box.textW + 12);
+        ctx.fillStyle = isLight ? `rgba(255, 255, 255, ${(0.72 * barSolid).toFixed(3)})` : `rgba(7, 10, 18, ${(0.66 * barSolid).toFixed(3)})`;
+        ctx.fillRect(bx, by, bw, 22);
+      }
+    }
+
+    /* Color buckets for ultra-fast batched Canvas2D particle rendering (< 0.6ms/frame for ~2,600 particles!) */
+    const bGold = [];      /* #FFD24C */
+    const bGoldHi = [];    /* #FFF5C0 */
+    const bIce = [];       /* #BAE6FD */
+    const bPlat = [];      /* #F8FAFC */
+    const bMuted = [];     /* #94A3B8 */
+
+    /* 3. AGENT micro-particle tag beneath 。's 12-segment 3D collar */
+    if (agentLabelGrains && f.agentHub && uRet < 0.30) {
+      const agIn = smooth01((animTime - 0.10) / 0.40) * (1 - smooth01(uRet / 0.25));
+      if (agIn > 0.04) {
+        const ax0 = f.agentHub.x - agentLabelGrains.textW * 0.5;
+        const ay0 = f.agentHub.y + Math.max(46, (f.agentHub.r || 20) * 3.0);
+        const gs = agentLabelGrains.grains;
+        for (let k = 0; k < gs.length; k++) {
+          const g = gs[k];
+          const jx = Math.cos(nowSec * g.freq + g.phase) * 0.25;
+          const jy = Math.sin(nowSec * g.freq + g.phase) * 0.25;
+          (g.accent ? bGold : bMuted).push(ax0 + g.dx + jx, ay0 + g.dy + jy, g.r * agIn);
+        }
+      }
+    }
+
+    /* 4. GEPA Display Title Micro-Particles (top-right, condenses on arrival, streams into bars on re-fusion!) */
+    if (restAlgo && uRet < 0.38) {
+      const algoIn = smooth01((animTime - 0.04) / 0.50);
+      const algoFuse = smooth01(uRet / 0.34);
+      const algoAlpha = algoIn * (1 - smooth01((uRet - 0.26) / 0.12));
+      if (algoAlpha > 0.03) {
+        const gs = restAlgo.grains;
+        const dstSlot = restSlots[4] || restSlots[0];
+        for (let k = 0; k < gs.length; k++) {
+          const g = gs[k];
+          const scatter = (1 - algoIn) * 26;
+          let px = restAlgo.x + g.dx + Math.cos(g.phase) * scatter + shiftX;
+          let py = restAlgo.y + g.dy + Math.sin(g.phase) * scatter + shiftY;
+          if (algoFuse > 0.001 && dstSlot) {
+            const tx = dstSlot.x + g.ux * dstSlot.w + shiftX;
+            const ty = dstSlot.cy + (g.uy - 0.5) * dstSlot.h + shiftY;
+            px += (tx - px) * algoFuse;
+            py += (ty - py) * algoFuse - Math.sin(algoFuse * Math.PI) * 18;
+          }
+          const shimmer = 0.42 * (1 - algoFuse);
+          px += Math.cos(nowSec * g.freq + g.phase) * shimmer;
+          py += Math.sin(nowSec * g.freq * 0.9 + g.phase) * shimmer;
+          (g.accent ? bGoldHi : bGold).push(px, py, g.r * (0.35 + 0.65 * algoAlpha));
+        }
+      }
+    }
+
+    /* 5. Six Column Header Titles (`OBSERVE` .. `AFTER EVALUATION`) — 100% Micro-Particles! */
+    for (let i = 0; i < restSlots.length; i++) {
+      const box = restSlots[i];
+      const ms = morphState.slots[i];
+      const headAppear = smooth01((slotFwdSlam[i] - 0.56) / 0.38);
+      if (headAppear <= 0.02) continue;
+
+      /* Subtle crisp shudder when the 3D bar behind the title fractures at SHATTER_T0 */
+      const shatPulse = (animTime > SHATTER_T0 + i * 0.038 && animTime < SHATTER_T0 + i * 0.038 + 0.32 && uRet < 0.02)
+        ? Math.sin((animTime - (SHATTER_T0 + i * 0.038)) * 55) * Math.exp(-(animTime - (SHATTER_T0 + i * 0.038)) * 10) * 2.4
         : 0;
+      const fuseP = smooth01((uRet - i * 0.012) / 0.30);
+      const gs = box.headGrains;
+      const baseX = box.x + 12 + shiftX;
+      const baseY = ms.cyPx;
 
-      const tShat = clamp01((animTime - (SHATTER_T0 + i * 0.038)) / 0.16);
-      const blockAlpha = visAlpha * (1 - tShat);
+      for (let k = 0; k < gs.length; k++) {
+        const g = gs[k];
+        const emerge = (1 - headAppear) * 10;
+        let px = baseX + g.dx + Math.cos(g.phase) * emerge;
+        let py = baseY + g.dy + Math.sin(g.phase) * emerge + shatPulse * Math.sin(g.phase);
 
-      const ang = (RING_DEGS[i] * Math.PI) / 180;
-      const startX = cx + Math.cos(ang) * ringR;
-      const startY = cy - Math.sin(ang) * ringR * 0.82;
-      const startRot = (90 - RING_DEGS[i]) * (Math.PI / 180);
-
-      const dstX = box.x + box.w * 0.5;
-      const dstY = box.y + box.h * 0.5 + thud;
-
-      const bx = startX + (dstX - startX) * easeFly;
-      const by = startY + (dstY - startY) * easeFly;
-      const bw = (box.isMain ? 84 : 46) + (box.w - 6 - (box.isMain ? 84 : 46)) * easeFly;
-      const bh = 22 + (box.h - 4 - 22) * easeFly;
-      const rot = startRot * (1 - easeFly);
-
-      if (blockAlpha > 0.015) {
-        ctx.save();
-        ctx.globalAlpha = blockAlpha;
-        ctx.translate(bx, by);
-        ctx.rotate(rot);
-        /* Crack/vibration right as shatter begins */
-        if (tShat > 0) {
-          ctx.translate((Math.sin(animTime * 190 + i) * 3) * tShat, tShat * 4);
+        if (fuseP > 0.001) {
+          /* Swirl tightly into the interior core of the re-solidifying 3D WebGL bar! */
+          const coreX = box.x + g.ux * box.w + shiftX;
+          const coreY = ms.cyPx + (g.uy - 0.5) * (box.h * 0.55);
+          px += (coreX - px) * fuseP;
+          py += (coreY - py) * fuseP;
         }
 
-        /* Machined metallic block body */
-        const grad = ctx.createLinearGradient(0, -bh * 0.5, 0, bh * 0.5);
+        const br = 0.14 * (1 - fuseP);
+        px += Math.cos(nowSec * g.freq + g.phase) * br;
+        py += Math.sin(nowSec * g.freq + g.phase) * br;
+        const tw = 0.90 + 0.16 * Math.sin(nowSec * g.freq * 1.4 + g.phase);
+        const rad = g.r * tw * headAppear * postFuseFade;
+        if (rad < 0.18) continue;
+
         if (box.isMain) {
-          grad.addColorStop(0, "#2A3449");
-          grad.addColorStop(0.48, "#1A2233");
-          grad.addColorStop(1, "#101521");
+          (g.accent ? bGoldHi : bGold).push(px, py, rad);
         } else {
-          grad.addColorStop(0, "#1E2E42");
-          grad.addColorStop(1, "#0F1926");
+          (g.accent ? bPlat : bIce).push(px, py, rad);
         }
-        ctx.fillStyle = grad;
-        ctx.strokeStyle = box.isMain ? "rgba(255, 210, 76, 0.78)" : "rgba(147, 197, 253, 0.62)";
-        ctx.lineWidth = tFly > 0.85 ? 1.6 : 1.15;
-
-        const r = 4;
-        const x0 = -bw * 0.5, y0 = -bh * 0.5;
-        ctx.beginPath();
-        ctx.moveTo(x0 + r, y0);
-        ctx.lineTo(x0 + bw - r, y0);
-        ctx.quadraticCurveTo(x0 + bw, y0, x0 + bw, y0 + r);
-        ctx.lineTo(x0 + bw, y0 + bh - r);
-        ctx.quadraticCurveTo(x0 + bw, y0 + bh, x0 + bw - r, y0 + bh);
-        ctx.lineTo(x0 + r, y0 + bh);
-        ctx.quadraticCurveTo(x0, y0 + bh, x0, y0 + bh - r);
-        ctx.lineTo(x0, y0 + r);
-        ctx.quadraticCurveTo(x0, y0, x0 + r, y0);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        /* Machined gold/ice inlay stripe along top bevel */
-        ctx.fillStyle = box.isMain ? "#FFD24C" : "#93C5FD";
-        ctx.globalAlpha = blockAlpha * (0.45 + 0.55 * easeFly);
-        ctx.fillRect(x0 + 8, y0 + 3, Math.max(0, bw - 16), 2);
-
-        /* Before shattering, the landed block ITSELF displays the column header title! */
-        if (easeFly > 0.52) {
-          ctx.globalAlpha = blockAlpha * smooth01((easeFly - 0.52) / 0.35);
-          ctx.fillStyle = box.isMain ? "#FFD24C" : "#BFDBFE";
-          ctx.font = `700 ${Math.round(11.5 + 1.5 * easeFly)}px ui-monospace, "SF Mono", Menlo, Consolas, monospace`;
-          ctx.textAlign = "left";
-          ctx.textBaseline = "middle";
-          ctx.fillText(box.label, x0 + 10, 2, Math.max(16, bw - 20));
-        }
-
-        /* Landing shock flash */
-        if (tFly > 0.88 && tFly < 1 && animTime < 0.85) {
-          ctx.globalAlpha = (1 - tFly) * 3.5 * visAlpha;
-          ctx.strokeStyle = "#FFFFFF";
-          ctx.lineWidth = 2.2;
-          ctx.stroke();
-        }
-        ctx.restore();
       }
     }
 
-    /* 2. Beat 3: SHATTER (`震碎`) & Micro-Particle Rain Sifting Down into Every Op! */
-    if (animTime >= SHATTER_T0 && animTime <= 2.35) {
-      for (let idx = 0; idx < grains.length; idx++) {
-        const g = grains[idx];
-        const box = slotBoxes[g.slot];
-        if (!box) continue;
-        const localT = animTime - (SHATTER_T0 + g.slot * 0.038 + g.delay);
-        if (localT <= 0 || localT >= g.life) continue;
-        const u = localT / g.life;
-        const px = box.x + g.ux * box.w + g.vx * localT;
-        const py = box.y + g.uy * box.h + g.vy * localT + 0.5 * g.grav * localT * localT;
-        /* Keep grains sifting cleanly inside/below their table column */
-        if (py > H + 12) continue;
-        const alpha = visAlpha * Math.sin(Math.min(1, u * 3.2) * Math.PI * 0.5) * (1 - u * u);
-        if (alpha < 0.03) continue;
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = g.warm ? "#FFD24C" : "#CBD5E1";
-        ctx.fillRect(px - g.sz * 0.5, py - g.sz * 0.5, g.sz, g.sz * (1 + localT * 1.6));
+    /* 6. Shattered Operation Micro-Particles (`Pareto selection`, `Trial parent`, `—`, `Reflect and mutate`,
+          `Check child`, `Evaluate candidate`, `Update pool`):
+          - Forward: erupt from inside their column's 3D WebGL bar -> sift downward -> lock onto glyph strokes!
+          - Re-fusion (`uRet > 0`): lift off the table in magnetic arcs -> pack back into the solidifying 3D bar! */
+    for (let idx = 0; idx < restOps.length; idx++) {
+      const op = restOps[idx];
+      const box = restSlots[op.slot];
+      const ms = morphState.slots[op.slot];
+      if (!box || !ms) continue;
+
+      const tStart = op.revealAt - 0.08;
+      if (animTime <= tStart) continue;
+
+      const gs = op.grains;
+      const fuseBase = (uRet - op.slot * 0.012) / 0.30;
+
+      for (let k = 0; k < gs.length; k++) {
+        const g = gs[k];
+        const localT = animTime - (tStart + g.delay);
+        if (localT <= 0) continue;
+
+        /* Forward sifting progress 0 (inside 3D bar) -> 1 (locked on operation glyph stroke) */
+        const sFwd = smooth01(localT / 0.52);
+
+        const barX = box.x + g.ux * box.w + shiftX;
+        const barY = ms.cyPx + (g.uy - 0.5) * (box.h * 0.72);
+
+        const glyphX = op.ox + g.dx + shiftX;
+        const glyphY = op.oy + g.dy + shiftY;
+
+        /* Arc turbulence during downward shatter rain */
+        const arc = sFwd * (1 - sFwd) * 4;
+        let px = barX + (glyphX - barX) * sFwd + g.vx * 0.32 * arc;
+        let py = barY + (glyphY - barY) * sFwd - Math.abs(g.vy) * 0.18 * arc;
+
+        /* Upward magnetic re-fusion back into the 3D WebGL bar on scroll! */
+        const fP = smooth01(fuseBase - g.delay * 0.28);
+        if (fP > 0.001) {
+          const fuseArc = fP * (1 - fP) * 4;
+          px = px + (barX - px) * fP + g.swirl * 0.55 * fuseArc;
+          py = py + (barY - py) * fP - 14 * fuseArc;
+        }
+
+        /* Living micro-particle breathing shimmer while settled on glyphs */
+        const settledAmt = sFwd * (1 - fP);
+        if (settledAmt > 0.05) {
+          px += Math.cos(nowSec * g.freq + g.phase) * 0.15 * settledAmt;
+          py += Math.sin(nowSec * g.freq * 1.07 + g.phase) * 0.15 * settledAmt;
+        }
+
+        const tw = 0.90 + 0.16 * Math.sin(nowSec * g.freq * 1.35 + g.phase);
+        const rad = g.r * tw * Math.min(1, localT * 7) * postFuseFade;
+        if (rad < 0.18) continue;
+
+        if (op.empty) {
+          bMuted.push(px, py, rad);
+        } else if (g.accent) {
+          (box.isMain ? bGold : bIce).push(px, py, rad);
+        } else {
+          bPlat.push(px, py, rad);
+        }
       }
     }
 
-    ctx.restore();
+    /* 7. Extra Free Shatter Sparks during initial 3D bar fracture (and reverse intake sparks during re-fusion!) */
+    if ((animTime >= SHATTER_T0 && animTime <= 2.20 && uRet < 0.02) || (uRet > 0.01 && uRet < 0.36)) {
+      for (let idx = 0; idx < ambientSparks.length; idx++) {
+        const sp = ambientSparks[idx];
+        const box = restSlots[sp.slot];
+        const ms = morphState.slots[sp.slot];
+        if (!box || !ms) continue;
+
+        let px, py, rad;
+        if (uRet >= 0.01) {
+          const u = clamp01((uRet - sp.delay * 0.4) / 0.28);
+          if (u <= 0 || u >= 1) continue;
+          const inv = 1 - u;
+          px = box.x + sp.ux * box.w + shiftX + sp.vx * 0.55 * inv;
+          py = ms.cyPx + (sp.uy - 0.5) * box.h + (40 + sp.vy * 0.65) * inv;
+          rad = sp.r * Math.sin(u * Math.PI) * postFuseFade;
+        } else {
+          const lt = animTime - (SHATTER_T0 + sp.slot * 0.038 + sp.delay);
+          if (lt <= 0 || lt >= sp.life) continue;
+          const u = lt / sp.life;
+          px = box.x + sp.ux * box.w + shiftX + sp.vx * lt;
+          py = ms.cyPx + (sp.uy - 0.5) * box.h + sp.vy * lt + 0.5 * sp.grav * lt * lt;
+          rad = sp.r * (1 - u * u);
+        }
+        if (rad < 0.2) continue;
+        (sp.warm ? bGold : bIce).push(px, py, rad);
+      }
+    }
+
+    /* Flush all 5 particle color buckets in 5 ultra-fast batched GPU/Skia paths */
+    const drawBucket = (arr, color) => {
+      if (!arr.length) return;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (let i = 0; i < arr.length; i += 3) {
+        const x = arr[i], y = arr[i + 1], r = arr[i + 2];
+        ctx.moveTo(x + r, y);
+        ctx.arc(x, y, r, 0, 6.2831853);
+      }
+      ctx.fill();
+    };
+
+    if (isLight) {
+      drawBucket(bMuted, "rgba(100, 116, 139, 0.88)");
+      drawBucket(bPlat,  "rgba(15, 23, 42, 0.94)");
+      drawBucket(bIce,   "rgba(29, 78, 216, 0.92)");
+      drawBucket(bGold,  "rgba(180, 105, 8, 0.95)");
+      drawBucket(bGoldHi,"rgba(146, 64, 14, 0.98)");
+    } else {
+      drawBucket(bMuted, "rgba(148, 163, 184, 0.88)");
+      drawBucket(bPlat,  "rgba(248, 250, 252, 0.95)");
+      drawBucket(bIce,   "rgba(186, 230, 253, 0.95)");
+      drawBucket(bGold,  "rgba(255, 210, 76, 0.96)");
+      drawBucket(bGoldHi,"rgba(255, 246, 196, 0.98)");
+    }
+
+    return morphState;
   }
 
   buildDomTable();
+  measureAndSample();
+
   window.I18N?.on(() => {
     const wasSettled = phase === "settled";
     buildDomTable();
-    measureBoxes();
+    measureAndSample();
     if (wasSettled) finishInstant();
   });
-  window.addEventListener("resize", measureBoxes, { passive: true });
+  window.addEventListener("resize", () => {
+    lastMeasureW = 0;
+    measureAndSample();
+  }, { passive: true });
 
   window.MVAtomicScene = {
-    update(f) {
-      if (f.agentHub) hubScreen = f.agentHub;
-      renderShatterStage(f.weight || 0, f.dt || 0.016, !!f.paused);
-    }
+    stepFrame,
+    getMorphState() { return morphState; },
+    update(f) { return stepFrame(f); }
   };
 
   const api = {
@@ -9027,14 +9438,14 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       if (id && String(id).toLowerCase() !== curId) {
         curId = String(id).toLowerCase();
         buildDomTable();
-        measureBoxes();
+        measureAndSample();
       }
       resetAnimation();
       return api.getState();
     },
     replay() { resetAnimation(); return api.getState(); },
     showAll() { finishInstant(); return api.getState(); },
-    getChapterReturnProgress() { return 1; },
+    getChapterReturnProgress() { return 1 - morphState.avgSlam; },
     getState() {
       return {
         id: curId,
