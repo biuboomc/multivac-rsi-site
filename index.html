@@ -10,8 +10,7 @@
   (function () {
     let t = null;
     try { t = localStorage.getItem("mv-theme"); } catch (e) { /* no storage */ }
-    if (t !== "light" && t !== "dark") t = "dark";
-    document.documentElement.dataset.theme = t;
+    document.documentElement.dataset.theme = "dark";
   })();
 </script>
 <style>
@@ -1385,55 +1384,80 @@ body.rsi-docked .hero-lead {
 }
 
 /* ==================================================================
-   8. ARCHITECTURAL ONE-MODULE-ONE-FIGURE MONOGRAPH (#docsRoot)
+   8. WHITE-PAPER BLACK-INK TECHNICAL MONOGRAPH (#docsRoot)
    ================================================================== */
-:root {
-  --pl-bg: #0A0D13;
-  --pl-card: #111620;
-  --pl-sub: #0C1018;
-  --pl-rule: #232B39;
-  --pl-steel: #3D485B;
-  --pl-ink: #F5F2EB;
-  --pl-soft: #97A1B1;
-  --pl-ice: #9AD0F5;
-  --pl-ochre: #C9A24B;
-  --pl-gold: #F2C94C;
-  --pl-op-fill: rgba(242, 201, 76, 0.14);
-  --pl-op-stroke: rgba(242, 201, 76, 0.56);
-  --pl-op-ink: #F6DF92;
-  --pl-up: #6FCF97;
-  --pl-down: #F07167;
+header.top.on-paper {
+  background: #FFFFFF !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid #E2E8F0 !important;
 }
-html[data-theme="light"] {
-  --pl-bg: #F5F2EA;
-  --pl-card: #FCFBF7;
-  --pl-sub: #EDE9DF;
-  --pl-rule: #D5D0C4;
-  --pl-steel: #96A0AC;
-  --pl-ink: #17202A;
-  --pl-soft: #525E6B;
-  --pl-ice: #245885;
-  --pl-ochre: #7A5310;
-  --pl-gold: #8A5E12;
-  --pl-op-fill: rgba(138, 94, 18, 0.11);
-  --pl-op-stroke: rgba(138, 94, 18, 0.48);
-  --pl-op-ink: #533706;
-  --pl-up: #176840;
-  --pl-down: #A83731;
+header.top.on-paper :is(nav a, .u-link, .u-gh, .lang button, .brand) {
+  color: #0F172A !important;
+}
+header.top.on-paper nav a:not(.on):not(:hover) {
+  opacity: 0.58;
+}
+header.top.on-paper .lang button.on {
+  color: #B45309 !important;
+}
+header.top.on-paper .brand svg path {
+  stroke: #B45309;
+}
+header.top.on-paper .brand svg circle {
+  fill: #0F172A;
 }
 
 .readme-edition {
-  --ink: var(--page-ink);
-  --ink-soft: var(--page-ink-soft);
-  --ink-dim: var(--page-ink-dim);
-  --rule: var(--page-rule);
-  --accent: var(--page-accent);
+  /* Pure white background + crisp black ink regardless of the dark 3D stage above */
+  --ink: #0F172A;
+  --ink-soft: #334155;
+  --ink-dim: #64748B;
+  --rule: #E2E8F0;
+  --accent: #B45309;
+  --up: #15803D;
+  --down: #DC2626;
+
+  /* White-Paper Academic Vector Figure Tokens */
+  --pl-bg: #F8FAFC;
+  --pl-card: #FFFFFF;
+  --pl-sub: #F1F5F9;
+  --pl-rule: #CBD5E1;
+  --pl-steel: #64748B;
+  --pl-ink: #0F172A;
+  --pl-soft: #475569;
+  --pl-ice: #1D4ED8;
+  --pl-ochre: #92400E;
+  --pl-gold: #B45309;
+  --pl-op-fill: #FEF3C7;
+  --pl-op-stroke: #D97706;
+  --pl-op-ink: #78350F;
+  --pl-up: #15803D;
+  --pl-down: #DC2626;
+
   position: relative;
   z-index: 3;
-  background: var(--page-bg);
-  color: var(--page-ink);
-  padding: clamp(64px, 7.5vw, 108px) var(--page-edge) clamp(72px, 8vw, 116px);
+  background: #FFFFFF;
+  color: #0F172A;
+  border-top: 1px solid #E2E8F0;
+  padding: clamp(68px, 7.5vw, 112px) var(--page-edge) clamp(72px, 8vw, 116px);
 }
+
+footer.site-foot {
+  position: relative;
+  z-index: 3;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 28px max(var(--page-edge), calc((100vw - 1080px) / 2)) 44px;
+  background: #FFFFFF;
+  color: #475569;
+  border-top: 1px solid #E2E8F0;
+}
+footer.site-foot .brand { color: #0F172A; }
+footer.site-foot .brand svg path { stroke: #B45309; }
+footer.site-foot .brand svg circle { fill: #0F172A; }
+footer.site-foot .back-to-top { color: #B45309; }
 
 .rm-prose { max-width: 740px; margin-inline: auto; }
 .rm-wide { max-width: 1080px; margin-inline: auto; }
@@ -1446,10 +1470,10 @@ html[data-theme="light"] {
 .rm-thesis {
   margin: 0 auto;
   max-width: 680px;
-  font-size: clamp(1.45rem, 2.35vw, 2rem);
+  font-size: clamp(1.5rem, 2.4vw, 2.05rem);
   line-height: 1.32;
-  font-weight: 620;
-  letter-spacing: -0.02em;
+  font-weight: 650;
+  letter-spacing: -0.022em;
   color: var(--ink);
 }
 .rm-prov {
@@ -1469,20 +1493,20 @@ html[data-theme="light"] {
   color: var(--ink-dim);
 }
 .rm-jumps a {
-  color: var(--accent);
+  color: #1D4ED8;
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s, color 0.2s;
 }
 .rm-jumps a:hover {
   color: var(--ink);
-  border-bottom-color: var(--accent);
+  border-bottom-color: #1D4ED8;
 }
 .rm-contract { margin-top: 32px; text-align: left; }
 .rm-contract p, .rm-p {
   margin: 0 0 14px;
   font-size: 16.5px;
-  line-height: 1.74;
+  line-height: 1.75;
   color: var(--ink-soft);
 }
 .rm-contract p:last-child, .rm-p:last-child { margin-bottom: 0; }
@@ -1490,8 +1514,9 @@ html[data-theme="light"] {
 .rm-p code, .rm-contract code, .rm-flat-table code {
   font-family: var(--mono);
   font-size: 0.87em;
-  color: var(--ink);
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: #0F172A;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
   padding: 1px 5px;
   border-radius: 3px;
 }
@@ -1516,12 +1541,12 @@ html[data-theme="light"] {
   margin: 0 0 14px;
   font-size: clamp(1.55rem, 2.4vw, 2.1rem);
   line-height: 1.2;
-  font-weight: 620;
+  font-weight: 650;
   letter-spacing: -0.022em;
   color: var(--ink);
 }
 
-/* Unified Obsidian-Graphite (Dark) / Warm-Stone (Light) Architectural Plates */
+/* Crisp White-Paper Architectural SVG Plates */
 .rm-figure {
   max-width: 1080px;
   margin: 26px auto 26px;
@@ -1553,7 +1578,7 @@ details.rm-details > summary {
   gap: 12px;
   font-family: var(--mono);
   font-size: 12.5px;
-  color: var(--accent);
+  color: #1D4ED8;
 }
 details.rm-details > summary::-webkit-details-marker { display: none; }
 details.rm-details > summary::after { content: "+"; font-size: 15px; line-height: 1; }
@@ -1587,7 +1612,7 @@ details.rm-details[open] > summary::after { content: "−"; }
 }
 .rd-ctab:hover { color: var(--pl-ink); }
 .rd-ctab.on {
-  color: var(--pl-gold);
+  color: var(--pl-op-ink);
   border-color: var(--pl-op-stroke);
   background: var(--pl-op-fill);
 }
@@ -1596,10 +1621,11 @@ details.rm-details[open] > summary::after { content: "−"; }
   font-size: 11px;
   padding: 3px 9px;
   border-radius: 3px;
-  border: 1px solid var(--pl-steel);
+  border: 1px solid var(--pl-rule);
+  background: #FFFFFF;
   color: var(--pl-soft);
 }
-.rd-copy-btn:hover { border-color: var(--pl-gold); color: var(--pl-gold); }
+.rd-copy-btn:hover { border-color: #1D4ED8; color: #1D4ED8; }
 .rm-cfg-pre {
   margin: 0;
   padding: 16px 18px;
@@ -1610,7 +1636,7 @@ details.rm-details[open] > summary::after { content: "−"; }
   color: var(--pl-ink);
 }
 
-/* Flat Unboxed Tables */
+/* Flat Unboxed White-Paper Tables */
 .rm-table-scroll {
   max-width: 1080px;
   margin: 24px auto 0;
@@ -1638,10 +1664,10 @@ details.rm-details[open] > summary::after { content: "−"; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-dim);
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 26%, var(--rule));
+  border-bottom: 1.5px solid #CBD5E1;
 }
 .rm-flat-table td:first-child { color: var(--ink); }
-.rm-flat-table tbody tr:hover td { background: color-mix(in srgb, var(--ink) 2%, transparent); }
+.rm-flat-table tbody tr:hover td { background: #F8FAFC; }
 .rm-mark { font-family: var(--mono); font-weight: 700; margin-right: 4px; }
 .rm-mark.up { color: var(--up); }
 .rm-mark.flat { color: var(--ink-soft); }
@@ -1649,7 +1675,7 @@ details.rm-details[open] > summary::after { content: "−"; }
 .rm-open-link {
   font-family: var(--mono);
   font-size: 12px;
-  color: var(--accent);
+  color: #1D4ED8;
   background: none;
   border: 0;
   padding: 0;
@@ -1683,9 +1709,9 @@ details.rm-details[open] > summary::after { content: "−"; }
   cursor: pointer;
 }
 .rm-flt:hover { color: var(--ink); }
-.rm-flt.on { color: var(--accent); border-bottom-color: var(--accent); }
+.rm-flt.on { color: #1D4ED8; border-bottom-color: #1D4ED8; font-weight: 600; }
 
-/* Live EPFL Round Replay Instrument (Unified Obsidian / Stone Palette) */
+/* Live EPFL Round Replay Instrument (Crisp White-Paper Edition) */
 .rm-replay-plate {
   max-width: 1080px;
   margin: 26px auto 22px;
@@ -1700,7 +1726,7 @@ details.rm-details[open] > summary::after { content: "−"; }
 .rm-rp-left {
   padding: 18px 18px 16px;
   border-right: 1px solid var(--pl-rule);
-  background: var(--pl-sub);
+  background: #FFFFFF;
   display: flex;
   flex-direction: column;
 }
@@ -1709,6 +1735,7 @@ details.rm-details[open] > summary::after { content: "−"; }
   display: flex;
   flex-direction: column;
   min-width: 0;
+  background: var(--pl-bg);
 }
 .rm-rp-h {
   margin: 0 0 8px;
@@ -1728,25 +1755,25 @@ details.rm-details[open] > summary::after { content: "−"; }
 }
 #inlineRpRing { aspect-ratio: 540 / 412; }
 #inlineRpSteps { aspect-ratio: 400 / 190; }
-#inlineRpRing path[stroke-width="16"] { stroke-width: 3.4; stroke-linecap: butt; }
+#inlineRpRing path[stroke-width="16"] { stroke-width: 3.6; stroke-linecap: butt; }
 
-/* Recolor shared ring_components.js SVGs inside #inlineReplayBox to match --pl-* tokens */
-#inlineReplayBox svg [fill="#1B2C56" i] { fill: var(--pl-bg); }
-#inlineReplayBox svg [stroke="#1B2C56" i] { stroke: var(--pl-bg); }
-#inlineReplayBox svg [fill="#243D6C" i] { fill: var(--pl-rule); }
-#inlineReplayBox svg [stroke="#243D6C" i] { stroke: var(--pl-rule); }
-#inlineReplayBox svg [fill="#4D7298" i] { fill: var(--pl-steel); }
-#inlineReplayBox svg [stroke="#4D7298" i] { stroke: var(--pl-steel); }
-#inlineReplayBox svg [fill="#93A8C7" i] { fill: var(--pl-soft); }
-#inlineReplayBox svg [stroke="#93A8C7" i] { stroke: var(--pl-soft); }
-#inlineReplayBox svg [fill="#B5D2EC" i] { fill: var(--pl-ice); }
-#inlineReplayBox svg [stroke="#B5D2EC" i] { stroke: var(--pl-ice); }
-#inlineReplayBox svg [fill="#C89F32" i] { fill: var(--pl-ochre); }
-#inlineReplayBox svg [stroke="#C89F32" i] { stroke: var(--pl-ochre); }
-#inlineReplayBox svg [fill="#F2C94C" i] { fill: var(--pl-gold); }
-#inlineReplayBox svg [stroke="#F2C94C" i] { stroke: var(--pl-gold); }
-#inlineReplayBox svg [fill="#F3EAD0" i] { fill: var(--pl-ink); }
-#inlineReplayBox svg [stroke="#F3EAD0" i] { stroke: var(--pl-ink); }
+/* Recolor shared ring_components.js SVGs inside #inlineReplayBox for crisp white-paper contrast */
+#inlineReplayBox svg [fill="#1B2C56" i] { fill: #FFFFFF; }
+#inlineReplayBox svg [stroke="#1B2C56" i] { stroke: #FFFFFF; }
+#inlineReplayBox svg [fill="#243D6C" i] { fill: #E2E8F0; }
+#inlineReplayBox svg [stroke="#243D6C" i] { stroke: #E2E8F0; }
+#inlineReplayBox svg [fill="#4D7298" i] { fill: #94A3B8; }
+#inlineReplayBox svg [stroke="#4D7298" i] { stroke: #94A3B8; }
+#inlineReplayBox svg [fill="#93A8C7" i] { fill: #475569; }
+#inlineReplayBox svg [stroke="#93A8C7" i] { stroke: #475569; }
+#inlineReplayBox svg [fill="#B5D2EC" i] { fill: #1D4ED8; }
+#inlineReplayBox svg [stroke="#B5D2EC" i] { stroke: #1D4ED8; }
+#inlineReplayBox svg [fill="#C89F32" i] { fill: #92400E; }
+#inlineReplayBox svg [stroke="#C89F32" i] { stroke: #92400E; }
+#inlineReplayBox svg [fill="#F2C94C" i] { fill: #D97706; }
+#inlineReplayBox svg [stroke="#F2C94C" i] { stroke: #D97706; }
+#inlineReplayBox svg [fill="#F3EAD0" i] { fill: #0F172A; }
+#inlineReplayBox svg [stroke="#F3EAD0" i] { stroke: #0F172A; }
 
 .rm-rp-legend {
   display: flex;
@@ -1779,15 +1806,16 @@ details.rm-details[open] > summary::after { content: "−"; }
   font-family: var(--mono);
   font-size: 11.5px;
   padding: 4px 10px;
-  border-radius: 3px;
+  border-radius: 4px;
   border: 1px solid var(--pl-rule);
-  background: var(--pl-card);
+  background: #FFFFFF;
   color: var(--pl-ink);
   cursor: pointer;
 }
 .rm-rp-btn:hover, .rm-rp-btn.on {
-  border-color: var(--pl-gold);
-  color: var(--pl-gold);
+  border-color: #1D4ED8;
+  color: #1D4ED8;
+  background: #EFF6FF;
 }
 .rm-rp-status {
   font-family: var(--mono);
@@ -1812,16 +1840,16 @@ details.rm-details[open] > summary::after { content: "−"; }
   font-family: var(--mono);
   font-size: 11px;
   color: var(--pl-soft);
-  background: var(--pl-card);
+  background: #FFFFFF;
   border: 1px solid var(--pl-rule);
   border-radius: 3px;
   padding: 3px 10px;
 }
 #inlineRpStream .gutter { background: var(--c, var(--pl-steel)); border-radius: 2px; }
 #inlineRpStream .gutter.inf { background: repeating-linear-gradient(180deg, var(--c, var(--pl-steel)) 0 4px, transparent 4px 8px); }
-#inlineRpStream [data-block="observe"] .gutter { --c: var(--pl-ice) !important; }
-#inlineRpStream [data-block="change"] .gutter { --c: var(--pl-gold) !important; }
-#inlineRpStream [data-block="experiment"] .gutter { --c: var(--pl-ink) !important; }
+#inlineRpStream [data-block="observe"] .gutter { --c: #1D4ED8 !important; }
+#inlineRpStream [data-block="change"] .gutter { --c: #D97706 !important; }
+#inlineRpStream [data-block="experiment"] .gutter { --c: #0F172A !important; }
 #inlineRpStream .divider {
   display: flex;
   align-items: center;
@@ -1829,7 +1857,7 @@ details.rm-details[open] > summary::after { content: "−"; }
   margin: 6px 0 2px;
   font-family: var(--mono);
   font-size: 10.5px;
-  color: var(--pl-gold);
+  color: #92400E;
 }
 #inlineRpStream .divider::before, #inlineRpStream .divider::after {
   content: "";
@@ -1853,7 +1881,7 @@ details.rm-details[open] > summary::after { content: "−"; }
   font-size: 9.5px;
 }
 #inlineRpStream .say {
-  background: var(--pl-card);
+  background: #FFFFFF;
   border: 1px solid var(--pl-rule);
   border-radius: 4px;
   padding: 8px 11px;
@@ -1864,7 +1892,7 @@ details.rm-details[open] > summary::after { content: "−"; }
   word-break: break-word;
 }
 #inlineRpStream details.tool {
-  background: var(--pl-card);
+  background: #FFFFFF;
   border: 1px solid var(--pl-rule);
   border-radius: 4px;
   overflow: hidden;
@@ -1880,28 +1908,29 @@ details.rm-details[open] > summary::after { content: "−"; }
   font-size: 11.5px;
 }
 #inlineRpStream details.tool summary::-webkit-details-marker { display: none; }
-#inlineRpStream .tname { color: var(--pl-gold); font-weight: 600; white-space: nowrap; }
-#inlineRpStream .targs { color: var(--pl-ice); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+#inlineRpStream .tname { color: #B45309; font-weight: 600; white-space: nowrap; }
+#inlineRpStream .targs { color: #1D4ED8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
 #inlineRpStream .tres { color: var(--pl-soft); white-space: nowrap; }
 #inlineRpStream details.tool pre {
   margin: 0;
   padding: 8px 10px;
   border-top: 1px solid var(--pl-rule);
+  background: #F8FAFC;
   font-family: var(--mono);
   font-size: 11px;
   line-height: 1.5;
-  color: var(--pl-soft);
+  color: #334155;
   white-space: pre-wrap;
   word-break: break-word;
 }
 
-/* Terminal & Inbound Blocks (#sec-quickstart) */
+/* Terminal & Inbound Blocks (#sec-quickstart, Crisp Light Academic Style) */
 .rm-term {
   margin: 22px 0;
   border-radius: 6px;
   border: 1px solid var(--pl-rule);
-  background: var(--pl-bg);
-  color: var(--pl-ink);
+  background: #F8FAFC;
+  color: #0F172A;
   overflow: hidden;
 }
 .rm-term-hdr {
@@ -1910,22 +1939,24 @@ details.rm-details[open] > summary::after { content: "−"; }
   justify-content: space-between;
   padding: 8px 14px;
   border-bottom: 1px solid var(--pl-rule);
-  background: var(--pl-card);
+  background: #F1F5F9;
   font-family: var(--mono);
   font-size: 11.5px;
-  color: var(--pl-soft);
+  color: #475569;
 }
 .rm-term pre {
   margin: 0;
   padding: 15px 18px;
   overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   font-family: var(--mono);
-  font-size: 12.4px;
-  line-height: 1.7;
-  color: var(--pl-ink);
+  font-size: 12px;
+  line-height: 1.68;
+  color: #0F172A;
 }
-.rm-term pre .c { color: var(--pl-soft); }
-.rm-term pre .k { color: var(--pl-gold); font-weight: 600; }
+.rm-term pre .c { color: #64748B; }
+.rm-term pre .k { color: #B45309; font-weight: 600; }
 
 .rm-doc-list {
   margin: 22px 0 0;
@@ -1987,7 +2018,7 @@ details.rm-details[open] > summary::after { content: "−"; }
   <div class="top-utils">
     <button type="button" class="u-link" id="replayIntroBtn" aria-label="Replay intro" title="Replay intro">↻</button>
     <button type="button" class="u-link" id="motionBtn" aria-label="Pause motion">II</button>
-    <button type="button" class="u-link" id="themeBtn"></button>
+    <button type="button" class="u-link" id="themeBtn" hidden></button>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="zh">中</button><button type="button" data-lang="en">EN</button>
     </div>
@@ -2011,20 +2042,17 @@ details.rm-details[open] > summary::after { content: "−"; }
         <span data-i18n="hero.r1">One loop.</span>
         <em data-i18n="hero.r3">Infinite forms.</em>
       </h1>
-      <a class="hero-explore" href="#sec-overview"><span class="scroll-mark" aria-hidden="true">↓</span><span data-i18n="hero.explore">Explore technical specification</span></a>
     </div>
   </section>
 
-  <!-- 01 · CONFIGURATION -->
+  <!-- 01 · CONFIGURATION (Headline only; 3D Ring sequentially highlights its 5 modules) -->
   <section class="scene scene-left" id="ch-config" data-scene="config">
     <div class="naked-col cfg-col reveal">
       <h2 class="sc-h" data-i18n="ch1.h">Everything is configuration.</h2>
-      <div class="swatch-bar" id="cfgSwatches" role="radiogroup" aria-label="Configuration worlds"></div>
-      <div class="cfg-lines" id="cfgLines" role="group" aria-label="Configuration"></div>
     </div>
   </section>
 
-  <!-- 02 · SIX-POSITION LOOP GRANULARITY -->
+  <!-- 02 · SIX-POSITION LOOP GRANULARITY (Headline + 3D Shatter into 6-Slot Strip) -->
   <section class="scene atomic-section" id="ch-atomic" data-scene="particles" data-algorithm="ace" aria-labelledby="algorithmHeadline">
     <div class="atomic-layout">
       <div class="atomic-stage">
@@ -2033,20 +2061,20 @@ details.rm-details[open] > summary::after { content: "−"; }
       </div>
       <div class="atomic-panel">
         <h2 id="algorithmHeadline" class="algorithm-headline" data-i18n-html="ch2.h">Shatter the loop for any algorithm.</h2>
-        <div class="algo-meta-row">
+        <div class="algo-meta-row" hidden>
           <div id="algoTabs" class="atomic-choices" role="tablist" aria-label="Algorithms">
             <button type="button" role="tab" class="atomic-choice" id="choose-ace" data-algorithm="ace" aria-controls="atomicExhibit" aria-selected="true">ACE</button>
             <button type="button" role="tab" class="atomic-choice" id="choose-gepa" data-algorithm="gepa" aria-controls="atomicExhibit" tabindex="-1" aria-selected="false">GEPA</button>
             <button type="button" role="tab" class="atomic-choice" id="choose-opro" data-algorithm="opro" aria-controls="atomicExhibit" tabindex="-1" aria-selected="false">OPRO</button>
           </div>
-          <span class="algo-origin-badge" id="algoOriginBadge" data-kind="example">Worked schedule example</span>
+          <span class="algo-origin-badge" id="algoOriginBadge" data-kind="example"></span>
         </div>
         <div id="atomicExhibit" role="tabpanel" aria-labelledby="choose-ace">
           <h3 id="atomicTitle" class="atomic-title"><span class="atomic-lettering">ACE</span><canvas class="atomic-type" aria-hidden="true"></canvas></h3>
         </div>
       </div>
       <div class="slot-ledger">
-        <div class="ledger-heading">
+        <div class="ledger-heading" hidden>
           <h3 id="ledgerTitle" class="matrix-accessible">Six framework positions</h3>
           <div class="ledger-controls">
             <button type="button" id="showMapping" data-i18n="ch2.showAll">Show all</button>
@@ -2060,58 +2088,34 @@ details.rm-details[open] > summary::after { content: "−"; }
     </div>
   </section>
 
-  <!-- 03 · MULTI-LAYER RECURSION -->
+  <!-- 03 · MULTI-LAYER RECURSION (Headline only + 3D Concentric Gimbals) -->
   <section class="scene scene-left" id="ch-layers" data-scene="multiring">
     <div class="naked-col reveal">
       <h2 class="sc-h" data-i18n-html="ch3.h">Loops outside loops.</h2>
-      <div class="naked-tabs" id="layerTabs" role="tablist" aria-label="Recursive layers"></div>
-      <p class="layer-cap-live" id="layerCaption"></p>
+      <div class="naked-tabs" id="layerTabs" hidden></div>
+      <p class="layer-cap-live" id="layerCaption" hidden></p>
     </div>
   </section>
 
-  <!-- 04 · AGENT GATE -->
+  <!-- 04 · AGENT GATE (Headline only + 5-Ring Coaxial Explosion & Allow/Deny Beams) -->
   <section class="scene scene-left" id="ch-gate" data-scene="gate">
     <div class="naked-col gate-head reveal">
       <h2 class="sc-h" data-i18n="ch4.h">Guard the boundary.</h2>
-      <div class="naked-triggers">
-        <button type="button" class="txt-trigger on" id="gateAllowBtn" data-i18n="ch4.allow">↗ Authorised lease</button>
-        <button type="button" class="txt-trigger" id="gateDenyBtn" data-i18n="ch4.deny">✕ Out-of-policy probe</button>
-        <button type="button" class="txt-trigger muted" id="gateToggleExplode" data-i18n="ch4.toggle">⇄ Assemble / Explode</button>
+      <div class="naked-triggers" hidden>
+        <button type="button" class="txt-trigger on" id="gateAllowBtn" data-i18n="ch4.allow"></button>
+        <button type="button" class="txt-trigger" id="gateDenyBtn" data-i18n="ch4.deny"></button>
+        <button type="button" class="txt-trigger muted" id="gateToggleExplode" data-i18n="ch4.toggle"></button>
       </div>
     </div>
   </section>
 
-  <!-- 05 · REAL RUNS CONSTELLATION -->
-  <section class="scene scene-left" id="forms" data-scene="forms">
-    <div class="naked-col forms-col reveal">
-      <h2 class="sc-h" data-i18n-html="ch5.h">Real tasks.<br>Unfiltered verdicts.</h2>
-      <div class="form-readout" id="formReadout">
-        <div class="fr-nums">
-          <span class="fr-from" id="frFrom">×1.926</span>
-          <span class="fr-arr">→</span>
-          <strong class="fr-to" id="frTo">×1.530</strong>
-          <span class="fr-mark up" id="frMark">▲</span>
-        </div>
-        <p class="fr-meta" id="frMeta"></p>
-        <div class="fr-links">
-          <button type="button" class="txt-trigger" id="frOpenCard" data-i18n="ch5.inspect">Inspect held-out diff ↗</button>
-          <button type="button" class="txt-trigger muted" id="frOpenAll" data-i18n="ch5.all9">All 9 runs ↗</button>
-          <button type="button" class="txt-trigger muted" id="openTraceBtn" data-i18n="ch5.trace">571-row trace ↗</button>
-        </div>
-      </div>
-      <div class="naked-tabs form-tabs" id="formTabs" role="tablist" aria-label="Real runs"></div>
-    </div>
-  </section>
-
-  <!-- 06 · ORIGIN EPIGRAPH -->
+  <!-- 05 · ORIGIN EPIGRAPH -->
   <section class="scene scene-origin" id="origin" data-scene="close">
     <div class="origin-inner reveal">
       <figure class="asimov-quote">
-        <p class="origin-name" data-i18n="origin.note">The name Multivac</p>
         <blockquote lang="en" class="aq-en"><p>“For decades, Multivac had helped design the ships and plot the trajectories that enabled man to reach the Moon, Mars, and Venus […] But slowly Multivac learned enough to answer deeper questions more fundamentally.”</p></blockquote>
         <figcaption lang="en" class="aq-cite">— Isaac Asimov, <cite>The Last Question</cite> (1956)</figcaption>
       </figure>
-      <p class="origin-bridge"><a href="#docsRoot" data-i18n="origin.bridge">↓ Technical Monograph &amp; Empirical Record</a></p>
     </div>
   </section>
 </div>
@@ -2459,27 +2463,27 @@ details.rm-details[open] > summary::after { content: "−"; }
         <div class="rm-term-hdr">
           <span data-i18n="m8.inbHdr">Inbound session · multivac_rsi.inbound</span>
         </div>
-        <pre><code><span class="k">you ›</span> Improve the ROADEF routing solver with a 3-layer stack; cap at 18 rounds.
-<span class="k">harness ›</span> Bound <code>{site:*}</code> from <code><span data-var="cfg">~/.config/multivac-rsi</span>/site.json</code> · preflight 6/6 slots OK · run submitted.
+        <pre><code><span class="k">you ›</span> Improve the ROADEF routing solver with a 3-layer stack (18 rounds).
+<span class="k">harness ›</span> Bound <code>{site:*}</code> from <code><span data-var="cfg">~/.config/multivac-rsi</span>/site.json</code> · 6/6 slots OK · submitted.
 <span class="k">you ›</span> Where is it?
-<span class="k">harness ›</span> L0 round 16/18 · L1 playbook rewrite active · tournament score 1.06 → 9.89 (#1/18 pool).</code></pre>
+<span class="k">harness ›</span> L0 round 16/18 · L1 playbook rewrite · score 1.06 → 9.89 (#1/18 pool).</code></pre>
       </div>
 
       <div class="rm-term">
         <div class="rm-term-hdr">
           <span data-i18n="m8.qsHdr">Terminal · checkout, offline contract check &amp; launch</span>
-          <button type="button" class="rd-copy-btn" data-copy-target="qsPreAll" data-i18n="lp.copy">Copy</button>
+          <button type="button" class="rd-copy-btn" data-copy-target="qsPreAll" data-i18n="qs.copy">Copy</button>
         </div>
         <pre id="qsPreAll"><code>git clone <span data-var="repo">https://github.com/biuboomc/rsi-platform</span> &amp;&amp; cd <span data-var="repo_dir">rsi-platform</span>
 pip install -e . -e ./plugins/multivac-rsi-evals-solvers -e ./plugins/multivac-rsi-algo-gepa
-python3 -m <span data-var="pkg">multivac_rsi</span> --check                                      <span class="c"># verify core &amp; plugins</span>
+python3 -m <span data-var="pkg">multivac_rsi</span> --check                     <span class="c"># verify core &amp; plugins</span>
 
 mkdir -p <span data-var="cfg">~/.config/multivac-rsi</span>
-cp -n examples/sites/example.json <span data-var="cfg">~/.config/multivac-rsi</span>/site.json   <span class="c"># local endpoints, never committed</span>
+cp -n examples/sites/example.json <span data-var="cfg">~/.config/multivac-rsi</span>/site.json  <span class="c"># local only</span>
 
 python3 scripts/launch_example.py examples/roadef2026_layer3.json --check-only
 python3 -m <span data-var="pkg">multivac_rsi</span>.inbound submit examples/roadef2026_layer3.json
-multivac-rsi-runs --web --port 8765                                  <span class="c"># live zero-retention ring console</span></code></pre>
+multivac-rsi-runs --web --port 8765                <span class="c"># live ring console</span></code></pre>
       </div>
 
       <ul class="rm-doc-list">
@@ -2912,7 +2916,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "lp.r4.c1": "读取当前擂主与失败切片", "lp.r4.c2": "生成分阶段诊断简报", "lp.r4.c3": "定向补丁生成", "lp.r4.c4": "冒烟快速预筛", "lp.r4.c5": "全量验证集评测", "lp.r4.c6": "爬山法擂主晋升判定",
       "lp.r5.c1": "按得分排序历史轨迹 Top-K", "lp.r5.c3": "元提示词批量提案（粗粒度 OPRO）", "lp.r5.c5": "多候选并行打分", "lp.r5.c6": "追加候选与得分历史",
       "lp.tab1": "01 · 单层组合优化求解器", "lp.tab2": "02 · 三层递归栈 (L2→L1→L0)", "lp.tab3": "03 · 27B 权重自主合成与微调",
-      "lp.copy": "复制代码", "lp.copied": "已复制 ✓",
+      "lp.copy": "复制配置", "lp.copied": "已复制 ✓", "qs.copy": "复制命令",
 
       "sc.kicker": "04 // 信任边界与评测公信力",
       "sc.h2": "防止奖励作弊、数据污染与预算失控的六道结构化防线",
@@ -3246,7 +3250,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "lp.r4.c1": "Read incumbent & failure slice", "lp.r4.c2": "Stage diagnostic brief", "lp.r4.c3": "Targeted patch generation", "lp.r4.c4": "Smoke preflight filter", "lp.r4.c5": "Full validation benchmark", "lp.r4.c6": "Hill-climb incumbent promotion",
       "lp.r5.c1": "Rank top-k history trajectories", "lp.r5.c3": "Meta-prompt candidate batch (coarse OPRO)", "lp.r5.c5": "Parallel candidate scoring", "lp.r5.c6": "Append scored population",
       "lp.tab1": "01 · Single-Layer Solver", "lp.tab2": "02 · 3-Layer Stack (L2→L1→L0)", "lp.tab3": "03 · Autonomous 27B Weights SFT",
-      "lp.copy": "Copy JSON", "lp.copied": "Copied ✓",
+      "lp.copy": "Copy JSON", "lp.copied": "Copied ✓", "qs.copy": "Copy",
 
       "sc.kicker": "04 // Trust & Evaluation Integrity",
       "sc.h2": "Six Structural Defenses Against Reward Hacking, Data Leakage, and Runaway Spend",
@@ -4658,7 +4662,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const target = build.target(track.travel, returned);
     const state = driver.update(target, dt, instant);
     state.animating = Math.abs(target - state.progress) > .0001;
-    state.selected = Number(tabs.querySelector('[aria-selected="true"]')?.dataset.idx || 0);
+    state.selected = Number(tabs?.querySelector('[aria-selected="true"]')?.dataset.idx || 0);
     const late = window.MVChapterCamera.latePose();
     if(!instant)window.MVGateRequest.advance(dt,late?.wGate??0);
     if (late) {
@@ -4784,7 +4788,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       }
     }
     return {pose,scale,rx,ry,axisAt,route,project,hub,hardwareAlpha,instant,
-      selectedForm:Number(forms.querySelector('[aria-selected="true"]')?.dataset.idx || 0)};
+      selectedForm:Number(forms?.querySelector('[aria-selected="true"]')?.dataset.idx || 0)};
   }
 
   function paintLate(state, screen, add) {
@@ -5525,7 +5529,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       if (!paused && !document.hidden) { lastTs = 0; requestAnimationFrame(tick); }
     }
     window.scrollTo({ top: 0, behavior: "instant" });
-    armAutoGlide(0.40);
+    armAutoGlide(1.05);
     syncStageScroll();
     introAge = 0;
     lastTs = 0;
@@ -6866,7 +6870,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     grooveCol: [1.0, 0.84, 0.32]
   };
 
-  const sceneElements = ["hero","ch-config","ch-atomic","ch-layers","ch-gate","forms","origin"]
+  const sceneElements = ["hero","ch-config","ch-atomic","ch-layers","ch-gate","origin"]
     .map(id => document.getElementById(id));
   const docsRootEl = document.getElementById("docsRoot");
   const chronoStageEl = document.getElementById("chronoStage");
@@ -6874,84 +6878,83 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   const halfFovTangent = Math.tan(.66 * .5);
   let sceneLayout;
 
-  /* Choreographed Director's Reel Auto-Glide (~14.4s post-intro; showcases every 3D chapter detail & yields instantly) */
+  /* Completion-Driven Auto-Director: every chapter's 3D animation plays 100% to completion at natural 1.0x pace! */
   const autoGlide = {
     armed: !sysReduce && (window.scrollY || 0) < 80 && (!location.hash || location.hash === "#hero" || location.hash === "#openingReel"),
     active: false,
-    delay: 0.40,
-    elapsed: 0,
+    delay: 1.05,
+    stage: 0,
+    tStage: 0,
+    fromY: 0,
+    toY: 0,
     y: window.scrollY || 0,
     lastSetY: window.scrollY || 0,
-    fired: new Set()
+    gatePrevPhase: 0,
+    gateWrapped: false
   };
-
-  function setWorldDemo(wIdx, zoneIdx) {
-    if (worldIdx !== wIdx || hoverConfigZone !== zoneIdx) {
-      worldIdx = wIdx;
-      hoverConfigZone = zoneIdx;
-      renderCfgSection();
-      syncBodyWorld();
-    }
-  }
-
-  function setLayerDemo(lIdx) {
-    if (layerIdx !== lIdx) {
-      layerIdx = lIdx;
-      if (layerTabs) {
-        layerTabs.querySelectorAll(".ntab").forEach((b, i) => {
-          b.classList.toggle("on", i === layerIdx);
-          b.setAttribute("aria-selected", String(i === layerIdx));
-        });
-      }
-      if (layerCaption && LAYERS[layerIdx]) layerCaption.textContent = L(LAYERS[layerIdx].cap);
-    }
-  }
 
   function stopAutoGlide() {
     if (!autoGlide.armed && !autoGlide.active) return;
     const wasActive = autoGlide.active;
     autoGlide.armed = false;
     autoGlide.active = false;
-    autoGlide.fired.clear();
     delete document.documentElement.dataset.autoGliding;
     if (wasActive) {
       heroFocus = -1;
-      if (hoverConfigZone !== -1) {
-        hoverConfigZone = -1;
-        renderCfgSection();
-      }
+      hoverConfigZone = -1;
     }
   }
 
-  function armAutoGlide(delaySec = 0.40) {
+  function armAutoGlide(delaySec = 1.05) {
     if (sysReduce) return;
     autoGlide.armed = true;
     autoGlide.active = false;
     autoGlide.delay = delaySec;
-    autoGlide.elapsed = 0;
+    autoGlide.stage = 0;
+    autoGlide.tStage = 0;
     autoGlide.y = 0;
     autoGlide.lastSetY = 0;
-    autoGlide.fired.clear();
+    hoverConfigZone = -1;
   }
 
-  function fireOnce(tag, fn) {
-    if (autoGlide.fired.has(tag)) return;
-    autoGlide.fired.add(tag);
-    fn();
+  function enterStage(nextStage, fromY, toY) {
+    autoGlide.stage = nextStage;
+    autoGlide.tStage = 0;
+    autoGlide.fromY = fromY;
+    autoGlide.toY = toY;
+  }
+
+  function glideStep(duration, nextStageFn) {
+    const u = Math.max(0, Math.min(1, autoGlide.tStage / Math.max(0.05, duration)));
+    const e = u * u * (3 - 2 * u);
+    const ny = autoGlide.fromY + (autoGlide.toY - autoGlide.fromY) * e;
+    autoGlide.y = ny;
+    autoGlide.lastSetY = ny;
+    window.scrollTo({ top: ny, behavior: "instant" });
+    if (u >= 1) nextStageFn();
+  }
+
+  function holdAt(stationY) {
+    autoGlide.y = stationY;
+    autoGlide.lastSetY = stationY;
+    window.scrollTo({ top: stationY, behavior: "instant" });
   }
 
   function advanceAutoGlide(dt) {
     if (paused || !introSettled || sysReduce || document.querySelector("dialog[open]")) return;
     if (autoGlide.armed && !autoGlide.active) {
-      heroFocus = 1;
       autoGlide.delay -= dt;
       if (autoGlide.delay <= 0) {
         autoGlide.active = true;
         autoGlide.armed = false;
-        autoGlide.elapsed = 0;
-        autoGlide.y = window.scrollY || 0;
-        autoGlide.lastSetY = autoGlide.y;
         document.documentElement.dataset.autoGliding = "true";
+        if (window.MVAtomV9 && typeof window.MVAtomV9.choose === "function") {
+          window.MVAtomV9.choose("gepa");
+        }
+        const cur0 = window.scrollY || 0;
+        autoGlide.y = cur0;
+        autoGlide.lastSetY = cur0;
+        enterStage(1, cur0, 0);
       } else {
         return;
       }
@@ -6972,70 +6975,128 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       : Math.max(0, document.documentElement.scrollHeight - h);
 
     const sY = idx => Math.max(0, Math.min(targetY, (layout.centers[idx] || 0) - h * 0.5));
-    const S0 = 0, S1 = sY(1), S2 = sY(2), S3 = sY(3), S4 = sY(4), S5 = sY(5), S6 = sY(6), S7 = targetY;
+    const S1 = sY(1), S2 = sY(2), S3 = sY(3), S4 = sY(4), S5 = sY(5);
 
-    /* Keyframes: [tStart, tEnd, yFrom, yTo] — brisk 0.6s camera moves + crisp station showcases */
-    const KF = [
-      [0.00,  0.58, S0, S1], // Glide Hero -> 01 Config
-      [0.58,  2.18, S1, S1], // Hold 01 Config (flip 3 worlds + 3D HUD pins)
-      [2.18,  2.78, S1, S2], // Glide 01 -> 02 Atomic
-      [2.78,  5.38, S2, S2], // Hold 02 Atomic (shatter 3D ring into GEPA 6-slot table!)
-      [5.38,  6.08, S2, S3], // Glide 02 -> 03 Layers (reassemble ring into nested gimbals)
-      [6.08,  7.68, S3, S3], // Hold 03 Layers (unfold L1 & L2 gimbals + highlight L0 -> L1 -> L2)
-      [7.68,  8.28, S3, S4], // Glide 03 -> 04 Gate (explode 5 coaxial plates)
-      [8.28, 10.18, S4, S4], // Hold 04 Gate (fire Authorised pass beam + Out-of-policy crimson block)
-      [10.18,10.78, S4, S5], // Glide 04 -> 05 Forms (bud 21-ring fractal constellation)
-      [10.78,12.38, S5, S5], // Hold 05 Forms (spin 3D fractal wheel across EPFL -> AISLE -> ROADEF)
-      [12.38,13.65, S5, S7]  // Smooth pass across 06 Origin planetary core -> #docsRoot frontispiece
-    ];
+    autoGlide.tStage += dt;
+    const st = autoGlide.stage;
 
-    autoGlide.elapsed += dt;
-    const t = autoGlide.elapsed;
-
-    /* Trigger each chapter's signature 3D detail right on cue */
-    if (t >= 0.15) fireOnce("hero_off", () => {
-      heroFocus = -1;
-      if (window.MVAtomV9 && typeof window.MVAtomV9.choose === "function") {
-        window.MVAtomV9.choose("gepa");
+    if (st === 1) {
+      /* Glide Hero -> 01 Everything is configuration */
+      autoGlide.toY = S1;
+      glideStep(1.10, () => enterStage(2, S1, S1));
+    } else if (st === 2) {
+      /* 01 Config: sequentially highlight all 5 physical modules on the 3D Ring (0.90s each = 4.5s + 0.45s poise) */
+      holdAt(S1);
+      const MOD_SEQ = [0, 2, 4, 6, 7];
+      const mIdx = Math.floor(autoGlide.tStage / 0.90);
+      if (mIdx < MOD_SEQ.length) {
+        hoverConfigZone = MOD_SEQ[mIdx];
+      } else {
+        hoverConfigZone = -1;
+        if (autoGlide.tStage >= MOD_SEQ.length * 0.90 + 0.45) {
+          enterStage(3, S1, S2);
+        }
       }
-    });
-    if (t >= 0.58) fireOnce("cfg_w0", () => setWorldDemo(0, 4));
-    if (t >= 1.12) fireOnce("cfg_w2", () => setWorldDemo(2, 2));
-    if (t >= 1.66) fireOnce("cfg_w3", () => setWorldDemo(3, 6));
-    if (t >= 2.20) fireOnce("cfg_reset", () => setWorldDemo(0, -1));
-
-    if (t >= 6.08) fireOnce("lay_l0", () => setLayerDemo(1));
-    if (t >= 6.62) fireOnce("lay_l1", () => setLayerDemo(2));
-    if (t >= 7.16) fireOnce("lay_all", () => setLayerDemo(0));
-
-    if (t >= 8.34) fireOnce("gate_allow", () => sendRequest(true));
-    if (t >= 9.24) fireOnce("gate_deny", () => sendRequest(false));
-
-    if (t >= 10.78) fireOnce("frm_0", () => selectForm(0, false));
-    if (t >= 11.32) fireOnce("frm_1", () => selectForm(1, false));
-    if (t >= 11.86) fireOnce("frm_2", () => selectForm(2, false));
-
-    const totalEnd = KF[KF.length - 1][1];
-    if (t >= totalEnd) {
-      window.scrollTo({ top: targetY, behavior: "instant" });
-      stopAutoGlide();
-      return;
-    }
-
-    let nextY = targetY;
-    for (let i = 0; i < KF.length; i++) {
-      const [t0, t1, y0, y1] = KF[i];
-      if (t <= t1) {
-        const u = t1 <= t0 ? 1 : Math.max(0, Math.min(1, (t - t0) / (t1 - t0)));
-        const ease = u * u * (3 - 2 * u);
-        nextY = y0 + (y1 - y0) * ease;
-        break;
+    } else if (st === 3) {
+      /* Glide 01 Config -> 02 Shatter the loop */
+      hoverConfigZone = -1;
+      autoGlide.toY = S2;
+      glideStep(1.10, () => {
+        autoGlide.settledExtra = 0;
+        enterStage(4, S2, S2);
+      });
+    } else if (st === 4) {
+      /* 02 Atomic: wait until MVAtomV9 finishes 100% of unwind & slot landing (phase === 'settled') + 1.0s dwell! */
+      holdAt(S2);
+      const aState = window.MVAtomV9 && typeof window.MVAtomV9.getState === "function" ? window.MVAtomV9.getState() : null;
+      const done = !aState || (aState.phase === "settled" && aState.completedCount >= aState.totalOperations);
+      if (done && autoGlide.tStage > 0.6) {
+        autoGlide.settledExtra = (autoGlide.settledExtra || 0) + dt;
+        if (autoGlide.settledExtra >= 1.0) {
+          enterStage(5, S2, S3);
+        }
+      } else if (autoGlide.tStage >= 10.5) {
+        enterStage(5, S2, S3);
       }
+    } else if (st === 5) {
+      /* Glide 02 Atomic -> 03 Loops outside loops (smoothly reassembling ring along the path) */
+      autoGlide.toY = S3;
+      glideStep(1.30, () => {
+        autoGlide.layersExtra = 0;
+        enterStage(6, S3, S3);
+      });
+    } else if (st === 6) {
+      /* 03 Layers: wait until BOTH L1 and L2 gimbals unfold to >= 0.99 + 1.6s of full 3-ring orbit! */
+      holdAt(S3);
+      if (lastLayerL1 >= 0.985 && lastLayerL2 >= 0.985) {
+        autoGlide.layersExtra = (autoGlide.layersExtra || 0) + dt;
+        if (autoGlide.layersExtra >= 1.60) {
+          enterStage(7, S3, S4);
+        }
+      } else if (autoGlide.tStage >= 8.0) {
+        enterStage(7, S3, S4);
+      }
+    } else if (st === 7) {
+      /* Glide 03 Layers -> 04 Guard the boundary */
+      autoGlide.toY = S4;
+      glideStep(1.15, () => {
+        autoGlide.gateStarted = false;
+        enterStage(8, S4, S4);
+      });
+    } else if (st === 8) {
+      /* 04 Gate Part A: wait for 5 plates to explode open, then play 1 FULL Authorised beam to phase >= 0.95! */
+      holdAt(S4);
+      if (!autoGlide.gateStarted) {
+        if ((pose.wGate >= 0.94 && pose.explodeFactor >= 0.94) || autoGlide.tStage >= 1.25) {
+          sendRequest(true);
+          autoGlide.gateStarted = true;
+          autoGlide.gatePrevPhase = 0;
+          autoGlide.gateDoneWait = 0;
+        }
+      } else {
+        const ph = gatePulse.phase || 0;
+        if (ph >= 0.95 || ph < autoGlide.gatePrevPhase - 0.3) {
+          autoGlide.gateDoneWait = (autoGlide.gateDoneWait || 0) + dt;
+          if (autoGlide.gateDoneWait >= 0.30) {
+            sendRequest(false);
+            autoGlide.gatePrevPhase = 0;
+            autoGlide.gateDenyDoneWait = 0;
+            enterStage(9, S4, S4);
+          }
+        } else {
+          autoGlide.gatePrevPhase = ph;
+        }
+      }
+    } else if (st === 9) {
+      /* 04 Gate Part B: play 1 FULL Denied probe + crimson barrier shockwave to completion (phase >= 0.88)! */
+      holdAt(S4);
+      const ph = gatePulse.phase || 0;
+      if (ph >= 0.88 || ph < autoGlide.gatePrevPhase - 0.3) {
+        autoGlide.gateDenyDoneWait = (autoGlide.gateDenyDoneWait || 0) + dt;
+        if (autoGlide.gateDenyDoneWait >= 0.45) {
+          enterStage(10, S4, S5);
+        }
+      } else {
+        autoGlide.gatePrevPhase = ph;
+      }
+    } else if (st === 10) {
+      /* Glide 04 Gate -> 05 Origin Epigraph */
+      autoGlide.toY = S5;
+      glideStep(1.15, () => enterStage(11, S5, S5));
+    } else if (st === 11) {
+      /* 05 Origin: serene 1.4s dwell on Asimov quote */
+      holdAt(S5);
+      if (autoGlide.tStage >= 1.40) {
+        enterStage(12, S5, targetY);
+      }
+    } else if (st === 12) {
+      /* Glide 05 Origin -> White-Paper Static Monograph (#docsRoot) */
+      autoGlide.toY = targetY;
+      glideStep(1.15, () => {
+        window.scrollTo({ top: targetY, behavior: "instant" });
+        stopAutoGlide();
+      });
     }
-
-    autoGlide.y = nextY;
-    autoGlide.lastSetY = nextY;
-    window.scrollTo({ top: nextY, behavior: "instant" });
   }
 
   /* Yield auto-glide immediately on any user scroll/touch/keyboard/interactive click (except theme/lang/pause) */
@@ -7150,16 +7211,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         wHero: 0, wConfig: 0, wAtomic: 0, wGimbal: 0, wGate: 1, explodeFactor: gatePulse.collapsed ? 0.06 : 1.0, wForms: 0, wOrigin: 0,
         baseCol: [0.14, 0.20, 0.33], specCol: [1.0, 0.88, 0.45], grooveCol: [1.0, 0.84, 0.32]
       },
-      { // 5: REAL FORMS — 21-Ring 3D Recursive Fractal Constellation!
-        id: "forms",
-        tx: mobile ? 0 : 0.52, ty: mobile ? 0.28 : 0.02, tz: -3.25,
-        rx: -0.44, ry: -0.24, spinOff: 0.0,
-        scale: mobile ? Math.min(0.38, 0.60 * vw / vh) : 0.48,
-        solidAlpha: 1.0, quantaAlpha: 0.96,
-        wHero: 0, wConfig: 0, wAtomic: 0, wGimbal: 0, wGate: 0, explodeFactor: 0, wForms: 1, wOrigin: 0,
-        baseCol: f.base, specCol: f.spec, grooveCol: f.groove
-      },
-      { // 6: ORIGIN EPIGRAPH — Serene planetary core and orbit
+      { // 5: ORIGIN EPIGRAPH — Serene planetary core and orbit
         id: "close",
         tx: 0, ty: 0, tz: -3.05,
         rx: -0.68, ry: 0.0, spinOff: 0.0,
@@ -7377,17 +7429,24 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
 
     if (pose.wConfig > 0.50) {
       const g = svgEl("g", { opacity: fadeAlpha(pose.wConfig).toFixed(2) });
-      const w = WORLDS[worldIdx];
-      const leftGuard = vw * 0.35;
+      const leftGuard = vw * 0.34;
       const joints = [
-        { z: 0, p: pin3D(baseModel,  90, 1.06 + (effZone === 0 ? 0.08 : 0)), ox:  26, oy: -28, name: "[01] OBSERVE",    sub: "← evaluation: " + L(w.fields[2].v) },
-        { z: 6, p: pin3D(baseModel,   0, 0.0),                               ox: -44, oy: -38, name: "[CORE] AGENT",    sub: "← model: " + L(w.fields[1].v) },
-        { z: 2, p: pin3D(baseModel, -30, 1.06 + (effZone === 2 ? 0.08 : 0)), ox:  28, oy:  22, name: "[02] CHANGE",     sub: "← improves: " + L(w.fields[3].v) },
-        { z: 4, p: pin3D(baseModel,-150, 1.06 + (effZone === 4 ? 0.08 : 0)), ox: -24, oy:  34, name: "[03] EXPERIMENT", sub: "← task: " + L(w.fields[0].v) },
-        { z: 7, p: pin3D(baseModel,  28, 1.32 + (effZone === 7 ? 0.06 : 0)), ox:  30, oy: -10, name: "[GATE] COMPUTE",  sub: "← compute: " + L(w.fields[4].v) }
+        { z: 0, p: pin3D(baseModel,  90, 1.06 + (effZone === 0 ? 0.085 : 0)), ox:  28, oy: -28, name: L({zh:"观察 · OBSERVE", en:"OBSERVE"}),       sub: "evaluation" },
+        { z: 2, p: pin3D(baseModel, -30, 1.06 + (effZone === 2 ? 0.085 : 0)), ox:  30, oy:  22, name: L({zh:"改动 · CHANGE", en:"CHANGE"}),         sub: "improves" },
+        { z: 4, p: pin3D(baseModel,-150, 1.06 + (effZone === 4 ? 0.085 : 0)), ox: -28, oy:  32, name: L({zh:"实验 · EXPERIMENT", en:"EXPERIMENT"}), sub: "task" },
+        { z: 6, p: pin3D(baseModel,   0, 0.0),                                ox:  36, oy: -36, name: L({zh:"智能体 · AGENT", en:"AGENT CORE"}),    sub: "model" },
+        { z: 7, p: pin3D(baseModel,  26, 1.32 + (effZone === 7 ? 0.065 : 0)), ox:  32, oy:  -8, name: L({zh:"算力与闸门 · COMPUTE", en:"COMPUTE & GATE"}), sub: "compute" }
       ];
+      if (effZone === 6 && hub) {
+        svgEl("circle", { cx: hub.x.toFixed(1), cy: hub.y.toFixed(1), r: (hub.r * 1.34).toFixed(1), class: "hud-line hi" }, null, g);
+      }
       joints.forEach(jt => {
-        if (jt.p && jt.z === effZone) drawCalloutPin(jt.p[0], jt.p[1], jt.ox, jt.oy, jt.name, jt.sub, effZone === jt.z, leftGuard, vw - 14, g);
+        if (!jt.p) return;
+        if (jt.z === effZone) {
+          drawCalloutPin(jt.p[0], jt.p[1], jt.ox, jt.oy, jt.name, jt.sub, true, leftGuard, vw - 14, g);
+        } else {
+          drawCrosshair(jt.p[0], jt.p[1], false, g);
+        }
       });
     }
 
@@ -7395,17 +7454,17 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       const strength = easeRange(.16,.42,layerState.progress) * easeRange(.04,.45,pose.wGimbal);
       const g = svgEl("g", { opacity: strength.toFixed(2) });
       const leftGuard = vw * .38;
-      function pin(index, sweep, degrees, ox, oy, label, caption) {
+      function pin(index, sweep, degrees, ox, oy, label) {
         if (!layerModels[index] || sweep <= .85) return;
         const point = pin3D(layerModels[index], degrees, 1.06);
         if (!point) return;
         const row = svgEl("g", {opacity:easeRange(.85,.99,sweep).toFixed(2)}, null, g);
-        drawCalloutPin(point[0], point[1], ox, oy, label, L(caption),
+        drawCalloutPin(point[0], point[1], ox, oy, label, null,
           layerIdx === 0 || layerIdx === index+1, leftGuard, vw-14, row);
       }
-      pin(2, layerState.l2, -22, 26, 22, "[L2] META-RING", {zh:"↓ 轮次边界重写 L1", en:"↓ rewrites L1 at boundary"});
-      pin(1, layerState.l1, 88, 26, -24, "[L1] ALGO-RING", {zh:"↑ 读 L0 轨迹 · ↓ 改 L0 算法", en:"↑ reads L0 trace · ↓ rewrites L0"});
-      pin(0, 1, 195, -28, 22, "[L0] TASK-RING", {zh:"三主站直接解题", en:"3-station task solver"});
+      pin(2, layerState.l2, -22, 26, 22, "L2");
+      pin(1, layerState.l1,  88, 26, -24, "L1");
+      pin(0, 1,             195, -28, 22, "L0");
     }
 
     if (pose.wGate > 0.50) {
@@ -7585,6 +7644,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   let spinAngle = 0, housingPhase = 0;
   let cxStageGlobal = 0;
   const layerDriver = window.MVLayerBuild.createDriver();
+  let lastLayerL1 = 0, lastLayerL2 = 0;
 
   function drawScene(nowSec, dt) {
     if (!gl || !introAvailable) return;
@@ -7607,7 +7667,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const layersPass = tgt.chapterCamera?.side === "layers";
     const layerGoal = layersPass ? window.MVLayerBuild.target(tgt.chapterCamera.travel,
       window.MVAtomV9?.getChapterReturnProgress?.() ?? 1) : tgt.wGimbal;
-    const layerState = layerDriver.update(layerGoal, dt * (document.documentElement.dataset.autoGliding === "true" ? 2.1 : 1), paused || sysReduce || !layersPass);
+    const layerState = layerDriver.update(layerGoal, dt, paused || sysReduce || !layersPass); lastLayerL1 = layerState.l1; lastLayerL2 = layerState.l2;
     const k = tgt.chapterCamera || paused || !introSettled ? 1.0 : Math.min(1.0, dt * 6.2);
     const after = easeRange(0,.64,sceneTime-INTRO_END);
     const effTx = tgt.tx;
@@ -7672,7 +7732,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         }
       }
 
-      requestChannel.advance(dt * (document.documentElement.dataset.autoGliding === "true" ? 1.85 : 1), pose.wGate);
+      requestChannel.advance(dt, pose.wGate);
     }
 
     const aspect = Math.max(0.4, vw / Math.max(1, vh));
@@ -7689,7 +7749,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const gateZ = pose.wGate > .0001
       ? pose.wGate * window.MVGateRequest.sourceZ(pose.explodeFactor,pose.scale,PEARL_RADIUS) : 0;
     const hubCenter=transformVec3(baseModel,0,0,gateZ);
-    const nativeRadius=PEARL_RADIUS*pose.scale*(1-.44*pose.wGimbal);
+    const nativeRadius=PEARL_RADIUS*pose.scale*(1-.44*pose.wGimbal)*(1+.18*pose.wConfig*(hoverConfigZone===6||hoverRayZone===6?1:0));
     const dockBlend=tgt.chapterCamera?easeRange(.42,.84,pose.wAtomic):0;
     const localRadius=window.MVAtomicScene?.hubRadius ?? PEARL_RADIUS*.845;
     const fromStage=tgt.chapterCamera ? localRadius*tgt.chapterCamera.scale*(-2*pose.tz*halfFovTangent)/vh : nativeRadius;
@@ -9170,7 +9230,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     if(dockedForPlayback)enter();
     const dt=document.hidden?0:clamp(Number.isFinite(f.dt)?f.dt:0,0,.065);
     // Begin when the chapter fills the viewport, including a tall chapter's readable range.
-    const safeDt=dockedForPlayback?dt*(document.documentElement.dataset.autoGliding==="true"?2.45:1):0;
+    const safeDt=dockedForPlayback?dt:0;
     continueChapterFlight(dt);
     advance(safeDt);
     window.MVAssemblyCasing.drawGL(f.gl,casingPose,f);
@@ -10932,7 +10992,11 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
     const y = window.scrollY || doc.scrollTop || 0;
     if (bar) bar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max)).toFixed(4)})`;
-    if (header) header.classList.toggle("is-scrolled", y > 48);
+    if (header) {
+      header.classList.toggle("is-scrolled", y > 48);
+      const dr = document.getElementById("docsRoot");
+      header.classList.toggle("on-paper", !!dr && dr.getBoundingClientRect().top <= 80);
+    }
     let activeId = "#openingReel";
     for (const s of secs) {
       if (s.getBoundingClientRect().top <= 160) activeId = "#" + s.id;
@@ -11092,7 +11156,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         await navigator.clipboard.writeText(txt);
         const orig = btn.textContent;
         btn.textContent = I18N.T("lp.copied");
-        setTimeout(() => { btn.textContent = I18N.T("lp.copy") || orig; }, 1400);
+        setTimeout(() => { btn.textContent = I18N.T(btn.dataset.i18n || "lp.copy") || orig; }, 1400);
       } catch (_) {}
     });
   }
