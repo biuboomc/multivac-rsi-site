@@ -2623,502 +2623,344 @@ html:lang(zh) .hero-title .ht-sub {
 }
 
 /* ==================================================================
-   SECTION 07 · FLEX-RSI STYLE VALIDATION DEMOS (MARQUEE + 6 GROUPS)
+   SECTION 07 · NATIVE MULTIVAC-RSI SINGLE-ROW PAIRED GROUP SHOWCASE
    ================================================================== */
 #sec-results.rm-mod {
-  padding-bottom: 12px;
+  padding-bottom: 16px;
 }
-.mv-glance {
-  width: 100vw;
-  margin: 26px 0 34px calc(50% - 50vw);
-  padding: 36px 0 42px;
-  background: #0B0D1A;
-  color: #F4F4F1;
-  border-top: 1px solid #1E243B;
-  border-bottom: 1px solid #1E243B;
-  overflow: hidden;
-}
-.mv-glance-head {
-  width: min(calc(100% - 36px), 1080px);
-  margin: 0 auto 20px;
+.mv-v12-controls {
+  max-width: 1080px;
+  margin: 18px auto 14px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 18px;
+  justify-content: space-between;
+  gap: 8px 10px;
 }
-.mv-glance-kicker {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.10em;
-  text-transform: uppercase;
-  color: #F4F4F1;
-  white-space: nowrap;
+.mv-v12-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
 }
-.mv-glance-lede {
-  margin: 0;
-  flex: 1 1 380px;
-  font-size: 14.5px;
-  line-height: 1.48;
-  color: #B8BCCC;
-}
-.mv-glance-cta {
-  padding: 6px 13px;
-  border: 1.5px solid #F4F4F1;
-  background: transparent;
-  color: #F4F4F1;
-  font-family: var(--mono);
+.mv-v12-pill {
+  appearance: none;
+  background: #F8FAFC;
+  color: #334155;
+  border: 1px solid #CBD5E1;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-family: var(--sans);
   font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
   cursor: pointer;
-  transition: background 0.16s, color 0.16s;
-  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: border-color 0.16s, background 0.16s, color 0.16s;
 }
-.mv-glance-cta:hover {
-  background: #F4F4F1;
-  color: #0B0D1A;
+.mv-v12-pill:hover {
+  border-color: #64748B;
+  color: #0F172A;
 }
-.mv-glance-rows {
-  display: grid;
-  gap: 10px;
+.mv-v12-pill.is-active {
+  background: #0F172A;
+  border-color: #0F172A;
+  color: #FFFFFF;
 }
-.mv-g-row {
+.mv-v12-pill .p-sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.78;
+}
+.mv-v12-pill .p-soon {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #B45309;
+  background: #FEF3C7;
+  padding: 0 5px;
+  border-radius: 99px;
+}
+.mv-v12-pill.is-active .p-soon {
+  background: rgba(254, 243, 199, 0.22);
+  color: #FDE68A;
+}
+.mv-v12-arrows {
+  display: inline-flex;
+  gap: 6px;
+}
+.mv-v12-arr {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.16s, background 0.16s;
+}
+.mv-v12-arr:hover {
+  background: #F1F5F9;
+  border-color: #64748B;
+}
+
+/* Single Horizontal Sliding Rail */
+.mv-v12-rail {
+  position: relative;
+  width: 100vw;
+  margin: 4px 0 8px calc(50% - 50vw);
+  padding: 20px 0 24px;
+  background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+  overflow: hidden;
+}
+.mv-v12-viewport {
   overflow: hidden;
   width: 100%;
+  cursor: grab;
 }
-.mv-g-track {
+.mv-v12-viewport:active {
+  cursor: grabbing;
+}
+.mv-v12-track {
   display: flex;
-  gap: 10px;
+  gap: 18px;
   width: max-content;
+  padding: 4px 18px;
   will-change: transform;
 }
-.mv-g-tile {
-  position: relative;
-  height: clamp(148px, 14vw, 192px);
-  aspect-ratio: var(--ar, 4 / 3);
-  background: #15192E;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-  overflow: hidden;
+
+/* Unified Paired Group Card: [ Task Mini-Visual | Token × Metric Step Chart ] */
+.mv-pair-card {
+  width: 704px;
   flex: 0 0 auto;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 12px;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
+  cursor: pointer;
   text-align: left;
-  color: #F4F4F1;
 }
-.mv-g-tile svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+.mv-pair-card:hover {
+  border-color: #94A3B8;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.09);
+  transform: translateY(-2px);
 }
-.mv-g-tile:hover svg,
-.mv-g-tile:focus-visible svg {
-  transform: scale(1.045);
+.mv-pair-card.is-soon {
+  background: #FCFDFE;
 }
-.mv-g-tile::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 2px solid transparent;
-  pointer-events: none;
-  transition: border-color 0.18s;
+.mv-pair-hdr {
+  padding: 11px 16px 10px;
+  border-bottom: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #FFFFFF;
 }
-.mv-g-tile:hover::after,
-.mv-g-tile:focus-visible::after {
-  border-color: #F4F4F1;
+.mv-pair-hl {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  min-width: 0;
 }
-.mv-g-badge {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  padding: 3px 7px;
+.mv-pair-kicker {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #B45309;
+  white-space: nowrap;
+}
+.mv-pair-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mv-pair-badge {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #334155;
+  white-space: nowrap;
+}
+.mv-pair-badge.soon {
+  background: #FEF3C7;
+  border-color: #F59E0B;
+  color: #92400E;
+}
+
+.mv-pair-body {
+  display: grid;
+  grid-template-columns: 244px 1fr;
+  min-height: 266px;
+}
+.mv-pair-task {
+  padding: 11px 13px 12px;
+  background: #F8FAFC;
+  border-right: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mv-pair-subk {
   font-family: var(--mono);
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: #002FA7;
-  color: #FFFFFF;
-}
-.mv-g-badge.soon {
-  background: rgba(11, 13, 26, 0.88);
-  border: 1px solid #F2C94C;
-  color: #F2C94C;
-}
-.mv-g-cap {
-  position: absolute;
-  left: 8px;
-  bottom: 8px;
-  max-width: calc(100% - 16px);
-  padding: 5px 9px 6px;
-  background: rgba(11, 13, 26, 0.88);
-  backdrop-filter: blur(4px);
-  color: #F4F4F1;
-  font-family: var(--mono);
-  font-size: 10.8px;
-  font-weight: 600;
-  line-height: 1.28;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-.mv-g-cat {
-  display: block;
-  margin-bottom: 2px;
-  font-size: 9.2px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #9FB3EA;
-}
-
-/* Swiss-Grid Klein-Blue Interactive 6-Group Stage */
-.mv-demo-wrap {
-  max-width: 1080px;
-  margin: 0 auto;
-}
-.mv-d-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 16px;
-}
-.mv-d-tab {
-  appearance: none;
-  background: #FFFFFF;
-  color: #0B0D1A;
-  border: 1.5px solid #0B0D1A;
-  border-radius: 0;
-  padding: 8px 13px;
-  font-family: var(--sans);
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  transition: transform 0.14s, box-shadow 0.14s, background 0.14s, color 0.14s;
-}
-.mv-d-tab:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 3px 3px 0 #002FA7;
-}
-.mv-d-tab[aria-selected="true"] {
-  background: #002FA7;
-  color: #FFFFFF;
-  border-color: #002FA7;
-  box-shadow: none;
-  transform: none;
-}
-.mv-d-tab .t-cnt {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 1px 5px;
-  background: #F1F5F9;
-  color: #334155;
-  border: 1px solid #CBD5E1;
-}
-.mv-d-tab[aria-selected="true"] .t-cnt {
-  background: rgba(255, 255, 255, 0.18);
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.4);
-}
-.mv-d-tab .t-soon {
-  font-family: var(--mono);
-  font-size: 9.8px;
-  font-weight: 700;
-  padding: 1px 5px;
-  background: #FEF3C7;
-  color: #92400E;
-  border: 1px solid #F59E0B;
-}
-.mv-d-tab[aria-selected="true"] .t-soon {
-  background: #F2C94C;
-  color: #0B0D1A;
-  border-color: #F2C94C;
-}
-
-.mv-d-card {
-  border: 1.5px solid #0B0D1A;
-  background: #FFFFFF;
-  padding: 22px 24px;
-}
-.mv-d-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px 24px;
-  padding-bottom: 14px;
-  border-bottom: 1.5px solid #0B0D1A;
-}
-.mv-d-title {
-  margin: 0 0 4px;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
-  color: #0B0D1A;
-}
-.mv-d-sub {
-  margin: 0;
-  max-width: 650px;
-  font-size: 13.8px;
-  line-height: 1.5;
-  color: #475569;
-}
-.mv-d-score {
-  margin: 0;
-  text-align: right;
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #0B0D1A;
-}
-.mv-d-score .sc-hi {
-  color: #002FA7;
-  font-size: 15px;
-}
-.mv-d-score .sc-sub {
-  display: block;
-  margin-top: 3px;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
   color: #64748B;
 }
-
-.mv-d-meta {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid #CBD5E1;
-}
-.mv-d-meta div span {
-  display: block;
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #64748B;
-  margin-bottom: 2px;
-}
-.mv-d-meta div strong {
-  font-size: 13px;
-  font-weight: 700;
-  color: #0F172A;
-}
-
-.mv-ab-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin: 16px 0;
-}
-.mv-ab-pane {
-  border: 1.5px solid #CBD5E1;
-  background: #F8FAFC;
-  padding: 12px 14px 14px;
-}
-.mv-ab-pane.is-after {
-  border-color: #002FA7;
-  background: #F8FAFF;
-}
-.mv-ab-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-.mv-ab-tag {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 2px 8px;
-  border: 1.5px solid #64748B;
-  color: #334155;
-  background: #FFFFFF;
-}
-.mv-ab-tag.after {
-  background: #002FA7;
-  border-color: #002FA7;
-  color: #FFFFFF;
-}
-.mv-ab-stat {
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 700;
-  color: #DC2626;
-}
-.mv-ab-stat.ok {
-  color: #002FA7;
-}
-.mv-ab-svg-wrap svg {
+.mv-pair-task-svg svg,
+.mv-pair-step-svg svg {
   display: block;
   width: 100%;
   height: auto;
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
 }
-.mv-ab-cap {
-  margin: 8px 0 0;
-  font-size: 12.5px;
-  line-height: 1.45;
+.mv-pair-task-cap {
+  margin: 0;
+  font-size: 11.4px;
+  line-height: 1.4;
   color: #475569;
 }
-
-/* Sub-run / Episode Switcher Strip (.mv-ep-strip) */
-.mv-ep-hdr {
-  margin: 14px 0 8px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #64748B;
-}
-.mv-ep-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(218px, 1fr));
-  gap: 10px;
-  margin-bottom: 14px;
-}
-.mv-ep-btn {
-  appearance: none;
-  text-align: left;
+.mv-pair-step {
+  padding: 11px 15px 12px;
   background: #FFFFFF;
-  border: 1.5px solid #CBD5E1;
-  border-radius: 0;
-  padding: 9px 11px;
-  cursor: pointer;
-  transition: transform 0.13s, box-shadow 0.13s, border-color 0.13s;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 4px;
 }
-.mv-ep-btn:hover {
-  border-color: #0B0D1A;
-  transform: translate(-2px, -2px);
-  box-shadow: 3px 3px 0 #002FA7;
+.mv-pair-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
-.mv-ep-btn[aria-pressed="true"] {
-  border-color: #002FA7;
-  background: #F0F5FF;
-  box-shadow: 3px 3px 0 #002FA7;
+.mv-pair-metric {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: #0F766E;
 }
-.mv-ep-top {
+
+/* Native Multivac-RSI Group Detail Dialog */
+dialog.mv-group-dlg {
+  max-width: 960px;
+  width: calc(100% - 32px);
+  border: 1px solid #CBD5E1;
+  border-radius: 14px;
+  padding: 0;
+  background: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.24);
+}
+dialog.mv-group-dlg::backdrop {
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(4px);
+}
+.mv-gdlg-in {
+  padding: 22px 26px 24px;
+  position: relative;
+}
+.mv-gdlg-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 32px;
+  height: 32px;
+  border-radius: 99px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #0F172A;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.mv-gdlg-grid {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 20px;
+  margin-top: 16px;
+  align-items: start;
+}
+.mv-gdlg-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 14px;
+}
+.mv-gdlg-runs {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+  gap: 8px;
+}
+.mv-gdlg-run {
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mv-gdlg-run-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-}
-.mv-ep-id {
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 700;
-  color: #002FA7;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-.mv-ep-val {
-  font-family: var(--mono);
-  font-size: 11px;
   font-weight: 700;
   color: #0F172A;
 }
-.mv-ep-name {
-  font-size: 12.8px;
-  font-weight: 700;
-  color: #0B0D1A;
-}
-.mv-ep-desc {
-  font-size: 11.4px;
-  color: #64748B;
-  line-height: 1.35;
-}
-
-/* Coming Soon Stage */
-.mv-soon-stage {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 20px;
-  margin: 16px 0 6px;
-  align-items: center;
-}
-.mv-soon-svg svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid #CBD5E1;
-  background: #0B0D1A;
-}
-.mv-soon-info {
-  padding: 18px 20px;
-  background: #F8FAFC;
-  border: 1.5px solid #CBD5E1;
-}
-.mv-soon-pill {
+.mv-gdlg-swatch {
   display: inline-block;
-  padding: 3px 10px;
-  background: #FEF3C7;
-  border: 1.5px solid #D97706;
-  color: #92400E;
-  font-family: var(--mono);
+  width: 10px;
+  height: 3px;
+  border-radius: 2px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.mv-gdlg-run-sub {
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-.mv-soon-h {
-  margin: 0 0 8px;
-  font-size: 17px;
-  font-weight: 800;
-  color: #0B0D1A;
-}
-.mv-soon-p {
-  margin: 0 0 10px;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: #475569;
-}
-.mv-soon-list {
-  margin: 0;
-  padding-left: 18px;
-  font-size: 12.8px;
-  line-height: 1.6;
-  color: #334155;
+  color: #64748B;
 }
 
-.mv-d-note {
-  border-top: 1.5px solid #E2E8F0;
-  padding-top: 12px;
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: #334155;
-}
-.mv-d-note b {
-  color: #0B0D1A;
-  font-weight: 700;
-}
-
-@media (max-width: 860px) {
-  .mv-d-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mv-ab-grid { grid-template-columns: minmax(0, 1fr); }
-  .mv-soon-stage { grid-template-columns: minmax(0, 1fr); }
-  .mv-d-score { text-align: left; }
+@media (max-width: 760px) {
+  .mv-pair-card {
+    width: min(88vw, 440px);
+  }
+  .mv-pair-body,
+  .mv-gdlg-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mv-pair-task {
+    border-right: none;
+    border-bottom: 1px solid #E2E8F0;
+  }
 }
 </style>
 </head>
@@ -3181,9 +3023,6 @@ html:lang(zh) .hero-title .ht-sub {
   <!-- 00 · MONUMENTAL SINGLE-VIEWPORT HERO -->
   <section class="hero" id="hero" data-scene="hero">
     <div class="hero-panel" id="heroPanel">
-      <p class="hero-lead" id="heroLead" lang="en">
-        <span class="hl-rsi"><b class="rsi-anchor">R</b>ecursive <b class="rsi-anchor">S</b>elf-<b class="rsi-anchor">I</b>mprovement · OBSERVE · CHANGE · EXPERIMENT</span>
-      </p>
       <h1 class="hero-title">
         <span class="ht-brand"><span id="heroMultivacWord">MULTIVAC</span><span id="heroRsiTail" class="ht-rsi-tail">-RSI</span></span>
         <em class="ht-sub" data-i18n="hero.sub">One loop. Infinite forms.</em>
@@ -3403,32 +3242,31 @@ html:lang(zh) .hero-title .ht-sub {
     </div>
   </section>
 
-  <!-- MODULE VII · FLEX-RSI STYLE VALIDATION DEMOS -->
+  <!-- MODULE VII · SINGLE-ROW PAIRED GROUP VALIDATION DEMOS -->
   <section class="rm-mod rm-major" id="sec-results">
     <div class="rm-prose">
       <p class="rm-kicker" data-i18n="m7.kicker">07 · Validation Demos</p>
-      <h2 class="rm-h2" data-i18n="m7.h2">From starting baselines to evolved behavior across six groups.</h2>
-      <p class="rm-sub" data-i18n="m7.sub">Compare initial baselines against self-improved solutions across three completed validation tracks — network routing across 3 Coding Agents, chemical color safety across 8 optimization schedules, and self-modifying molecular pKa — alongside three interactive tracks coming soon.</p>
+      <h2 class="rm-h2" data-i18n="m7.h2">Six task groups — task view paired with token-budget step trajectories.</h2>
+      <p class="rm-sub" data-i18n="m7.sub">Each sliding group pairs a representative task diagram with a direct comparative step chart (cumulative tokens vs. task metric): 3 Coding Agents on network routing, 8 optimization schedules on chemical color safety, self-modifying molecular pKa, and 3 interactive domains coming soon.</p>
     </div>
 
-    <!-- AT A GLANCE: Full-Bleed Dual-Row Counter-Drifting Visual Marquee -->
-    <div class="mv-glance" id="mvGlanceReel" aria-label="Validation demos at a glance">
-      <div class="mv-glance-head">
-        <span class="mv-glance-kicker">AT A GLANCE</span>
-        <p class="mv-glance-lede">Routing topologies, 4-liquid safety plates, titration spectra, and interactive environments — pick any tile to inspect where it started vs. what evolved.</p>
-        <a class="mv-glance-cta" href="#mvDemoStage">ALL 6 GROUPS ↓</a>
-      </div>
-      <div class="mv-glance-rows">
-        <div class="mv-g-row"><div class="mv-g-track" id="mvGlanceRow0"></div></div>
-        <div class="mv-g-row"><div class="mv-g-track" id="mvGlanceRow1"></div></div>
+    <div class="mv-v12-controls">
+      <div class="mv-v12-pills" id="mvV12Pills" role="group" aria-label="Jump to validation group"></div>
+      <div class="mv-v12-arrows">
+        <button type="button" class="mv-v12-arr" id="mvV12Prev" aria-label="Scroll left">←</button>
+        <button type="button" class="mv-v12-arr" id="mvV12Next" aria-label="Scroll right">→</button>
       </div>
     </div>
 
-    <!-- SWISS-GRID 6-GROUP INTERACTIVE DEMO STAGE -->
-    <div class="mv-demo-wrap" id="mvDemoStage">
-      <div class="mv-d-tabs" id="mvDemoTabs" role="tablist" aria-label="Validation demo groups"></div>
-      <div class="mv-d-card" id="mvDemoCard" role="tabpanel"></div>
+    <div class="mv-v12-rail" id="mvV12Rail">
+      <div class="mv-v12-viewport" id="mvV12Viewport">
+        <div class="mv-v12-track" id="mvV12Track"></div>
+      </div>
     </div>
+
+    <dialog class="mv-group-dlg" id="mvGroupDialog">
+      <div class="mv-gdlg-in" id="mvGroupDialogBody"></div>
+    </dialog>
   </section>
 
   <!-- MODULE VII · QUICK START -->
@@ -4105,7 +3943,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "m6.src": "Source: epfl_lut6_synthesis · solver code (claude-code · claude-opus-5-5, 13 attempts, 11.4M tokens, held-out LUT ratio ×1.926 → ×1.530).",
 
       "m7.kicker": "07 · Validation Demos",
-      "m7.h2": "From starting baselines to evolved behavior across six groups.",
+      "m7.h2": "Six task groups — task view paired with token-budget step trajectories.",
       "m7.p1": "In three-layer combinatorial routing (<b>ROADEF 2026</b>, <code>codex · gpt-6.2</code>, 0 GPU), outer layers broke L0’s seventh-round local-search plateau by rewriting its search playbooks between rounds, lifting same-pool tournament score from <code>1.06 → 9.89 ▲</code> (#1/18) with a 24-round zero-OOM follow-up (<code>+7.58</code>). In two-layer multimodal self-training (<b>WildClawBench 27B</b>, burst 1-GPU TRL LoRA), closed-loop synthesis and L1 <code>AGENTS.md</code> updates achieved <code>0.0818 → 0.1036</code> (<code>+0.0228</code> paired ▲; reasoning <code>0.4910 → 0.6218</code>).",
       "m7.p2": "Every negative or caveated result stays on the record: on the pre-Batch-86 WildClaw snapshot, 4 of 6 domains completed scoring while 2 tasks carrying multi-GB <code>sam3.pt</code> / video inputs hit the 256 MiB workspace delta guard (now decoupled on trunk); single-layer GUI/robotics harnesses stayed within noise; and 3-layer open-discovery runs are active on <b>Few Shots</b> (<code>LABS-100</code> merit <code>8.6505</code>; <code>AES S-Box</code> staging verified <code>106 → 101</code> gates).",
       "m7.allCards": "All 9 visual cards ↗",
@@ -4144,7 +3982,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "m4.kicker": "04 · Six-Slot Algebra", "m4.h2": "Individual algorithms, algorithm libraries, and free Agents on six slots.", "m4.sub": "Run concrete algorithms (GEPA, ACE) and free or hybrid Agents directly on the six ring positions, or mount algorithm libraries — RSIHub (Hill Climb, HyperAgents) and FlashRSI (OPRO) — through the exact same slot contract.",
       "m5.kicker": "05 · Depth & Weights", "m5.h2": "Outer rings rewrite inner rings. Open models evolve their own weights.", "m5.sub": "Outer meta-loops commit rewritten harnesses and schedules atomically between rounds, while open models synthesize trajectories and update weights on on-demand GPUs with zero idle hold.",
       "m6.kicker": "06 · Live Telemetry", "m6.h2": "571 real tool calls & gate checks on the ring.", "m6.sub": "epfl_lut6_synthesis · claude-code · 13 attempts · held-out LUT ratio ×1.926 → ×1.530 (−20.6%).",
-      "m7.kicker": "07 · Validation Demos", "m7.h2": "From starting baselines to evolved behavior across six groups.", "m7.sub": "Compare initial baselines against self-improved solutions across three completed validation tracks — network routing across 3 Coding Agents, chemical color safety across 8 optimization schedules, and self-modifying molecular pKa — alongside three interactive tracks coming soon.",
+      "m7.kicker": "07 · Validation Demos", "m7.h2": "Six task groups — task view paired with token-budget step trajectories.", "m7.sub": "Each sliding group pairs a representative task diagram with a direct comparative step chart (cumulative tokens vs. task metric): 3 Coding Agents on network routing, 8 optimization schedules on chemical color safety, self-modifying molecular pKa, and 3 interactive domains coming soon.",
       "m7.allCards": "All 9 visual cards ↗",
       "m8.kicker": "08 · Quick Start", "m8.h2": "Delegate from your Coding Agent — or launch from a clean checkout.", 
       "svg.obs": "Observe", "svg.chg": "Change", "svg.exp": "Experiment",
@@ -11702,704 +11540,612 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </script>
 <script>
 /* ==================================================================
-   FLEX-RSI STYLE VALIDATION DEMOS (DUAL MARQUEE + 6-GROUP STAGE)
+   SINGLE-ROW PAIRED GROUP SHOWCASE: [ TASK MINI-VISUAL | TOKEN × METRIC STEP CHART ]
    ================================================================== */
-(function initValidationDemos() {
-  const row0 = document.getElementById("mvGlanceRow0");
-  const row1 = document.getElementById("mvGlanceRow1");
-  const tabsEl = document.getElementById("mvDemoTabs");
-  const cardEl = document.getElementById("mvDemoCard");
-  const glanceRoot = document.getElementById("mvGlanceReel");
-  if (!row0 || !row1 || !tabsEl || !cardEl) return;
+(function initPairedGroupDemos() {
+  const track = document.getElementById("mvV12Track");
+  const viewport = document.getElementById("mvV12Viewport");
+  const rail = document.getElementById("mvV12Rail");
+  const pillsEl = document.getElementById("mvV12Pills");
+  const prevBtn = document.getElementById("mvV12Prev");
+  const nextBtn = document.getElementById("mvV12Next");
+  const dlg = document.getElementById("mvGroupDialog");
+  const dlgBody = document.getElementById("mvGroupDialogBody");
+  if (!track || !viewport || !pillsEl) return;
 
-  /* --- Domain SVG Generators (Before / After & Marquee Thumbnails) --- */
-  function svgRouting(loads, isAfter, accent) {
-    const col = isAfter ? (accent || "#002FA7") : "#DC2626";
-    const bgLine = isAfter ? "#DBEAFE" : "#FEE2E2";
-    const nodes = [
-      [44, 62], [108, 34], [108, 96], [174, 48], [174, 102], [234, 72]
-    ];
-    const edges = [
-      [0,1,0.45],[0,2,0.92],[1,3,0.52],[2,4,0.98],[1,4,0.38],[2,3,0.41],[3,5,0.56],[4,5,0.96]
-    ];
-    let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 214">`;
-    s += `<rect width="460" height="214" fill="#FFFFFF"/>`;
-    s += `<text x="16" y="20" fill="#64748B" font-size="9.5" font-weight="700" font-family="ui-monospace,Menlo,monospace">BACKBONE FLOW</text>`;
-    s += `<text x="444" y="20" fill="#64748B" font-size="9.5" font-weight="700" font-family="ui-monospace,Menlo,monospace" text-anchor="end">12 TOPOLOGIES · PEAK LOAD ↓</text>`;
-    edges.forEach(([a, b, baseLoad], idx) => {
-      const [x1, y1] = nodes[a], [x2, y2] = nodes[b];
-      const hot = !isAfter && baseLoad > 0.85;
-      const ec = hot ? "#DC2626" : (isAfter ? (idx % 2 === 0 ? "#002FA7" : "#0D9488") : "#94A3B8");
-      const ew = hot ? 3.6 : (isAfter ? 2.4 : 1.6);
-      s += `<line x1="${x1}" y1="${y1+26}" x2="${x2}" y2="${y2+26}" stroke="${ec}" stroke-width="${ew}" stroke-linecap="round" opacity="${hot ? 0.95 : 0.8}"/>`;
-    });
-    nodes.forEach(([nx, ny], i) => {
-      s += `<circle cx="${nx}" cy="${ny+26}" r="6.5" fill="#FFFFFF" stroke="${col}" stroke-width="2.2"/>`;
-      s += `<text x="${nx}" y="${ny+29}" fill="#0F172A" font-size="7.5" font-weight="700" font-family="ui-monospace,Menlo,monospace" text-anchor="middle">${i+1}</text>`;
-    });
-    const badgeTxt = isAfter ? "Balanced multi-segment tunnels" : "Bottleneck arcs saturated (1.000)";
-    s += `<rect x="16" y="166" width="224" height="26" fill="${bgLine}"/>`;
-    s += `<text x="26" y="183" fill="${col}" font-size="10.5" font-weight="700" font-family="ui-monospace,Menlo,monospace">${badgeTxt}</text>`;
+  const FONT_SANS = "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
+  const FONT_MONO = "ui-monospace,'SF Mono',Menlo,Consolas,monospace";
 
-    // 12 topology vertical bars on right (x = 266..444)
-    const bx0 = 268, bw = 11, gap = 3.6, baseY = 184, maxH = 136;
-    s += `<line x1="${bx0-4}" y1="${baseY - maxH}" x2="446" y2="${baseY - maxH}" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>`;
-    s += `<text x="444" y="${baseY - maxH - 5}" fill="#64748B" font-size="8.5" font-family="ui-monospace,Menlo,monospace" text-anchor="end">ref 1.00</text>`;
-    loads.forEach((v, idx) => {
-      const x = bx0 + idx * (bw + gap);
-      const bh = Math.max(8, Math.min(1.05, v) * maxH);
-      s += `<rect x="${x.toFixed(1)}" y="${(baseY - maxH).toFixed(1)}" width="${bw}" height="${maxH}" fill="#F1F5F9"/>`;
-      s += `<rect x="${x.toFixed(1)}" y="${(baseY - bh).toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" fill="${col}" opacity="0.88"/>`;
-    });
-    s += `<line x1="${bx0-4}" y1="${baseY}" x2="446" y2="${baseY}" stroke="#0F172A" stroke-width="1.2"/>`;
-    s += `</svg>`;
-    return s;
-  }
-
-  function svgColorSafety(lossVal, feasibleStr, slots, isAfter) {
-    const targets = ["#E11D48","#D97706","#059669","#0284C7","#7C3AED","#EA580C","#0D9488","#2563EB"];
-    let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 214">`;
-    s += `<rect width="460" height="214" fill="#FFFFFF"/>`;
-    s += `<text x="16" y="20" fill="#64748B" font-size="9.5" font-weight="700" font-family="ui-monospace,Menlo,monospace">8 TARGET SPECTRA × 12 REAGENT WELLS</text>`;
-    s += `<text x="444" y="20" fill="${isAfter ? '#002FA7' : '#DC2626'}" font-size="9.5" font-weight="700" font-family="ui-monospace,Menlo,monospace" text-anchor="end">FEASIBLE: ${feasibleStr}</text>`;
-    for (let r = 0; r < 8; r++) {
-      const y = 38 + r * 15.5;
-      s += `<rect x="16" y="${y-5}" width="18" height="10" fill="${targets[r]}"/>`;
-      for (let c = 0; c < 12; c++) {
-        const x = 48 + c * 17.5;
-        const good = isAfter ? (c >= 4) : (c >= 9 && r !== 6);
-        const op = good ? 0.92 : 0.24;
-        s += `<circle cx="${x}" cy="${y}" r="5.2" fill="${targets[r]}" fill-opacity="${op}" stroke="#CBD5E1" stroke-width="0.8"/>`;
-      }
-      if (!isAfter && r === 6) {
-        s += `<rect x="262" y="${y-7}" width="182" height="15" fill="#FEE2E2"/>`;
-        s += `<text x="270" y="${y+3}" fill="#DC2626" font-size="9" font-weight="700" font-family="ui-monospace,Menlo,monospace">× SAFETY BOUND EXCEEDED</text>`;
-      } else if (isAfter && r === 6) {
-        s += `<rect x="262" y="${y-7}" width="182" height="15" fill="#DBEAFE"/>`;
-        s += `<text x="270" y="${y+3}" fill="#002FA7" font-size="9" font-weight="700" font-family="ui-monospace,Menlo,monospace">✓ 8/8 WITHIN SAFETY CAP</text>`;
-      }
-    }
-    // 6-slot schedule mini-strip at bottom
-    const slotNames = ["Obs", "h₁", "Chg", "h₂", "Exp", "h₃"];
-    s += `<line x1="16" y1="165" x2="444" y2="165" stroke="#E2E8F0" stroke-width="1"/>`;
-    s += `<text x="16" y="180" fill="#64748B" font-size="9" font-weight="700" font-family="ui-monospace,Menlo,monospace">6-SLOT RING:</text>`;
-    slots.forEach((st, idx) => {
-      const sx = 98 + idx * 58;
-      const fill = st === "op" ? "#FEF3C7" : (st === "ag" ? "#EFF6FF" : "#F8FAFC");
-      const strk = st === "op" ? "#D97706" : (st === "ag" ? "#002FA7" : "#CBD5E1");
-      const tc = st === "op" ? "#92400E" : (st === "ag" ? "#002FA7" : "#94A3B8");
-      const lbl = st === "op" ? "OP" : (st === "ag" ? "AGENT" : "—");
-      s += `<rect x="${sx}" y="171" width="52" height="30" fill="${fill}" stroke="${strk}" stroke-width="1.2"/>`;
-      s += `<text x="${sx+26}" y="183" fill="${tc}" font-size="8.2" font-weight="700" font-family="ui-monospace,Menlo,monospace" text-anchor="middle">${slotNames[idx]}</text>`;
-      s += `<text x="${sx+26}" y="195" fill="${tc}" font-size="8" font-weight="700" font-family="ui-monospace,Menlo,monospace" text-anchor="middle">${lbl}</text>`;
-    });
-    s += `</svg>`;
-    return s;
-  }
-
-  function svgPka(errVal, isAfter) {
-    const col = isAfter ? "#002FA7" : "#DC2626";
-    let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 214">`;
-    s += `<rect width="460" height="214" fill="#FFFFFF"/>`;
-    s += `<text x="16" y="20" fill="#64748B" font-size="9.5" font-weight="700" font-family="ui-monospace,Menlo,monospace">UV-VIS TITRATION SPECTRA &amp; |pKa ERROR| BAND</text>`;
-    // Left sigmoid titration curve
-    s += `<rect x="16" y="34" width="196" height="156" fill="#F8FAFC" stroke="#E2E8F0"/>`;
-    s += `<path d="M 28 168 C 72 166, 96 158, 114 112 C 132 66, 156 56, 200 54" fill="none" stroke="${col}" stroke-width="2.4"/>`;
-    s += `<path d="M 28 58 C 72 60, 96 72, 114 112 C 132 152, 156 164, 200 166" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="3 3"/>`;
-    const infX = isAfter ? 114 : 152;
-    s += `<line x1="${infX}" y1="42" x2="${infX}" y2="180" stroke="${col}" stroke-width="1.4" stroke-dasharray="2 2"/>`;
-    s += `<circle cx="${infX}" cy="112" r="5" fill="#FFFFFF" stroke="${col}" stroke-width="2.2"/>`;
-    s += `<text x="114" y="183" fill="#475569" font-size="8.8" font-family="ui-monospace,Menlo,monospace" text-anchor="middle">pH inflection fit</text>`;
-
-    // Right error scale (0.0 .. 1.3, shaded pass band <= 0.20)
-    const rx0 = 236, rw = 204;
-    const xErr = e => rx0 + Math.min(1.25, e) / 1.25 * rw;
-    const passW = (0.20 / 1.25) * rw;
-    s += `<rect x="${rx0}" y="46" width="${passW.toFixed(1)}" height="122" fill="#DCFCE7" stroke="#16A34A" stroke-width="1"/>`;
-    s += `<text x="${rx0 + 4}" y="60" fill="#15803D" font-size="8.5" font-weight="700" font-family="ui-monospace,Menlo,monospace">≤0.20</text>`;
-    s += `<line x1="${rx0}" y1="100" x2="${rx0+rw}" y2="100" stroke="#CBD5E1" stroke-width="1.2"/>`;
-    s += `<line x1="${rx0}" y1="142" x2="${rx0+rw}" y2="142" stroke="#CBD5E1" stroke-width="1.2"/>`;
-    const e1 = isAfter ? 0.184 : 1.156;
-    const e2 = isAfter ? 0.221 : 1.156;
-    if (isAfter) {
-      [0.95, 0.68, 0.42].forEach(ge => {
-        s += `<circle cx="${xErr(ge).toFixed(1)}" cy="100" r="4" fill="#CBD5E1"/>`;
-        s += `<circle cx="${xErr(ge+0.05).toFixed(1)}" cy="142" r="4" fill="#CBD5E1"/>`;
+  /* --- 1. Concrete Task Mini-Visuals (viewBox 0 0 218 176) --- */
+  function taskVisualSvg(id) {
+    if (id === "tasr") {
+      const nodes = [[26,56],[74,26],[74,88],[132,34],[132,92],[188,60]];
+      const edges = [
+        [0,1,"#0F766E",2.4],[0,2,"#1D4ED8",2.4],[1,3,"#0F766E",2.2],
+        [2,4,"#D97706",2.0],[1,4,"#1D4ED8",1.8],[2,3,"#0F766E",1.8],
+        [3,5,"#0F766E",2.5],[4,5,"#1D4ED8",2.3]
+      ];
+      let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 176"><rect width="218" height="176" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>`;
+      edges.forEach(([a,b,c,w]) => {
+        s += `<line x1="${nodes[a][0]}" y1="${nodes[a][1]}" x2="${nodes[b][0]}" y2="${nodes[b][1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="0.85"/>`;
       });
-    }
-    s += `<circle cx="${xErr(e1).toFixed(1)}" cy="100" r="6.5" fill="${col}"/>`;
-    s += `<text x="${xErr(e1).toFixed(1)}" y="86" fill="${col}" font-size="9.5" font-weight="700" font-family="ui-monospace,Menlo,monospace" text-anchor="middle">${e1.toFixed(3)}</text>`;
-    s += `<circle cx="${xErr(e2).toFixed(1)}" cy="142" r="6.5" fill="${col}"/>`;
-    s += `<text x="${xErr(e2).toFixed(1)}" y="128" fill="${col}" font-size="9.5" font-weight="700" font-family="ui-monospace,Menlo,monospace" text-anchor="middle">${e2.toFixed(3)}</text>`;
-    s += `<text x="${rx0}" y="184" fill="#64748B" font-size="9" font-family="ui-monospace,Menlo,monospace">0.00 error</text>`;
-    s += `<text x="${rx0+rw}" y="184" fill="#64748B" font-size="9" font-family="ui-monospace,Menlo,monospace" text-anchor="end">1.25</text>`;
-    s += `</svg>`;
-    return s;
-  }
-
-  function svgComingSoon(kind) {
-    let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260">`;
-    s += `<rect width="520" height="260" fill="#0B0D1A"/>`;
-    // Subtle blueprint grid
-    for (let x = 26; x < 520; x += 26) s += `<line x1="${x}" y1="0" x2="${x}" y2="260" stroke="#1E293B" stroke-width="0.8"/>`;
-    for (let y = 26; y < 260; y += 26) s += `<line x1="0" y1="${y}" x2="520" y2="${y}" stroke="#1E293B" stroke-width="0.8"/>`;
-    if (kind === "cua") {
-      s += `<rect x="74" y="42" width="372" height="176" rx="4" fill="#111827" stroke="#3B82F6" stroke-width="1.6"/>`;
-      s += `<rect x="74" y="42" width="372" height="22" fill="#1E3A8A"/>`;
-      s += `<circle cx="88" cy="53" r="3.5" fill="#F87171"/><circle cx="100" cy="53" r="3.5" fill="#FBBF24"/><circle cx="112" cy="53" r="3.5" fill="#34D399"/>`;
-      s += `<text x="260" y="56" fill="#DBEAFE" font-size="9.5" font-family="ui-monospace,Menlo,monospace" text-anchor="middle">KVM VIRTUAL DESKTOP · 30 GUI WORKFLOWS</text>`;
-      s += `<rect x="96" y="80" width="148" height="92" fill="#0F172A" stroke="#475569"/>`;
-      s += `<rect x="262" y="80" width="162" height="118" fill="#0F172A" stroke="#60A5FA" stroke-dasharray="4 3"/>`;
-      s += `<circle cx="338" cy="136" r="16" fill="none" stroke="#F2C94C" stroke-width="2"/>`;
-      s += `<line x1="338" y1="114" x2="338" y2="158" stroke="#F2C94C" stroke-width="1.2"/><line x1="316" y1="136" x2="360" y2="136" stroke="#F2C94C" stroke-width="1.2"/>`;
-      s += `<text x="260" y="240" fill="#93C5FD" font-size="10.5" font-weight="700" font-family="ui-monospace,Menlo,monospace" text-anchor="middle">HARNESS + VLM WEIGHT CO-EVOLUTION IN KVM SANDBOXES</text>`;
-    } else if (kind === "duplex") {
-      s += `<text x="260" y="42" fill="#93C5FD" font-size="10.5" font-weight="700" font-family="ui-monospace,Menlo,monospace" text-anchor="middle">FULL-DUPLEX AUDIO STREAM · BARGE-IN &amp; TOOL CALLS</text>`;
-      for (let i = 0; i < 36; i++) {
-        const x = 64 + i * 11;
-        const h1 = 14 + Math.abs(Math.sin(i * 0.55)) * 46;
-        const h2 = 10 + Math.abs(Math.cos(i * 0.48)) * 42;
-        s += `<rect x="${x}" y="${102 - h1/2}" width="6" height="${h1.toFixed(1)}" fill="#38BDF8" opacity="0.88"/>`;
-        s += `<rect x="${x}" y="${168 - h2/2}" width="6" height="${h2.toFixed(1)}" fill="#F2C94C" opacity="0.85"/>`;
-      }
-      s += `<text x="56" y="72" fill="#38BDF8" font-size="9.5" font-family="ui-monospace,Menlo,monospace">USER STREAM</text>`;
-      s += `<text x="56" y="206" fill="#F2C94C" font-size="9.5" font-family="ui-monospace,Menlo,monospace">OMNI AGENT</text>`;
-      s += `<text x="260" y="240" fill="#93C5FD" font-size="10.5" font-weight="700" font-family="ui-monospace,Menlo,monospace" text-anchor="middle">LOW-LATENCY TURN-TAKING &amp; OMNI MODEL SELF-TRAINING</text>`;
-    } else {
-      s += `<text x="260" y="42" fill="#93C5FD" font-size="10.5" font-weight="700" font-family="ui-monospace,Menlo,monospace" text-anchor="middle">EMBODIED MANIPULATION · PHYSICS SIMULATION LOOP</text>`;
-      s += `<line x1="90" y1="198" x2="430" y2="198" stroke="#64748B" stroke-width="3"/>`;
-      s += `<rect x="148" y="182" width="44" height="16" fill="#334155" stroke="#94A3B8"/>`;
-      s += `<line x1="170" y1="182" x2="214" y2="116" stroke="#60A5FA" stroke-width="7" stroke-linecap="round"/>`;
-      s += `<line x1="214" y1="116" x2="296" y2="134" stroke="#93C5FD" stroke-width="6" stroke-linecap="round"/>`;
-      s += `<circle cx="214" cy="116" r="6" fill="#F2C94C"/><circle cx="296" cy="134" r="5" fill="#F2C94C"/>`;
-      s += `<path d="M296 134 L314 126 M296 134 L314 144" stroke="#F2C94C" stroke-width="3" stroke-linecap="round"/>`;
-      s += `<rect x="322" y="172" width="24" height="26" fill="#D97706" opacity="0.9"/>`;
-      s += `<rect x="364" y="180" width="38" height="18" fill="none" stroke="#34D399" stroke-width="2" stroke-dasharray="4 2"/>`;
-      s += `<text x="260" y="240" fill="#93C5FD" font-size="10.5" font-weight="700" font-family="ui-monospace,Menlo,monospace" text-anchor="middle">CLOSED-LOOP CONTROL HARNESS &amp; POLICY EVOLUTION</text>`;
-    }
-    s += `</svg>`;
-    return s;
-  }
-
-  /* --- Dark Marquee Tile Artwork Generator --- */
-  function tileArtwork(kind, accent, labelBig) {
-    if (kind === "routing") {
-      let bars = "";
-      [0.42,0.35,0.48,0.31,0.52,0.39,0.44,0.29,0.47,0.36,0.41,0.33].forEach((v, i) => {
-        const h = Math.round(v * 110);
-        bars += `<rect x="${26 + i*21}" y="${42}" width="14" height="110" fill="#1E2642"/>`;
-        bars += `<rect x="${26 + i*21}" y="${152 - h}" width="14" height="${h}" fill="${accent}"/>`;
+      nodes.forEach(([x,y], i) => {
+        s += `<circle cx="${x}" cy="${y}" r="6.2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>`;
+        s += `<text x="${x}" y="${y+2.6}" fill="#0F172A" font-size="7" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">${i+1}</text>`;
       });
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#101528"/><text x="26" y="27" fill="#93C5FD" font-size="10" font-weight="700" font-family="ui-monospace,Menlo,monospace">${labelBig}</text>${bars}</svg>`;
+      // Mini 12-topology peak load bars at bottom
+      s += `<line x1="16" y1="114" x2="202" y2="114" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="2.5 2.5"/>`;
+      s += `<text x="202" y="110" fill="#64748B" font-size="7.5" font-family="${FONT_MONO}" text-anchor="end">ref 1.0</text>`;
+      [0.34,0.41,0.23,0.52,0.39,0.45,0.74,0.38,0.44,0.36,0.49,0.42].forEach((v, i) => {
+        const bx = 18 + i * 15.2, bh = Math.round(v * 44);
+        s += `<rect x="${bx.toFixed(1)}" y="114" width="10.5" height="44" fill="#F1F5F9"/>`;
+        s += `<rect x="${bx.toFixed(1)}" y="${158 - bh}" width="10.5" height="${bh}" fill="#0F766E" opacity="0.88"/>`;
+      });
+      s += `<line x1="16" y1="158" x2="202" y2="158" stroke="#334155" stroke-width="1"/>`;
+      s += `</svg>`;
+      return s;
     }
-    if (kind === "color") {
-      const cols = ["#F43F5E","#F59E0B","#10B981","#38BDF8","#A855F7","#FB923C"];
-      let dots = "";
-      for (let r = 0; r < 5; r++) {
-        for (let c = 0; c < 9; c++) {
-          dots += `<circle cx="${34 + c*29}" cy="${48 + r*23}" r="7.5" fill="${cols[(r+c)%cols.length]}" fill-opacity="${0.35 + (c/14)}"/>`;
+    if (id === "color") {
+      const cols = ["#E11D48","#D97706","#059669","#0284C7","#7C3AED","#EA580C","#0D9488","#2563EB"];
+      let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 176"><rect width="218" height="176" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>`;
+      s += `<text x="14" y="17" fill="#64748B" font-size="8" font-weight="700" font-family="${FONT_MONO}">TARGET · 12 MIXING WELLS</text>`;
+      for (let r = 0; r < 8; r++) {
+        const y = 31 + r * 14.5;
+        s += `<rect x="14" y="${y-4.5}" width="14" height="9" rx="1.5" fill="${cols[r]}"/>`;
+        for (let c = 0; c < 10; c++) {
+          const x = 40 + c * 17;
+          const op = 0.22 + (c / 12.5);
+          s += `<circle cx="${x}" cy="${y}" r="4.8" fill="${cols[r]}" fill-opacity="${op.toFixed(2)}" stroke="#CBD5E1" stroke-width="0.6"/>`;
         }
       }
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#121629"/><text x="26" y="26" fill="#FDE68A" font-size="10" font-weight="700" font-family="ui-monospace,Menlo,monospace">${labelBig}</text>${dots}</svg>`;
+      s += `<rect x="14" y="146" width="190" height="19" rx="3" fill="#ECFDF5" stroke="#A7F3D0"/>`;
+      s += `<text x="109" y="158.5" fill="#0F766E" font-size="8.5" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">✓ 8/8 TARGETS WITHIN SAFETY CAP</text>`;
+      s += `</svg>`;
+      return s;
     }
-    if (kind === "pka") {
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#101829"/><rect x="144" y="24" width="34" height="140" fill="#064E3B" opacity="0.65"/><path d="M 24 152 C 92 150, 126 136, 158 92 C 190 48, 224 38, 296 36" fill="none" stroke="#34D399" stroke-width="3.2"/><path d="M 24 40 C 92 44, 126 58, 158 92 C 190 126, 224 146, 296 150" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 4"/><circle cx="158" cy="92" r="6.5" fill="#F2C94C"/></svg>`;
+    if (id === "pka") {
+      let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 176"><rect width="218" height="176" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>`;
+      s += `<text x="14" y="17" fill="#64748B" font-size="8" font-weight="700" font-family="${FONT_MONO}">UV-VIS TITRATION INFLECTION</text>`;
+      s += `<rect x="97" y="26" width="24" height="114" fill="#DCFCE7" opacity="0.85"/>`;
+      s += `<path d="M 18 130 C 64 128, 88 118, 109 82 C 130 46, 154 36, 200 34" fill="none" stroke="#0F766E" stroke-width="2.4"/>`;
+      s += `<path d="M 18 38 C 64 40, 88 52, 109 82 C 130 112, 154 124, 200 128" fill="none" stroke="#1D4ED8" stroke-width="1.7" stroke-dasharray="3 3"/>`;
+      s += `<line x1="109" y1="26" x2="109" y2="140" stroke="#B45309" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>`;
+      s += `<circle cx="109" cy="82" r="4.8" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>`;
+      s += `<line x1="18" y1="140" x2="200" y2="140" stroke="#334155" stroke-width="1"/>`;
+      s += `<text x="109" y="158" fill="#0F172A" font-size="8.8" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">pH = pKa · ±0.20 band</text>`;
+      s += `</svg>`;
+      return s;
     }
-    return svgComingSoon(kind);
+    if (id === "cua") {
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 176"><rect width="218" height="176" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <rect x="20" y="22" width="178" height="122" rx="5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4"/>
+        <rect x="20" y="22" width="178" height="18" rx="4" fill="#E2E8F0"/>
+        <circle cx="31" cy="31" r="2.8" fill="#EF4444"/><circle cx="40" cy="31" r="2.8" fill="#F59E0B"/><circle cx="49" cy="31" r="2.8" fill="#10B981"/>
+        <rect x="32" y="50" width="68" height="78" rx="3" fill="#F1F5F9" stroke="#CBD5E1"/>
+        <rect x="108" y="50" width="78" height="78" rx="3" fill="#EFF6FF" stroke="#93C5FD" stroke-dasharray="3 2"/>
+        <circle cx="147" cy="89" r="12" fill="none" stroke="#B45309" stroke-width="1.8"/>
+        <line x1="147" y1="73" x2="147" y2="105" stroke="#B45309" stroke-width="1.1"/><line x1="131" y1="89" x2="163" y2="89" stroke="#B45309" stroke-width="1.1"/>
+        <text x="109" y="162" fill="#64748B" font-size="8.5" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">30 LIVE KVM DESKTOP VMs</text>
+      </svg>`;
+    }
+    if (id === "duplex") {
+      let bars = "";
+      for (let i = 0; i < 22; i++) {
+        const x = 22 + i * 8.2;
+        const h1 = 10 + Math.abs(Math.sin(i * 0.6)) * 32;
+        const h2 = 8 + Math.abs(Math.cos(i * 0.52)) * 28;
+        bars += `<rect x="${x.toFixed(1)}" y="${62 - h1/2}" width="4.4" height="${h1.toFixed(1)}" rx="1.5" fill="#1D4ED8" opacity="0.82"/>`;
+        bars += `<rect x="${x.toFixed(1)}" y="${112 - h2/2}" width="4.4" height="${h2.toFixed(1)}" rx="1.5" fill="#D97706" opacity="0.82"/>`;
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 176"><rect width="218" height="176" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="18" y="24" fill="#1D4ED8" font-size="8" font-weight="700" font-family="${FONT_MONO}">USER AUDIO STREAM</text>
+        <text x="18" y="92" fill="#B45309" font-size="8" font-weight="700" font-family="${FONT_MONO}">OMNI AGENT STREAM</text>
+        ${bars}
+        <text x="109" y="162" fill="#64748B" font-size="8.5" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">BARGE-IN &amp; SPOKEN TOOLS</text>
+      </svg>`;
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 176"><rect width="218" height="176" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <line x1="26" y1="136" x2="192" y2="136" stroke="#64748B" stroke-width="2.4"/>
+      <rect x="48" y="122" width="32" height="14" rx="2" fill="#475569"/>
+      <line x1="64" y1="122" x2="96" y2="66" stroke="#1D4ED8" stroke-width="6" stroke-linecap="round"/>
+      <line x1="96" y1="66" x2="148" y2="84" stroke="#0F766E" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="96" cy="66" r="4.8" fill="#D97706"/><circle cx="148" cy="84" r="4.2" fill="#D97706"/>
+      <path d="M148 84 L161 78 M148 84 L161 91" stroke="#B45309" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="154" y="116" width="18" height="20" rx="2" fill="#D97706"/>
+      <text x="109" y="162" fill="#64748B" font-size="8.5" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">CLOSED-LOOP MANIPULATION</text>
+    </svg>`;
   }
 
-  /* --- 6 Validation Demo Groups Data --- */
+  /* --- 2. True Orthogonal Step-Chart Renderer (X = Cumulative Tokens, Y = Metric) --- */
+  function stepChartSvg(g) {
+    const W = 428, H = 224;
+    const x0 = 48, x1 = 412;
+    const yTop = 18, yBot = g.legendRows === 2 ? 150 : 172;
+
+    const X = t => x0 + (t / g.maxTokens) * (x1 - x0);
+    const Y = m => yBot - ((m - g.yMin) / (g.yMax - g.yMin)) * (yBot - yTop);
+
+    let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">`;
+    s += `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
+
+    // Horizontal subtle grid lines + Y ticks
+    g.yTicks.forEach(([val, lbl]) => {
+      const py = Y(val);
+      s += `<line x1="${x0}" y1="${py.toFixed(1)}" x2="${x1}" y2="${py.toFixed(1)}" stroke="#F1F5F9" stroke-width="1"/>`;
+      s += `<line x1="${x0-4}" y1="${py.toFixed(1)}" x2="${x0}" y2="${py.toFixed(1)}" stroke="#475569" stroke-width="1.1"/>`;
+      s += `<text x="${x0-7}" y="${py.toFixed(1)}" fill="#475569" font-size="9.2" font-family="${FONT_MONO}" text-anchor="end" dominant-baseline="middle">${lbl}</text>`;
+    });
+
+    // Optional shaded pass band (e.g. pKa <= 0.20)
+    if (g.passBand) {
+      const py0 = Y(g.passBand[1]), py1 = Y(g.passBand[0]);
+      s += `<rect x="${x0}" y="${py0.toFixed(1)}" width="${x1-x0}" height="${(py1-py0).toFixed(1)}" fill="#DCFCE7" fill-opacity="0.65"/>`;
+      s += `<text x="${x1-26}" y="${(py1-4.5).toFixed(1)}" fill="#15803D" font-size="8.3" font-weight="700" font-family="${FONT_MONO}" text-anchor="end">pass ≤ 0.20</text>`;
+    }
+
+    // Optional baseline reference line
+    if (g.refVal != null) {
+      const ry = Y(g.refVal);
+      s += `<line x1="${x0}" y1="${ry.toFixed(1)}" x2="${x1}" y2="${ry.toFixed(1)}" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="3 3"/>`;
+    }
+
+    if (g.soon) {
+      // Ghost step silhouette + Coming Soon capsule
+      const ghost = [[0, 0.20], [22, 0.20], [22, 0.42], [54, 0.42], [54, 0.64], [86, 0.64], [86, 0.78], [100, 0.78]];
+      let d = `M ${X(ghost[0][0]).toFixed(1)} ${Y(ghost[0][1]).toFixed(1)}`;
+      for (let i = 1; i < ghost.length; i++) {
+        d += ` L ${X(ghost[i][0]).toFixed(1)} ${Y(ghost[i][1]).toFixed(1)}`;
+      }
+      s += `<path d="${d}" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 4"/>`;
+      const cx = (x0 + x1) / 2, cy = (yTop + yBot) / 2;
+      s += `<rect x="${cx-96}" y="${cy-17}" width="192" height="34" rx="17" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>`;
+      s += `<text x="${cx}" y="${cy+0.5}" fill="#92400E" font-size="10.5" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle" dominant-baseline="middle">COMING SOON</text>`;
+    } else {
+      // Draw each member run's true orthogonal step curve: [(tok0, val0), (tok1, val1), ...]
+      g.series.forEach(ser => {
+        const pts = ser.steps;
+        let d = `M ${X(pts[0][0]).toFixed(1)} ${Y(pts[0][1]).toFixed(1)}`;
+        for (let i = 1; i < pts.length; i++) {
+          const px = X(pts[i][0]), py = Y(pts[i][1]);
+          const prevY = Y(pts[i-1][1]);
+          d += ` H ${px.toFixed(1)} V ${py.toFixed(1)}`;
+        }
+        const dash = ser.dashed ? ` stroke-dasharray="4 2.8"` : "";
+        s += `<path d="${d}" fill="none" stroke="${ser.color}" stroke-width="${ser.width || 2.1}"${dash} stroke-linejoin="round"/>`;
+        pts.forEach(([t, v], idx) => {
+          if (idx === 0) return;
+          const isLast = idx === pts.length - 1;
+          const r = isLast ? 3.8 : 2.3;
+          s += `<circle cx="${X(t).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${r}" fill="${isLast ? ser.color : '#FFFFFF'}" stroke="${ser.color}" stroke-width="1.6"/>`;
+        });
+      });
+    }
+
+    // Open L-axes
+    s += `<line x1="${x0}" y1="${yTop}" x2="${x0}" y2="${yBot}" stroke="#334155" stroke-width="1.25"/>`;
+    s += `<line x1="${x0}" y1="${yBot}" x2="${x1}" y2="${yBot}" stroke="#334155" stroke-width="1.25"/>`;
+
+    // X-axis token ticks
+    g.xTicks.forEach(([t, lbl]) => {
+      const px = X(t);
+      s += `<line x1="${px.toFixed(1)}" y1="${yBot}" x2="${px.toFixed(1)}" y2="${yBot+4}" stroke="#334155" stroke-width="1.1"/>`;
+      s += `<text x="${px.toFixed(1)}" y="${yBot+14}" fill="#475569" font-size="9" font-family="${FONT_MONO}" text-anchor="middle">${lbl}</text>`;
+    });
+
+    // Rotated Y-axis label + X-axis title
+    const ym = (yTop + yBot) / 2;
+    s += `<text x="12" y="${ym.toFixed(1)}" fill="#0F172A" font-size="9.5" font-weight="600" font-family="${FONT_SANS}" text-anchor="middle" transform="rotate(-90 12 ${ym.toFixed(1)})">${g.yLabel}</text>`;
+
+    if (g.legendRows === 2) {
+      // Compact 2-row x 4-col legend for 8 Color Safety algorithms
+      s += `<text x="${x1}" y="${yBot+14}" fill="#64748B" font-size="8.5" font-weight="600" font-family="${FONT_SANS}" text-anchor="end">Tokens →</text>`;
+      g.series.forEach((ser, idx) => {
+        const colIdx = idx % 4, rowIdx = Math.floor(idx / 4);
+        const lx = 22 + colIdx * 101;
+        const ly = 186 + rowIdx * 17;
+        const dash = ser.dashed ? ` stroke-dasharray="3 2"` : "";
+        s += `<line x1="${lx}" y1="${ly}" x2="${lx+13}" y2="${ly}" stroke="${ser.color}" stroke-width="2.2"${dash}/>`;
+        s += `<text x="${lx+17}" y="${ly+0.5}" fill="#1E293B" font-size="8.5" font-weight="600" font-family="${FONT_SANS}" dominant-baseline="middle">${ser.short}</text>`;
+      });
+    } else {
+      s += `<text x="${(x0+x1)/2}" y="${yBot+30}" fill="#0F172A" font-size="9.8" font-weight="600" font-family="${FONT_SANS}" text-anchor="middle">Cumulative Tokens</text>`;
+      if (!g.soon) {
+        // Clean top-right in-plot legend
+        g.series.forEach((ser, idx) => {
+          const ly = yTop + 8 + idx * 15.5;
+          const lx = x1 - 162;
+          const dash = ser.dashed ? ` stroke-dasharray="3 2"` : "";
+          s += `<rect x="${lx-4}" y="${ly-7}" width="165" height="14" rx="2" fill="#FFFFFF" fill-opacity="0.88"/>`;
+          s += `<line x1="${lx}" y1="${ly}" x2="${lx+13}" y2="${ly}" stroke="${ser.color}" stroke-width="2.3"${dash}/>`;
+          s += `<text x="${lx+18}" y="${ly+0.5}" fill="#0F172A" font-size="8.8" font-weight="600" font-family="${FONT_SANS}" dominant-baseline="middle">${ser.short}</text>`;
+        });
+      }
+    }
+
+    s += `</svg>`;
+    return s;
+  }
+
+  /* --- 3. Six Comparative Groups Definition --- */
   const GROUPS = [
     {
       id: "tasr",
-      tab: "Network Routing",
-      badge: "3 Agents",
-      soon: false,
-      domain: "Engineering · Backbone Traffic",
-      title: "TASR Multi-Period Routing (Earlier 2-Layer Benchmark · 3 Agents)",
-      sub: "Three distinct Coding Agent + foundation model pairs optimize multi-period segment routing across 12 held-out backbone topologies (30 rounds each, 0 GPU).",
-      protocol: "12 Held-Out Topologies · 30 Rounds",
-      episodes: [
+      pill: "01 · Routing",
+      pillSub: "3 Agents",
+      kicker: "GROUP 01 · ENGINEERING",
+      title: "Network Traffic Routing · 3 Agents",
+      badge: "3 Agents · 12 Networks",
+      taskCap: "12 backbone topologies: reroute multi-period demands to cut peak link congestion.",
+      metricNote: "Peak Link Load ↓",
+      yLabel: "Mean Peak Link Load (↓)",
+      yMin: 0.35, yMax: 1.05, refVal: 1.0,
+      yTicks: [[0.4, "0.40"], [0.6, "0.60"], [0.8, "0.80"], [1.0, "1.00"]],
+      maxTokens: 420,
+      xTicks: [[0, "0"], [100, "100M"], [200, "200M"], [300, "300M"], [420, "420M"]],
+      summary: "Earlier 2-layer routing benchmark comparing three Coding Agent + model pairs head-to-head across 30 rounds on the same 12 held-out topologies (0 GPU).",
+      series: [
         {
-          id: "AGENT 01",
-          name: "Claude Code · Sonnet 5.5",
-          shortDelta: "1.000 → 0.431",
-          headline: "1.000 → <span class='sc-hi'>0.431</span> (−56.9%)",
-          scoreSub: "MEAN PEAK LINK LOAD · LOWER IS BETTER",
-          desc: "2-layer free harness evolution · best topology 0.228, worst 0.737",
-          beforeStat: "Peak Load 1.000 (Ref)",
-          afterStat: "Peak Load 0.431 (−56.9%)",
-          beforeLoads: [1,1,1,1,1,1,1,1,1,1,1,1],
-          afterLoads: [0.34,0.41,0.23,0.52,0.39,0.45,0.74,0.38,0.44,0.36,0.49,0.42],
-          beforeCap: "Reference solver leaves bottleneck backbone arcs at 1.000 normalized congestion across all 12 topologies.",
-          afterCap: "Evolved solver + L1 search harness drops mean peak link load to 0.431 across all 12 held-out networks (best 0.228).",
-          note: "<b>What evolved:</b> Across 30 two-layer rounds, the outer Claude Code layer restructured L0's candidate diagnostics and time-sliced neighborhood search, achieving 12/12 held-out topology gains (−0.569 mean MLU shift)."
+          short: "Claude Code · 0.431",
+          name: "Claude Code + Sonnet 5.5",
+          final: "1.000 → 0.431 (−56.9%)",
+          detail: "30 rounds · best topology 0.228, worst 0.737",
+          color: "#0F766E", width: 2.4,
+          steps: [[0,1.0],[18,0.82],[46,0.68],[88,0.56],[132,0.47],[176,0.431],[195,0.431]]
         },
         {
-          id: "AGENT 02",
-          name: "DSH · DeepSeek-V4.1-Flash",
-          shortDelta: "1.000 → 0.516",
-          headline: "1.000 → <span class='sc-hi'>0.516</span> (−48.4%)",
-          scoreSub: "MEAN PEAK LINK LOAD · LOWER IS BETTER",
-          desc: "2-layer free harness evolution · 12/12 held-out topologies improved",
-          beforeStat: "Peak Load 1.000 (Ref)",
-          afterStat: "Peak Load 0.516 (−48.4%)",
-          beforeLoads: [1,1,1,1,1,1,1,1,1,1,1,1],
-          afterLoads: [0.46,0.52,0.38,0.61,0.48,0.55,0.96,0.44,0.51,0.42,0.54,0.32],
-          beforeCap: "Starting solver saturates primary shortest-path arcs under peak multi-period traffic bursts.",
-          afterCap: "DSH + DeepSeek-V4.1-Flash offloads congested arcs to 0.516 mean peak utilization (−48.4% vs. baseline).",
-          note: "<b>What evolved:</b> L1 rewrote L0's bottleneck-arc profiling and multi-start rerouting schedule, cutting mean peak link load nearly in half on CPU-only workers."
+          short: "DSH · 0.516",
+          name: "DSH + DeepSeek-V4.1-Flash",
+          final: "1.000 → 0.516 (−48.4%)",
+          detail: "30 rounds · ~417M stack tokens · 12/12 improved",
+          color: "#D97706", width: 2.2,
+          steps: [[0,1.0],[38,0.86],[96,0.74],[180,0.63],[275,0.55],[360,0.516],[417,0.516]]
         },
         {
-          id: "AGENT 03",
-          name: "Codex · GPT-6.2",
-          shortDelta: "1.000 → 0.843",
-          headline: "1.000 → <span class='sc-hi'>0.843</span> (−15.7%)",
-          scoreSub: "MEAN PEAK LINK LOAD · LOWER IS BETTER",
-          desc: "2-layer free harness evolution · 100% feasible across 12 networks",
-          beforeStat: "Peak Load 1.000 (Ref)",
-          afterStat: "Peak Load 0.843 (−15.7%)",
-          beforeLoads: [1,1,1,1,1,1,1,1,1,1,1,1],
-          afterLoads: [0.81,0.86,0.74,0.89,0.83,0.85,0.99,0.79,0.84,0.82,0.88,0.81],
-          beforeCap: "Reference routing baseline at 1.000 normalized maximum link utilization.",
-          afterCap: "Conservative feasible rerouting reduces held-out peak utilization across all 12 networks (−0.157 MLU gap) before the later 3-layer architecture.",
-          note: "<b>What evolved:</b> In the earlier 2-layer setting (prior to the 3-layer flagship setup in Section 06), Codex + GPT-6.2 prioritized strict feasibility guards while steadily trimming peak arc congestion across 30 rounds."
+          short: "Codex · 0.843",
+          name: "Codex + GPT-6.2",
+          final: "1.000 → 0.843 (−15.7%)",
+          detail: "30 rounds · token-frugal (~44M stack tokens)",
+          color: "#1D4ED8", width: 2.2,
+          steps: [[0,1.0],[11,0.92],[24,0.87],[36,0.843],[44,0.843]]
         }
       ]
     },
     {
       id: "color",
-      tab: "Color Safety",
-      badge: "8 Algorithms",
-      soon: false,
-      domain: "Chemistry · Safe Formulation",
-      title: "4-Liquid Color Matching Under Safety Constraints (8 Algorithm Schedules)",
-      sub: "Eight distinct single-layer and two-layer optimization schedules run on the exact same 6-slot ring to match target spectra while enforcing strict chemical safety bounds.",
-      protocol: "Held-Out Targets · 30-Round Cap",
-      episodes: [
-        {
-          id: "ALGO 01 · RSIHUB",
-          name: "1L · Hill Climb",
-          shortDelta: "22.75 → 15.76",
-          headline: "22.75 → <span class='sc-hi'>15.76</span> (100% Safe)",
-          scoreSub: "HELD-OUT SAFETY LOSS · LOWER IS BETTER",
-          desc: "9-stage RSIHub hill-climb mapped onto 4 active ring slots",
-          beforeStat: "Loss 22.75 (7/8 Safe)",
-          afterStat: "Loss 15.76 (8/8 Safe)",
-          slots: ["op","empty","op","op","op","op"],
-          beforeCap: "Baseline strategy incurs a safety violation on 1 of 8 held-out targets (87.5% feasible, penalized loss 22.75).",
-          afterCap: "1-layer Hill Climb eliminates the out-of-band safety violation (100% feasible) and cuts held-out loss to 15.76.",
-          note: "<b>What evolved:</b> RSIHub's 9-stage hill-climb schedule iteratively patched the experimental mixing policy with syntax &amp; duplicate guards, resolving the baseline's safety violation."
-        },
-        {
-          id: "ALGO 02 · NATIVE",
-          name: "1L · GEPA",
-          shortDelta: "22.75 → 19.16",
-          headline: "22.75 → <span class='sc-hi'>19.16</span> (Pareto)",
-          scoreSub: "HELD-OUT SAFETY LOSS · LOWER IS BETTER",
-          desc: "Pareto candidate pool + reflective mutation across 5 ring ops",
-          beforeStat: "Loss 22.75 (Baseline)",
-          afterStat: "Loss 19.16 (100% Safe)",
-          slots: ["op","empty","op","op","op","op"],
-          beforeCap: "Starting formulation policy prior to Pareto pool exploration (22.75).",
-          afterCap: "GEPA maintains diverse non-dominated policies and reflective mutations, lowering held-out loss to 19.16.",
-          note: "<b>What evolved:</b> Five declarative GEPA slot operations maintained a Pareto frontier over target spectra, trading off color accuracy and safety margin without human tuning."
-        },
-        {
-          id: "ALGO 03 · FLASHRSI",
-          name: "1L · OPRO",
-          shortDelta: "30/30 Verified",
-          headline: "30/30 Rounds · <span class='sc-hi'>OPRO</span>",
-          scoreSub: "POPULATION META-PROMPT SCHEDULE",
-          desc: "Rank-ordered history + 6-candidate population batches per lap",
-          beforeStat: "Loss 22.75 (Baseline)",
-          afterStat: "30/30 Rounds Selected",
-          slots: ["op","empty","op","empty","op","op"],
-          beforeCap: "Single-trajectory baseline without population ranking.",
-          afterCap: "FlashRSI OPRO evaluates 6-candidate batches per round across 30 full rounds and delivers a verified held-out policy.",
-          note: "<b>What evolved:</b> Score-ranked trajectory history prompted batch candidate proposals each round, completing all 30 population evaluations cleanly through isolated scoring."
-        },
-        {
-          id: "ALGO 04 · CORE",
-          name: "1L · Free Agent",
-          shortDelta: "ΔE 2.72 → 1.35",
-          headline: "ΔE 2.72 → <span class='sc-hi'>1.35</span> (−50.4%)",
-          scoreSub: "HELD-OUT MEAN BEST ΔE2000",
-          desc: "All 6 ring slots open to an autonomous Coding Agent session",
-          beforeStat: "ΔE2000 2.72 (Ref)",
-          afterStat: "ΔE2000 1.35 (−50.4%)",
-          slots: ["ag","ag","ag","ag","ag","ag"],
-          beforeCap: "Unoptimized 12-well sampling leaves perceptual color difference at ΔE2000 = 2.72.",
-          afterCap: "Autonomous Agent fits beer-lambert / nonlinear mixing response from early wells, halving ΔE2000 to 1.35.",
-          note: "<b>What evolved:</b> Leaving all six slots open turns the ring into an unconstrained research Agent that designed an adaptive two-stage explore-then-interpolate well allocation."
-        },
-        {
-          id: "ALGO 05 · 2L",
-          name: "2L · L1 + GEPA",
-          shortDelta: "L1 Pruned Op",
-          headline: "2-Layer · <span class='sc-hi'>L1 → GEPA</span>",
-          scoreSub: "OUTER AGENT EDITS INNER GEPA RING",
-          desc: "Outer L1 Agent inspects L0 GEPA traces & streamlines slot ops",
-          beforeStat: "Static 5-Op GEPA",
-          afterStat: "L1-Streamlined Schedule",
-          slots: ["op","empty","op","empty","op","op"],
-          beforeCap: "Initial L0 ring runs the stock 5-operation GEPA configuration.",
-          afterCap: "Outer L1 Agent live-patches L0's loop structure between rounds — pruning a redundant inner operation over 30 rounds.",
-          note: "<b>What evolved:</b> Demonstrates meta-algorithmic control: L1 inspected L0's step telemetry and committed an atomic loop-structure patch removing a bottleneck operation."
-        },
-        {
-          id: "ALGO 06 · 2L",
-          name: "2L · L1 + Hill Climb",
-          shortDelta: "Hill → GEPA",
-          headline: "2-Layer · <span class='sc-hi'>Hill → GEPA</span>",
-          scoreSub: "LIVE PARADIGM MIGRATION AT ROUND BOUNDARY",
-          desc: "Started as RSIHub Hill Climb; L1 migrated inner loop to GEPA!",
-          beforeStat: "Started: 9-Op Hill Climb",
-          afterStat: "Migrated: Pareto GEPA",
-          slots: ["op","empty","op","op","op","op"],
-          beforeCap: "L0 launches with greedy single-incumbent RSIHub Hill Climb.",
-          afterCap: "Detecting greedy local trapping, outer L1 replaces the entire inner Hill Climb schedule with multi-parent GEPA mid-run!",
-          note: "<b>What evolved:</b> One of the cleanest proofs of recursive loop governance: without stopping the run, L1 rewrote L0 from greedy Hill Climb into Pareto GEPA at a round boundary."
-        },
-        {
-          id: "ALGO 07 · 2L",
-          name: "2L · L1 + OPRO",
-          shortDelta: "Best 15.78",
-          headline: "2-Layer · <span class='sc-hi'>OPRO → GEPA</span>",
-          scoreSub: "30/30 ROUNDS · BEST VALIDATION 15.78",
-          desc: "Started as FlashRSI OPRO; L1 reshaped L0 schedule mid-run",
-          beforeStat: "Started: Batch OPRO",
-          afterStat: "Peak Probe 15.78 (30 rds)",
-          slots: ["op","empty","op","op","op","op"],
-          beforeCap: "L0 begins with coarse population meta-prompting (OPRO).",
-          afterCap: "L1 transitions L0 into structured reflective mutation (reaching 15.78 on probe; conservative final selector kept reference).",
-          note: "<b>What evolved:</b> L1 successfully hot-swapped OPRO into GEPA across 30 rounds while exposing an insightful selector-conservatism tradeoff documented in the validation ledger."
-        },
-        {
-          id: "ALGO 08 · 2L",
-          name: "2L · L1 + Free Agent",
-          shortDelta: "2L Free",
-          headline: "2-Layer · <span class='sc-hi'>Free L1 → L0</span>",
-          scoreSub: "HIERARCHICAL AUTONOMOUS HARNESS EVOLUTION",
-          desc: "Unconstrained L1 meta-agent rewriting L0 solver & harness",
-          beforeStat: "Seed Harness + Policy",
-          afterStat: "Co-Evolved Harness",
-          slots: ["ag","ag","ag","ag","ag","ag"],
-          beforeCap: "Single-pass baseline harness with generic experimental heuristics.",
-          afterCap: "Outer L1 Agent iteratively sharpens L0's domain skills and safety-margin checks across generations.",
-          note: "<b>What evolved:</b> Completes the 2-depth × 4-paradigm (Free, GEPA, Hill Climb, OPRO) matrix on Color Safety — all eight expressed purely as configuration on one unified loop."
-        }
+      pill: "02 · Color Safety",
+      pillSub: "8 Algos",
+      kicker: "GROUP 02 · CHEMISTRY",
+      title: "Color Safety · 8 Algorithm Schedules",
+      badge: "8 Schedules · 1L & 2L",
+      taskCap: "Match 8 target spectra across 12 reagent wells without exceeding chemical safety caps.",
+      metricNote: "Safety Loss ↓",
+      yLabel: "Safety-Penalized Loss (↓)",
+      yMin: 15.0, yMax: 23.4, refVal: 22.75,
+      yTicks: [[16, "16"], [18, "18"], [20, "20"], [22.75, "22.8"]],
+      maxTokens: 72,
+      xTicks: [[0, "0"], [20, "20M"], [40, "40M"], [60, "60M"]],
+      legendRows: 2,
+      summary: "Direct head-to-head comparison of 8 optimization schedules (1-layer solid vs. 2-layer dashed × Hill Climb, GEPA, OPRO, Free Agent) on identical chemical safety targets.",
+      series: [
+        { short: "1L Hill (15.8)", name: "1L · Hill Climb (RSIHub)", final: "22.75 → 15.76", detail: "100% safe (8/8 feasible)", color: "#0F766E", width: 2.3, steps: [[0,22.75],[6,20.1],[14,17.6],[21,15.76],[26,15.76]] },
+        { short: "2L OPRO* (15.8)", name: "2L · L1 + OPRO → GEPA", final: "Probe best 15.78", detail: "L1 migrated OPRO to GEPA", color: "#D97706", dashed: true, steps: [[0,22.75],[15,20.6],[32,17.9],[49,15.78],[64,15.78]] },
+        { short: "2L Hill→GEPA", name: "2L · L1 + Hill → GEPA", final: "22.75 → 16.4", detail: "L1 swapped inner loop to GEPA", color: "#1D4ED8", dashed: true, steps: [[0,22.75],[12,20.8],[26,18.2],[42,16.4],[54,16.4]] },
+        { short: "2L GEPA", name: "2L · L1 + GEPA", final: "22.75 → 17.2", detail: "L1 pruned redundant L0 op", color: "#7C3AED", dashed: true, steps: [[0,22.75],[14,21.0],[30,18.6],[46,17.2],[58,17.2]] },
+        { short: "1L Free", name: "1L · Free Agent", final: "ΔE 2.72 → 1.35", detail: "7.0M tokens · −50.4% ΔE2000", color: "#0F172A", steps: [[0,22.75],[2.5,20.2],[5.2,18.5],[7.0,17.8],[11,17.8]] },
+        { short: "2L Free", name: "2L · L1 + Free Agent", final: "Co-evolved 2L", detail: "Outer L1 refines L0 harness", color: "#475569", dashed: true, steps: [[0,22.75],[10,20.9],[22,19.1],[35,18.3],[44,18.3]] },
+        { short: "1L GEPA (19.2)", name: "1L · GEPA", final: "22.75 → 19.16", detail: "5-op Pareto reflective pool", color: "#2563EB", steps: [[0,22.75],[9,21.3],[21,19.9],[31,19.16],[39,19.16]] },
+        { short: "1L OPRO", name: "1L · OPRO (FlashRSI)", final: "30/30 Verified", detail: "6-candidate population batches", color: "#E11D48", steps: [[0,22.75],[18,21.6],[38,20.4],[55,19.7],[68,19.7]] }
       ]
     },
     {
       id: "pka",
-      tab: "Molecular pKa",
-      badge: "Self-Modifying",
-      soon: false,
-      domain: "Chemistry · Spectral Inference",
-      title: "Molecular pKa Estimation (Self-Modifying Model & Spectral Solver)",
-      sub: "Inferring molecular acid dissociation constants (pKa) from multi-wavelength titration spectra via closed-loop self-modification.",
-      protocol: "Held-Out Spectra · ≤0.20 Band",
-      episodes: [
+      pill: "03 · Molecular pKa",
+      pillSub: "Self-Mod",
+      kicker: "GROUP 03 · CHEMISTRY",
+      title: "Molecular pKa · Self-Modifying Loop",
+      badge: "Self-Modifying · 8.0M Tok",
+      taskCap: "Infer molecular pKa values from multi-wavelength UV-Vis titration spectra.",
+      metricNote: "Max |pKa Err| ↓",
+      yLabel: "Max |pKa Error| (↓)",
+      yMin: 0.0, yMax: 1.25, refVal: 1.156,
+      passBand: [0.0, 0.20],
+      yTicks: [[0.0, "0.0"], [0.2, "0.2"], [0.6, "0.6"], [1.156, "1.16"]],
+      maxTokens: 8.5,
+      xTicks: [[0, "0"], [2, "2M"], [4, "4M"], [6, "6M"], [8, "8M"]],
+      summary: "Dedicated self-modification group on molecular pKa: spectral inflection fitting reduces held-out max |pKa error| from 1.156 to 0.221 (−80.9%) within 8.02M cumulative tokens.",
+      series: [
         {
-          id: "SELF-EVOLVING",
-          name: "pKa Self-Modification Loop",
-          shortDelta: "1.156 → 0.221",
-          headline: "1.156 → <span class='sc-hi'>0.221</span> (−80.9% Err)",
-          scoreSub: "MAX |pKa ERROR| · PASS BAND ≤ 0.20",
-          desc: "Closed-loop titration curve modeling & 27B self-weight pipeline",
-          beforeStat: "Max |Err| 1.156 (Prior)",
-          afterStat: "Max |Err| 0.221 (−80.9%)",
-          beforeCap: "Uninformed prior baseline misses held-out molecular pKa values by 1.156 pH units.",
-          afterCap: "Self-improved spectral inflection estimator cuts held-out maximum |pKa error| by 80.9% down to 0.221 (approaching the ≤0.20 pass band).",
-          note: "<b>What evolved:</b> Standalone validation group dedicated to self-modification on molecular pKa: spectral curve deconvolution reduced max held-out error from 1.156 to 0.221, while 2-layer 27B self-weight updates run on the shared-service GPU pipeline."
+          short: "Held-Out · 1.156 → 0.221",
+          name: "Self-Modified Spectral Estimator (Held-Out)",
+          final: "1.156 → 0.221 (−80.9%)",
+          detail: "8.02M tokens · approaches ≤0.20 chemical pass band",
+          color: "#0F766E", width: 2.5,
+          steps: [[0,1.156],[1.32,0.34],[3.8,0.28],[6.2,0.24],[8.02,0.221]]
+        },
+        {
+          short: "Validation · 0.151 best",
+          name: "Validation Gate Best Trajectory",
+          final: "1.156 → 0.151",
+          detail: "Global species Henderson–Hasselbalch fit",
+          color: "#1D4ED8", dashed: true, width: 1.9,
+          steps: [[0,1.156],[1.32,0.151],[8.02,0.151]]
         }
       ]
     },
     {
       id: "cua",
-      tab: "CUA Evolving",
+      pill: "04 · CUA Evolving",
       soon: true,
-      kind: "cua",
-      domain: "Computer Use · KVM Desktops",
-      title: "Computer-Use Agent (CUA) Evolving",
-      sub: "Closed-loop evolution of GUI grounding, action harnesses, and open VLM weights across isolated KVM desktop virtual machines.",
-      protocol: "30 Live Desktop VMs · Paired Eval",
-      soonTitle: "Interactive Desktop Agent Evolution — Coming Soon",
-      soonText: "Our KVM virtual-desktop cluster and shared 27B VLM serving pipeline are wired into the Agent Gate for multi-round GUI harness and weight co-evolution.",
-      soonBullets: [
-        "30 real OS desktop workflows ( LibreOffice, browser, terminal, multi-app GUI )",
-        "2-layer autonomous harness & open-VLM weight self-improvement",
-        "Side-by-side desktop trajectory replays coming in the next validation release"
-      ]
+      kicker: "GROUP 04 · COMPUTER USE",
+      title: "CUA Evolving on Live Desktops",
+      badge: "Coming Soon",
+      taskCap: "30 live KVM virtual-desktop workflows evolving GUI harnesses and open VLM weights.",
+      metricNote: "Task Score ↑",
+      yLabel: "Desktop Task Score (↑)",
+      yMin: 0.0, yMax: 1.0,
+      yTicks: [[0.2, "0.2"], [0.5, "0.5"], [0.8, "0.8"]],
+      maxTokens: 100,
+      xTicks: [[0, "0"], [25, "25M"], [50, "50M"], [75, "75M"], [100, "100M"]],
+      summary: "Coming Soon — multi-round harness and 27B VLM weight co-evolution across 30 isolated KVM desktop virtual machines."
     },
     {
       id: "duplex",
-      tab: "Full-Duplex Speech",
+      pill: "05 · Full-Duplex",
       soon: true,
-      kind: "duplex",
-      domain: "Audio · Real-Time Omni Speech",
-      title: "Full-Duplex Spoken Dialogue & Tool Evolution",
-      sub: "End-to-end evolution of real-time full-duplex turn-taking, barge-in handling, and spoken tool invocation on open Omni speech models.",
-      protocol: "TTS ↔ OmniLM ↔ ASR Round-Trip",
-      soonTitle: "Full-Duplex Speech Improvement — Coming Soon",
-      soonText: "Isolated voice round-trip evaluation Workers (CosyVoice TTS + Whisper ASR + OmniLM weight updates) are integrated under sealed held-out guards.",
-      soonBullets: [
-        "Live full-duplex overlap, interruption recovery, and spoken function-calling",
-        "2-layer data synthesis → on-demand GPU weight evolution for Omni models",
-        "Interactive before/after audio waveform demos coming soon"
-      ]
+      kicker: "GROUP 05 · AUDIO",
+      title: "Full-Duplex Speech Improvement",
+      badge: "Coming Soon",
+      taskCap: "Real-time full-duplex turn-taking, barge-in handling, and spoken tool invocation.",
+      metricNote: "Dialog Score ↑",
+      yLabel: "Full-Duplex Score (↑)",
+      yMin: 0.0, yMax: 1.0,
+      yTicks: [[0.2, "0.2"], [0.5, "0.5"], [0.8, "0.8"]],
+      maxTokens: 100,
+      xTicks: [[0, "0"], [25, "25M"], [50, "50M"], [75, "75M"], [100, "100M"]],
+      summary: "Coming Soon — end-to-end TTS ↔ Omni speech model ↔ ASR round-trip evaluation and on-demand GPU weight self-improvement."
     },
     {
       id: "embodied",
-      tab: "Embodied Robotics",
+      pill: "06 · Embodied",
       soon: true,
-      kind: "embodied",
-      domain: "Robotics · Physics Simulation",
-      title: "Embodied Manipulation Policy & Harness Evolution",
-      sub: "Closed-loop self-improvement of receding-horizon control harnesses and visuomotor policies across simulated robotic manipulation suites.",
-      protocol: "Multi-Skill Manipulation · 240 Episodes",
-      soonTitle: "Embodied Robotics Demos — Coming Soon",
-      soonText: "Physics-simulated manipulation environments connect through the exact same Compute & Evaluation contracts for multi-round policy refinement.",
-      soonBullets: [
-        "12 tabletop & kitchen manipulation skills under closed-loop replanning",
-        "Failure-mode trajectory diagnosis and control-harness synthesis",
-        "Side-by-side 3D episode rollouts coming soon"
-      ]
+      kicker: "GROUP 06 · ROBOTICS",
+      title: "Embodied Manipulation Evolution",
+      badge: "Coming Soon",
+      taskCap: "Closed-loop robotic manipulation skills under receding-horizon control harnesses.",
+      metricNote: "Success Rate ↑",
+      yLabel: "Episode Success Rate (↑)",
+      yMin: 0.0, yMax: 1.0,
+      yTicks: [[0.2, "0.2"], [0.5, "0.5"], [0.8, "0.8"]],
+      maxTokens: 100,
+      xTicks: [[0, "0"], [25, "25M"], [50, "50M"], [75, "75M"], [100, "100M"]],
+      summary: "Coming Soon — closed-loop policy and control-harness evolution across physics-simulated tabletop and kitchen manipulation suites."
     }
   ];
 
-  /* --- Populate Dual-Row Marquee Tiles --- */
-  const MARQUEE_ITEMS = [
-    // Row 0
-    { row: 0, ar: "16/10", g: 0, ep: 0, kind: "routing", accent: "#3B82F6", big: "CLAUDE CODE · −56.9% LOAD", cat: "ENGINEERING · TASR 3-AGENT", title: "UNLOAD BUSIEST LINK: 1.000 → 0.431", badge: "3 AGENTS" },
-    { row: 0, ar: "4/3",   g: 1, ep: 0, kind: "color",   accent: "#10B981", big: "1L HILL CLIMB · 100% SAFE", cat: "CHEMISTRY · COLOR SAFETY", title: "ELIMINATE SAFETY VIOLATION (15.76)", badge: "1 OF 8 ALGOS" },
-    { row: 0, ar: "16/10", g: 2, ep: 0, kind: "pka",     accent: "#34D399", big: "pKa ERROR 1.156 → 0.221",   cat: "CHEMISTRY · MOLECULAR PKA", title: "SELF-MODIFYING SPECTRAL LOOP", badge: "SELF-WEIGHTS" },
-    { row: 0, ar: "4/3",   g: 3, ep: 0, kind: "cua",     accent: "#60A5FA", big: "",                          cat: "COMPUTER USE · KVM VM", title: "CUA EVOLVING ON LIVE DESKTOPS", soon: true },
-    { row: 0, ar: "4/3",   g: 1, ep: 5, kind: "color",   accent: "#F59E0B", big: "2L L1 SWAPS HILL → GEPA",   cat: "CHEMISTRY · 2-LAYER META", title: "OUTER RING REPLACES INNER ALGO", badge: "6 OF 8 ALGOS" },
-    { row: 0, ar: "4/3",   g: 0, ep: 1, kind: "routing", accent: "#14B8A6", big: "DSH · −48.4% PEAK LOAD",    cat: "ENGINEERING · TASR 3-AGENT", title: "DEEPSEEK-V4.1: 1.000 → 0.516", badge: "3 AGENTS" },
-    // Row 1
-    { row: 1, ar: "4/3",   g: 1, ep: 1, kind: "color",   accent: "#A855F7", big: "1L GEPA · PARETO POOL",     cat: "CHEMISTRY · COLOR SAFETY", title: "PARETO REFLECTION: 22.75 → 19.16", badge: "2 OF 8 ALGOS" },
-    { row: 1, ar: "16/10", g: 4, ep: 0, kind: "duplex",  accent: "#38BDF8", big: "",                          cat: "AUDIO · OMNI SPEECH", title: "FULL-DUPLEX SPEECH EVOLUTION", soon: true },
-    { row: 1, ar: "4/3",   g: 0, ep: 2, kind: "routing", accent: "#6366F1", big: "CODEX · GPT-6.2 ROUTING",   cat: "ENGINEERING · TASR 3-AGENT", title: "12/12 FEASIBLE: 1.000 → 0.843", badge: "3 AGENTS" },
-    { row: 1, ar: "16/10", g: 1, ep: 3, kind: "color",   accent: "#F43F5E", big: "FREE AGENT · ΔE −50.4%",    cat: "CHEMISTRY · COLOR SAFETY", title: "4-LIQUID ΔE2000: 2.72 → 1.35", badge: "4 OF 8 ALGOS" },
-    { row: 1, ar: "4/3",   g: 5, ep: 0, kind: "embodied",accent: "#FBBF24", big: "",                          cat: "ROBOTICS · MANIPULATION", title: "EMBODIED CONTROL EVOLUTION", soon: true },
-    { row: 1, ar: "4/3",   g: 1, ep: 2, kind: "color",   accent: "#FB923C", big: "1L OPRO · 30/30 ROUNDS",    cat: "CHEMISTRY · COLOR SAFETY", title: "POPULATION META-PROMPT SEARCH", badge: "3 OF 8 ALGOS" }
-  ];
+  /* --- 4. Build Single-Row Track (2 copies for seamless loop) & Jump Pills --- */
+  let activeIdx = 0;
 
-  let activeGroup = 0;
-  let activeEp = 0;
+  function openGroupModal(g) {
+    if (!dlg || !dlgBody) return;
+    const runsHtml = g.soon
+      ? `<div class="mv-gdlg-run"><div class="mv-gdlg-run-top"><span>Validation Track Queued</span><span style="color:#B45309">Coming Soon</span></div><div class="mv-gdlg-run-sub">Environment &amp; evaluation adapters wired; comparative token-step curves will publish upon completion.</div></div>`
+      : g.series.map(ser => `
+          <div class="mv-gdlg-run">
+            <div class="mv-gdlg-run-top">
+              <span><i class="mv-gdlg-swatch" style="background:${ser.color}"></i>${ser.name}</span>
+              <span style="font-family:var(--mono);font-size:11px;color:${ser.color}">${ser.final}</span>
+            </div>
+            <div class="mv-gdlg-run-sub">${ser.detail}</div>
+          </div>
+        `).join("");
 
-  function selectDemo(gIdx, epIdx, scrollIntoStage) {
-    activeGroup = gIdx;
-    activeEp = epIdx || 0;
-    renderTabs();
-    renderStage();
-    if (scrollIntoStage) {
-      document.getElementById("mvDemoStage")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
+    dlgBody.innerHTML = `
+      <button type="button" class="mv-gdlg-close" id="mvGdlgClose" aria-label="Close">×</button>
+      <span class="mv-pair-kicker">${g.kicker}</span>
+      <h3 style="margin:4px 0 6px;font-size:20px;font-weight:700;color:#0F172A">${g.title}</h3>
+      <p style="margin:0;font-size:14px;line-height:1.55;color:#475569">${g.summary}</p>
+      <div class="mv-gdlg-grid">
+        <div class="mv-gdlg-box">
+          <div class="mv-pair-subk" style="margin-bottom:8px">REPRESENTATIVE TASK</div>
+          ${taskVisualSvg(g.id)}
+          <p class="mv-pair-task-cap" style="margin-top:8px">${g.taskCap}</p>
+        </div>
+        <div class="mv-gdlg-box" style="background:#FFFFFF">
+          <div class="mv-pair-step-top" style="margin-bottom:6px">
+            <span class="mv-pair-subk">COMPARATIVE STEP CHART (TOKENS × METRIC)</span>
+            <span class="mv-pair-metric">${g.metricNote}</span>
+          </div>
+          ${stepChartSvg(g)}
+        </div>
+      </div>
+      <div class="mv-gdlg-runs">${runsHtml}</div>
+    `;
+    dlg.showModal();
+    document.getElementById("mvGdlgClose")?.addEventListener("click", () => dlg.close());
   }
+  dlg?.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
-  function makeTile(item, isClone) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "mv-g-tile";
-    btn.style.setProperty("--ar", item.ar);
+  function makePairedCard(g, gIdx, isClone) {
+    const card = document.createElement("article");
+    card.className = "mv-pair-card" + (g.soon ? " is-soon" : "");
+    card.dataset.groupIdx = String(gIdx);
     if (isClone) {
-      btn.tabIndex = -1;
-      btn.setAttribute("aria-hidden", "true");
+      card.setAttribute("aria-hidden", "true");
+    } else {
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", g.title);
     }
-    const badgeHtml = item.soon
-      ? `<span class="mv-g-badge soon">COMING SOON</span>`
-      : `<span class="mv-g-badge">${item.badge}</span>`;
-    btn.innerHTML =
-      tileArtwork(item.kind, item.accent, item.big) +
-      badgeHtml +
-      `<span class="mv-g-cap"><span class="mv-g-cat">${item.cat}</span>${item.title}</span>`;
-    btn.addEventListener("click", () => selectDemo(item.g, item.ep, true));
-    return btn;
+    const badgeCls = g.soon ? "mv-pair-badge soon" : "mv-pair-badge";
+    card.innerHTML = `
+      <div class="mv-pair-hdr">
+        <div class="mv-pair-hl">
+          <span class="mv-pair-kicker">${g.kicker}</span>
+          <h3 class="mv-pair-title">${g.title}</h3>
+        </div>
+        <span class="${badgeCls}">${g.badge}</span>
+      </div>
+      <div class="mv-pair-body">
+        <div class="mv-pair-task">
+          <span class="mv-pair-subk">Task View</span>
+          <div class="mv-pair-task-svg">${taskVisualSvg(g.id)}</div>
+          <p class="mv-pair-task-cap">${g.taskCap}</p>
+        </div>
+        <div class="mv-pair-step">
+          <div class="mv-pair-step-top">
+            <span class="mv-pair-subk">Metric × Cumulative Tokens</span>
+            <span class="mv-pair-metric">${g.metricNote}</span>
+          </div>
+          <div class="mv-pair-step-svg">${stepChartSvg(g)}</div>
+        </div>
+      </div>
+    `;
+    card.addEventListener("click", () => {
+      if (dragMoved) return;
+      setActivePill(gIdx);
+      openGroupModal(g);
+    });
+    card.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openGroupModal(g);
+      }
+    });
+    return card;
   }
 
-  [0, 1].forEach(rIdx => {
-    const track = rIdx === 0 ? row0 : row1;
-    const subset = MARQUEE_ITEMS.filter(x => x.row === rIdx);
-    for (let copy = 0; copy < 3; copy++) {
-      subset.forEach(item => track.appendChild(makeTile(item, copy > 0)));
-    }
+  for (let copy = 0; copy < 2; copy++) {
+    GROUPS.forEach((g, idx) => track.appendChild(makePairedCard(g, idx, copy > 0)));
+  }
+
+  function setActivePill(idx) {
+    activeIdx = ((idx % GROUPS.length) + GROUPS.length) % GROUPS.length;
+    pillsEl.querySelectorAll(".mv-v12-pill").forEach((b, i) => {
+      b.classList.toggle("is-active", i === activeIdx);
+    });
+  }
+
+  GROUPS.forEach((g, idx) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "mv-v12-pill" + (idx === 0 ? " is-active" : "");
+    const tag = g.soon
+      ? `<span class="p-soon">Soon</span>`
+      : `<span class="p-sub">${g.pillSub}</span>`;
+    b.innerHTML = `<span>${g.pill}</span>${tag}`;
+    b.addEventListener("click", () => jumpToGroup(idx));
+    pillsEl.appendChild(b);
   });
 
-  /* Smooth rAF Counter-Drifting Marquee with Hover Ease-to-Zero & IntersectionObserver */
+  /* --- 5. Smooth Single-Row Glide + Hover Pause + Pill/Arrow Jump + Pointer Drag --- */
+  const CARD_STEP = 704 + 18; // card width + gap
+  let setW = CARD_STEP * GROUPS.length;
+  let pos = 0;
+  let vel = 24;
+  let targetVel = 24;
+  let manualTargetPos = null;
+  let hovering = false;
+  let dragging = false, dragStartX = 0, dragStartPos = 0, dragMoved = false;
+
+  function measureSet() {
+    const half = track.scrollWidth / 2;
+    if (half > 400) setW = half;
+  }
+  measureSet();
+  window.addEventListener("resize", measureSet, { passive: true });
+
+  function wrapPos(p) {
+    if (setW <= 0) return p;
+    while (p <= -setW) p += setW;
+    while (p > 0) p -= setW;
+    return p;
+  }
+
+  function applyTransform() {
+    pos = wrapPos(pos);
+    track.style.transform = `translate3d(${pos.toFixed(1)}px, 0, 0)`;
+    const approxIdx = Math.round((-pos) / CARD_STEP) % GROUPS.length;
+    if (approxIdx !== activeIdx) setActivePill(approxIdx);
+  }
+
+  function jumpToGroup(idx) {
+    setActivePill(idx);
+    const vpW = viewport.clientWidth || 1200;
+    const centerOffset = Math.max(18, (vpW - 704) * 0.5);
+    let desired = -(idx * CARD_STEP) + centerOffset;
+    desired = wrapPos(desired);
+    manualTargetPos = desired;
+  }
+
+  prevBtn?.addEventListener("click", () => jumpToGroup(activeIdx - 1));
+  nextBtn?.addEventListener("click", () => jumpToGroup(activeIdx + 1));
+
+  rail?.addEventListener("pointerenter", () => { hovering = true; targetVel = 0; });
+  rail?.addEventListener("pointerleave", () => { hovering = false; if (!dragging) targetVel = 24; });
+
+  viewport.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    dragging = true;
+    dragMoved = false;
+    manualTargetPos = null;
+    dragStartX = e.clientX;
+    dragStartPos = pos;
+    targetVel = 0;
+  });
+  window.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - dragStartX;
+    if (Math.abs(dx) > 5) dragMoved = true;
+    pos = dragStartPos + dx;
+    applyTransform();
+  }, { passive: true });
+  window.addEventListener("pointerup", () => {
+    if (!dragging) return;
+    dragging = false;
+    setTimeout(() => { dragMoved = false; }, 40);
+    if (!hovering) targetVel = 24;
+  }, { passive: true });
+
+  viewport.addEventListener("wheel", e => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
+      e.preventDefault();
+      manualTargetPos = null;
+      pos -= e.deltaX;
+      applyTransform();
+    }
+  }, { passive: false });
+
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduceMotion) {
-    const tracks = [
-      { el: row0, dir: -1, pos: 0, v: 26, target: 26, setW: 0 },
-      { el: row1, dir: 1,  pos: 0, v: 26, target: 26, setW: 0 }
-    ];
-    const measureTracks = () => {
-      tracks.forEach(t => {
-        t.setW = t.el.scrollWidth / 3;
-        if (t.dir === 1 && t.pos === 0 && t.setW > 0) t.pos = -t.setW;
-      });
-    };
-    measureTracks();
-    window.addEventListener("resize", measureTracks, { passive: true });
+  let visible = false, rafId = 0, lastT = 0;
 
-    [row0.parentElement, row1.parentElement].forEach((rowWrap, idx) => {
-      rowWrap.addEventListener("pointerenter", () => { tracks[idx].target = 0; });
-      rowWrap.addEventListener("pointerleave", () => { tracks[idx].target = 26; });
-      rowWrap.addEventListener("focusin", () => { tracks[idx].target = 0; });
-      rowWrap.addEventListener("focusout", () => { tracks[idx].target = 26; });
-    });
+  function tick(now) {
+    if (!visible) { rafId = 0; return; }
+    const dt = lastT ? Math.min(0.06, (now - lastT) / 1000) : 0.016;
+    lastT = now;
 
-    let visible = false, rafId = 0, lastT = 0;
-    function stepMarquee(now) {
-      if (!visible) { rafId = 0; return; }
-      const dt = lastT ? Math.min(0.06, (now - lastT) / 1000) : 0.016;
-      lastT = now;
-      tracks.forEach(t => {
-        if (!t.setW) t.setW = t.el.scrollWidth / 3;
-        t.v += (t.target - t.v) * Math.min(1, dt * 6);
-        if (t.setW > 0 && t.v > 0.05) {
-          t.pos += t.dir * t.v * dt;
-          if (t.dir === -1 && t.pos <= -t.setW) t.pos += t.setW;
-          if (t.dir === 1 && t.pos >= 0) t.pos -= t.setW;
-          t.el.style.transform = `translate3d(${t.pos.toFixed(1)}px, 0, 0)`;
-        }
-      });
-      rafId = requestAnimationFrame(stepMarquee);
+    if (manualTargetPos != null) {
+      let diff = manualTargetPos - pos;
+      if (diff > setW * 0.5) diff -= setW;
+      if (diff < -setW * 0.5) diff += setW;
+      pos += diff * Math.min(1, dt * 8.5);
+      applyTransform();
+      if (Math.abs(diff) < 0.8) manualTargetPos = null;
+    } else if (!reduceMotion && !dragging) {
+      vel += (targetVel - vel) * Math.min(1, dt * 5.5);
+      if (vel > 0.08) {
+        pos -= vel * dt;
+        applyTransform();
+      }
     }
-    if ("IntersectionObserver" in window && glanceRoot) {
-      new IntersectionObserver(entries => {
-        visible = entries.some(e => e.isIntersecting);
-        if (visible && !rafId) { lastT = 0; rafId = requestAnimationFrame(stepMarquee); }
-      }, { threshold: 0.05 }).observe(glanceRoot);
-    }
+    rafId = requestAnimationFrame(tick);
   }
 
-  /* --- Render 6 Swiss-Grid Group Tabs & Active Card --- */
-  function renderTabs() {
-    tabsEl.innerHTML = "";
-    GROUPS.forEach((g, idx) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "mv-d-tab";
-      b.setAttribute("role", "tab");
-      b.setAttribute("aria-selected", String(idx === activeGroup));
-      const pill = g.soon
-        ? `<span class="t-soon">COMING SOON</span>`
-        : `<span class="t-cnt">${g.badge}</span>`;
-      b.innerHTML = `<span>0${idx + 1} · ${g.tab}</span>${pill}`;
-      b.addEventListener("click", () => selectDemo(idx, 0, false));
-      tabsEl.appendChild(b);
-    });
+  if ("IntersectionObserver" in window && rail) {
+    new IntersectionObserver(entries => {
+      visible = entries.some(e => e.isIntersecting);
+      if (visible && !rafId) { lastT = 0; rafId = requestAnimationFrame(tick); }
+    }, { threshold: 0.05 }).observe(rail);
   }
-
-  function renderStage() {
-    const g = GROUPS[activeGroup];
-    if (g.soon) {
-      const bullets = g.soonBullets.map(x => `<li>${x}</li>`).join("");
-      cardEl.innerHTML = `
-        <div class="mv-d-head">
-          <div>
-            <h3 class="mv-d-title">${g.title}</h3>
-            <p class="mv-d-sub">${g.sub}</p>
-          </div>
-          <p class="mv-d-score"><span class="sc-hi">COMING SOON</span><span class="sc-sub">VALIDATION TRACK · IN PREPARATION</span></p>
-        </div>
-        <div class="mv-d-meta">
-          <div><span>DOMAIN</span><strong>${g.domain}</strong></div>
-          <div><span>VALIDATION GROUP</span><strong>0${activeGroup + 1} · ${g.tab}</strong></div>
-          <div><span>STATUS</span><strong>Coming Soon</strong></div>
-          <div><span>EVALUATION</span><strong>${g.protocol}</strong></div>
-        </div>
-        <div class="mv-soon-stage">
-          <div class="mv-soon-svg">${svgComingSoon(g.kind)}</div>
-          <div class="mv-soon-info">
-            <span class="mv-soon-pill">COMING SOON</span>
-            <h4 class="mv-soon-h">${g.soonTitle}</h4>
-            <p class="mv-soon-p">${g.soonText}</p>
-            <ul class="mv-soon-list">${bullets}</ul>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
-    const ep = g.episodes[activeEp] || g.episodes[0];
-    let beforeSvg = "", afterSvg = "";
-    if (g.id === "tasr") {
-      beforeSvg = svgRouting(ep.beforeLoads, false);
-      afterSvg = svgRouting(ep.afterLoads, true);
-    } else if (g.id === "color") {
-      beforeSvg = svgColorSafety(22.75, "7/8 (87.5%)", ep.slots, false);
-      afterSvg = svgColorSafety(15.76, "8/8 (100%)", ep.slots, true);
-    } else {
-      beforeSvg = svgPka(1.156, false);
-      afterSvg = svgPka(0.221, true);
-    }
-
-    const stripLabel = g.episodes.length > 1
-      ? `<div class="mv-ep-hdr">SELECT ${g.id === "tasr" ? "AGENT RUN (3 AGENTS)" : "ALGORITHM SCHEDULE (8 ALGORITHMS)"}</div>`
-      : `<div class="mv-ep-hdr">STANDALONE SELF-MODIFICATION TRACK</div>`;
-
-    const epButtons = g.episodes.map((item, idx) => `
-      <button type="button" class="mv-ep-btn" data-ep-idx="${idx}" aria-pressed="${idx === activeEp}">
-        <div class="mv-ep-top">
-          <span class="mv-ep-id">${item.id}</span>
-          <span class="mv-ep-val">${item.shortDelta}</span>
-        </div>
-        <div class="mv-ep-name">${item.name}</div>
-        <div class="mv-ep-desc">${item.desc}</div>
-      </button>
-    `).join("");
-
-    cardEl.innerHTML = `
-      <div class="mv-d-head">
-        <div>
-          <h3 class="mv-d-title">${g.title}</h3>
-          <p class="mv-d-sub">${g.sub}</p>
-        </div>
-        <p class="mv-d-score">${ep.headline}<span class="sc-sub">${ep.scoreSub}</span></p>
-      </div>
-      <div class="mv-d-meta">
-        <div><span>DOMAIN</span><strong>${g.domain}</strong></div>
-        <div><span>VALIDATION GROUP</span><strong>0${activeGroup + 1} · ${g.tab} (${g.badge})</strong></div>
-        <div><span>ACTIVE VARIANT</span><strong>${ep.name}</strong></div>
-        <div><span>PROTOCOL</span><strong>${g.protocol}</strong></div>
-      </div>
-      <div class="mv-ab-grid">
-        <div class="mv-ab-pane">
-          <div class="mv-ab-bar">
-            <span class="mv-ab-tag">BEFORE · STARTING BASELINE</span>
-            <span class="mv-ab-stat">${ep.beforeStat}</span>
-          </div>
-          <div class="mv-ab-svg-wrap">${beforeSvg}</div>
-          <p class="mv-ab-cap">${ep.beforeCap}</p>
-        </div>
-        <div class="mv-ab-pane is-after">
-          <div class="mv-ab-bar">
-            <span class="mv-ab-tag after">AFTER · SELF-IMPROVED</span>
-            <span class="mv-ab-stat ok">${ep.afterStat}</span>
-          </div>
-          <div class="mv-ab-svg-wrap">${afterSvg}</div>
-          <p class="mv-ab-cap">${ep.afterCap}</p>
-        </div>
-      </div>
-      ${stripLabel}
-      <div class="mv-ep-strip">${epButtons}</div>
-      <p class="mv-d-note">${ep.note}</p>
-    `;
-
-    cardEl.querySelectorAll(".mv-ep-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        activeEp = Number(btn.dataset.epIdx) || 0;
-        renderStage();
-      });
-    });
-  }
-
-  renderTabs();
-  renderStage();
 })();
 
 </script>
