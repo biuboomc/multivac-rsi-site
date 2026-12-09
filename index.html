@@ -3538,6 +3538,183 @@ header.top nav a.on {
   font-weight: 700;
 }
 
+
+/* ==================================================================
+   V17 · 3-ARC RSI SMASH INTRO, RIGHT-STAGE 3x2 SHATTER GRID & ASIMOV EPIGRAPH
+   ================================================================== */
+body.intro-is-active #atomicShatterCanvas {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+#introSmashCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+}
+.intro-slam-stage {
+  z-index: 7 !important;
+}
+.intro-slam-stage .is-victim {
+  left: 50% !important;
+  top: 50% !important;
+  width: min(472px, 56vmin) !important;
+  height: min(472px, 56vmin) !important;
+  transform-origin: 50% 50% !important;
+  transform: translate(-50%, -50%) !important;
+  display: block !important;
+}
+.intro-rsi-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 16px 40px rgba(0, 0, 0, 0.65));
+}
+.intro-rsi-word {
+  font-family: var(--display);
+  font-size: 118px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.intro-seg-lbl {
+  font-family: var(--mono);
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  fill: #F8FAFC;
+  text-transform: uppercase;
+}
+.intro-rsi-seg {
+  transform-origin: 280px 280px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.intro-slam-stage .is-shock {
+  top: 50% !important;
+}
+
+/* Right-Stage Balanced 3x2 Shatter Grid (Slide 03) */
+.hstage-fixed-hud {
+  width: min(470px, 36vw) !important;
+}
+.hstage-algo-badge {
+  right: clamp(34px, 4.4vw, 68px) !important;
+  top: 12.2% !important;
+  font: 700 clamp(42px, 4.2vw, 62px)/0.9 var(--display) !important;
+}
+.hstage-atomic-layer .atomic-v4-arena {
+  left: 41.5% !important;
+  right: clamp(34px, 4.4vw, 68px) !important;
+  top: 25.5% !important;
+  width: auto !important;
+  padding-top: 0 !important;
+}
+.mv-slot-grid-v17 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.7svh, 18px) clamp(14px, 1.6vw, 24px);
+  width: 100%;
+  pointer-events: none;
+}
+.mv-slot-card-v17 {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(132px, 16.8svh, 166px);
+  border-radius: 10px;
+  color: transparent !important;
+  background: transparent !important;
+  user-select: none;
+}
+.mv-slot-hdr-v17 {
+  height: 44px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  font: 800 clamp(14px, 1.22vw, 18px)/1.15 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: transparent !important;
+  white-space: nowrap;
+}
+.mv-slot-ops-v17 {
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+}
+.mv-slot-ops-v17 .op-pill {
+  display: block;
+  font: 650 clamp(16px, 1.44vw, 21px)/1.28 var(--sans);
+  letter-spacing: -0.01em;
+  color: transparent !important;
+  white-space: nowrap;
+}
+.mv-slot-ops-v17 .op-pill.is-empty {
+  font-family: var(--mono);
+}
+
+@media (max-width: 920px) {
+  .hstage-fixed-hud {
+    width: calc(100% - 48px) !important;
+    top: 84px !important;
+  }
+  .hstage-algo-badge {
+    top: 25% !important;
+    right: 24px !important;
+  }
+  .hstage-atomic-layer .atomic-v4-arena {
+    left: 24px !important;
+    right: 24px !important;
+    top: 34% !important;
+  }
+  .mv-slot-card-v17 {
+    min-height: 108px;
+  }
+}
+
+/* Isaac Asimov Name-Origin Epigraph Band Immediately Below Opening Banner */
+.rm-epigraph-band {
+  max-width: 1320px;
+  margin: 0 auto clamp(34px, 4.2vw, 52px);
+  padding: 0 0 clamp(28px, 3.4vw, 42px);
+  border-bottom: 1px solid #E2E8F0;
+}
+.rm-epigraph-quote {
+  margin: 0 auto;
+  max-width: 920px;
+  padding: 4px 0 4px 24px;
+  border-left: 3px solid #D97706;
+}
+.rm-epigraph-quote blockquote {
+  margin: 0;
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(17.5px, 1.48vw, 21.5px);
+  line-height: 1.62;
+  color: #1E293B;
+  letter-spacing: -0.005em;
+}
+.rm-epigraph-quote blockquote p {
+  margin: 0;
+}
+.rm-epigraph-quote figcaption {
+  margin-top: 10px;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", var(--serif);
+  font-size: 14.5px;
+  font-style: normal;
+  font-weight: 500;
+  color: #64748B;
+  letter-spacing: 0.01em;
+}
+.rm-epigraph-quote figcaption cite {
+  font-style: italic;
+  color: #334155;
+}
 </style>
 </head>
 <body class="intro-is-active">
@@ -3548,10 +3725,62 @@ header.top nav a.on {
   <div class="ambient-veil" id="ambientVeil"></div>
   <canvas id="mvChronoCanvas"></canvas>
   <canvas id="atomicShatterCanvas" aria-hidden="true"></canvas>
+  <canvas id="introSmashCanvas" aria-hidden="true"></canvas>
   <div class="intro-slam-stage" id="introSlamStage" aria-hidden="true">
     <div class="is-victim" id="introVictim">
-      <div class="is-rsi-big">RSI</div>
-      <div class="is-loop-small" data-i18n="intro.loopSub">ONE LOOP · OBSERVE · CHANGE · EXPERIMENT</div>
+      <svg class="intro-rsi-svg" id="introRsiSvg" viewBox="0 0 560 560" aria-hidden="true">
+        <defs>
+          <linearGradient id="rsiCoreGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="46%" stop-color="#F1F5F9"/>
+            <stop offset="54%" stop-color="#CBD5E1"/>
+            <stop offset="100%" stop-color="#FFE082"/>
+          </linearGradient>
+          <linearGradient id="rsiSegGrad0" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1E293B" stop-opacity="0.96"/>
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.96"/>
+          </linearGradient>
+          <linearGradient id="rsiSegGrad1" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#172554" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.96"/>
+          </linearGradient>
+          <linearGradient id="rsiSegGrad2" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#272015" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.96"/>
+          </linearGradient>
+          <path id="introTxtArc0" d="M 138.06 152.20 A 191.00 191.00 0 0 1 421.94 152.20"/><path id="introTxtArc1" d="M 312.65 465.14 A 188.00 188.00 0 0 0 458.80 221.90"/><path id="introTxtArc2" d="M 105.69 209.57 A 188.00 188.00 0 0 0 247.35 465.14"/>
+        </defs>
+        <g id="introRsiCore">
+          <circle cx="280" cy="280" r="127" fill="rgba(7,11,22,0.86)" stroke="rgba(255,210,76,0.34)" stroke-width="1.6"/>
+          <circle cx="280" cy="280" r="112" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1" stroke-dasharray="4 5"/>
+          <line x1="398.0" y1="280.0" x2="407.0" y2="280.0" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="399.2" y1="301.0" x2="405.1" y2="302.1" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="393.7" y1="321.4" x2="399.3" y2="323.4" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="382.2" y1="339.0" x2="390.0" y2="343.5" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="372.7" y1="357.8" x2="377.3" y2="361.6" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="357.8" y1="372.7" x2="361.6" y2="377.3" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="339.0" y1="382.2" x2="343.5" y2="390.0" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="321.4" y1="393.7" x2="323.4" y2="399.3" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="301.0" y1="399.2" x2="302.1" y2="405.1" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="280.0" y1="398.0" x2="280.0" y2="407.0" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="259.0" y1="399.2" x2="257.9" y2="405.1" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="238.6" y1="393.7" x2="236.6" y2="399.3" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="221.0" y1="382.2" x2="216.5" y2="390.0" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="202.2" y1="372.7" x2="198.4" y2="377.3" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="187.3" y1="357.8" x2="182.7" y2="361.6" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="177.8" y1="339.0" x2="170.0" y2="343.5" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="166.3" y1="321.4" x2="160.7" y2="323.4" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="160.8" y1="301.0" x2="154.9" y2="302.1" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="162.0" y1="280.0" x2="153.0" y2="280.0" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="160.8" y1="259.0" x2="154.9" y2="257.9" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="166.3" y1="238.6" x2="160.7" y2="236.6" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="177.8" y1="221.0" x2="170.0" y2="216.5" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="187.3" y1="202.2" x2="182.7" y2="198.4" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="202.2" y1="187.3" x2="198.4" y2="182.7" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="221.0" y1="177.8" x2="216.5" y2="170.0" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="238.6" y1="166.3" x2="236.6" y2="160.7" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="259.0" y1="160.8" x2="257.9" y2="154.9" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="280.0" y1="162.0" x2="280.0" y2="153.0" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="301.0" y1="160.8" x2="302.1" y2="154.9" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="321.4" y1="166.3" x2="323.4" y2="160.7" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="339.0" y1="177.8" x2="343.5" y2="170.0" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="357.8" y1="187.3" x2="361.6" y2="182.7" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="372.7" y1="202.2" x2="377.3" y2="198.4" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="382.2" y1="221.0" x2="390.0" y2="216.5" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="393.7" y1="238.6" x2="399.3" y2="236.6" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="399.2" y1="259.0" x2="405.1" y2="257.9" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/>
+          <text x="280" y="292" text-anchor="middle" dominant-baseline="middle" class="intro-rsi-word" fill="url(#rsiCoreGrad)" stroke="rgba(255,224,130,0.42)" stroke-width="1.4">RSI</text>
+        </g>
+        <g class="intro-rsi-seg" id="introArc0">
+          <path d="M 93.21 156.37 A 224.00 224.00 0 0 1 466.79 156.37 L 443.64 202.65 L 395.08 203.83 A 138.00 138.00 0 0 0 164.92 203.83 L 144.86 159.59 Z" fill="url(#rsiSegGrad0)" stroke="#FFD24C" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M 185.37 149.75 A 161.00 161.00 0 0 1 379.12 153.13" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="5.2" stroke-linecap="round"/>
+          <path d="M 368.32 134.16 L 386.05 158.86 L 358.48 150.41" fill="none" stroke="#FFD24C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="intro-seg-lbl" dy="5">
+            <textPath href="#introTxtArc0" startOffset="50%" text-anchor="middle">01 · OBSERVE</textPath>
+          </text>
+        </g>
+        <g class="intro-rsi-seg" id="introArc1">
+          <path d="M 480.47 180.05 A 224.00 224.00 0 0 1 293.67 503.58 L 265.17 460.39 L 288.42 417.74 A 138.00 138.00 0 0 0 403.50 218.42 L 451.85 223.17 Z" fill="url(#rsiSegGrad1)" stroke="#7DD3FC" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M 439.12 263.28 A 160.00 160.00 0 0 1 339.94 428.35" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="5.2" stroke-linecap="round"/>
+          <path d="M 361.66 428.53 L 331.56 431.46 L 352.50 411.88" fill="none" stroke="#FFD24C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="intro-seg-lbl" dy="5">
+            <textPath href="#introTxtArc1" startOffset="50%" text-anchor="middle">02 · CHANGE</textPath>
+          </text>
+        </g>
+        <g class="intro-rsi-seg" id="introArc2">
+          <path d="M 266.33 503.58 A 224.00 224.00 0 0 1 79.53 180.05 L 131.19 176.96 L 156.50 218.42 A 138.00 138.00 0 0 0 271.58 417.74 L 243.30 457.24 Z" fill="url(#rsiSegGrad2)" stroke="#F59E0B" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M 214.92 426.17 A 160.00 160.00 0 0 1 121.56 257.73" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="5.2" stroke-linecap="round"/>
+          <path d="M 110.54 276.45 L 123.05 248.92 L 129.53 276.85" fill="none" stroke="#FFD24C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="intro-seg-lbl" dy="5">
+            <textPath href="#introTxtArc2" startOffset="50%" text-anchor="middle">03 · EXPERIMENT</textPath>
+          </text>
+        </g>
+      </svg>
     </div>
     <div class="is-shock" id="introShock"></div>
     <div class="is-multivac" id="introMultivac">MULTIVAC</div>
@@ -3631,10 +3860,7 @@ header.top nav a.on {
     <div class="atomic-v4-arena atomic-stage" id="atomicArenaV4">
       <span class="atomic-v4-hub-lbl">AGENT</span>
       <div class="atomic-v4-table-wrap">
-        <table id="slotMatrixV4" data-stage="hidden" aria-label="Six framework positions">
-          <thead><tr id="slotHeadRowV4"></tr></thead>
-          <tbody id="slotBodyV4"></tbody>
-        </table>
+        <div id="slotMatrixV4" class="mv-slot-grid-v17" data-stage="hidden" aria-label="Six framework positions"></div>
       </div>
     </div>
   </div>
@@ -3648,6 +3874,14 @@ header.top nav a.on {
      README-STYLE ONE-MODULE-ONE-FIGURE TECHNICAL MONOGRAPH
      ================================================================== -->
 <main class="readme-edition" id="docsRoot">
+  <div class="rm-epigraph-band" id="originEpigraph" aria-label="Origin of the name Multivac">
+    <figure class="rm-epigraph-quote">
+      <blockquote lang="en">
+        <p>“For decades, Multivac had helped design the ships and plot the trajectories that enabled man to reach the Moon, Mars, and Venus […] But slowly Multivac learned enough to answer deeper questions more fundamentally.”</p>
+      </blockquote>
+      <figcaption lang="en">— Isaac Asimov, <cite>The Last Question</cite> (1956)</figcaption>
+    </figure>
+  </div>
   <div class="rm-shell">
     <aside class="rm-outline" id="rmOutline" aria-label="Homepage outline">
       <div class="rm-outline-hdr">Outline</div>
@@ -6810,9 +7044,10 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   /* ==================================================================
      3. UI STATE & INTERACTION CONTROLLERS
      ================================================================== */
-  const INTRO_END = 3.08;
-  const INTRO_SETTLE_MAX = 4.50;
-  const skipOpening = sysReduce || window.scrollY > 80 || (location.hash && location.hash !== "#hero" && location.hash !== "#openingReel");
+  const INTRO_END = 3.86;
+  const INTRO_SETTLE_MAX = 4.60;
+  const INTRO_IMPACT_T = 2.14;
+  const skipOpening = sysReduce || window.scrollY > (window.innerHeight * 0.65) || (location.hash && location.hash !== "#hero" && location.hash !== "#openingReel");
   let paused = !!sysReduce;
   let introSettled = !!skipOpening;
   let introAge = introSettled ? INTRO_SETTLE_MAX : 0;
@@ -6823,13 +7058,25 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     return f * f * (3 - 2 * f);
   };
 
-  /* Seamless Pixel-Exact MULTIVAC Slam -> Hero MULTIVAC-RSI FLIP Handoff (Zero Gap, Zero Jump!):
-     1) 0.00..0.82s: Giant 'RSI' + small 'ONE LOOP · OBSERVE · CHANGE · EXPERIMENT' hold center stage.
-     2) 0.82..1.24s: Colossal 'MULTIVAC' drops under gravity & crushes 'RSI' + 'ONE LOOP' pancake-flat!
-     3) 1.46..2.66s: 'MULTIVAC' glides continuously into the exact pixel bounding box of #heroMultivacWord.
-     4) 2.52..3.00s: '-RSI' slides out beside 'MULTIVAC' while #heroMultivacWord reaches opacity 1 BEFORE
-                     #introMultivac fades out (100% overlap at identical pixel coordinates -> 0.00px jump!). */
+  /* V17 Choreography:
+     1) 0.00..0.28s: Chiseled metallic 'RSI' emblem locks into center stage.
+     2) 0.26..1.48s: Outer 3-segment circular chevron-arrow ring lights up ONE SEGMENT AT A TIME:
+                     - 0.26..0.60s: [01 · OBSERVE] (12 o'clock)
+                     - 0.68..1.02s: [02 · CHANGE] (4 o'clock)
+                     - 1.10..1.44s: [03 · EXPERIMENT] (8 o'clock)
+     3) 1.78..2.14s: Colossal 'MULTIVAC' drops under gravity onto 'RSI' + the 3 circular segments!
+     4) 2.14..3.76s: Impact shatters 'RSI' + the 3 segments into ~2,200 gleaming metallic micro-particles
+                     that blast radially outward and vortex-forge the 3D 6-slot + 12-casing Multivac-RSI Ring,
+                     while 'MULTIVAC' glides smoothly into #heroMultivacWord (2.34..3.48s)! */
   const introVictimEl = document.getElementById("introVictim");
+  const introRsiCoreEl = document.getElementById("introRsiCore");
+  const introArcEls = [
+    document.getElementById("introArc0"),
+    document.getElementById("introArc1"),
+    document.getElementById("introArc2")
+  ];
+  const introSmashCanvas = document.getElementById("introSmashCanvas");
+  const introSmashCtx = introSmashCanvas ? introSmashCanvas.getContext("2d") : null;
   const introMultivacEl = document.getElementById("introMultivac");
   const introShockEl = document.getElementById("introShock");
   const heroMvWordEl = document.getElementById("heroMultivacWord");
@@ -6838,12 +7085,175 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   const heroLeadEl = document.getElementById("heroLead");
   let dockRects = null;
 
+  /* Pre-sample ~2,200 metallic micro-particles from the exact center 'RSI' + 3 circular chevron segments! */
+  const introSmashParticles = (function buildIntroSmashParticles() {
+    const oc = document.createElement("canvas");
+    const S = 320;
+    oc.width = S;
+    oc.height = S;
+    const octx = oc.getContext("2d");
+    if (!octx) return [];
+    const cx = S * 0.5, cy = S * 0.5;
+    /* Draw center RSI */
+    octx.fillStyle = "#FFFFFF";
+    octx.font = '700 72px "Loop Display", Impact, "Arial Narrow", sans-serif';
+    octx.textAlign = "center";
+    octx.textBaseline = "middle";
+    octx.fillText("RSI", cx, cy + 3);
+    /* Draw 3 circular segments (matching R_in=138/560, R_out=224/560) */
+    const rMid = S * (181 / 560);
+    const bandW = S * (84 / 560);
+    octx.lineWidth = bandW;
+    octx.strokeStyle = "#FFFFFF";
+    const arcs = [[-146, -34], [-26, 86], [94, 206]];
+    for (let a = 0; a < arcs.length; a++) {
+      octx.beginPath();
+      octx.arc(cx, cy, rMid, arcs[a][0] * Math.PI / 180, arcs[a][1] * Math.PI / 180);
+      octx.stroke();
+    }
+    const img = octx.getImageData(0, 0, S, S).data;
+    const raw = [];
+    for (let y = 4; y < S - 4; y += 3) {
+      for (let x = 4; x < S - 4; x += 3) {
+        if (img[(y * S + x) * 4 + 3] > 96) {
+          /* Normalized offset in [-0.5, 0.5] relative to #introVictim box */
+          const nx = (x - cx) / S;
+          const ny = (y - cy) / S;
+          raw.push([nx, ny]);
+        }
+      }
+    }
+    const MAX_P = 2200;
+    const out = [];
+    const step = Math.max(1, raw.length / MAX_P);
+    const hash = n => {
+      const v = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
+      return v - Math.floor(v);
+    };
+    for (let i = 0; i < MAX_P && Math.floor(i * step) < raw.length; i++) {
+      const pt = raw[Math.floor(i * step)];
+      const nx = pt[0], ny = pt[1];
+      const h0 = hash(i + 1), h1 = hash(i + 709), h2 = hash(i + 1493), h3 = hash(i + 2311);
+      const ang0 = Math.atan2(ny, nx) + (h0 - 0.5) * 0.42;
+      const dist0 = Math.hypot(nx, ny);
+      const isCore = dist0 < 0.21;
+      /* Target landing on the 3D Multivac-RSI Ring (inner 6 modules, outer 12 casing, or central pearl) */
+      const ringBand = h1 < 0.12 ? 0.16 : (h1 < 0.74 ? (0.86 + h2 * 0.24) : (1.24 + h2 * 0.14));
+      const targetAng = ang0 - (1.25 + h3 * 1.45);
+      /* Bucket 0: specular white-gold, 1: warm gold, 2: brushed platinum, 3: anodized steel-ice */
+      const bucket = isCore ? (h2 < 0.55 ? 0 : 1) : (h2 < 0.42 ? 1 : (h2 < 0.76 ? 2 : 3));
+      out.push({
+        nx, ny,
+        vx: Math.cos(ang0) * (170 + 290 * h0) + (h1 - 0.5) * 120,
+        vy: Math.sin(ang0) * (145 + 250 * h0) + 65 * h2,
+        ringBand,
+        targetAng,
+        delay: h3 * 0.08,
+        dur: 1.12 + h0 * 0.34,
+        sz: (isCore ? 1.35 : 1.05) + h1 * 1.45,
+        bucket
+      });
+    }
+    return out;
+  })();
+
+  let smashW = 0, smashH = 0, smashDpr = 1, smashDirty = false;
+  let introRingHubRef = null;
+  function clearIntroSmashCanvas() {
+    if (!introSmashCtx || !smashDirty) return;
+    introSmashCtx.clearRect(0, 0, smashW, smashH);
+    smashDirty = false;
+  }
+
+  function renderIntroSmashParticles(age) {
+    if (!introSmashCtx || !introSmashCanvas) return;
+    if (age < INTRO_IMPACT_T - 0.01 || age > 3.82) {
+      clearIntroSmashCanvas();
+      return;
+    }
+    const curW = vw || window.innerWidth || 1440;
+    const curH = vh || window.innerHeight || 900;
+    const curDpr = Math.min(window.devicePixelRatio || 1, 2.25);
+    if (curW !== smashW || curH !== smashH || curDpr !== smashDpr) {
+      smashW = curW; smashH = curH; smashDpr = curDpr;
+      introSmashCanvas.width = Math.round(curW * curDpr);
+      introSmashCanvas.height = Math.round(curH * curDpr);
+      introSmashCtx.setTransform(curDpr, 0, 0, curDpr, 0, 0);
+    }
+    introSmashCtx.clearRect(0, 0, smashW, smashH);
+    smashDirty = true;
+
+    const boxSize = Math.min(472, Math.min(curW, curH) * 0.56);
+    const srcCx = curW * 0.5;
+    const srcCy = curH * 0.5;
+    /* Destination 3D WebGL Ring hub & outer radius on the right stage */
+    const dstCx = (introRingHubRef && introRingHubRef.x > 40) ? introRingHubRef.x : (curW < 920 ? curW * 0.5 : curW * 0.648);
+    const dstCy = (introRingHubRef && introRingHubRef.y > 40) ? introRingHubRef.y : (curH < 920 ? curH * 0.36 : curH * 0.512);
+    const ringR = Math.min(curW, curH) * (curW < 920 ? 0.23 : 0.275);
+    /* Tilt ellipse matching Hero pose (rx=-0.68, ry=-0.22) */
+    const ellY = 0.77;
+
+    const fadeGlobal = 1 - easeRange(3.34, 3.78, age);
+    if (fadeGlobal <= 0.005) {
+      clearIntroSmashCanvas();
+      return;
+    }
+
+    const buckets = [[], [], [], []];
+    const tElapsed = age - INTRO_IMPACT_T;
+    for (let i = 0; i < introSmashParticles.length; i++) {
+      const p = introSmashParticles[i];
+      const lt = tElapsed - p.delay;
+      if (lt < 0) continue;
+      const u = Math.min(1, lt / p.dur);
+      const uSmooth = u * u * (3 - 2 * u);
+
+      /* Ballistic metallic shatter burst */
+      const burstDecay = Math.exp(-2.6 * lt);
+      const bx = srcCx + p.nx * boxSize + p.vx * lt * (0.42 + 0.58 * burstDecay);
+      const by = srcCy + p.ny * boxSize + p.vy * lt * (0.42 + 0.58 * burstDecay);
+
+      /* Swirling vortex condensation onto the 3D Multivac-RSI Ring */
+      const swirlAng = p.targetAng + (1 - uSmooth) * 1.85;
+      const tx = dstCx + Math.cos(swirlAng) * (ringR * p.ringBand);
+      const ty = dstCy + Math.sin(swirlAng) * (ringR * p.ringBand * ellY);
+
+      const forgeBlend = easeRange(0.14, 0.96, u);
+      const arcLift = Math.sin(forgeBlend * Math.PI) * (-36 * p.ny);
+      const x = bx + (tx - bx) * forgeBlend;
+      const y = by + (ty - by) * forgeBlend + arcLift;
+      const r = p.sz * (1.18 - 0.38 * forgeBlend) * fadeGlobal;
+      if (r < 0.22) continue;
+      buckets[p.bucket].push(x, y, r);
+    }
+
+    const styles = [
+      "rgba(255, 252, 232, 0.96)",
+      "rgba(255, 210, 76, 0.94)",
+      "rgba(226, 232, 240, 0.90)",
+      "rgba(147, 197, 253, 0.90)"
+    ];
+    for (let b = 0; b < 4; b++) {
+      const arr = buckets[b];
+      if (!arr.length) continue;
+      introSmashCtx.fillStyle = styles[b];
+      introSmashCtx.beginPath();
+      for (let j = 0; j < arr.length; j += 3) {
+        const px = arr[j], py = arr[j + 1], pr = arr[j + 2];
+        introSmashCtx.moveTo(px + pr, py);
+        introSmashCtx.arc(px, py, pr, 0, 6.2831853);
+      }
+      introSmashCtx.fill();
+    }
+  }
+
   function clearHeroInlineIntroStyles() {
     for (const el of [heroMvWordEl, heroRsiTailEl, heroSubEl, heroLeadEl]) {
       if (!el) continue;
       el.style.opacity = "";
       el.style.transform = "";
     }
+    clearIntroSmashCanvas();
   }
 
   function refreshDockTargets() {
@@ -6852,14 +7262,14 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const natW = Math.max(120, introMultivacEl.offsetWidth || 600);
     const natH = Math.max(40, introMultivacEl.offsetHeight || 160);
     if (b.width < 10) { dockRects = null; return; }
-    const victimH = Math.max(120, introVictimEl ? (introVictimEl.offsetHeight || Math.min(240, vh * 0.25)) : Math.min(240, vh * 0.25));
+    const victimH = Math.max(180, introVictimEl ? (introVictimEl.offsetHeight || 360) : 360);
     const sc = b.width / natW;
     dockRects = {
       natW,
       natH,
       victimH,
       impactX: vw * 0.5 - natW * 0.5,
-      impactY: vh * 0.52 - natH,
+      impactY: vh * 0.50 - natH * 0.52,
       targetX: b.left,
       targetY: b.top,
       sc
@@ -6874,74 +7284,93 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const natW = dockRects ? dockRects.natW : (introMultivacEl.offsetWidth || 600);
     const natH = dockRects ? dockRects.natH : (introMultivacEl.offsetHeight || 160);
     const impX = dockRects ? dockRects.impactX : (vw * 0.5 - natW * 0.5);
-    const impY = dockRects ? dockRects.impactY : (vh * 0.52 - natH);
-    const tgtX = dockRects ? dockRects.targetX : (vw * 0.06);
-    const tgtY = dockRects ? dockRects.targetY : (vh * 0.68);
+    const impY = dockRects ? dockRects.impactY : (vh * 0.50 - natH * 0.52);
+    const tgtX = dockRects ? dockRects.targetX : (vw * 0.05);
+    const tgtY = dockRects ? dockRects.targetY : (vh * 0.16);
     const tgtSc = dockRects ? dockRects.sc : 0.62;
 
-    const victimH = dockRects ? dockRects.victimH : Math.max(120, Math.min(240, vh * 0.25));
-    let curY = -vh * 1.1;
+    /* 1. Pre-impact 3-Arc RSI Circular Flow Diagram (0.00s -> 2.14s):
+          Center 'RSI' pops in first, then OBSERVE, CHANGE, EXPERIMENT appear one segment by one segment! */
+    if (age < INTRO_IMPACT_T) {
+      const coreIn = easeRange(0.02, 0.28, age);
+      if (introRsiCoreEl) {
+        introRsiCoreEl.style.opacity = coreIn.toFixed(3);
+      }
+      const arcStarts = [0.26, 0.68, 1.10];
+      for (let k = 0; k < 3; k++) {
+        const arcEl = introArcEls[k];
+        if (!arcEl) continue;
+        const p = easeRange(arcStarts[k], arcStarts[k] + 0.34, age);
+        const scArc = 0.86 + 0.14 * p;
+        const rotArc = (1 - p) * -14;
+        arcEl.style.opacity = p.toFixed(3);
+        arcEl.style.transform = `rotate(${rotArc.toFixed(2)}deg) scale(${scArc.toFixed(3)})`;
+      }
+      /* Subtle pre-shatter compression in final 0.09s as MULTIVAC strikes */
+      const preCrush = easeRange(INTRO_IMPACT_T - 0.09, INTRO_IMPACT_T, age);
+      const vSx = 1 + 0.26 * preCrush;
+      const vSy = 1 - 0.34 * preCrush;
+      introVictimEl.style.opacity = coreIn.toFixed(3);
+      introVictimEl.style.transform = `translate(-50%, -50%) scale(${vSx.toFixed(3)}, ${vSy.toFixed(3)})`;
+    } else {
+      /* Shattered into 2,200 metallic micro-particles at t = INTRO_IMPACT_T! */
+      introVictimEl.style.opacity = "0";
+    }
 
-    /* 1. Colossal MULTIVAC Slamming Down from Above (0.82s -> 1.24s), then Continuous Glide (1.46s -> 2.66s) */
-    if (age < 0.82) {
+    /* 2. Colossal MULTIVAC Drop (1.78s -> 2.14s) -> Impact -> Glide to Fixed Top-Left HUD (2.34s -> 3.48s) */
+    if (age < 1.78) {
       introMultivacEl.style.opacity = "0";
-      introMultivacEl.style.transform = `translate3d(${impX.toFixed(1)}px, ${(-vh * 1.4).toFixed(1)}px, 0)`;
-    } else if (age < 1.24) {
-      const u = Math.max(0, Math.min(1, (age - 0.82) / 0.42));
-      const g = u * u;
-      curY = -vh * 0.92 * (1 - g);
-      const impactComp = u > 0.86 ? Math.sin(((u - 0.86) / 0.14) * Math.PI) * 0.06 : 0;
-      const sx = 1 + impactComp * 0.44;
+      introMultivacEl.style.transform = `translate3d(${impX.toFixed(1)}px, ${(-vh * 1.35).toFixed(1)}px, 0)`;
+    } else if (age < INTRO_IMPACT_T) {
+      const u = Math.max(0, Math.min(1, (age - 1.78) / (INTRO_IMPACT_T - 1.78)));
+      const g = u * u * u * 0.35 + u * u * 0.65;
+      const curY = -vh * 1.18 * (1 - g);
+      const impactComp = u > 0.85 ? Math.sin(((u - 0.85) / 0.15) * Math.PI) * 0.07 : 0;
+      const sx = 1 + impactComp * 0.42;
       const sy = 1 - impactComp;
       const xComp = impX - natW * (sx - 1) * 0.5;
-      const yComp = impY + curY + natH * (1 - sy);
+      const yComp = impY + curY + natH * (1 - sy) * 0.5;
       introMultivacEl.style.opacity = Math.min(1, u * 5.0).toFixed(3);
       introMultivacEl.style.transform = `translate3d(${xComp.toFixed(1)}px, ${yComp.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
     } else {
-      curY = 0;
-      const dock = easeRange(1.46, 2.66, age);
+      const recoil = (age < INTRO_IMPACT_T + 0.16)
+        ? Math.sin(((age - INTRO_IMPACT_T) / 0.16) * Math.PI) * 0.045
+        : 0;
+      const dock = easeRange(2.34, 3.48, age);
       const x = impX + (tgtX - impX) * dock;
       const y = impY + (tgtY - impY) * dock;
-      const sc = 1 + (tgtSc - 1) * dock;
-      /* Wait until #heroMultivacWord is ALREADY 100% opaque at the exact same pixels (age >= 2.74s) before fading intro clone! */
-      const fadeOut = 1 - easeRange(2.74, 2.92, age);
+      const sc = (1 + (tgtSc - 1) * dock) * (1 + recoil * 0.2);
+      const fadeOut = 1 - easeRange(3.54, 3.72, age);
       introMultivacEl.style.opacity = fadeOut.toFixed(3);
       introMultivacEl.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
     }
 
-    /* Drive live Hero lockup (#heroMultivacWord + -RSI + subtitle + lead) seamlessly with 0-frame gap! */
+    /* 3. Render 2,200 gleaming metallic micro-particles smashing out of RSI + 3 arcs into the 3D Ring! */
+    renderIntroSmashParticles(age);
+
+    /* 4. Live Hero Lockup (#heroMultivacWord + -RSI + subtitle) with 0.00px jump */
     if (heroMvWordEl) {
-      const hwOp = easeRange(2.62, 2.74, age);
-      heroMvWordEl.style.opacity = hwOp.toFixed(3);
+      heroMvWordEl.style.opacity = easeRange(3.44, 3.56, age).toFixed(3);
     }
     if (heroRsiTailEl) {
-      const tailP = easeRange(2.50, 2.86, age);
+      const tailP = easeRange(3.34, 3.70, age);
       heroRsiTailEl.style.opacity = tailP.toFixed(3);
       heroRsiTailEl.style.transform = `translate3d(${((1 - tailP) * -16).toFixed(1)}px, 0, 0)`;
     }
     if (heroSubEl) {
-      const subP = easeRange(2.58, 2.98, age);
+      const subP = easeRange(3.42, 3.80, age);
       heroSubEl.style.opacity = subP.toFixed(3);
       heroSubEl.style.transform = `translate3d(0, ${((1 - subP) * 10).toFixed(1)}px, 0)`;
     }
     if (heroLeadEl) {
-      heroLeadEl.style.opacity = easeRange(2.60, 3.02, age).toFixed(3);
+      heroLeadEl.style.opacity = easeRange(3.45, 3.82, age).toFixed(3);
     }
 
-    /* 2. Victim (Big RSI + Small ONE LOOP): physically coupled 1:1 to MULTIVAC's bottom edge! */
-    const vIn = easeRange(0.03, 0.34, age);
-    const crush = age >= 1.24 ? 1 : (curY >= -victimH ? Math.max(0, Math.min(1, 1 + curY / victimH)) : 0);
-    const vFade = 1 - easeRange(1.25, 1.41, age);
-    const sy = Math.max(0.035, 1 - 0.965 * crush);
-    const sx = 1 + 0.56 * crush;
-    introVictimEl.style.opacity = (vIn * vFade).toFixed(3);
-    introVictimEl.style.transform = `translate(-50%, -100%) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
-
-    /* 3. Golden Horizontal Crush Shockline + Damped Camera Impact Shake at bottom-out (t=1.22s) */
+    /* 5. Golden Horizontal Impact Shockwave + Damped Camera Impact Shake at t = INTRO_IMPACT_T */
     if (introShockEl) {
-      if (age >= 1.20 && age <= 1.78) {
-        const su = (age - 1.20) / 0.58;
-        const sScale = 0.10 + 1.04 * (1 - Math.pow(1 - su, 3));
+      if (age >= INTRO_IMPACT_T - 0.02 && age <= INTRO_IMPACT_T + 0.62) {
+        const su = (age - (INTRO_IMPACT_T - 0.02)) / 0.64;
+        const sScale = 0.10 + 1.08 * (1 - Math.pow(1 - su, 3));
         const sOp = (1 - su) * (1 - su);
         const sOpStr = sOp.toFixed(3);
         if (lastShockOp !== sOpStr) { introShockEl.style.opacity = sOpStr; lastShockOp = sOpStr; }
@@ -6952,9 +7381,9 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       }
     }
     if (canvas) {
-      if (age >= 1.22 && age <= 1.62) {
-        const st = age - 1.22;
-        const shakeY = Math.exp(-11 * st) * Math.sin(st * 54) * 7.5;
+      if (age >= INTRO_IMPACT_T && age <= INTRO_IMPACT_T + 0.42) {
+        const st = age - INTRO_IMPACT_T;
+        const shakeY = Math.exp(-11 * st) * Math.sin(st * 56) * 8.0;
         canvas.style.transform = `translate3d(0, ${shakeY.toFixed(2)}px, 0)`;
       } else if (canvas.style.transform) {
         canvas.style.transform = "";
@@ -7003,7 +7432,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       if (!paused && !document.hidden) { lastTs = 0; requestAnimationFrame(tick); }
     }
     window.scrollTo({ top: 0, behavior: "instant" });
-    armAutoGlide(1.05);
+    window.MVAtomV9?.clear?.();
+    armAutoGlide(0.25);
     syncStageScroll();
     introAge = 0;
     lastTs = 0;
@@ -7647,31 +8077,38 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     };
   }
 
-  // Sample crushed RSI impact footprint so particles blast laterally from flattened RSI into the 3D Ring!
+  // Sample circular 3-arc RSI emblem so GPU quanta also erupt from the smashed RSI + 3 circular segments into the 3D Ring!
   function sampleWordPositions(count) {
     const oc = document.createElement("canvas");
-    oc.width = 960;
-    oc.height = 240;
+    oc.width = 480;
+    oc.height = 480;
     const ctx = oc.getContext("2d");
-    ctx.font = '700 200px "Loop Display", "Arial Narrow", Impact, sans-serif';
+    const cx = 240, cy = 240;
+    ctx.font = '700 106px "Loop Display", "Arial Narrow", Impact, sans-serif';
     ctx.fillStyle = "#fff";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("RSI", oc.width * 0.5, oc.height * 0.5);
+    ctx.fillText("RSI", cx, cy);
+    ctx.lineWidth = 68;
+    ctx.strokeStyle = "#fff";
+    for (const [a0, a1] of [[-146, -34], [-26, 86], [94, 206]]) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, 154, a0 * Math.PI / 180, a1 * Math.PI / 180);
+      ctx.stroke();
+    }
     const pixels = ctx.getImageData(0, 0, oc.width, oc.height).data;
-    introInk = null; /* DOM/SVG MULTIVAC Slam handles pre-impact typography cleanly at 60fps */
-    const half = 320;
+    introInk = null;
+    const half = 420;
     const points = [];
-    for (let y = 4; y < oc.height - 4; y += 2) {
-      for (let x = 4; x < oc.width - 4; x += 2) {
+    for (let y = 4; y < oc.height - 4; y += 3) {
+      for (let x = 4; x < oc.width - 4; x += 3) {
         const p = (y * oc.width + x) * 4 + 3;
         if (pixels[p] < 90) continue;
         const edge = Math.min(pixels[p - 8], pixels[p + 8],
           pixels[p - 8 * oc.width], pixels[p + 8 * oc.width]) < 96;
-        /* Flattened pancake aspect (1.42x wide, 0.18x tall) right at MULTIVAC impact plane! */
-        const nx = ((x - oc.width * 0.5) / half) * 1.42;
-        const ny = ((oc.height * 0.5 - y) / half) * 0.18 - 0.04;
-        points.push([nx, ny, (Math.abs(nx) < 0.35 ? 2 : 0) + (edge ? 1 : 0)]);
+        const nx = (x - cx) / half;
+        const ny = (cy - y) / half;
+        points.push([nx, ny, (Math.hypot(nx, ny) < 0.24 ? 2 : 0) + (edge ? 1 : 0)]);
       }
     }
     const out = new Float32Array(count * 3);
@@ -8060,25 +8497,25 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
             if (travel < .52) travel += tau;
 
             float edge = mod(aWord.z,2.0);
-            float depart = 1.24 + (1.0-edge)*.12 + .12*s0;
+            float depart = 2.14 + (1.0-edge)*.10 + .12*s0;
             float outerPanel = floor(fract(s1*13.71+s0*3.35)*12.);
             float order = rank >= .84 ? mod(3.-outerPanel,12.)/12. : slotIdx/6.;
-            float arrive = 2.38 + order * .68 + s1 * .22 + (rank >= .84 ? .12 : 0.);
+            float arrive = 2.86 + order * .58 + s1 * .18 + (rank >= .84 ? .10 : 0.);
             float p = clamp((uIntroAge-depart)/(arrive-depart),0.,1.);
             float angle = theta0 - travel * smoothstep(0.,1.,p);
-            float blast = sin(3.14159265 * smoothstep(0., .45, p)) * 0.24 * (0.6 + s1);
+            float blast = sin(3.14159265 * smoothstep(0., .42, p)) * 0.28 * (0.6 + s1);
             float radius = mix(length(fromCenter) + blast, length(toCenter), smoothstep(0.,.78,p));
             vec2 orbitCenter = mix(sourceCenter,center,smoothstep(0.,.90,p));
             vec2 position = orbitCenter + radius*vec2(cos(angle),sin(angle));
             cp.xy = position / vec2(uAspect,1.) * cp.w;
-            /* Particles ignite right at t=1.22s when MULTIVAC crushes RSI + ONE LOOP! */
-            float burstVis = smoothstep(1.20, 1.29, uIntroAge);
-            vec3 inkColor = mix(vec3(1.0, 0.86, 0.36), vec3(1.0, 0.97, 0.85), edge*.55);
+            /* GPU metallic micro-particles ignite at t=2.14s when MULTIVAC shatters RSI + 3 circular segments! */
+            float burstVis = smoothstep(2.12, 2.20, uIntroAge);
+            vec3 inkColor = mix(vec3(1.0, 0.85, 0.34), vec3(0.95, 0.97, 1.0), edge*.55);
             baseTint = mix(inkColor, baseTint, smoothstep(.28, 1., p));
             alphaOut = burstVis * mix(.95, alphaOut, smoothstep(.78, 1., p));
             dryLight = mix(1.0, dryLight, smoothstep(.55, 1., p));
           } else {
-            alphaOut *= smoothstep(2.45, 3.30, uIntroAge);
+            alphaOut *= smoothstep(2.90, 3.62, uIntroAge);
           }
         }
         vec2 ndc = cp.xy / max(0.1, cp.w);
@@ -8378,10 +8815,12 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     });
   }
 
+  const ALGO_ROTATION = ["gepa", "ace", "opro"];
+  let autoAlgoRotIdx = 0;
   const autoGlide = {
-    armed: !sysReduce && (window.scrollY || 0) < 120,
-    active: false,
-    delay: 1.15,
+    armed: !sysReduce,
+    active: !sysReduce,
+    delay: 0.25,
     tSlide: 0,
     gateStage: 0,
     gatePrevPhase: 0,
@@ -8389,13 +8828,11 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   };
 
   function stopAutoGlide() {
-    autoGlide.armed = false;
-    autoGlide.active = false;
-    delete document.documentElement.dataset.autoGliding;
-    hTabEls.forEach(b => b.style.setProperty("--tab-prog", "1"));
+    /* Keep continuous automatic animation alive; only pause briefly on manual interactions */
+    autoGlide.tSlide = -1.4;
   }
 
-  function armAutoGlide(delaySec = 1.15) {
+  function armAutoGlide(delaySec = 0.25) {
     if (sysReduce) return;
     hSlideTarget = 0;
     hSlidePos = 0;
@@ -8410,10 +8847,19 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
 
   function goToHorizontalSlide(idx, manual = true) {
     const clamped = ((idx % HSLIDE_COUNT) + HSLIDE_COUNT) % HSLIDE_COUNT;
-    if (manual) stopAutoGlide();
     hSlideTarget = clamped;
-    autoGlide.tSlide = 0;
+    /* Manual navigation gives a 1.4s reading breather, then seamlessly continues automatic playback! */
+    autoGlide.tSlide = manual ? -1.4 : 0;
     autoGlide.gateStage = 0;
+    if (!sysReduce) {
+      autoGlide.active = true;
+      autoGlide.armed = false;
+    }
+    if (clamped === 2 && !manual) {
+      const nextAlgo = ALGO_ROTATION[autoAlgoRotIdx % ALGO_ROTATION.length];
+      autoAlgoRotIdx++;
+      window.MVAtomV9?.choose?.(nextAlgo);
+    }
     if (clamped !== 1) {
       userPickedCfgZone = -1;
       hoverConfigZone = -1;
@@ -8423,7 +8869,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     if (clamped === 4 && manual) {
       sendRequest(true);
     }
-    syncHorizontalStageUI(clamped, manual ? 1 : 0);
+    syncHorizontalStageUI(clamped, 0);
     if (paused && !stageSleeping) requestSceneDraw();
   }
 
@@ -8538,18 +8984,19 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     if (Math.abs(hSlideTarget - hSlidePos) > 0.06) return;
 
     autoGlide.tSlide += dt;
+    const tPos = Math.max(0, autoGlide.tSlide);
     if (hSlideTarget === 0) {
-      const dur = 2.8;
-      syncHorizontalStageUI(0, Math.min(1, autoGlide.tSlide / dur));
+      const dur = 1.65;
+      syncHorizontalStageUI(0, Math.min(1, tPos / dur));
       if (autoGlide.tSlide >= dur) goToHorizontalSlide(1, false);
     } else if (hSlideTarget === 1) {
       const MOD_SEQ = [0, 2, 4, 6, 7];
-      const slotDur = 1.05;
-      const totalDur = MOD_SEQ.length * slotDur + 0.35;
-      const mIdx = Math.min(MOD_SEQ.length - 1, Math.floor(autoGlide.tSlide / slotDur));
+      const slotDur = 0.88;
+      const totalDur = MOD_SEQ.length * slotDur + 0.25;
+      const mIdx = Math.min(MOD_SEQ.length - 1, Math.floor(tPos / slotDur));
       hoverConfigZone = MOD_SEQ[mIdx];
       syncCfgChipUI(hoverConfigZone);
-      syncHorizontalStageUI(1, Math.min(1, autoGlide.tSlide / totalDur));
+      syncHorizontalStageUI(1, Math.min(1, tPos / totalDur));
       if (autoGlide.tSlide >= totalDur) {
         hoverConfigZone = -1;
         goToHorizontalSlide(2, false);
@@ -8557,20 +9004,20 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     } else if (hSlideTarget === 2) {
       const aState = window.MVAtomV9?.getState?.();
       const done = !aState || (aState.phase === "settled" && aState.completedCount >= aState.totalOperations);
-      const dur = 3.5;
-      syncHorizontalStageUI(2, Math.min(1, autoGlide.tSlide / dur));
-      if ((done && autoGlide.tSlide >= 3.1) || autoGlide.tSlide >= 4.2) {
+      const dur = 3.8;
+      syncHorizontalStageUI(2, Math.min(1, tPos / dur));
+      if ((done && autoGlide.tSlide >= 3.5) || autoGlide.tSlide >= 4.5) {
         goToHorizontalSlide(3, false);
       }
     } else if (hSlideTarget === 3) {
-      const dur = 3.4;
-      syncHorizontalStageUI(3, Math.min(1, autoGlide.tSlide / dur));
-      if ((lastLayerL1 >= 0.98 && lastLayerL2 >= 0.98 && autoGlide.tSlide >= 3.2) || autoGlide.tSlide >= 5.2) {
+      const dur = 3.3;
+      syncHorizontalStageUI(3, Math.min(1, tPos / dur));
+      if ((lastLayerL1 >= 0.98 && lastLayerL2 >= 0.98 && autoGlide.tSlide >= 3.1) || autoGlide.tSlide >= 4.8) {
         autoGlide.gateStage = 0;
         goToHorizontalSlide(4, false);
       }
     } else if (hSlideTarget === 4) {
-      const dur = 4.2;
+      const dur = 3.9;
       syncHorizontalStageUI(4, Math.min(1, autoGlide.tSlide / dur));
       if (autoGlide.gateStage === 0 && pose.wGate > 0.90) {
         sendRequest(true);
@@ -8618,9 +9065,9 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const curVw = window.innerWidth || vw || 1440;
     const curVh = window.innerHeight || vh || 800;
     const stage = atomicStage ? atomicStage.getBoundingClientRect() : { left: curVw * 0.05, top: curVh * 0.52, width: curVw * 0.9, height: curVh * 0.35 };
-    /* Upper-right-center Agent hub on Slide 03: completely clear of fixed top-left text AND 6 horizontal bars below! */
-    const restX = curVw < 920 ? curVw * 0.5 : curVw * 0.64;
-    const restY = curVw < 920 ? curVh * 0.36 : curVh * 0.28;
+    /* Upper-right Agent hub on Slide 03: docked cleanly above the right-stage 3x2 grid & left of GEPA badge! */
+    const restX = curVw < 920 ? curVw * 0.42 : curVw * 0.615;
+    const restY = curVw < 920 ? curVh * 0.24 : curVh * 0.155;
     const docsTop = docsRootEl ? (y + docsRootEl.getBoundingClientRect().top) : curVh;
     const hdrH = (topHeaderEl && topHeaderEl.offsetHeight) || 72;
     const docScrollH = doc.scrollHeight;
@@ -8639,7 +9086,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     sceneLayout = {
       centers: [0, 1, 2, 3, 4], stage, restY, restX, docsTop,
       hdrH, docScrollH, docClientH, scrollMax, sectionTops, algoRect,
-      dockRadius: Math.min(curVw * 0.14, curVh * 0.18)
+      dockRadius: Math.min(curVw * 0.085, curVh * 0.112)
     };
     return sceneLayout;
   }
@@ -9498,7 +9945,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     if (splitNine) {
       for (let i = 0; i < RING_MODULES.length; i++) {
         const mod = RING_MODULES[i];
-        const start = 2.34 + i / 6 * .68;
+        const start = 2.80 + i / 6 * .56;
         const assembled = introSettled ? 1 : easeRange(start, start + .34, introAge);
         const segmentAlpha = alpha * assembled;
         const angRad = baseSpin + (mod.deg * HALF_TURN) / 180.0;
@@ -9523,7 +9970,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     for (let k = 0; k < 6; k++) {
       const i = RING_BATCH_ORDER[k];
       const mod = RING_MODULES[i];
-      const start = 2.34 + i / 6 * .68;
+      const start = 2.80 + i / 6 * .56;
       const assembled = introSettled ? 1 : easeRange(start, start + .34, introAge);
       const segmentAlpha = alpha * assembled;
       const angRad = baseSpin + (mod.deg * HALF_TURN) / 180.0;
@@ -9555,7 +10002,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       const angRad = baseSpin + (k / hardware.casing.count) * FULL_TURN;
       const mSeg = matModelBlock(cxStageGlobal, ty, tz, rx, ry, angRad, scale, zOff, push, SCRATCH_BLK_MAT);
       mSeg[12] += (tx - cxStageGlobal);
-      const start = 2.46 + ((15-k)%12) / 12 * .68;
+      const start = 2.90 + ((15-k)%12) / 12 * .56;
       const assembled = introSettled ? 1 : easeRange(start, start+.34, introAge);
       drawMesh(meshOuterSeg, projMat, mSeg, baseCol, specCol, grooveCol, alpha * assembled, nowSec, 0.18, isHi ? 1.0 : 0.0, k * 0.08, 0, ghostMode, facePeel);
     }
@@ -9579,7 +10026,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   let cxStageGlobal = 0;
   const layerDriver = window.MVLayerBuild.createDriver();
   let lastLayerL1 = 0, lastLayerL2 = 0;
-  const hubProjection = { x: 0, y: 0, r: 0 };
+  const hubProjection = { x: 0, y: 0, r: 0 }; introRingHubRef = hubProjection;
   const layerModels = [null, null, null];
   const atomStepArgs = { weight: 0, track: null, side: "config", agentHub: hubProjection, paused: false, dt: 0, nowSec: 0, lightMix: 0, vw: 0, vh: 0 };
   const layerBuildDetail = { l1: 0, l2: 0, progress: 0, travel: 0 };
@@ -9738,7 +10185,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       else setHeroTelemetry(DEFAULT_TELEMETRY, "def" + lg);
     }
 
-    const introSolidFade = easeRange(1.95, 2.45, introAge);
+    const introSolidFade = easeRange(2.74, 3.48, introAge);
     const pageLight = document.documentElement.dataset.theme === "light" ? 1 : 0;
     const worldLight = WORLDS[worldIdx].id === "studio" ? 1 : 0;
     const lightBlend = introSettled ? Math.max(pageLight, worldLight * pose.wConfig) : 0;
@@ -10057,7 +10504,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     /* ================================================================
        B. 54,000-GRAIN GPU VOLUMETRIC & SHEDDING-TYPOGRAPHY ENGINE
        ================================================================ */
-    const bodyAlpha=easeRange(2.05,2.75,introAge);
+    const bodyAlpha=easeRange(2.70,3.34,introAge);
     if(pearlMesh && bodyAlpha>.002){
       setDepthMask(bodyAlpha>.5);
       if (glState.prog !== pearlProgram) {
@@ -10175,7 +10622,6 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     if (shouldSleep !== stageSleeping) {
       stageSleeping = shouldSleep;
       if (stageSleeping) {
-        stopAutoGlide();
         window.MVImpactType?.clear?.();
       } else if (!paused && !document.hidden) {
         lastTs = 0;
@@ -10418,11 +10864,9 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   const section = document.getElementById("ch-atomic");
   const arena = document.getElementById("atomicArenaV4");
   const canvas = document.getElementById("atomicShatterCanvas");
-  const table = document.getElementById("slotMatrixV4");
-  const headRow = document.getElementById("slotHeadRowV4");
-  const tbody = document.getElementById("slotBodyV4");
+  const gridContainer = document.getElementById("slotMatrixV4");
   const algoNameEl = document.getElementById("atomicAlgoName");
-  if (!section || !arena || !canvas || !table || !headRow || !tbody) return;
+  if (!section || !arena || !canvas || !gridContainer) return;
 
   const ctx = canvas.getContext("2d");
   const maskCanvas = document.createElement("canvas");
@@ -10432,6 +10876,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   const schedules = Array.isArray(rawSpecs) ? rawSpecs : (rawSpecs?.schedules || []);
   let curId = "gepa";
   let lang = window.I18N?.lang === "zh" ? "zh" : "en";
+
+  const SLOT_PREFIXES = ["01 · ", "h₁ · ", "02 · ", "h₂ · ", "03 · ", "h₃ · "];
 
   function getSpec(id) {
     return schedules.find(s => String(s.id).toLowerCase() === String(id).toLowerCase()) || schedules[1] || schedules[0];
@@ -10446,8 +10892,9 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   const clamp01 = v => Math.max(0, Math.min(1, v));
   const smooth01 = v => { const t = clamp01(v); return t * t * (3 - 2 * t); };
 
+  let cardEls = [];
   let thEls = [];
-  let opEntries = []; /* { slot, sub, pill, text, empty, revealAt } */
+  let opEntries = []; /* { slot, sub, card, pill, text, empty, revealAt } */
   let totalOps = 6;
 
   function buildDomTable() {
@@ -10455,8 +10902,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     if (!spec) return;
     lang = window.I18N?.lang === "zh" ? "zh" : "en";
     if (algoNameEl) algoNameEl.textContent = spec.name || curId.toUpperCase();
-    headRow.replaceChildren();
-    tbody.replaceChildren();
+    gridContainer.replaceChildren();
+    cardEls = [];
     thEls = [];
     opEntries = [];
 
@@ -10464,55 +10911,55 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       spec.slots?.find((s, k) => (s.index ?? k) === i) ||
       { role: { en: "SLOT " + (i + 1), zh: "槽位 " + (i + 1) }, operations: [] }
     );
-    slots.forEach((slot, i) => {
-      const th = document.createElement("th");
-      if (i % 2 === 1) th.className = "is-coupler";
-      th.textContent = (slot.role && (slot.role[lang] || slot.role.en)) || "";
-      headRow.appendChild(th);
-      thEls.push(th);
-    });
 
-    const maxRows = Math.max(1, ...slots.map(s => Math.max(1, (s.operations || []).length)));
-    for (let r = 0; r < maxRows; r++) {
-      const tr = document.createElement("tr");
-      slots.forEach((slot, c) => {
-        const td = document.createElement("td");
-        const ops = slot.operations || [];
-        const opObj = ops[r] || (r === 0 && (slot.mode === "empty" || !ops.length) ? (slot.text || { en: "—", zh: "—" }) : null);
-        if (opObj) {
-          const span = document.createElement("span");
-          const isEmpty = !ops[r];
-          const txt = typeof opObj === "string" ? opObj : (opObj[lang] || opObj.en || "—");
-          span.className = "op-pill" + (isEmpty ? " is-empty" : "");
-          span.textContent = txt;
-          td.appendChild(span);
-          const revealAt = 1.14 + c * 0.042 + r * 0.16;
-          opEntries.push({ slot: c, sub: r, td, pill: span, text: txt, empty: isEmpty, revealAt });
-        }
-        tr.appendChild(td);
+    slots.forEach((slot, c) => {
+      const card = document.createElement("div");
+      card.className = "mv-slot-card-v17" + (c % 2 === 1 ? " is-coupler" : " is-main");
+
+      const hdr = document.createElement("div");
+      hdr.className = "mv-slot-hdr-v17";
+      const rawRole = ((slot.role && (slot.role[lang] || slot.role.en)) || "").toUpperCase();
+      hdr.textContent = SLOT_PREFIXES[c] + rawRole;
+      card.appendChild(hdr);
+
+      const opsBox = document.createElement("div");
+      opsBox.className = "mv-slot-ops-v17";
+      const ops = slot.operations || [];
+      const list = ops.length ? ops : [slot.text || { en: "—", zh: "—" }];
+      list.forEach((opObj, r) => {
+        const span = document.createElement("span");
+        const isEmpty = !ops.length;
+        const txt = typeof opObj === "string" ? opObj : (opObj[lang] || opObj.en || "—");
+        span.className = "op-pill" + (isEmpty ? " is-empty" : "");
+        span.textContent = txt;
+        opsBox.appendChild(span);
+        const revealAt = 1.06 + c * 0.048 + r * 0.13;
+        opEntries.push({ slot: c, sub: r, card, opsBox, pill: span, text: txt, empty: isEmpty, revealAt });
       });
-      tbody.appendChild(tr);
-    }
+
+      card.appendChild(opsBox);
+      gridContainer.appendChild(card);
+      cardEls.push(card);
+      thEls.push(hdr);
+    });
     totalOps = opEntries.length;
   }
 
-  /* Oversampled stippled micro-particle glyph rasterizer:
-     Every letter is sampled into individual living circular micro-particles with organic hex jitter! */
   function sampleGlyphGrains(text, cfg) {
     if (!text || !mCtx) return { grains: [], textW: 0, textH: 0 };
-    const scale = cfg.scale || 4;
-    const fontPx = cfg.fontPx || 15;
+    const scale = cfg.scale || 3;
+    const fontPx = cfg.fontPx || 18;
     const weight = cfg.weight || 700;
     const family = cfg.family || 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-    const pitch = cfg.pitch || 1.85;
-    const baseR = cfg.radius || 0.78;
-    const maxW = Math.max(24, cfg.maxWidth || 320);
+    const pitch = cfg.pitch || 2.15;
+    const baseR = cfg.radius || 0.85;
+    const maxW = Math.max(24, cfg.maxWidth || 380);
 
     mCtx.setTransform(1, 0, 0, 1, 0, 0);
     mCtx.font = `${weight} ${fontPx}px ${family}`;
     const rawW = Math.ceil(mCtx.measureText(text).width) + 6;
     const cssW = Math.min(maxW, Math.max(14, rawW));
-    const cssH = Math.ceil(fontPx * 1.55) + 6;
+    const cssH = Math.ceil(fontPx * 1.48) + 6;
     const mw = Math.max(8, Math.ceil(cssW * scale));
     const mh = Math.max(8, Math.ceil(cssH * scale));
 
@@ -10529,7 +10976,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
 
     const data = mCtx.getImageData(0, 0, mw, mh).data;
     const out = [];
-    const stepY = pitch * 0.88;
+    const stepY = pitch * 0.90;
     let row = 0;
     let seedBase = (cfg.seed || 17) * 7919;
 
@@ -10539,14 +10986,13 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         seedBase += 31;
         const h1 = hash01(seedBase);
         const h2 = hash01(seedBase + 1013);
-        const px = gx + (h1 - 0.5) * pitch * 0.18;
-        const py = gy + (h2 - 0.5) * pitch * 0.18;
+        const px = gx + (h1 - 0.5) * pitch * 0.16;
+        const py = gy + (h2 - 0.5) * pitch * 0.16;
         const sx = Math.round(px * scale);
         const sy = Math.round(py * scale);
         if (sx < 1 || sx >= mw - 1 || sy < 1 || sy >= mh - 1) continue;
         const idx = (sy * mw + sx) * 4 + 3;
-        const aC = data[idx];
-        if (aC < 102) continue;
+        if (data[idx] < 108) continue;
 
         const h3 = hash01(seedBase + 2029);
         const h4 = hash01(seedBase + 3067);
@@ -10554,26 +11000,25 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         out.push({
           dx: px - 2,
           dy: py - cssH * 0.5,
-          r: baseR * (0.84 + 0.34 * h3),
+          r: baseR * (0.85 + 0.32 * h3),
           ux: 0.06 + 0.88 * clamp01(px / Math.max(1, cssW)),
           uy: 0.14 + 0.72 * h4,
-          vx: (h3 - 0.5) * 44,
-          vy: -18 + h5 * 52,
+          vx: (h3 - 0.5) * 46,
+          vy: -16 + h5 * 54,
           swirl: (h4 - 0.5) * 34,
-          delay: h5 * 0.13,
+          delay: h5 * 0.12,
           phase: h1 * 6.283185,
-          freq: 2.1 + h2 * 2.4,
-          accent: h3 < (cfg.accentProb ?? 0.24)
+          freq: 2.0 + h2 * 2.2,
+          accent: h3 < (cfg.accentProb ?? 0.26)
         });
       }
     }
     return { grains: out, textW: cssW, textH: cssH };
   }
 
-  /* Ambient shatter dust sparks (extra free micro-grains flying during shatter & re-fusion) */
   const ambientSparks = [];
   for (let s = 0; s < 6; s++) {
-    for (let k = 0; k < 44; k++) {
+    for (let k = 0; k < 38; k++) {
       const sd = s * 3571 + k * 53 + 19;
       const h1 = hash01(sd), h2 = hash01(sd + 701), h3 = hash01(sd + 1409), h4 = hash01(sd + 2111);
       ambientSparks.push({
@@ -10581,65 +11026,84 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         ux: 0.04 + 0.92 * h1,
         uy: 0.10 + 0.80 * h2,
         vx: (h3 - 0.5) * 62,
-        vy: 34 + h4 * 145,
-        grav: 230 + h1 * 190,
-        delay: h2 * 0.14,
-        life: 0.44 + h3 * 0.34,
-        r: 0.65 + h4 * 0.85,
+        vy: 30 + h4 * 115,
+        grav: 210 + h1 * 170,
+        delay: h2 * 0.13,
+        life: 0.42 + h3 * 0.30,
+        r: 0.70 + h4 * 0.90,
         warm: (s % 2 === 0) ? (h3 > 0.25) : (h3 > 0.68)
       });
     }
   }
 
   let W = 0, H = 0, dpr = 1;
-  /* Layout boxes measured at #ch-atomic docked center (independent of current window.scrollY!) */
-  let restSlots = [];   /* { x, y, w, h, cx, cy, label, isMain, textW, headGrains } */
-  let restOps = [];     /* { slot, sub, empty, revealAt, ox, oy, grains } */
-  let restAlgo = null;  /* { x, y, w, h, grains } */
-  let agentLabelGrains = null;
-  let restTableBottom = 0;
+  let restSlots = [];
+  let restOps = [];
+  let restAlgo = null;
+  let agentLabelInfo = null;
+
+  function roundRectPath(c, x, y, w, h, r) {
+    const rr = Math.min(r, w * 0.5, h * 0.5);
+    c.beginPath();
+    c.moveTo(x + rr, y);
+    c.lineTo(x + w - rr, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + rr);
+    c.lineTo(x + w, y + h - rr);
+    c.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    c.lineTo(x + rr, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - rr);
+    c.lineTo(x, y + rr);
+    c.quadraticCurveTo(x, y, x + rr, y);
+    c.closePath();
+  }
 
   function measureAndSample() {
     W = Math.max(1, window.innerWidth || 1440);
     H = Math.max(1, window.innerHeight || 900);
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    /* Full Retina DPR (up to 2.5x) for 100% razor-sharp vector & particle rendering! */
+    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    /* Exact viewport coordinates relative to the 100svh #openingReel stage (0.00px scroll-offset error!) */
     const reelEl = document.getElementById("openingReel") || section;
     const deltaY = reelEl.getBoundingClientRect().top;
 
-    const headFontPx = Math.round(Math.max(10, Math.min(14.5, W * 0.0102)) * 2) / 2;
-    const opFontPx = Math.round(Math.max(11, Math.min(17.5, W * 0.012)) * 2) / 2;
+    const headFontPx = Math.round(Math.max(13.5, Math.min(18, W * 0.0124)));
+    const opFontPx = Math.round(Math.max(15.5, Math.min(21, W * 0.0145)));
     const monoFam = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
-    const sansFam = 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    const sansFam = '"Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     const dispFam = '"Loop Display", "Arial Narrow", Impact, sans-serif';
 
     restSlots = thEls.map((th, i) => {
       const r = th.getBoundingClientRect();
+      const cr = cardEls[i] ? cardEls[i].getBoundingClientRect() : r;
       const x = r.left;
       const y = r.top - deltaY;
-      const w = Math.max(44, r.width);
-      const h = Math.max(38, r.height || 46);
-      const label = (th.textContent || "").toUpperCase();
+      const w = Math.max(80, r.width);
+      const h = Math.max(38, r.height || 44);
+      const cardH = Math.max(h + 56, cr.height || 142);
+      const label = th.textContent || "";
       const isMain = i % 2 === 0;
-      const maxTw = Math.max(28, w - 16);
+      const maxTw = Math.max(48, w - 28);
       const sampled = sampleGlyphGrains(label, {
         fontPx: headFontPx,
         weight: 800,
         family: monoFam,
-        pitch: 1.50,
-        radius: 0.72,
+        pitch: 2.1,
+        radius: 0.86,
         maxWidth: maxTw,
         seed: 100 + i * 37,
         accentProb: 0.28
       });
       return {
         x, y, w, h,
+        cardX: cr.left,
+        cardY: cr.top - deltaY,
+        cardW: Math.max(w, cr.width),
+        cardH,
         cx: x + w * 0.5,
         cy: y + h * 0.5,
         label,
@@ -10651,22 +11115,20 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       };
     });
 
-    restTableBottom = restSlots.length ? (restSlots[0].y + restSlots[0].h) : (H * 0.6);
     restOps = opEntries.map((op, idx) => {
       const pr = op.pill.getBoundingClientRect();
-      const tdR = op.td.getBoundingClientRect();
-      const ox = pr.left;
+      const boxR = op.opsBox.getBoundingClientRect();
+      const ox = pr.left + (op.empty ? 2 : 14);
       const oy = (pr.top - deltaY) + pr.height * 0.5;
-      restTableBottom = Math.max(restTableBottom, (tdR.top - deltaY) + tdR.height);
-      const fPx = op.empty ? Math.min(16, opFontPx + 1) : opFontPx;
+      const fPx = op.empty ? opFontPx : opFontPx;
       const fFam = op.empty ? monoFam : sansFam;
-      const maxTw = Math.max(28, tdR.width - 12);
+      const maxTw = Math.max(48, boxR.width - 36);
       const sampled = sampleGlyphGrains(op.text, {
         fontPx: fPx,
-        weight: 600,
+        weight: 650,
         family: fFam,
-        pitch: 1.52,
-        radius: op.empty ? 0.68 : 0.74,
+        pitch: 2.2,
+        radius: op.empty ? 0.78 : 0.88,
         maxWidth: maxTw,
         seed: 500 + idx * 71,
         accentProb: op.empty ? 0.0 : 0.30
@@ -10679,7 +11141,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         revealAt: op.revealAt,
         ox,
         oy,
-        fontSpec: `600 ${fPx}px ${fFam}`,
+        bulletX: pr.left + 4,
+        fontSpec: `650 ${fPx}px ${fFam}`,
         maxTextW: maxTw,
         grains: sampled.grains
       };
@@ -10687,38 +11150,46 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
 
     if (algoNameEl) {
       const ar = algoNameEl.getBoundingClientRect();
-      const algoPx = Math.max(36, Math.min(68, W * 0.044));
+      const algoPx = Math.round(Math.max(40, Math.min(62, W * 0.042)));
       const txt = (algoNameEl.textContent || "GEPA").toUpperCase();
       const sampled = sampleGlyphGrains(txt, {
         fontPx: algoPx,
         weight: 700,
         family: dispFam,
-        pitch: 2.65,
-        radius: 1.06,
-        maxWidth: Math.max(80, ar.width + 24),
+        pitch: 2.8,
+        radius: 1.12,
+        maxWidth: Math.max(100, ar.width + 32),
         seed: 911,
         accentProb: 0.30
       });
       restAlgo = {
+        txt,
+        fontSpec: `700 ${algoPx}px ${dispFam}`,
+        rightX: ar.right,
         x: ar.right - sampled.textW,
         y: (ar.top - deltaY) + ar.height * 0.5,
-        docTop: (window.scrollY || 0) + ar.top,
         w: sampled.textW,
         h: ar.height,
         grains: sampled.grains
       };
     }
 
-    agentLabelGrains = sampleGlyphGrains("AGENT", {
-      fontPx: 11.5,
-      weight: 700,
+    const agSample = sampleGlyphGrains("AGENT", {
+      fontPx: 13,
+      weight: 800,
       family: monoFam,
-      pitch: 1.34,
-      radius: 0.54,
-      maxWidth: 80,
+      pitch: 1.8,
+      radius: 0.68,
+      maxWidth: 96,
       seed: 1337,
-      accentProb: 0.20
+      accentProb: 0.25
     });
+    agentLabelInfo = {
+      fontSpec: `800 13px ${monoFam}`,
+      textW: agSample.textW,
+      grains: agSample.grains
+    };
+
     lastMeasureW = W;
     lastMeasureH = H;
     lastMeasureLang = lang;
@@ -10764,7 +11235,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     active: false,
     avgSlam: 0,
     maxSlam: 0,
-    slots: Array.from({ length: 6 }, () => ({ slam: 0, peel: 0, cxPx: 0, cyPx: 0, wPx: 180, hPx: 46 }))
+    slots: Array.from({ length: 6 }, () => ({ slam: 0, peel: 0, cxPx: 0, cyPx: 0, wPx: 260, hPx: 44 }))
   };
 
   function resetAnimation() {
@@ -10789,32 +11260,30 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     completedCount = totalOps;
   }
 
-  const SHATTER_T0 = 1.08;
+  const SHATTER_T0 = 0.98;
 
   function stepFrame(f) {
     if (!ctx) return morphState;
     const vwNow = f.vw || window.innerWidth || 1440;
     const vhNow = f.vh || window.innerHeight || 900;
-    if (!restSlots.length || Math.abs(vwNow - lastMeasureW) > 2 || Math.abs(vhNow - lastMeasureH) > 2 || lang !== lastMeasureLang) {
+    const dprNow = Math.min(window.devicePixelRatio || 1, 2.5);
+    if (!restSlots.length || Math.abs(vwNow - lastMeasureW) > 2 || Math.abs(vhNow - lastMeasureH) > 2 || Math.abs(dprNow - dpr) > 0.01 || lang !== lastMeasureLang) {
       measureAndSample();
     }
 
     const track = f.track;
     const inBand = !!(track && track.active);
     const travel = track ? track.travel : 1.0;
-    const side = f.side || (track ? track.side : "config");
     const dt = Math.min(0.05, Math.max(0, f.dt || 0.016));
     const nowSec = f.nowSec || (performance.now() * 0.001);
     const isLight = (f.lightMix || 0) > 0.5 || document.documentElement.dataset.theme === "light";
 
-    /* Generous ±250px docked viewing zone (travel <= 0.28) so manual scrolling back up ALWAYS triggers & plays to completion! */
     if (inBand && travel <= 0.28 && !hasTriggered) {
       hasTriggered = true;
       animTime = 0;
       section.dataset.v4Active = "true";
     }
 
-    /* Reset cleanly once scrolled past re-docking completion (travel > 0.86) or outside chapter band so next visit replays fresh! */
     if (!inBand || (hasTriggered && travel > 0.86)) {
       if (hasTriggered || morphState.maxSlam > 0) {
         resetAnimation();
@@ -10824,13 +11293,10 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     }
 
     if (!hasTriggered) {
-      /* Approaching #ch-atomic from 01 Config or 03 Layers: 3D Ring glides in 100% intact (slam=0, peel=0)! */
       clearCanvasOnce();
       return morphState;
     }
 
-    /* Advance forward clock throughout the entire docked viewing band (travel <= 0.28);
-       manual scroll re-fusion & 3D re-docking unfold smoothly across travel 0.28 -> 0.78 (hits uRet = 1.0 before 0.86 reset)! */
     const retStart = 0.035;
     const retSpan  = 0.62;
     const uRet = travel > retStart ? clamp01((travel - retStart) / retSpan) : 0;
@@ -10842,25 +11308,20 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     const shiftY = reelElNow ? reelElNow.getBoundingClientRect().top : 0;
     const shiftX = 0;
 
-    /* Compute per-slot 3D WebGL slam (0=on ring, 1=horizontal bar) & peel (0=solid 3D bar, 1=shattered into particles) */
     let sumSlam = 0, maxSlam = 0;
-
     for (let i = 0; i < 6; i++) {
       const box = restSlots[i];
       if (!box) continue;
-      const tFly = clamp01((animTime - i * 0.042) / 0.48);
+      const tFly = clamp01((animTime - i * 0.040) / 0.46);
       const fwdSlam = 1 - Math.pow(1 - tFly, 3);
       const thud = (tFly >= 0.90 && animTime < SHATTER_T0 && uRet < 0.02)
-        ? Math.sin((animTime - (i * 0.042 + 0.44)) * 38) * Math.exp(-Math.max(0, animTime - (i * 0.042 + 0.44)) * 12) * 3.5
+        ? Math.sin((animTime - (i * 0.040 + 0.42)) * 38) * Math.exp(-Math.max(0, animTime - (i * 0.040 + 0.42)) * 12) * 3.0
         : 0;
-      const fwdPeel = smooth01((animTime - (SHATTER_T0 + i * 0.038)) / 0.28);
+      const fwdPeel = smooth01((animTime - (SHATTER_T0 + i * 0.036)) / 0.28);
 
       slotFwdSlam[i] = fwdSlam;
       slotFwdPeel[i] = fwdPeel;
 
-      /* Re-fusion & Re-docking along uRet (0 -> 1 covers travel 0.032 -> 0.672):
-         - Sub-phase A (uRet 0.18..0.46): peel drops fwdPeel -> 0 (6 solid 3D WebGL bars re-materialize out of fusing particles!)
-         - Sub-phase B (uRet 0.42..0.96): slam drops fwdSlam -> 0 (6 solid 3D bars curve back into 60° arcs & dock onto 。!) */
       const reSolidify = smooth01((uRet - (0.18 + i * 0.014)) / 0.26);
       const reDock = smooth01((uRet - (0.42 + i * 0.022)) / 0.48);
 
@@ -10883,7 +11344,6 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     morphState.avgSlam = sumSlam / 6;
     morphState.maxSlam = maxSlam;
 
-    /* Update forward phase & completed operation count for autoGlide completion check */
     let landedNow = 0;
     for (let i = 0; i < restOps.length; i++) {
       if (animTime >= restOps[i].revealAt + 0.34) landedNow++;
@@ -10891,19 +11351,16 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     completedCount = landedNow;
     if (uRet > 0.05) {
       phase = uRet < 0.46 ? "refuse" : "redock";
-    } else if (animTime < 0.68) {
+    } else if (animTime < 0.62) {
       phase = "slam";
     } else if (animTime < SHATTER_T0) {
       phase = "headers";
-    } else if (animTime < 2.04) {
+    } else if (animTime < 1.92) {
       phase = "shatter";
     } else {
       phase = "settled";
     }
 
-    /* ==============================================================
-       RENDER 100% MICRO-PARTICLE TYPOGRAPHY & RE-FUSION STREAMS
-       ============================================================== */
     const postFuseFade = 1 - smooth01((uRet - 0.36) / 0.16);
     if (postFuseFade <= 0.004) {
       clearCanvasOnce();
@@ -10913,47 +11370,46 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     if (canvasHasPaint) ctx.clearRect(0, 0, W, H);
     canvasHasPaint = true;
 
-    /* 1. Hairline Table Column Guides & Header Rule (ONLY appear during/after shatter, dissolve first on re-fusion!) */
-    const gridFwd = smooth01((animTime - (SHATTER_T0 + 0.08)) / 0.42);
-    const gridRet = 1 - smooth01(uRet / 0.20);
+    /* 1. Crisp 3x2 Architectural Slot Cards (fade in as the 6 3D WebGL bars shatter into their cards!) */
+    const gridFwd = smooth01((animTime - (SHATTER_T0 + 0.04)) / 0.38);
+    const gridRet = 1 - smooth01(uRet / 0.18);
     const gridAlpha = gridFwd * gridRet;
     if (gridAlpha > 0.01 && restSlots.length === 6) {
-      const xLeft = restSlots[0].x + shiftX;
-      const xRight = restSlots[5].x + restSlots[5].w + shiftX;
-      const yHeadTop = restSlots[0].y + shiftY;
-      const yHeadBot = restSlots[0].y + restSlots[0].h + shiftY;
-      const yBot = yHeadBot + (restTableBottom - (restSlots[0].y + restSlots[0].h)) * gridFwd;
-
       ctx.save();
-      ctx.lineWidth = 1;
-      /* Top gold accent hairline */
-      ctx.strokeStyle = isLight ? "#B47812" : "#FFD24C";
-      ctx.globalAlpha = (isLight ? 0.34 : 0.36) * gridAlpha;
-      ctx.beginPath();
-      ctx.moveTo(xLeft, yHeadTop + 0.5);
-      ctx.lineTo(xRight, yHeadTop + 0.5);
-      ctx.stroke();
+      for (let i = 0; i < 6; i++) {
+        const b = restSlots[i];
+        const cx0 = b.cardX + shiftX;
+        const cy0 = b.cardY + shiftY;
+        const cw = b.cardW;
+        const ch = b.h + (b.cardH - b.h) * gridFwd;
 
-      /* Header-to-ops divider + bottom border + 5 inner column dividers */
-      ctx.strokeStyle = isLight ? "#0F172A" : "#94A3B8";
-      ctx.globalAlpha = (isLight ? 0.14 : 0.18) * gridAlpha;
-      ctx.beginPath();
-      ctx.moveTo(xLeft, yHeadBot + 0.5);
-      ctx.lineTo(xRight, yHeadBot + 0.5);
-      ctx.moveTo(xLeft, yBot + 0.5);
-      ctx.lineTo(xRight, yBot + 0.5);
-      for (let c = 1; c < 6; c++) {
-        const vx = restSlots[c].x + shiftX + 0.5;
-        ctx.moveTo(vx, yHeadTop + 4);
-        ctx.lineTo(vx, yBot);
+        roundRectPath(ctx, cx0, cy0, cw, ch, 10);
+        ctx.fillStyle = isLight ? "rgba(248, 250, 252, 0.90)" : "rgba(8, 13, 25, 0.72)";
+        ctx.globalAlpha = gridAlpha;
+        ctx.fill();
+
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = b.isMain
+          ? (isLight ? "rgba(180, 83, 9, 0.36)" : "rgba(255, 210, 76, 0.34)")
+          : (isLight ? "rgba(29, 78, 216, 0.30)" : "rgba(125, 211, 252, 0.30)");
+        ctx.stroke();
+
+        /* Top metallic accent bar + header divider */
+        ctx.fillStyle = b.isMain ? "#FFD24C" : "#7DD3FC";
+        ctx.globalAlpha = 0.86 * gridAlpha;
+        ctx.fillRect(cx0 + 10, cy0 + 0.5, cw - 20, 2);
+
+        ctx.strokeStyle = isLight ? "rgba(15, 23, 42, 0.12)" : "rgba(148, 163, 184, 0.20)";
+        ctx.globalAlpha = gridAlpha;
+        ctx.beginPath();
+        ctx.moveTo(cx0 + 1, cy0 + b.h + 0.5);
+        ctx.lineTo(cx0 + cw - 1, cy0 + b.h + 0.5);
+        ctx.stroke();
       }
-      ctx.stroke();
       ctx.restore();
     }
 
-    /* 2. Dark Etched Nameplate Backing Window on Solid 3D WebGL Bars + Luminous Coalesced Glyph Core
-          (guarantees 15:1 razor-sharp readability once particles lock onto strokes, and dissolves immediately
-          into 100% free-flying micro-particles the instant shatter starts or re-fusion scroll begins!) */
+    /* 2. Razor-Sharp Retina Vector Typography (locks in smoothly as particles coalesce -> 0.00px blur!) */
     const fuseDissolve = 1 - smooth01(uRet / 0.075);
     ctx.save();
     ctx.textBaseline = "middle";
@@ -10963,73 +11419,112 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       const ms = morphState.slots[i];
       const barSolid = smooth01((ms.slam - 0.62) / 0.30) * (1 - ms.peel);
       if (barSolid > 0.03) {
-        const bx = box.x + 8 + shiftX;
-        const by = ms.cyPx - 12;
-        const bw = Math.min(box.w - 14, box.textW + 14);
-        ctx.fillStyle = isLight ? "#FFFFFF" : "#060910";
-        ctx.globalAlpha = (isLight ? 0.82 : 0.78) * barSolid;
-        ctx.fillRect(bx, by, bw, 24);
+        const bx = box.x + 10 + shiftX;
+        const by = ms.cyPx - 14;
+        const bw = Math.min(box.w - 20, box.textW + 18);
+        roundRectPath(ctx, bx, by, bw, 28, 5);
+        ctx.fillStyle = isLight ? "rgba(255, 255, 255, 0.90)" : "rgba(5, 9, 18, 0.86)";
+        ctx.globalAlpha = barSolid;
+        ctx.fill();
       }
       const headLock = smooth01((slotFwdSlam[i] - 0.72) / 0.24) * fuseDissolve;
       if (headLock > 0.02) {
         ctx.font = box.fontSpec;
-        ctx.globalAlpha = 0.58 * headLock;
+        ctx.globalAlpha = 0.98 * headLock;
         ctx.fillStyle = isLight
           ? (box.isMain ? "#92400E" : "#1E40AF")
           : (box.isMain ? "#FFE066" : "#BAE6FD");
-        ctx.fillText(box.label, box.x + 12 + shiftX, ms.cyPx, box.maxTextW);
+        ctx.fillText(box.label, box.x + 16 + shiftX, ms.cyPx, box.maxTextW);
       }
     }
+
     if (fuseDissolve > 0.02) {
       for (let idx = 0; idx < restOps.length; idx++) {
         const op = restOps[idx];
-        const lockT = animTime - (op.revealAt + 0.16);
+        const box = restSlots[op.slot];
+        const lockT = animTime - (op.revealAt + 0.14);
         if (lockT <= 0) continue;
-        const opLock = smooth01(lockT / 0.28) * fuseDissolve;
+        const opLock = smooth01(lockT / 0.26) * fuseDissolve;
         if (opLock <= 0.02) continue;
+
+        if (!op.empty) {
+          ctx.fillStyle = (box && box.isMain) ? "#FFD24C" : "#7DD3FC";
+          ctx.globalAlpha = 0.92 * opLock;
+          ctx.beginPath();
+          ctx.arc(op.bulletX + shiftX, op.oy + shiftY, 3.1, 0, 6.2831853);
+          ctx.fill();
+        }
+
         ctx.font = op.fontSpec;
-        ctx.globalAlpha = (op.empty ? 0.52 : 0.60) * opLock;
+        ctx.globalAlpha = (op.empty ? 0.62 : 0.98) * opLock;
         ctx.fillStyle = isLight
           ? (op.empty ? "#64748B" : "#0F172A")
-          : (op.empty ? "#94A3B8" : "#FFFFFF");
+          : (op.empty ? "#94A3B8" : "#F8FAFC");
         ctx.fillText(op.text, op.ox + shiftX, op.oy + shiftY, op.maxTextW);
+      }
+    }
+
+    /* Crisp vector GEPA / ACE / OPRO title & AGENT hub label once coalesced */
+    if (restAlgo && fuseDissolve > 0.02) {
+      const algoLock = smooth01((animTime - 0.28) / 0.36) * fuseDissolve;
+      if (algoLock > 0.02) {
+        ctx.save();
+        ctx.font = restAlgo.fontSpec;
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        ctx.globalAlpha = 0.98 * algoLock;
+        ctx.fillStyle = isLight ? "#B45309" : "#FFD24C";
+        ctx.fillText(restAlgo.txt, restAlgo.rightX + shiftX, restAlgo.y + shiftY);
+        ctx.restore();
+      }
+    }
+    if (agentLabelInfo && f.agentHub && fuseDissolve > 0.02) {
+      const agLock = smooth01((animTime - 0.24) / 0.34) * fuseDissolve;
+      if (agLock > 0.02) {
+        ctx.save();
+        ctx.font = agentLabelInfo.fontSpec;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.globalAlpha = 0.92 * agLock;
+        ctx.fillStyle = isLight ? "#334155" : "#E2E8F0";
+        const ay0 = f.agentHub.y + Math.max(44, (f.agentHub.r || 18) * 2.85);
+        ctx.fillText("AGENT", f.agentHub.x, ay0);
+        ctx.restore();
       }
     }
     ctx.restore();
 
-    /* Color buckets for ultra-fast batched Canvas2D particle rendering (< 0.6ms/frame for ~2,600 particles!) */
+    /* 3. Kinetic Micro-Particle Streams (100% active during shatter flight & re-fusion; damp down once vector glyphs lock!) */
     bGold.len = 0;
     bGoldHi.len = 0;
     bIce.len = 0;
     bPlat.len = 0;
     bMuted.len = 0;
 
-    /* 3. AGENT micro-particle tag beneath 。's 12-segment 3D collar */
-    if (agentLabelGrains && f.agentHub && uRet < 0.30) {
-      const agIn = smooth01((animTime - 0.10) / 0.40) * (1 - smooth01(uRet / 0.25));
-      if (agIn > 0.04) {
-        const ax0 = f.agentHub.x - agentLabelGrains.textW * 0.5;
-        const ay0 = f.agentHub.y + Math.max(46, (f.agentHub.r || 20) * 3.0);
-        const gs = agentLabelGrains.grains;
+    if (agentLabelInfo && f.agentHub && uRet < 0.30) {
+      const agIn = smooth01((animTime - 0.08) / 0.36);
+      const agFlight = (1 - smooth01((animTime - 0.30) / 0.26)) * (1 - fuseDissolve * 0.85) + (1 - fuseDissolve);
+      const vis = agIn * Math.min(1, agFlight);
+      if (vis > 0.06) {
+        const ax0 = f.agentHub.x - agentLabelInfo.textW * 0.5;
+        const ay0 = f.agentHub.y + Math.max(44, (f.agentHub.r || 18) * 2.85);
+        const gs = agentLabelInfo.grains;
         for (let k = 0; k < gs.length; k++) {
           const g = gs[k];
-          const jx = Math.cos(nowSec * g.freq + g.phase) * 0.25;
-          const jy = Math.sin(nowSec * g.freq + g.phase) * 0.25;
-          pushBucket(g.accent ? bGold : bMuted, ax0 + g.dx + jx, ay0 + g.dy + jy, g.r * agIn);
+          pushBucket(g.accent ? bGold : bMuted, ax0 + g.dx, ay0 + g.dy, g.r * vis);
         }
       }
     }
 
-    /* 4. GEPA Display Title Micro-Particles (locked 1:1 to live headline baseline at any manual scroll offset!) */
     if (restAlgo && uRet < 0.38) {
-      const layout = window.MVChrono?.getLayout?.();
       const algoBaseY = restAlgo.y + shiftY;
-      const algoIn = smooth01((animTime - 0.04) / 0.50);
+      const algoIn = smooth01((animTime - 0.04) / 0.44);
       const algoFuse = smooth01(uRet / 0.34);
-      const algoAlpha = algoIn * (1 - smooth01((uRet - 0.26) / 0.12));
-      if (algoAlpha > 0.03 && algoBaseY > -40 && algoBaseY < H + 40) {
+      const algoFlight = Math.max(1 - smooth01((animTime - 0.34) / 0.28), algoFuse);
+      const algoAlpha = algoIn * algoFlight * (1 - smooth01((uRet - 0.26) / 0.12));
+      if (algoAlpha > 0.05 && algoBaseY > -40 && algoBaseY < H + 40) {
         const gs = restAlgo.grains;
-        const dstSlot = restSlots[4] || restSlots[0];
+        const dstSlot = restSlots[1] || restSlots[0];
         for (let k = 0; k < gs.length; k++) {
           const g = gs[k];
           const scatter = (1 - algoIn) * 26;
@@ -11041,63 +11536,44 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
             px += (tx - px) * algoFuse;
             py += (ty - py) * algoFuse - Math.sin(algoFuse * Math.PI) * 18;
           }
-          const shimmer = 0.42 * (1 - algoFuse);
-          px += Math.cos(nowSec * g.freq + g.phase) * shimmer;
-          py += Math.sin(nowSec * g.freq * 0.9 + g.phase) * shimmer;
-          pushBucket(g.accent ? bGoldHi : bGold, px, py, g.r * (0.35 + 0.65 * algoAlpha));
+          pushBucket(g.accent ? bGoldHi : bGold, px, py, g.r * algoAlpha);
         }
       }
     }
 
-    /* 5. Six Column Header Titles (`OBSERVE` .. `AFTER EVALUATION`) — 100% Micro-Particles! */
+    /* Header flight & re-fusion particles */
     for (let i = 0; i < restSlots.length; i++) {
       const box = restSlots[i];
       const ms = morphState.slots[i];
-      const headAppear = smooth01((slotFwdSlam[i] - 0.56) / 0.38);
+      const headAppear = smooth01((slotFwdSlam[i] - 0.56) / 0.36);
       if (headAppear <= 0.02) continue;
-
-      /* Subtle crisp shudder when the 3D bar behind the title fractures at SHATTER_T0 */
-      const shatPulse = (animTime > SHATTER_T0 + i * 0.038 && animTime < SHATTER_T0 + i * 0.038 + 0.32 && uRet < 0.02)
-        ? Math.sin((animTime - (SHATTER_T0 + i * 0.038)) * 55) * Math.exp(-(animTime - (SHATTER_T0 + i * 0.038)) * 10) * 2.4
-        : 0;
+      const headSettled = smooth01((slotFwdSlam[i] - 0.80) / 0.18) * fuseDissolve;
       const fuseP = smooth01((uRet - i * 0.012) / 0.30);
-      const gs = box.headGrains;
-      const baseX = box.x + 12 + shiftX;
-      const baseY = ms.cyPx;
+      const grainVis = headAppear * (1 - 0.90 * headSettled) * postFuseFade;
+      if (grainVis < 0.08) continue;
 
+      const gs = box.headGrains;
+      const baseX = box.x + 16 + shiftX;
+      const baseY = ms.cyPx;
       for (let k = 0; k < gs.length; k++) {
         const g = gs[k];
         const emerge = (1 - headAppear) * 10;
         let px = baseX + g.dx + Math.cos(g.phase) * emerge;
-        let py = baseY + g.dy + Math.sin(g.phase) * emerge + shatPulse * Math.sin(g.phase);
-
+        let py = baseY + g.dy + Math.sin(g.phase) * emerge;
         if (fuseP > 0.001) {
-          /* Swirl tightly into the interior core of the re-solidifying 3D WebGL bar! */
           const coreX = box.x + g.ux * box.w + shiftX;
           const coreY = ms.cyPx + (g.uy - 0.5) * (box.h * 0.55);
           px += (coreX - px) * fuseP;
           py += (coreY - py) * fuseP;
         }
-
-        const br = 0.14 * (1 - fuseP);
-        px += Math.cos(nowSec * g.freq + g.phase) * br;
-        py += Math.sin(nowSec * g.freq + g.phase) * br;
-        const tw = 0.90 + 0.16 * Math.sin(nowSec * g.freq * 1.4 + g.phase);
-        const rad = g.r * tw * headAppear * postFuseFade;
-        if (rad < 0.18) continue;
-
-        if (box.isMain) {
-          pushBucket(g.accent ? bGoldHi : bGold, px, py, rad);
-        } else {
-          pushBucket(g.accent ? bPlat : bIce, px, py, rad);
-        }
+        const rad = g.r * grainVis;
+        if (rad < 0.20) continue;
+        if (box.isMain) pushBucket(g.accent ? bGoldHi : bGold, px, py, rad);
+        else pushBucket(g.accent ? bPlat : bIce, px, py, rad);
       }
     }
 
-    /* 6. Shattered Operation Micro-Particles (`Pareto selection`, `Trial parent`, `—`, `Reflect and mutate`,
-          `Check child`, `Evaluate candidate`, `Update pool`):
-          - Forward: erupt from inside their column's 3D WebGL bar -> sift downward -> lock onto glyph strokes!
-          - Re-fusion (`uRet > 0`): lift off the table in magnetic arcs -> pack back into the solidifying 3D bar! */
+    /* Shattered Operation Micro-Particles (erupt from each card's 3D header bar -> lock cleanly into crisp vector ops!) */
     for (let idx = 0; idx < restOps.length; idx++) {
       const op = restOps[idx];
       const box = restSlots[op.slot];
@@ -11107,29 +11583,26 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       const tStart = op.revealAt - 0.08;
       if (animTime <= tStart) continue;
 
+      const opSettled = smooth01((animTime - (op.revealAt + 0.24)) / 0.22) * fuseDissolve;
       const gs = op.grains;
       const fuseBase = (uRet - op.slot * 0.012) / 0.30;
 
       for (let k = 0; k < gs.length; k++) {
         const g = gs[k];
+        if (opSettled > 0.92 && (k & 3) !== 0) continue; /* Fast skip once locked to crisp vector text */
         const localT = animTime - (tStart + g.delay);
         if (localT <= 0) continue;
 
-        /* Forward sifting progress 0 (inside 3D bar) -> 1 (locked on operation glyph stroke) */
-        const sFwd = smooth01(localT / 0.52);
-
+        const sFwd = smooth01(localT / 0.46);
         const barX = box.x + g.ux * box.w + shiftX;
         const barY = ms.cyPx + (g.uy - 0.5) * (box.h * 0.72);
-
         const glyphX = op.ox + g.dx + shiftX;
         const glyphY = op.oy + g.dy + shiftY;
 
-        /* Arc turbulence during downward shatter rain */
         const arc = sFwd * (1 - sFwd) * 4;
-        let px = barX + (glyphX - barX) * sFwd + g.vx * 0.32 * arc;
-        let py = barY + (glyphY - barY) * sFwd - Math.abs(g.vy) * 0.18 * arc;
+        let px = barX + (glyphX - barX) * sFwd + g.vx * 0.30 * arc;
+        let py = barY + (glyphY - barY) * sFwd - Math.abs(g.vy) * 0.16 * arc;
 
-        /* Upward magnetic re-fusion back into the 3D WebGL bar on scroll! */
         const fP = smooth01(fuseBase - g.delay * 0.28);
         if (fP > 0.001) {
           const fuseArc = fP * (1 - fP) * 4;
@@ -11137,29 +11610,18 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
           py = py + (barY - py) * fP - 14 * fuseArc;
         }
 
-        /* Living micro-particle breathing shimmer while settled on glyphs */
-        const settledAmt = sFwd * (1 - fP);
-        if (settledAmt > 0.05) {
-          px += Math.cos(nowSec * g.freq + g.phase) * 0.15 * settledAmt;
-          py += Math.sin(nowSec * g.freq * 1.07 + g.phase) * 0.15 * settledAmt;
-        }
+        const fadeOnLock = 1 - 0.88 * (sFwd * opSettled);
+        const rad = g.r * Math.min(1, localT * 7) * fadeOnLock * postFuseFade;
+        if (rad < 0.20) continue;
 
-        const tw = 0.90 + 0.16 * Math.sin(nowSec * g.freq * 1.35 + g.phase);
-        const rad = g.r * tw * Math.min(1, localT * 7) * postFuseFade;
-        if (rad < 0.18) continue;
-
-        if (op.empty) {
-          pushBucket(bMuted, px, py, rad);
-        } else if (g.accent) {
-          pushBucket(box.isMain ? bGold : bIce, px, py, rad);
-        } else {
-          pushBucket(bPlat, px, py, rad);
-        }
+        if (op.empty) pushBucket(bMuted, px, py, rad);
+        else if (g.accent) pushBucket(box.isMain ? bGold : bIce, px, py, rad);
+        else pushBucket(bPlat, px, py, rad);
       }
     }
 
-    /* 7. Extra Free Shatter Sparks during initial 3D bar fracture (and reverse intake sparks during re-fusion!) */
-    if ((animTime >= SHATTER_T0 && animTime <= 2.20 && uRet < 0.02) || (uRet > 0.01 && uRet < 0.36)) {
+    /* Ambient Shatter Sparks */
+    if ((animTime >= SHATTER_T0 && animTime <= 2.10 && uRet < 0.02) || (uRet > 0.01 && uRet < 0.36)) {
       for (let idx = 0; idx < ambientSparks.length; idx++) {
         const sp = ambientSparks[idx];
         const box = restSlots[sp.slot];
@@ -11172,10 +11634,10 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
           if (u <= 0 || u >= 1) continue;
           const inv = 1 - u;
           px = box.x + sp.ux * box.w + shiftX + sp.vx * 0.55 * inv;
-          py = ms.cyPx + (sp.uy - 0.5) * box.h + (40 + sp.vy * 0.65) * inv;
+          py = ms.cyPx + (sp.uy - 0.5) * box.h + (36 + sp.vy * 0.60) * inv;
           rad = sp.r * Math.sin(u * Math.PI) * postFuseFade;
         } else {
-          const lt = animTime - (SHATTER_T0 + sp.slot * 0.038 + sp.delay);
+          const lt = animTime - (SHATTER_T0 + sp.slot * 0.036 + sp.delay);
           if (lt <= 0 || lt >= sp.life) continue;
           const u = lt / sp.life;
           px = box.x + sp.ux * box.w + shiftX + sp.vx * lt;
@@ -11187,7 +11649,6 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       }
     }
 
-    /* Flush all 5 particle color buckets in 5 ultra-fast batched GPU/Skia paths */
     const drawBucket = (bucket, color) => {
       const n = bucket.len;
       if (!n) return;
@@ -11203,17 +11664,17 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     };
 
     if (isLight) {
-      drawBucket(bMuted, "rgba(100, 116, 139, 0.88)");
-      drawBucket(bPlat,  "rgba(15, 23, 42, 0.94)");
-      drawBucket(bIce,   "rgba(29, 78, 216, 0.92)");
-      drawBucket(bGold,  "rgba(180, 105, 8, 0.95)");
-      drawBucket(bGoldHi,"rgba(146, 64, 14, 0.98)");
+      drawBucket(bMuted, "rgba(100, 116, 139, 0.85)");
+      drawBucket(bPlat,  "rgba(15, 23, 42, 0.92)");
+      drawBucket(bIce,   "rgba(29, 78, 216, 0.90)");
+      drawBucket(bGold,  "rgba(180, 105, 8, 0.94)");
+      drawBucket(bGoldHi,"rgba(146, 64, 14, 0.96)");
     } else {
-      drawBucket(bMuted, "rgba(148, 163, 184, 0.88)");
-      drawBucket(bPlat,  "rgba(248, 250, 252, 0.95)");
-      drawBucket(bIce,   "rgba(186, 230, 253, 0.95)");
-      drawBucket(bGold,  "rgba(255, 210, 76, 0.96)");
-      drawBucket(bGoldHi,"rgba(255, 246, 196, 0.98)");
+      drawBucket(bMuted, "rgba(148, 163, 184, 0.85)");
+      drawBucket(bPlat,  "rgba(248, 250, 252, 0.92)");
+      drawBucket(bIce,   "rgba(186, 230, 253, 0.92)");
+      drawBucket(bGold,  "rgba(255, 210, 76, 0.94)");
+      drawBucket(bGoldHi,"rgba(255, 246, 196, 0.96)");
     }
 
     return morphState;
@@ -11257,7 +11718,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       resetAnimation();
       return api.getState();
     },
-    replay() { resetAnimation(); return api.getState(); },
+    replay() { resetAnimation(); clearCanvasOnce(); return api.getState(); },
+    clear() { resetAnimation(); clearCanvasOnce(); return api.getState(); },
     showAll() { finishInstant(); return api.getState(); },
     getChapterReturnProgress() { return 1 - morphState.avgSlam; },
     getState() {
