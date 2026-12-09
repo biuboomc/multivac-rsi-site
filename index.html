@@ -3801,10 +3801,14 @@ body.intro-is-active #atomicShatterCanvas {
   }
 </script>
 <style>
-/* Unified Clean Architectural Opening (Zero Comic Clutter) */
+/* Print & Architectural Draft-Sketch Opening (Cool Alabaster Stock + Yellow/Black/White + Blueprint Blue) */
 #comicOpening {
+  --paper: #EEF2F7;
+  --carbon: #151922;
+  --gold: #FFC439;
+  --blueprint: #2B78C5;
   position: fixed; inset: 0; z-index: 6000; isolation: isolate;
-  overflow: hidden; color: #F8FAFC; touch-action: none;
+  overflow: hidden; color: var(--carbon); touch-action: none;
 }
 #comicOpening[hidden], html:not(.comic-on) #comicOpening { display: none; }
 html.comic-on, html.comic-on body { overflow: hidden; overscroll-behavior: none; }
@@ -3812,126 +3816,199 @@ html.comic-on #heroPanel, html.comic-on #stageFixedHud, html.comic-on .hstage-ed
   opacity: var(--comic-page-ink, 0);
 }
 html.comic-on #mvChronoCanvas, html.comic-on .intro-static-ring { opacity: var(--comic-form, 0); }
-.comic-paper, #comicDust {
+.comic-paper, .comic-print, .comic-wall, .comic-streaks, #comicDust {
   position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
 }
 .comic-paper {
-  background: radial-gradient(circle at 50% 50%, #0E1422 0%, #070A11 66%, #04060B 100%);
-  will-change: opacity;
+  background:
+    linear-gradient(rgba(43, 120, 197, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 120, 197, 0.055) 1px, transparent 1px),
+    var(--paper);
+  background-size: 32px 32px, 32px 32px, auto;
 }
+.comic-print {
+  background-image: radial-gradient(circle at center, #1E293B 0 0.7px, transparent 1px);
+  background-size: 5.5px 5.5px; opacity: .26;
+  mask-image: linear-gradient(144deg, #000 0, transparent 22%, transparent 78%, #000 100%);
+  -webkit-mask-image: linear-gradient(144deg, #000 0, transparent 22%, transparent 78%, #000 100%);
+}
+.comic-wall { fill: none; stroke: #1E293B; stroke-width: 1.2; overflow: visible; }
 .comic-board {
-  width: min(68vmin, 620px); aspect-ratio: 1; position: absolute;
-  left: 50%; top: 50%; transform: translate(-50%, -50%);
-  will-change: transform, opacity;
+  width: min(78vmin, 790px); aspect-ratio: 1; position: absolute;
+  left: 50%; top: 49.6%; transform: translate(-50%, -50%);
 }
-#ink-plate {
-  display: block; width: 100%; height: 100%; overflow: visible;
-  filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.65));
-}
-#ink-plate > g[id^="ink-"] { transform-box: view-box; transform-origin: 300px 300px; }
+#ink-plate { display: block; width: 100%; height: 100%; overflow: visible; }
+#ink-plate > g[id^="ink-"] { transform-box: view-box; transform-origin: 50% 50%; }
 #ink-observe, #ink-change, #ink-experiment { opacity: 0; }
-.comic-shockwave {
-  position: absolute; left: 50%; top: 50%;
-  width: min(64vmin, 580px); aspect-ratio: 1;
-  transform: translate(-50%, -50%) scale(0.45);
-  border-radius: 50%;
-  border: 1.8px solid rgba(248, 250, 252, 0.65);
-  box-shadow: 0 0 36px rgba(110, 198, 236, 0.24);
-  opacity: 0; pointer-events: none;
-  will-change: transform, opacity;
-}
+.comic-streaks { overflow: visible; opacity: 0; }
 .comic-stamp {
-  position: absolute; left: 50%; top: 50%;
-  width: auto;
-  transform-origin: 50% 50%;
-  opacity: 0; pointer-events: none;
-  will-change: transform, opacity;
-  white-space: nowrap;
-  font: 700 clamp(82px, 13.8vw, 192px)/0.88 var(--display);
-  letter-spacing: -0.012em;
-  color: #FFFFFF;
-  text-transform: uppercase;
-  text-shadow: 0 12px 42px rgba(0, 0, 0, 0.82);
+  position: absolute; left: 50%; top: 45.5%; width: min(80vw, 118vh, 1160px);
+  aspect-ratio: 668 / 116; transform-origin: 50% 85%; opacity: 0; pointer-events: none;
+  will-change: transform, opacity; overflow: visible;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.45));
 }
 #comicSkip {
-  position: absolute; right: max(28px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom));
-  display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 5px 14px;
-  border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 999px;
-  color: rgba(226, 232, 240, 0.82); background: rgba(10, 14, 23, 0.65);
-  backdrop-filter: blur(8px);
-  font: 600 11.5px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
-  transition: border-color 0.16s, color 0.16s, background 0.16s;
+  position: absolute; right: max(28px, env(safe-area-inset-right)); bottom: max(25px, env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 16px;
+  border: 1.8px solid #151922; border-radius: 999px; color: #151922; background: #FFFFFF;
+  box-shadow: 2px 3px 0 #151922;
+  font: 700 12.5px/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; cursor: pointer;
+  transition: transform 0.12s, background 0.14s;
 }
-#comicSkip:hover, #comicSkip:focus-visible { color: #0F172A; background: #F6BE3B; border-color: #F6BE3B; }
-#comicSkip:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
+#comicSkip span { font: 16px/1 var(--sans); }
+#comicSkip:hover, #comicSkip:focus-visible { background: var(--gold); transform: translate(-1px, -1px); }
+#comicSkip:focus-visible { outline: 2px solid var(--carbon); outline-offset: 4px; }
 @media (max-width: 640px) {
-  .comic-board { width: min(86vw, 64vh); }
-  #comicSkip { bottom: max(18px, env(safe-area-inset-bottom)); right: 18px; }
+  .comic-board { width: min(95vw, 70vh); }
+  .comic-stamp { width: 92vw; }
+  #comicSkip { bottom: max(22px, env(safe-area-inset-bottom)); right: 18px; }
+}
+@media (max-height: 470px) and (orientation: landscape) {
+  .comic-board { width: min(76vh, 58vw); }
 }
 </style>
 </head>
 <body class="intro-is-complete rsi-docked labels-ready">
 <div id="comicOpening" role="dialog" aria-modal="true" aria-label="RSI. Observe, change, experiment." data-phase="core">
-  <div class="comic-paper"></div>
-  <div class="comic-board" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" id="ink-plate" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="cleanCoreDisc" cx="42%" cy="35%" r="65%">
-          <stop offset="0%" stop-color="#172033"/>
-          <stop offset="100%" stop-color="#090D16"/>
-        </radialGradient>
-        <path id="introArcObs" d="M 159.99 159.99 A 198.00 198.00 0 0 1 440.01 159.99"/>
-        <path id="introArcChg" d="M 344.54 492.93 A 198.00 198.00 0 0 0 489.35 242.11"/>
-        <path id="introArcExp" d="M 110.65 242.11 A 198.00 198.00 0 0 0 255.46 492.93"/>
-      </defs>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="comic-paper-tear" clipPathUnits="userSpaceOnUse"><path id="comicCut" clip-rule="evenodd"/></clipPath></defs></svg>
+  <div class="comic-paper"><div class="comic-print"></div><svg class="comic-wall" aria-hidden="true"></svg></div>
+  <div class="comic-board" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" id="ink-plate" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="ink-sector-shape" d="M72.9 163.5 A265 265 0 0 1 524.7 159.6 L501.2 218.7 443.3 210.4 A169 169 0 0 0 155.1 213 L136.2 157.6Z"/>
+    <clipPath id="ink-sector-cut"><use href="#ink-sector-shape"/></clipPath>
+    <pattern id="ink-screen-tone" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+      <circle cx="2" cy="2" r="1.08" fill="#151922"/>
+    </pattern>
+    <pattern id="ink-paper-tone" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+      <circle cx="2" cy="2" r="1.08" fill="#F1F5F9"/>
+    </pattern>
+    <pattern id="ink-blue-tone" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <circle cx="2" cy="2" r="0.95" fill="#2B78C5"/>
+    </pattern>
+    <g id="ink-edge-cuts" fill="none" stroke-linecap="butt" stroke-linejoin="miter">
+      <path d="M100.6 144.2 A253 253 0 0 1 169.7 83.1 M382.4 60.8 A253 253 0 0 1 499.4 144.2" stroke-width="2.1"/>
+      <path d="m466 177 16.2 2.2 5.6-15.1 m-11 25 13.2 1.7 5.9-15.4" stroke-width="3.5"/>
+      <path d="m149.5 176 9.7-5.7 m-7.9 11.3 9.6-5.7 m-7.8 11.3 9.6-5.7" stroke-width="2"/>
+    </g>
+    <path id="ink-register-shadow" d="M72.9 163.5 A265 265 0 0 1 524.7 159.6 L501.2 218.7 443.3 210.4 A169 169 0 0 0 155.1 213 L136.2 157.6Z"/>
+    <path id="ink-rsi-lettering" fill-rule="evenodd" d="M0 0H60L77 16V48L62 63H50L76 99H44L24 67H22V99H0Z M22 19V45H49L55 39V25L49 19Z M106 0H163V21H117L110 28V38H146L161 53V81L143 99H80V78H132L138 72V60H103L87 44V19Z M171 0H218V15L205 22V77L213 83V99H165V84L177 77V22L169 16Z"/>
+  </defs>
 
-      <!-- Subtle Guide Track -->
-      <circle cx="300" cy="300" r="198" fill="none" stroke="rgba(148, 163, 184, 0.10)" stroke-width="76"/>
+  <!-- ARCHITECTURAL BLUEPRINT CONSTRUCTION LINES & BLUE OUTER RING + INTERVAL TICKS (草图风 + 间隔与外圈蓝) -->
+  <g id="ink-blueprint-draft" pointer-events="none">
+    <!-- Drafted compass circles & center crosshairs -->
+    <circle cx="300" cy="300" r="289" fill="none" stroke="#2B78C5" stroke-width="0.9" stroke-dasharray="3 5" opacity="0.52"/>
+    <circle cx="300" cy="300" r="153" fill="none" stroke="#2B78C5" stroke-width="1.0" stroke-dasharray="4 4" opacity="0.55"/>
+    <line x1="8" y1="300" x2="592" y2="300" stroke="#2B78C5" stroke-width="0.8" stroke-dasharray="6 6" opacity="0.32"/>
+    <line x1="300" y1="8" x2="300" y2="592" stroke="#2B78C5" stroke-width="0.8" stroke-dasharray="6 6" opacity="0.32"/>
+    <!-- 12-Segment Blue Outer Guard Ring (外圈蓝) -->
+    <path d="M576.3 248.8 A281 281 0 0 1 576.3 351.2 M564.9 393.8 A281 281 0 0 1 513.7 482.5 M482.5 513.7 A281 281 0 0 1 393.8 564.9 M351.2 576.3 A281 281 0 0 1 248.8 576.3 M206.2 564.9 A281 281 0 0 1 117.5 513.7 M86.3 482.5 A281 281 0 0 1 35.1 393.8 M23.7 351.2 A281 281 0 0 1 23.7 248.8 M35.1 206.2 A281 281 0 0 1 86.3 117.5 M117.5 86.3 A281 281 0 0 1 206.2 35.1 M248.8 23.7 A281 281 0 0 1 351.2 23.7 M393.8 35.1 A281 281 0 0 1 482.5 86.3 M513.7 117.5 A281 281 0 0 1 564.9 206.2" fill="none" stroke="#3B89D6" stroke-width="7.5" stroke-linecap="round" opacity="0.86"/>
+    <path d="M576.3 248.8 A281 281 0 0 1 576.3 351.2 M564.9 393.8 A281 281 0 0 1 513.7 482.5 M482.5 513.7 A281 281 0 0 1 393.8 564.9 M351.2 576.3 A281 281 0 0 1 248.8 576.3 M206.2 564.9 A281 281 0 0 1 117.5 513.7 M86.3 482.5 A281 281 0 0 1 35.1 393.8 M23.7 351.2 A281 281 0 0 1 23.7 248.8 M35.1 206.2 A281 281 0 0 1 86.3 117.5 M117.5 86.3 A281 281 0 0 1 206.2 35.1 M248.8 23.7 A281 281 0 0 1 351.2 23.7 M393.8 35.1 A281 281 0 0 1 482.5 86.3 M513.7 117.5 A281 281 0 0 1 564.9 206.2" fill="none" stroke="#151922" stroke-width="1.3" stroke-linecap="round" opacity="0.52"/>
+    <!-- 3 Blue Coupler Interval Nodes on Inner Blueprint Ring r=153 (间隔蓝) -->
+    <circle cx="432.5" cy="223.5" r="5" fill="#5BB5E8" stroke="#151922" stroke-width="1.8"/>
+    <circle cx="300.0" cy="453.0" r="5" fill="#5BB5E8" stroke="#151922" stroke-width="1.8"/>
+    <circle cx="167.5" cy="223.5" r="5" fill="#5BB5E8" stroke="#151922" stroke-width="1.8"/>
+  </g>
 
-      <!-- CENTER MONUMENTAL WHITE 'RSI' -->
-      <g id="ink-core">
-        <circle cx="300" cy="300" r="126" fill="url(#cleanCoreDisc)" stroke="rgba(148, 163, 184, 0.22)" stroke-width="1.5"/>
-        <text x="300" y="306" text-anchor="middle" dominant-baseline="middle"
-              font-family="'Loop Display', 'Barlow Condensed', Impact, sans-serif"
-              font-size="136" font-weight="700" letter-spacing="2"
-              fill="#FFFFFF">RSI</text>
+  <!-- CENTER DRAFTED / SCREEN-PRINTED 'RSI' -->
+  <g id="ink-core">
+    <g transform="translate(194 235) scale(1.1) skewX(-13)" stroke-linejoin="round">
+      <use href="#ink-rsi-lettering" transform="translate(2.5 7.5)" stroke="#151922" stroke-width="9" fill="#151922"/>
+      <use href="#ink-rsi-lettering" transform="translate(1.2 4)" stroke="#151922" stroke-width="4" fill="#FFC439"/>
+      <use href="#ink-rsi-lettering" stroke="#151922" stroke-width="5.8" fill="#FFFFFF"/>
+      <path d="M7 7h34 M112 7h26 M178 7h17" stroke="#EEF2F7" stroke-width="2.4" fill="none"/>
+      <g stroke="#151922" stroke-width="1.3">
+        <path d="m2 85 8 8 m-8-3 5 5 m38-10 12 12 m-8-13 13 13 m25-9 8 8 m-8-3 3 3 m51-22 7 7 m-5-12 8 8 m29 6 12 12 m-8-13 13 13"/>
       </g>
+    </g>
+    <g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="800" letter-spacing="2.2" text-anchor="middle" fill="#151922">
+      <text x="300" y="372">RECURSIVE</text>
+      <text x="301" y="390">SELF-IMPROVEMENT</text>
+    </g>
+  </g>
 
-      <!-- 01 OBSERVE: VIVID SOLAR GOLD (#F6BE3B) -->
-      <g id="ink-observe">
-        <path d="M 111.52 157.97 A 236.00 236.00 0 0 1 488.48 157.97 L 468.82 196.55 L 427.78 203.71 A 160.00 160.00 0 0 0 172.22 203.71 L 154.02 166.23 Z" fill="#F6BE3B" stroke="#080C14" stroke-width="3.2" stroke-linejoin="round"/>
-        <text fill="#0B101B" font-size="21" font-weight="800"
-              font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
-              letter-spacing="2.4" dy="7.4">
-          <textPath href="#introArcObs" startOffset="50%" text-anchor="middle">OBSERVE</textPath>
-        </text>
+  <!-- 01 OBSERVE: VIVID SCREEN-PRINT YELLOW (#FFC439) -->
+  <g id="ink-observe">
+    <g stroke="#151922" stroke-linejoin="round">
+      <use href="#ink-register-shadow" transform="translate(0 4.5)" fill="#151922" stroke-width="6"/>
+      <use href="#ink-sector-shape" fill="#FFC439" stroke-width="5.2"/>
+    </g>
+    <g clip-path="url(#ink-sector-cut)">
+      <path d="M54 139 165 72 118 169 165 219 82 223Z" fill="url(#ink-screen-tone)"/>
+      <use href="#ink-edge-cuts" stroke="#151922"/>
+    </g>
+    <g transform="translate(300 85)" fill="#151922">
+      <g transform="translate(-68 0)" stroke="#151922" stroke-width="2.8" fill="none" stroke-linejoin="round">
+        <path d="M-16 0Q0-18 16 0Q0 18-16 0Z"/>
+        <circle r="5.3" fill="#151922" stroke="none"/><circle cx="1.8" cy="-1.7" r="1.4" fill="#FFC439" stroke="none"/>
       </g>
+      <text x="18" y="9" text-anchor="middle" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="25.5" font-weight="900" letter-spacing="-0.5">OBSERVE</text>
+    </g>
+  </g>
 
-      <!-- 02 CHANGE: CRISP PORCELAIN WHITE (#EEF3F8) -->
-      <g id="ink-change">
-        <path d="M 517.24 207.79 A 236.00 236.00 0 0 1 328.76 534.24 L 305.18 497.93 L 319.50 458.81 A 160.00 160.00 0 0 0 447.28 237.48 L 488.84 240.46 Z" fill="#EEF3F8" stroke="#080C14" stroke-width="3.2" stroke-linejoin="round"/>
-        <text fill="#0B101B" font-size="21" font-weight="800"
-              font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
-              letter-spacing="2.4" dy="7.4">
-          <textPath href="#introArcChg" startOffset="50%" text-anchor="middle">CHANGE</textPath>
-        </text>
+  <!-- 02 CHANGE: CRISP SCREEN-PRINT WHITE (#FFFFFF) -->
+  <g id="ink-change">
+    <g transform="rotate(120 300 300)">
+      <g stroke="#151922" stroke-linejoin="round">
+        <use href="#ink-register-shadow" transform="translate(3.9 -2.25)" fill="#151922" stroke-width="6"/>
+        <use href="#ink-sector-shape" fill="#FFFFFF" stroke-width="5.2"/>
       </g>
+      <g clip-path="url(#ink-sector-cut)">
+        <path d="M53 143 160 84 124 166 168 219 82 223Z" fill="url(#ink-blue-tone)" opacity="0.65"/>
+        <use href="#ink-edge-cuts" stroke="#151922"/>
+      </g>
+    </g>
+    <g transform="translate(487 408) rotate(-60)" fill="#151922">
+      <g transform="translate(-66 0)" fill="none" stroke="#151922" stroke-width="3" stroke-linejoin="miter">
+        <path d="M-15 7h5L6-9h9 M8-15l7 6-7 6 M-15-9h5l4 4 M0 2l5 5h10 M8 1l7 6-7 6"/>
+      </g>
+      <text x="18" y="9" text-anchor="middle" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="25.5" font-weight="900" letter-spacing="-0.5">CHANGE</text>
+    </g>
+  </g>
 
-      <!-- 03 EXPERIMENT: GLACIER STEEL-BLUE (#4F8EC0) -->
-      <g id="ink-experiment">
-        <path d="M 271.24 534.24 A 236.00 236.00 0 0 1 82.76 207.79 L 125.99 205.52 L 152.72 237.48 A 160.00 160.00 0 0 0 280.50 458.81 L 257.14 493.31 Z" fill="#4F8EC0" stroke="#080C14" stroke-width="3.2" stroke-linejoin="round"/>
-        <text fill="#FFFFFF" font-size="20.5" font-weight="800"
-              font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
-              letter-spacing="2.1" dy="7.2">
-          <textPath href="#introArcExp" startOffset="50%" text-anchor="middle">EXPERIMENT</textPath>
-        </text>
+  <!-- 03 EXPERIMENT: DEEP CARBON INK-BLACK (#181C24) -->
+  <g id="ink-experiment">
+    <g transform="rotate(240 300 300)">
+      <g stroke="#151922" stroke-linejoin="round">
+        <use href="#ink-register-shadow" transform="translate(-3.9 -2.25)" fill="#151922" stroke-width="6"/>
+        <use href="#ink-sector-shape" fill="#181C24" stroke-width="5.2"/>
       </g>
-    </svg>
-  </div>
-  <div class="comic-shockwave" id="comicShockwave" aria-hidden="true"></div>
+      <g clip-path="url(#ink-sector-cut)">
+        <path d="M53 143 160 84 124 166 168 219 82 223Z" fill="url(#ink-paper-tone)" opacity=".68"/>
+        <use href="#ink-edge-cuts" stroke="#F8FAFC"/>
+      </g>
+    </g>
+    <g transform="translate(113 408) rotate(60)" fill="#FFFFFF">
+      <g transform="translate(-84 0)" fill="none" stroke="#FFC439" stroke-width="2.8" stroke-linejoin="round">
+        <path d="M-6-13H6 M-4-12v9l-10 15q-1 3 2 3h24q3 0 2-3L4-3v-9 M-7 5h14"/>
+        <circle cx="-2" cy="10" r="1.3" fill="#FFC439" stroke="none"/><circle cx="4" cy="8" r="1.1" fill="#FFC439" stroke="none"/>
+      </g>
+      <text x="15" y="9" text-anchor="middle" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="24" font-weight="900" letter-spacing="-0.5">EXPERIMENT</text>
+    </g>
+  </g>
+</svg></div>
+  <svg class="comic-streaks" aria-hidden="true"></svg>
   <canvas id="comicDust" aria-hidden="true"></canvas>
-  <div class="comic-stamp" id="comicStamp" aria-label="MULTIVAC">MULTIVAC</div>
-  <button type="button" id="comicSkip">Skip <span aria-hidden="true">→</span></button>
+  <svg class="comic-stamp" id="comicStamp" viewBox="-8 -4 657 120" aria-label="MULTIVAC" role="img">
+    <defs>
+      <g id="comic-stamp-face" transform="translate(15 0) skewX(-9)">
+        <path transform="translate(0 0)" fill-rule="evenodd" d="M0 94V7H25L46 44 67 7H94V94H66V53L47 81H43L27 55V94Z"/>
+        <path transform="translate(101 0)" fill-rule="evenodd" d="M0 7H28V62L33 68H49L55 62V7H83V72L63 94H19L0 73Z"/>
+        <path transform="translate(187 0)" fill-rule="evenodd" d="M0 7H28V68H69V94H0Z"/>
+        <path transform="translate(258 0)" fill-rule="evenodd" d="M0 7H77V32H53V94H25V32H0Z"/>
+        <path transform="translate(338 0)" fill-rule="evenodd" d="M0 7H32V94H0Z"/>
+        <path transform="translate(377 0)" fill-rule="evenodd" d="M0 7H29L44 58 61 7H90L58 94H28Z"/>
+        <path transform="translate(463 0)" fill-rule="evenodd" d="M0 94 33 7H64L88 94H59L56 79H36L30 94ZM43 59H52L50 39Z"/>
+        <path transform="translate(554 0)" fill-rule="evenodd" d="M18 7H75V33H33L27 40V61L33 68H74V94H18L0 76V27Z"/>
+      </g>
+    </defs>
+    <g stroke-linejoin="round">
+      <use href="#comic-stamp-face" x="4" y="10" fill="#151922" stroke="#151922" stroke-width="11"/>
+      <use href="#comic-stamp-face" x="1.5" y="4.5" fill="#FFC439" stroke="#151922" stroke-width="8"/>
+      <use href="#comic-stamp-face" fill="#FFFFFF" stroke="#151922" stroke-width="6.5"/>
+    </g>
+  </svg>
+  <button type="button" id="comicSkip">Skip intro <span aria-hidden="true">↗</span></button>
 </div>
 <!-- Minimal Drop-In Header -->
 <header class="top" id="top">
@@ -4105,7 +4182,7 @@ html.comic-on #mvChronoCanvas, html.comic-on .intro-static-ring { opacity: var(-
   <g transform="translate(500 268)">
     <!-- Outer 12-Segment Gate & Compute Rim -->
     <circle r="134" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-    <circle r="125" fill="none" stroke="#94A3B8" stroke-width="6" stroke-dasharray="27 7" opacity="0.58"/>
+    <circle r="125" fill="none" stroke="#3B82F6" stroke-width="6.5" stroke-dasharray="27 7" opacity="0.88"/>
 
     <!-- Inner Working Track -->
     <circle r="98.2" fill="none" stroke="#E2E8F0" stroke-width="28"/>
@@ -4116,15 +4193,15 @@ html.comic-on #mvChronoCanvas, html.comic-on .intro-static-ring { opacity: var(-
     <path d="M -73.0 -65.7 A 98.2 98.2 0 0 1 73.0 -65.7" fill="none" stroke="#FFC439" stroke-width="25" stroke-linecap="round"/>
     <!-- 02 Change -->
     <path d="M 93.4 -30.3 A 98.2 98.2 0 0 1 20.4 96.1" fill="none" stroke="#0F172A" stroke-width="30" stroke-linecap="round"/>
-    <path d="M 93.4 -30.3 A 98.2 98.2 0 0 1 20.4 96.1" fill="none" stroke="#F1F5F9" stroke-width="25" stroke-linecap="round"/>
+    <path d="M 93.4 -30.3 A 98.2 98.2 0 0 1 20.4 96.1" fill="none" stroke="#FFFFFF" stroke-width="25" stroke-linecap="round"/>
     <!-- 03 Experiment -->
     <path d="M -20.4 96.1 A 98.2 98.2 0 0 1 -93.4 -30.3" fill="none" stroke="#0F172A" stroke-width="30" stroke-linecap="round"/>
-    <path d="M -20.4 96.1 A 98.2 98.2 0 0 1 -93.4 -30.3" fill="none" stroke="#1E2634" stroke-width="25" stroke-linecap="round"/>
+    <path d="M -20.4 96.1 A 98.2 98.2 0 0 1 -93.4 -30.3" fill="none" stroke="#171B22" stroke-width="25" stroke-linecap="round"/>
 
     <!-- 3 Glacier-Cyan Coupler Keystones (h1, h2, h3) -->
-    <circle cx="85.0" cy="-49.1" r="9.5" fill="#9BD7F2" stroke="#0F172A" stroke-width="2.2"/>
-    <circle cx="0" cy="98.2" r="9.5" fill="#9BD7F2" stroke="#0F172A" stroke-width="2.2"/>
-    <circle cx="-85.0" cy="-49.1" r="9.5" fill="#9BD7F2" stroke="#0F172A" stroke-width="2.2"/>
+    <circle cx="85.0" cy="-49.1" r="9.5" fill="#60A5FA" stroke="#0F172A" stroke-width="2.2"/>
+    <circle cx="0" cy="98.2" r="9.5" fill="#60A5FA" stroke="#0F172A" stroke-width="2.2"/>
+    <circle cx="-85.0" cy="-49.1" r="9.5" fill="#60A5FA" stroke="#0F172A" stroke-width="2.2"/>
 
     <!-- Large Crisp Curved Centerline Labels (13.5px bold!) -->
     <text fill="#0F172A" font-size="13.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="0.8" dy="4.6"><textPath href="#f1ArcObs" startOffset="50%" text-anchor="middle">OBSERVE</textPath></text>
@@ -7172,56 +7249,71 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       float broad = step(.113, profile.y);
       float paleMode = smoothstep(.4, .72, dot(base, vec3(.25, .55, .20)));
 
-      // Crisp dark obsidian contour ink + pure porcelain white (harmonizes with #FFFFFF display titles, zero muddy yellow-beige!)
-      vec3 ink = vec3(.065, .078, .105);
-      vec3 porcelain = mix(vec3(.945, .960, .982), vec3(.88, .90, .93), paleMode);
-      vec3 solarGold = vec3(.992, .765, .210);
-      vec3 glacier = vec3(.435, .735, .890);
-
-      vec3 accent = mix(glacier, solarGold, smoothstep(-.10, .20, enamel.r - enamel.b));
-      accent = mix(accent, enamel, .24);
-
-      // Couplers & Outer Rim: Vivid Glacier-Cyan + Porcelain Enamel
-      vec3 face = mix(mix(accent, porcelain, .36), porcelain, .46 * broad);
-      face = mix(face, mix(glacier, porcelain, .28), rim);
+      // Crisp Carbon Print Ink + Pure White + Solar Yellow + Vivid Cobalt-Glacier Blue
+      vec3 ink = vec3(.065, .075, .098);
+      vec3 pureWhite = mix(vec3(.960, .972, .988), vec3(.89, .91, .94), paleMode);
+      vec3 yellow = vec3(.992, .765, .200);
+      vec3 blueDeep = vec3(.235, .565, .855);
+      vec3 blueBright = vec3(.485, .775, .965);
 
       float observation = 1. - step(.5, abs(profile.z));
       float change = 1. - step(.5, abs(profile.z - 2.));
       float experiment = 1. - step(.5, abs(profile.z - 4.));
 
-      // 01 OBSERVE: Vivid Solar Amber-Gold
-      face = mix(face, mix(solarGold, porcelain, .06), observation);
-      // 02 CHANGE: Crisp Porcelain-Alabaster White (matches pure #FFFFFF headline & bright sphere highlight!)
-      face = mix(face, porcelain, change);
-      // 03 EXPERIMENT: Deep Slate-Obsidian with crisp Porcelain & Glacier rim catchlight
-      face = mix(face, vec3(.145, .170, .220), experiment);
+      // Default (Couplers h1..h3 & Outer 12 Rails): Vivid Blue!
+      vec3 face = mix(blueBright, pureWhite, .16);
+      vec3 accent = blueDeep;
 
-      accent = mix(accent, vec3(.72, .78, .86), change);
-      accent = mix(accent, vec3(.38, .66, .84), experiment);
+      // Outer 12 Rails (外圈): Vivid Cobalt-Glacier Blue
+      face = mix(face, mix(blueDeep, blueBright, .62), rim);
+      accent = mix(accent, vec3(.310, .655, .925), rim);
 
-      // Clean graphic cel-stepped studio lighting (vivid color blocks + crisp bevels!)
+      // 01 OBSERVE: Vivid Yellow (黄)
+      face = mix(face, yellow, observation);
+      accent = mix(accent, vec3(.935, .645, .095), observation);
+
+      // 02 CHANGE: Crisp Pure White (白)
+      face = mix(face, pureWhite, change);
+      accent = mix(accent, vec3(.795, .835, .888), change);
+
+      // 03 EXPERIMENT: Deep Matte Black/Charcoal (黑 — zero blue fill!)
+      face = mix(face, vec3(.135, .142, .162), experiment);
+      accent = mix(accent, vec3(.205, .216, .244), experiment);
+
+      // Crisp screen-print cel-stepped studio lighting
       float light = dot(n, normalize(vec3(-.48, .66, .59)));
-      vec3 shade = mix(ink, mix(face, vec3(.28, .33, .42), .48), smoothstep(-.28, -.18, light));
-      vec3 color = mix(shade, face, smoothstep(-.01, .065, light));
-      color = mix(color, mix(porcelain, spec, .14), (.74 - .56 * experiment) * smoothstep(.76, .82, light));
-      color = mix(color, accent, .84 * smoothstep(.36, .42, groove));
+      float shadeFloor = mix(.48, .68, rim); // keep outer blue rails bright & readable!
+      vec3 shade = mix(ink, mix(face, vec3(.28, .33, .40), shadeFloor), smoothstep(-.30, -.16, light));
+      vec3 color = mix(shade, face, smoothstep(-.03, .055, light));
+      color = mix(color, mix(pureWhite, spec, .12), (.72 - .58 * experiment) * smoothstep(.77, .82, light));
+      color = mix(color, accent, .86 * smoothstep(.36, .42, groove));
 
-      // Clean architectural graphic contour & recessed keyline (sleeker & sharper than raw comic ink, zero messy /// scratches!)
+      // Print contour & fine recessed keyline (lighter on thin outer blue rails so Blue clearly dominates)
       float edge = max(smoothstep(.86, .95, abs(across)), 1. - smoothstep(.14, .21, abs(dot(n, view))));
       edge = max(edge, 1. - smoothstep(.009, .018, min(arcU, 1. - arcU)));
-      float strip = 1. - smoothstep(.026, .060, abs(across + .25));
-      color = mix(color, ink, max(edge * .92, strip * .72));
+      float strip = (1. - smoothstep(.026, .062, abs(across + .25))) * (1. - .72 * rim);
+      color = mix(color, ink, max(edge * mix(.94, .72, rim), strip * .78));
 
-      // Crisp specular ribbon glint along the machined shoulder + bright rim on Experiment
-      float glint = (1. - smoothstep(.024, .062, abs(across - .68))) *
-                    smoothstep(.46, .51, arcU) * (1. - smoothstep(.84, .88, arcU));
-      color = mix(color, vec3(1.0), glint * .88);
+      // Three crisp print/drafting shoulder strokes (///) on inner modules
+      float hatchU = arcU + .070 * across;
+      float hatch = 1. - smoothstep(.004, .009, min(abs(hatchU - .143), min(abs(hatchU - .169), abs(hatchU - .195))));
+      hatch *= smoothstep(.30, .38, across) * (1. - smoothstep(.69, .77, across));
+      color = mix(color, mix(ink, pureWhite, experiment * .85), hatch * (1. - rim) * .85);
 
-      float expRim = (1. - smoothstep(.065, .120, abs(across - .74))) +
-                     .65 * (1. - smoothstep(.026, .064, abs(across + .77)));
-      color = mix(color, mix(porcelain, glacier, .32), clamp(expRim, 0., 1.) * experiment);
+      // Crisp white specular glint + bright white rim on Black Experiment station so its 3D silhouette pops on dark void
+      float glint = (1. - smoothstep(.025, .064, abs(across - .68))) *
+                    smoothstep(.48, .52, arcU) * (1. - smoothstep(.83, .87, arcU));
+      color = mix(color, pureWhite, glint * .92);
 
-      color = mix(color, mix(accent, enamel, .50), .28 * emphasis * (1. - edge) * (.70 + .30 * sweep));
+      float expBone = (1. - smoothstep(.068, .122, abs(across - .74))) +
+                      .66 * (1. - smoothstep(.028, .066, abs(across + .77)));
+      color = mix(color, pureWhite, clamp(expBone, 0., 1.) * experiment);
+
+      // Subtle sky-blue rim glint on outer 12 rails
+      float rimGlint = (1. - smoothstep(.08, .18, abs(across))) * rim;
+      color = mix(color, vec3(.66, .87, .99), rimGlint * .35);
+
+      color = mix(color, mix(accent, enamel, .45), .26 * emphasis * (1. - edge) * (.70 + .30 * sweep));
       return color * mix(1., .79, ghost);
     }
   `;
@@ -10939,7 +11031,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       const orbBRy    = pose.ry - 0.48 * gGmb;
       const orbBZOff  = -0.58 * exp * 0.56;
       const orbBAlpha = solidA * (
-        (effZone === 7 ? 0.96 : 0.62) * Math.max(0, 1.0 - gGmb - gGat - gFrm) * (1.0 - 0.68 * protoGhost) +
+        (effZone === 7 ? 0.98 : 0.92) * Math.max(0, 1.0 - gGmb - gGat - gFrm) * (1.0 - 0.68 * protoGhost) +
         1.0 * gGmb * dimL1 +
         0.95 * gGat +
         0.36 * gFrm
@@ -13782,7 +13874,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const opening = document.getElementById('comicOpening');
   const board = opening.querySelector('.comic-board');
   const paper = opening.querySelector('.comic-paper');
-  const shockwave = document.getElementById('comicShockwave');
+  const cut = document.getElementById('comicCut');
+  const frame = opening.querySelector('.comic-wall');
+  const streaks = opening.querySelector('.comic-streaks');
   const core = document.getElementById('ink-core');
   const panels = ['observe', 'change', 'experiment'].map(key => document.getElementById('ink-' + key));
   const stamp = document.getElementById('comicStamp');
@@ -13792,8 +13886,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const ctx = canvas.getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const tau = Math.PI * 2;
-  const impactTime = 2.18;
-  const endTime = 3.98;
+  const impactTime = 2.64;
+  const endTime = 4.62;
   const clamp = x => Math.max(0, Math.min(1, x));
   const mix = (a, b, t) => a + (b - a) * t;
   const ramp = (begin, end, t) => clamp((t - begin) / (end - begin));
@@ -13811,33 +13905,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const grains = grainData.map(([x, y, group, tone]) => {
     const depth = random();
     const r = random();
-    // Each outer panel lands in its corresponding hardware station. A minority
-    // of the flakes form the protective rim; the wordmark seeds the Agent stream.
     const station = group ? sectors[(group - 1) * 2] : null;
-    const casing = group && depth > .78;
+    const casing = group && depth > .76;
     const inlet = !group && r > .22;
     const phase = station ? (station.deg + (r - .5) * station.spanDeg * .95) * Math.PI / 180
       : inlet ? 2.02 - 5.6 * r : random() * tau;
     const radius = station ? (casing ? window.MVRingModel.casing.radius : station.radius)
       + (random() - .5) * (casing ? .07 : station.halfWidth * 1.65)
       : inlet ? mix(.875, .15, r) + (random() - .5) * .016 : .14 * Math.sqrt(random());
-    const grain = {
+    return {
       x: x / 600 - .5, y: y / 600 - .5, tone, depth,
       gx: radius * Math.cos(phase), gy: radius * Math.sin(phase), gz: casing ? .035 : .018,
-      delay: ((y / 600) * .095 + random() * .053), drift: random(), size: .9 + 2.35 * random() ** 2,
+      delay: ((y / 600) * .095 + random() * .053), drift: random(), size: .92 + 2.35 * random() ** 2,
       skew: random() * tau, spin: random() * 7 - 3.5, energy: .55 + .8 * random(),
-      tint: Math.floor(random() * 5)
+      tint: casing ? 3 : Math.floor(random() * 5)
     };
-    return grain;
   });
-  const inkRGB = [[79,142,192], [238,243,248], [246,190,59]];
-  const metalRGB = [[238,243,248], [246,190,59], [255,255,255], [110,198,236], [155,215,242]];
+  // Print ink -> 3D Yellow / White / Charcoal-Black / Vivid Blue shard palettes
+  const inkRGB = [[24,28,36], [255,255,255], [255,196,57]];
+  const metalRGB = [[246,248,252], [255,196,57], [255,255,255], [75,163,227], [124,196,245]];
   const palettes = inkRGB.map(ink => metalRGB.map(metal => Array.from({length: 25}, (_, i) => {
     const rgb = ink.map((v, j) => Math.round(mix(v, metal[j], i / 24)));
     return 'rgb(' + rgb.join(',') + ')';
   })));
   const dot = [0, 0], centre = [0, 0];
-  // A torn ink edge opens the paper from the point of contact.
+  // Jagged torn drafting-paper edge opening from the point of impact
   const tearEdge = Array.from({length: 88}, (_, i) => {
     const angle = tau * i / 88;
     const radius = .91 + .041 * Math.sin(angle * 5 + .8)
@@ -13857,10 +13949,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     side = rect.width;
     originX = rect.left + rect.width / 2;
     originY = rect.top + rect.height / 2;
-    pixelRatio = Math.min(1.75, devicePixelRatio || 1);
+    pixelRatio = Math.min(1.65, devicePixelRatio || 1);
     canvas.width = Math.max(1, Math.round(width * pixelRatio));
     canvas.height = Math.max(1, Math.round(height * pixelRatio));
     if (ctx) ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    const trim = Math.max(16, Math.min(43, width * .028));
+    const tick = Math.max(11, Math.min(27, width * .023));
+    let marks = '';
+    for (const x of [trim, width - trim]) for (const y of [trim, height - trim]) {
+      const sx = x < width / 2 ? 1 : -1, sy = y < height / 2 ? 1 : -1;
+      marks += 'M' + (x + sx * tick) + ',' + y + 'h' + (-sx * tick) + 'v' + sy * tick;
+      marks += 'M' + (x - sx * 5) + ',' + (y - sy * 5) + 'h' + (-sx * 3);
+    }
+    // Add top/bottom/left/right blueprint registration crosshairs
+    marks += 'M' + (width/2 - 10) + ',' + trim + 'h20 M' + (width/2) + ',' + (trim - 6) + 'v12';
+    marks += 'M' + (width/2 - 10) + ',' + (height - trim) + 'h20 M' + (width/2) + ',' + (height - trim - 6) + 'v12';
+    frame.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    frame.innerHTML = '<path d="' + marks + '" stroke="#2B78C5" opacity=".75" stroke-width="1.35"/>';
+    const rays = [];
+    const radius = Math.hypot(width, height);
+    for (let i = 0; i < 59; i++) {
+      const a = i * tau / 59 + .016 * Math.sin(i * 39.3);
+      const inner = side * (.41 + .39 * (.5 + .5 * Math.sin(i * 14.7)));
+      const tip = .002 + .0034 * (.5 + .5 * Math.cos(i * 4.17));
+      const at = (angle, r) => (originX + Math.cos(angle) * r).toFixed(1) + ',' + (originY + Math.sin(angle) * r).toFixed(1);
+      rays.push('M' + at(a, inner) + 'L' + at(a - tip, radius) + ' ' + at(a + tip, radius) + 'Z');
+    }
+    streaks.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    streaks.innerHTML = '<path fill="#151922" opacity="0.72" d="' + rays.join('') + '"/>';
   }
   function projector() {
     const project = window.MVChrono?.projectComicPoint;
@@ -13876,14 +13992,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
     const project = projector();
-    const detail = Math.min(1.12, Math.max(.68, side / 560));
-    // Clean, uncrowded metallic micro-particles (stride 2 on desktop, 3 on mobile)
-    const stride = width < 580 ? 3 : 2;
+    const detail = Math.min(1.22, Math.max(.70, side / 550));
+    const stride = width < 580 ? 2 : 1;
     for (let i = 0; i < grains.length; i += stride) {
       const g = grains[i];
-      const dt = t - impactTime - g.delay * 0.72;
+      const dt = t - impactTime - g.delay;
       if (dt < 0) continue;
-      const p = clamp(dt / (1.24 + .36 * g.depth));
+      const p = clamp(dt / (1.44 + .44 * g.depth));
       if (p === 1) continue;
       project(g.gx, g.gy, g.gz, dot);
       const sourceX = g.x * side, sourceY = g.y * side;
@@ -13891,72 +14006,71 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const dx = dot[0] - centre[0], dy = dot[1] - centre[1];
       const a1 = Math.atan2(dy, dx);
       const turn = ((a1 - a0 + 2 * tau) % tau);
-      const travel = ease(.06, 1, p);
+      const travel = ease(.085, 1, p);
       const angle = a0 + turn * travel;
-      const impulse = Math.sin(Math.PI * ease(0, .64, p)) * side * (.075 + g.drift * .085) * g.energy;
-      const radius = mix(Math.hypot(sourceX, sourceY), Math.hypot(dx, dy), ease(.08, .96, p)) + impulse;
-      const carry = ease(.08, .94, p);
+      const impulse = Math.sin(Math.PI * ease(0, .71, p)) * side * (.125 + g.drift * .135) * g.energy;
+      const radius = mix(Math.hypot(sourceX, sourceY), Math.hypot(dx, dy), ease(.12, .96, p)) + impulse;
+      const carry = ease(.11, .94, p);
       const x = mix(originX, centre[0], carry) + radius * Math.cos(angle);
-      const y = mix(originY, centre[1], carry) + radius * Math.sin(angle) + impulse * .10;
-      const fade = (1 - ease(.76, 1, p)) * ease(0, .045, dt);
-      const face = g.skew + g.spin * p * 1.6 + angle;
-      const size = detail * g.size * 0.88 * (1 + .22 * Math.sin(Math.PI * p));
-      const lx = Math.cos(face) * size * 1.45, ly = Math.sin(face) * size * 1.45;
-      const sx = -Math.sin(face) * size * .58, sy = Math.cos(face) * size * .58;
-      ctx.globalAlpha = fade * 0.92;
-      ctx.fillStyle = palettes[g.tone][g.tint][Math.round(ease(.03, .36, p) * 24)];
+      const y = mix(originY, centre[1], carry) + radius * Math.sin(angle) + impulse * .16;
+      const fade = (1 - ease(.79, 1, p)) * ease(0, .055, dt);
+      const face = g.skew + g.spin * p * 2.4 + angle;
+      const size = detail * g.size * (1 + .30 * Math.sin(Math.PI * p));
+      const lx = Math.cos(face) * size * 1.48, ly = Math.sin(face) * size * 1.48;
+      const sx = -Math.sin(face) * size * .64, sy = Math.cos(face) * size * .64;
+      ctx.globalAlpha = fade;
+      ctx.fillStyle = palettes[g.tone][g.tint][Math.round(ease(.035, .38, p) * 24)];
       ctx.beginPath();
       ctx.moveTo(x - lx, y - ly); ctx.lineTo(x + sx, y + sy);
-      ctx.lineTo(x + lx, y + ly); ctx.lineTo(x - sx, y - sy);
-      ctx.closePath();
-      ctx.fill();
+      ctx.lineTo(x + lx, y + ly); ctx.lineTo(x - sx, y - sy); ctx.closePath(); ctx.fill();
+      if (size > 1.7 && p > .09) {
+        ctx.fillStyle = 'rgba(248,250,252,.88)';
+        ctx.beginPath(); ctx.moveTo(x - lx, y - ly); ctx.lineTo(x - sx, y - sy);
+        ctx.lineTo(x + lx * .56, y + ly * .56); ctx.closePath(); ctx.fill();
+      }
     }
     ctx.globalAlpha = 1;
   }
   function render(t) {
-    const phase = t < .36 ? 'core' : t < .82 ? 'observe' : t < 1.28 ? 'change'
-      : t < impactTime ? 'experiment' : t < impactTime + .48 ? 'impact' : 'collect';
+    const phase = t < .40 ? 'core' : t < .90 ? 'observe' : t < 1.40 ? 'change'
+      : t < impactTime ? 'experiment' : t < impactTime + .55 ? 'impact' : 'collect';
     if (opening.dataset.phase !== phase) opening.dataset.phase = phase;
     if (t > impactTime - .15) root.classList.remove('comic-hold');
-
-    // 1. Center RSI settles cleanly without exaggerated bounce
-    const coreIn = ease(0, .34, t);
-    core.style.opacity = String(coreIn);
-    core.style.transform = 'scale(' + (.92 + .08 * coreIn) + ')';
-
-    // 2. Three directional ring segments lock in cleanly step-by-step
-    const starts = [.36, .82, 1.28];
+    const shrink = 1 - ease(.34, .94, t);
+    core.style.opacity = '1';
+    core.style.transform = 'scale(' + (1 + .40 * shrink) + ')';
+    const starts = [.40, .90, 1.40];
     panels.forEach((el, i) => {
-      const u = ease(starts[i], starts[i] + .28, t);
+      const u = ease(starts[i], starts[i] + .29, t);
       el.style.opacity = String(u);
-      el.style.transform = 'rotate(' + (-4 * (1 - u)) + 'deg) scale(' + (.95 + u * .05) + ')';
+      el.style.transform = 'rotate(' + (-10 * (1 - u)) + 'deg) scale(' + (.94 + u * .06) + ')';
     });
-
-    // 3. Authoritative MULTIVAC vertical drop & clean shockwave
     const strikeAge = t - impactTime;
-    board.style.opacity = String(1 - ease(.0, .11, strikeAge));
-    const crush = ease(-.02, .10, strikeAge);
-    board.style.transform = 'translate(-50%, -50%) scale(' + (1 - .05 * crush) + ')';
-
-    const fall = ramp(impactTime - .30, impactTime, t);
-    const dy = -height * 0.92 * Math.pow(1 - fall, 2.5);
-    const impactScale = strikeAge >= 0 ? 1 + 0.045 * Math.exp(-strikeAge * 14) : 1;
-    stamp.style.opacity = String(fall > 0 ? (1 - ease(.22, .68, strikeAge)) * ease(0, .18, fall) : 0);
-    stamp.style.transform = 'translate(-50%, -50%) translateY(' + dy.toFixed(1) + 'px) scale(' + impactScale.toFixed(4) + ')';
-
-    if (shockwave) {
-      const sw = clamp(strikeAge / 0.54);
-      shockwave.style.opacity = String(strikeAge >= 0 && sw < 1 ? (1 - sw) * 0.68 : 0);
-      shockwave.style.transform = 'translate(-50%, -50%) scale(' + (0.62 + sw * 0.95).toFixed(3) + ')';
+    const ripple = Math.max(0, strikeAge);
+    board.style.opacity = String(1 - ease(.01, .15, strikeAge));
+    const crush = ease(-.03, .13, strikeAge);
+    board.style.transform = 'translate(-50%, -50%) scale(' + (1 + .04 * crush) + ',' + (1 - .09 * crush) + ')';
+    const fall = ramp(impactTime - .34, impactTime, t);
+    const glide = ease(.24, .88, strikeAge);
+    const dy = -height * 1.02 * Math.pow(1 - fall, 2.6) - glide * height * .13;
+    const recoil = Math.sin(ripple * 24) * Math.exp(-ripple * 11) * .07;
+    // Keep MULTIVAC stamp bright and crisp through impact, then fade cleanly!
+    stamp.style.opacity = String(fall > 0 ? 1 - ease(.42, .88, strikeAge) : 0);
+    stamp.style.transform = 'translate(-50%,-50%) translateY(' + dy.toFixed(1) + 'px) rotate(-4.5deg) scale(' + (1 + recoil).toFixed(4) + ',' + (1 - recoil).toFixed(4) + ')';
+    streaks.style.opacity = String(.85 * ease(impactTime - .22, impactTime + .025, t) * (1 - ease(.08, .38, strikeAge)));
+    const tear = ease(.12, 1.00, strikeAge);
+    paper.style.opacity = '1';
+    paper.style.visibility = tear === 1 ? 'hidden' : 'visible';
+    if (tear > 0 && tear < 1) {
+      const radius = Math.hypot(Math.max(originX, width - originX), Math.max(originY, height - originY)) * 1.34 * tear;
+      const edge = tearEdge.map(([x, y]) => (originX + radius * x).toFixed(1) + ' ' + (originY + radius * y).toFixed(1));
+      cut.setAttribute('d', 'M0 0H' + width + 'V' + height + 'H0Z M' + edge.join('L') + 'Z');
+      paper.style.clipPath = 'url(#comic-paper-tear)';
+    } else {
+      paper.style.clipPath = '';
     }
-
-    // 4. Smooth dissolve of opening backdrop into the live 3D ring stage (zero jagged paper tear!)
-    const dissolve = ease(.14, .98, strikeAge);
-    paper.style.opacity = String(1 - dissolve);
-    paper.style.visibility = dissolve >= 1 ? 'hidden' : 'visible';
-
-    root.style.setProperty('--comic-form', String(ease(.28, 1.18, strikeAge)));
-    root.style.setProperty('--comic-page-ink', String(ease(.62, 1.48, strikeAge)));
+    root.style.setProperty('--comic-form', String(ease(.56, 1.56, strikeAge)));
+    root.style.setProperty('--comic-page-ink', String(ease(.88, 1.88, strikeAge)));
     if (strikeAge >= 0) paintGrains(t);
   }
   function finish() {

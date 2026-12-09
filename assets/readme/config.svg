@@ -38,7 +38,7 @@
   <g transform="translate(500 268)">
     <!-- Outer 12-Segment Gate & Compute Rim -->
     <circle r="134" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-    <circle r="125" fill="none" stroke="#94A3B8" stroke-width="6" stroke-dasharray="27 7" opacity="0.58"/>
+    <circle r="125" fill="none" stroke="#3B82F6" stroke-width="6.5" stroke-dasharray="27 7" opacity="0.88"/>
 
     <!-- Inner Working Track -->
     <circle r="98.2" fill="none" stroke="#E2E8F0" stroke-width="28"/>
@@ -49,15 +49,15 @@
     <path d="M -73.0 -65.7 A 98.2 98.2 0 0 1 73.0 -65.7" fill="none" stroke="#FFC439" stroke-width="25" stroke-linecap="round"/>
     <!-- 02 Change -->
     <path d="M 93.4 -30.3 A 98.2 98.2 0 0 1 20.4 96.1" fill="none" stroke="#0F172A" stroke-width="30" stroke-linecap="round"/>
-    <path d="M 93.4 -30.3 A 98.2 98.2 0 0 1 20.4 96.1" fill="none" stroke="#F1F5F9" stroke-width="25" stroke-linecap="round"/>
+    <path d="M 93.4 -30.3 A 98.2 98.2 0 0 1 20.4 96.1" fill="none" stroke="#FFFFFF" stroke-width="25" stroke-linecap="round"/>
     <!-- 03 Experiment -->
     <path d="M -20.4 96.1 A 98.2 98.2 0 0 1 -93.4 -30.3" fill="none" stroke="#0F172A" stroke-width="30" stroke-linecap="round"/>
-    <path d="M -20.4 96.1 A 98.2 98.2 0 0 1 -93.4 -30.3" fill="none" stroke="#1E2634" stroke-width="25" stroke-linecap="round"/>
+    <path d="M -20.4 96.1 A 98.2 98.2 0 0 1 -93.4 -30.3" fill="none" stroke="#171B22" stroke-width="25" stroke-linecap="round"/>
 
     <!-- 3 Glacier-Cyan Coupler Keystones (h1, h2, h3) -->
-    <circle cx="85.0" cy="-49.1" r="9.5" fill="#9BD7F2" stroke="#0F172A" stroke-width="2.2"/>
-    <circle cx="0" cy="98.2" r="9.5" fill="#9BD7F2" stroke="#0F172A" stroke-width="2.2"/>
-    <circle cx="-85.0" cy="-49.1" r="9.5" fill="#9BD7F2" stroke="#0F172A" stroke-width="2.2"/>
+    <circle cx="85.0" cy="-49.1" r="9.5" fill="#60A5FA" stroke="#0F172A" stroke-width="2.2"/>
+    <circle cx="0" cy="98.2" r="9.5" fill="#60A5FA" stroke="#0F172A" stroke-width="2.2"/>
+    <circle cx="-85.0" cy="-49.1" r="9.5" fill="#60A5FA" stroke="#0F172A" stroke-width="2.2"/>
 
     <!-- Large Crisp Curved Centerline Labels (13.5px bold!) -->
     <text fill="#0F172A" font-size="13.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="0.8" dy="4.6"><textPath href="#f1ArcObs" startOffset="50%" text-anchor="middle">OBSERVE</textPath></text>
