@@ -3876,95 +3876,81 @@ html.comic-on #mvChronoCanvas, html.comic-on .intro-static-ring { opacity: var(-
     <svg xmlns="http://www.w3.org/2000/svg" id="ink-plate" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
       <defs>
         <path id="ink-sector-shape" d="M72.9 163.5 A265 265 0 0 1 524.7 159.6 L501.2 218.7 443.3 210.4 A169 169 0 0 0 155.1 213 L136.2 157.6Z"/>
-        <linearGradient id="archObsFill" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#292318"/>
-          <stop offset="52%" stop-color="#1C1914"/>
-          <stop offset="100%" stop-color="#12151E"/>
-        </linearGradient>
-        <linearGradient id="archChgFill" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#2E3543"/>
-          <stop offset="50%" stop-color="#1E2430"/>
-          <stop offset="100%" stop-color="#121722"/>
-        </linearGradient>
-        <linearGradient id="archExpFill" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%" stop-color="#172030"/>
-          <stop offset="55%" stop-color="#101622"/>
-          <stop offset="100%" stop-color="#0B0F19"/>
-        </linearGradient>
-        <linearGradient id="archChromeText" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FFFFFF"/>
-          <stop offset="55%" stop-color="#F1F5F9"/>
-          <stop offset="100%" stop-color="#CBD5E1"/>
-        </linearGradient>
-        <radialGradient id="archCoreSphere" cx="36%" cy="32%" r="68%">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
-          <stop offset="55%" stop-color="#1E293B" stop-opacity="0.38"/>
-          <stop offset="100%" stop-color="#070A11" stop-opacity="0.88"/>
+        <radialGradient id="archCoreSphere" cx="36%" cy="30%" r="68%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+          <stop offset="38%" stop-color="#64748B" stop-opacity="0.26"/>
+          <stop offset="100%" stop-color="#0B101B" stop-opacity="0.94"/>
         </radialGradient>
       </defs>
 
-      <!-- CENTER ARCHITECTURAL RSI EMBLEM (Crisp upright white display typography + precision chrome bezel) -->
+      <!-- CENTER GRAPHIC-CHROME SPHERE + CRISP MONUMENTAL WHITE 'RSI' -->
       <g id="ink-core">
-        <circle cx="300" cy="300" r="146" fill="url(#archCoreSphere)" stroke="rgba(226, 232, 240, 0.22)" stroke-width="1.4"/>
-        <circle cx="300" cy="300" r="134" fill="none" stroke="rgba(148, 163, 184, 0.22)" stroke-width="1" stroke-dasharray="3 6"/>
+        <circle cx="300" cy="300" r="144" fill="url(#archCoreSphere)" stroke="#475569" stroke-width="2"/>
+        <circle cx="300" cy="300" r="132" fill="none" stroke="rgba(124, 196, 228, 0.35)" stroke-width="1.2" stroke-dasharray="4 6"/>
         <text x="300" y="294" text-anchor="middle" dominant-baseline="middle"
               font-family="'Loop Display', 'Barlow Condensed', Impact, sans-serif"
-              font-size="126" font-weight="700" letter-spacing="3"
-              fill="url(#archChromeText)">RSI</text>
+              font-size="128" font-weight="700" letter-spacing="3"
+              fill="#FFFFFF">RSI</text>
         <text x="300" y="366" text-anchor="middle"
               font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
               font-size="11.5" font-weight="700" letter-spacing="3.2"
-              fill="rgba(226, 232, 240, 0.76)">RECURSIVE</text>
+              fill="#CBD5E1">RECURSIVE</text>
         <text x="300" y="383" text-anchor="middle"
               font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
               font-size="11.5" font-weight="700" letter-spacing="3.2"
-              fill="rgba(226, 232, 240, 0.76)">SELF-IMPROVEMENT</text>
+              fill="#CBD5E1">SELF-IMPROVEMENT</text>
       </g>
 
-      <!-- SECTOR 01: OBSERVE (Champagne Gold Anodized Titanium + Eye Icon + Crisp White Type) -->
+      <!-- SECTOR 01: VIVID SOLAR GOLD (#FFC439) FILL + OBSIDIAN INK CONTOUR -->
       <g id="ink-observe">
-        <use href="#ink-sector-shape" fill="url(#archObsFill)" stroke="#F2C94C" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M104 152 A248 248 0 0 1 496 150" fill="none" stroke="rgba(242, 201, 76, 0.35)" stroke-width="1.2"/>
-        <g transform="translate(300 86)">
-          <g transform="translate(-74 0)" stroke="#F2C94C" stroke-width="2.3" fill="none" stroke-linejoin="round">
-            <path d="M-15 0 Q0 -15 15 0 Q0 15 -15 0 Z"/>
-            <circle r="4.5" fill="#F2C94C" stroke="none"/>
+        <use href="#ink-sector-shape" transform="translate(0 4)" fill="#05070C"/>
+        <use href="#ink-sector-shape" fill="#FFC439" stroke="#0F172A" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M108 148 A250 250 0 0 1 492 146" fill="none" stroke="rgba(255, 255, 255, 0.55)" stroke-width="2" stroke-linecap="round"/>
+        <g transform="translate(300 86)" fill="#0F172A">
+          <g transform="translate(-74 0)" stroke="#0F172A" stroke-width="2.6" fill="none" stroke-linejoin="round">
+            <path d="M-15 0 Q0 -16 15 0 Q0 16 -15 0 Z"/>
+            <circle r="4.8" fill="#0F172A" stroke="none"/>
+            <circle cx="1.6" cy="-1.5" r="1.4" fill="#FFC439" stroke="none"/>
           </g>
-          <text x="14" y="8" text-anchor="middle"
+          <text x="16" y="8" text-anchor="middle"
                 font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
-                font-size="22" font-weight="700" letter-spacing="2.4" fill="#FFFFFF">OBSERVE</text>
+                font-size="23" font-weight="800" letter-spacing="1.6" fill="#0F172A">OBSERVE</text>
         </g>
       </g>
 
-      <!-- SECTOR 02: CHANGE (Brushed Platinum-Silver Titanium + Mutation Arrows Icon + Crisp White Type) -->
+      <!-- SECTOR 02: CRISP PORCELAIN WHITE (#F1F5F9) FILL (MATCHES WHITE BIG HEADLINE!) -->
       <g id="ink-change">
         <g transform="rotate(120 300 300)">
-          <use href="#ink-sector-shape" fill="url(#archChgFill)" stroke="#E2E8F0" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M104 152 A248 248 0 0 1 496 150" fill="none" stroke="rgba(248, 250, 252, 0.32)" stroke-width="1.2"/>
+          <use href="#ink-sector-shape" transform="translate(3.5 -2)" fill="#05070C"/>
+          <use href="#ink-sector-shape" fill="#F1F5F9" stroke="#0F172A" stroke-width="4.2" stroke-linejoin="round"/>
+          <path d="M108 148 A250 250 0 0 1 492 146" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
         </g>
-        <g transform="translate(487 408) rotate(-60)">
-          <g transform="translate(-68 0)" fill="none" stroke="#E2E8F0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(487 408) rotate(-60)" fill="#0F172A">
+          <g transform="translate(-68 0)" fill="none" stroke="#0F172A" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
             <path d="M-14 6h5L5-8h9 M8-13l6 5-6 5 M-14-8h5l4 4 M0 2l5 4h9 M8 1l6 5-6 5"/>
           </g>
           <text x="16" y="8" text-anchor="middle"
                 font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
-                font-size="22" font-weight="700" letter-spacing="2.4" fill="#FFFFFF">CHANGE</text>
+                font-size="23" font-weight="800" letter-spacing="1.6" fill="#0F172A">CHANGE</text>
         </g>
       </g>
 
-      <!-- SECTOR 03: EXPERIMENT (Deep Tungsten-Steel + Ice-Cyan Flask Icon + Crisp White Type) -->
+      <!-- SECTOR 03: DEEP SLATE-CARBON (#1E2634) + VIVID GLACIER-CYAN (#6EC6EC) RIM & FLASK + PURE WHITE TYPE -->
       <g id="ink-experiment">
         <g transform="rotate(240 300 300)">
-          <use href="#ink-sector-shape" fill="url(#archExpFill)" stroke="#7DD3FC" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M104 152 A248 248 0 0 1 496 150" fill="none" stroke="rgba(125, 211, 252, 0.30)" stroke-width="1.2"/>
+          <use href="#ink-sector-shape" transform="translate(-3.5 -2)" fill="#05070C"/>
+          <use href="#ink-sector-shape" fill="#1E2634" stroke="#6EC6EC" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M108 148 A250 250 0 0 1 492 146" fill="none" stroke="rgba(186, 230, 253, 0.45)" stroke-width="1.8" stroke-linecap="round"/>
         </g>
         <g transform="translate(113 408) rotate(60)">
-          <g transform="translate(-88 0)" fill="none" stroke="#7DD3FC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(-88 0)" fill="none" stroke="#FFC439" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M-5-12H5 M-3.5-11v8l-9 14q-1 2.5 2 2.5h21q3 0 2-2.5l-9-14v-8 M-6 4h12"/>
+            <circle cx="-1.5" cy="9" r="1.3" fill="#FFC439" stroke="none"/>
+            <circle cx="3.5" cy="7.5" r="1.1" fill="#FFC439" stroke="none"/>
           </g>
           <text x="14" y="8" text-anchor="middle"
                 font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
-                font-size="20.5" font-weight="700" letter-spacing="2.1" fill="#FFFFFF">EXPERIMENT</text>
+                font-size="21.5" font-weight="800" letter-spacing="1.4" fill="#FFFFFF">EXPERIMENT</text>
         </g>
       </g>
     </svg>
@@ -4152,24 +4138,24 @@ html.comic-on #mvChronoCanvas, html.comic-on .intro-static-ring { opacity: var(-
     <!-- Inner Working Track -->
     <circle r="92" fill="none" stroke="#E2E8F0" stroke-width="22"/>
 
-    <!-- 3 Machined Architectural Station Arcs (Champagne Gold / Satin Platinum / Deep Slate-Tungsten) -->
+    <!-- 3 Vivid Graphic-Enamel Station Arcs (Solar Gold / Crisp Porcelain / Deep Slate-Carbon) -->
     <!-- 01 Observe -->
-    <path d="M -68.4 -61.6 A 92 92 0 0 1 68.4 -61.6" fill="none" stroke="#B45309" stroke-width="22" stroke-linecap="round"/>
-    <path d="M -68.4 -61.6 A 92 92 0 0 1 68.4 -61.6" fill="none" stroke="#FDE68A" stroke-width="19" stroke-linecap="round"/>
+    <path d="M -68.4 -61.6 A 92 92 0 0 1 68.4 -61.6" fill="none" stroke="#0F172A" stroke-width="23.5" stroke-linecap="round"/>
+    <path d="M -68.4 -61.6 A 92 92 0 0 1 68.4 -61.6" fill="none" stroke="#FFC439" stroke-width="19.5" stroke-linecap="round"/>
     <!-- 02 Change -->
-    <path d="M 87.5 -28.4 A 92 92 0 0 1 19.1 90.0" fill="none" stroke="#64748B" stroke-width="22" stroke-linecap="round"/>
-    <path d="M 87.5 -28.4 A 92 92 0 0 1 19.1 90.0" fill="none" stroke="#F1F5F9" stroke-width="19" stroke-linecap="round"/>
+    <path d="M 87.5 -28.4 A 92 92 0 0 1 19.1 90.0" fill="none" stroke="#0F172A" stroke-width="23.5" stroke-linecap="round"/>
+    <path d="M 87.5 -28.4 A 92 92 0 0 1 19.1 90.0" fill="none" stroke="#F1F5F9" stroke-width="19.5" stroke-linecap="round"/>
     <!-- 03 Experiment -->
-    <path d="M -19.1 90.0 A 92 92 0 0 1 -87.5 -28.4" fill="none" stroke="#0F172A" stroke-width="22" stroke-linecap="round"/>
-    <path d="M -19.1 90.0 A 92 92 0 0 1 -87.5 -28.4" fill="none" stroke="#1E293B" stroke-width="19" stroke-linecap="round"/>
+    <path d="M -19.1 90.0 A 92 92 0 0 1 -87.5 -28.4" fill="none" stroke="#0F172A" stroke-width="23.5" stroke-linecap="round"/>
+    <path d="M -19.1 90.0 A 92 92 0 0 1 -87.5 -28.4" fill="none" stroke="#1E2634" stroke-width="19.5" stroke-linecap="round"/>
 
-    <!-- 3 Anodized Coupler Keystones (h1, h2, h3) -->
-    <circle cx="79.7" cy="-46.0" r="7.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
-    <circle cx="0" cy="92.0" r="7.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
-    <circle cx="-79.7" cy="-46.0" r="7.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+    <!-- 3 Glacier-Cyan Coupler Keystones (h1, h2, h3) -->
+    <circle cx="79.7" cy="-46.0" r="8" fill="#BCE3F5" stroke="#0F172A" stroke-width="2"/>
+    <circle cx="0" cy="92.0" r="8" fill="#BCE3F5" stroke="#0F172A" stroke-width="2"/>
+    <circle cx="-79.7" cy="-46.0" r="8" fill="#BCE3F5" stroke="#0F172A" stroke-width="2"/>
 
     <!-- Curved Centerline Labels -->
-    <text fill="#78350F" font-size="10.2" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.1" dy="3.5"><textPath href="#f1ArcObs" startOffset="50%" text-anchor="middle">OBSERVE</textPath></text>
+    <text fill="#0F172A" font-size="10.2" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.1" dy="3.5"><textPath href="#f1ArcObs" startOffset="50%" text-anchor="middle">OBSERVE</textPath></text>
     <text fill="#0F172A" font-size="10.2" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.1" dy="3.5"><textPath href="#f1ArcChg" startOffset="50%" text-anchor="middle">CHANGE</textPath></text>
     <text fill="#F8FAFC" font-size="9.6" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="0.9" dy="3.5"><textPath href="#f1ArcExp" startOffset="50%" text-anchor="middle">EXPERIMENT</textPath></text>
 
@@ -6871,27 +6857,43 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     bounce: [158, 152, 138]
   };
   const glColor = color => "vec3(" + color.map(c => (c/255).toFixed(6)).join(",") + ")";
-  const glsl = Object.entries(palette).map(([key,rgb]) =>
-    "const vec3 chrome_" + key + "=" + glColor(rgb) + ";"
-  ).join("\n") + `
+  const glsl = `
     vec3 mvPolishedChrome(vec3 n, float lightMode, float time) {
-      float angle=-.13+.095*sin(.21*time)+.035*sin(.39*time);
-      n.xy=mat2(cos(angle),sin(angle),-sin(angle),cos(angle))*n.xy;
-      vec3 r=reflect(vec3(0.,0.,-1.),n);
-      float sky=smoothstep(-.58,.72,.87*r.y-.28*r.x+.20*r.z);
-      float crown=smoothstep(.32,.94,dot(r,vec3(-.45,.73,.50)));
-      // A broad reflected card wraps the curved shoulder.
-      float rail=r.y+.28*r.x-.18*r.z+.13*r.x*r.x;
-      float card=(1.-smoothstep(.16,.49,abs(rail-.35)))*smoothstep(-.40,.55,r.z-.43*r.x);
-      float floorLight=smoothstep(.46,.99,dot(r,vec3(.65,-.67,-.22)));
-      float rim=pow(1.-n.z,3.)*(.17+.39*smoothstep(-.80,.74,-n.x+.43*n.y));
-      float volume=.87+.13*smoothstep(-.79,.86,dot(n,vec3(-.50,.63,.48)));
-      vec3 metal=mix(chrome_graphite*(1.-.14*lightMode),chrome_steel,sky);
-      metal=mix(metal,chrome_silver,.85*crown);
-      metal=mix(metal,chrome_softbox,.93*card);
-      metal=mix(metal,chrome_bounce,.47*floorLight);
-      return mix(metal*volume,chrome_silver,rim);
-    }`;
+      n = normalize(n);
+      vec3 view = vec3(0., 0., 1.);
+      vec3 refl = reflect(-view, n);
+
+      // Crisp graphic-studio environment bands matching the Vivid Enamel Ring (Porcelain White + Solar Gold + Glacier Cyan + Obsidian)
+      vec3 obsidian = mix(vec3(.07, .09, .13), vec3(.22, .26, .33), lightMode);
+      vec3 slateMid = mix(vec3(.28, .35, .46), vec3(.52, .60, .70), lightMode);
+      vec3 porcelain = vec3(.96, .98, 1.0);
+      vec3 solarGold = vec3(1.0, .79, .24);
+      vec3 glacier = vec3(.46, .76, .92);
+
+      // Upper dome softbox band (crisp stepped horizon like a precision graphic chrome bearing)
+      float horizon = refl.y + .14 * refl.x + .03 * sin(time * .55);
+      vec3 col = mix(obsidian, slateMid, smoothstep(-.38, -.06, horizon));
+      col = mix(col, mix(slateMid, porcelain, .62), smoothstep(.04, .22, horizon));
+
+      // Primary pure-white studio key highlight (upper-left, sharp & luminous to match #FFFFFF typography)
+      float keyDot = dot(n, normalize(vec3(-.44, .56, .70)));
+      col = mix(col, porcelain, smoothstep(.58, .76, keyDot) * .94);
+      col += vec3(1.0) * smoothstep(.86, .94, keyDot) * .35;
+
+      // Subtle color-coupled rim reflections from the surrounding Solar-Gold (top-right) & Glacier-Cyan/Porcelain ring!
+      float fresnel = pow(1. - clamp(n.z, 0., 1.), 2.6);
+      float goldBounce = smoothstep(.10, .75, n.y * .7 + n.x * .5) * fresnel;
+      float cyanBounce = smoothstep(.05, .75, -n.y * .55 - n.x * .45) * fresnel;
+      col = mix(col, solarGold, goldBounce * .52);
+      col = mix(col, mix(glacier, porcelain, .35), cyanBounce * .56);
+
+      // Clean dark graphic contour rim at outer silhouette so sphere locks visually with the graphic-enamel ring!
+      float contour = smoothstep(.84, .95, 1. - n.z);
+      col = mix(col, vec3(.06, .075, .10), contour * .72);
+
+      return clamp(col, 0., 1.);
+    }
+  `;
 
   const clamp = x => Math.max(0,Math.min(1,x));
   const mix = (a,b,t) => a+(b-a)*t;
@@ -6952,90 +6954,74 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
 
 </script>
 <script>
-/* Shared machined aerospace-metal finish and outer protective rails — tuned to match the chrome center sphere & white display typography. */
+/* Vivid Graphic-Enamel 3D Ring Finish — vibrant comic-enamel color pop tuned to harmonize with pure #FFFFFF type & graphic-chrome center sphere. */
 (function () {
   "use strict";
   const model=window.MVRingModel, shell=model.casing, tau=2*Math.PI;
   const clamp=(v,a,b)=>v<a?a:v>b?b:v;
   const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
-  const steel=[.15,.19,.26];
+  const steel=[.15,.22,.34];
   const metalGLSL = `
     vec3 mvChassisMetal(vec3 n, vec3 view, float radial, float arcU, float groove, vec3 profile,
                         vec3 base, vec3 spec, vec3 enamel, float emphasis, float sweep, float ghost) {
       view = normalize(view);
       n = faceforward(normalize(n), -view, normalize(n));
-
-      // Studio lighting matched directly to MVChromeMaterial sphere (top-left key + cool rim + softbox strip)
-      vec3 key = normalize(vec3(-.58, .76, .58));
-      vec3 fill = normalize(vec3(.64, -.28, .71));
-      vec3 reflected = reflect(-view, n);
-
-      float kd = max(dot(n, key), 0.);
-      float kFill = max(dot(n, fill), 0.);
-      float sky = n.y * .5 + .5;
-      float fresnel = pow(1. - max(dot(view, n), 0.), 3.2);
-      float softbox = smoothstep(-.08, .92, dot(reflected, key));
-      float specStrip = pow(max(dot(reflected, normalize(vec3(.48, .44, .76))), 0.), 18.);
-      float broadSheen = pow(max(dot(reflected, normalize(vec3(-.32, .68, .66))), 0.), 5.5);
-
-      // Fine CNC radial micro-brushing
       float across = (radial - profile.x) / max(.01, profile.y);
       float rim = step(1.18, profile.x);
-      float brush = mix(.968, 1.032, .5 + .5 * sin(radial * 310. + .35 * sin(arcU * 28.)));
+      float broad = step(.113, profile.y);
+      float paleMode = smoothstep(.4, .72, dot(base, vec3(.25, .55, .20)));
 
-      // Subtle, cohesive 3-station anodized metallic differentiation (NO cartoon flat paint or black ink!)
-      float isObs = 1. - step(.5, abs(profile.z));
-      float isChg = 1. - step(.5, abs(profile.z - 2.));
-      float isExp = 1. - step(.5, abs(profile.z - 4.));
-      float isCoupler = (1. - rim) * (1. - clamp(isObs + isChg + isExp, 0., 1.));
+      // Crisp dark obsidian contour ink + pure porcelain white (harmonizes with #FFFFFF display titles, zero muddy yellow-beige!)
+      vec3 ink = vec3(.065, .078, .105);
+      vec3 porcelain = mix(vec3(.945, .960, .982), vec3(.88, .90, .93), paleMode);
+      vec3 solarGold = vec3(.992, .765, .210);
+      vec3 glacier = vec3(.435, .735, .890);
 
-      // Base alloy: deep satin titanium, subtly shifted per station to harmonize with chrome ball + white title
-      vec3 alloy = mix(vec3(.19, .21, .25), base, .36);
-      vec3 specTint = mix(vec3(.88, .91, .95), spec, .24);
-      vec3 inlayColor = enamel;
+      vec3 accent = mix(glacier, solarGold, smoothstep(-.10, .20, enamel.r - enamel.b));
+      accent = mix(accent, enamel, .24);
 
-      // 01 OBSERVE: Warm Champagne-Titanium alloy + luminous gold optical inlay
-      alloy = mix(alloy, vec3(.28, .24, .17), isObs * .72);
-      specTint = mix(specTint, vec3(1.0, .93, .76), isObs * .65);
-      inlayColor = mix(inlayColor, vec3(1.0, .82, .34), isObs * .85);
+      // Couplers & Outer Rim: Vivid Glacier-Cyan + Porcelain Enamel
+      vec3 face = mix(mix(accent, porcelain, .36), porcelain, .46 * broad);
+      face = mix(face, mix(glacier, porcelain, .28), rim);
 
-      // 02 CHANGE: Crisp Satin-Platinum / Silver-White Titanium (bridges the chrome sphere & white display headline!)
-      alloy = mix(alloy, vec3(.34, .36, .40), isChg * .78);
-      specTint = mix(specTint, vec3(.97, .98, 1.0), isChg * .85);
-      inlayColor = mix(inlayColor, vec3(.94, .97, 1.0), isChg * .82);
+      float observation = 1. - step(.5, abs(profile.z));
+      float change = 1. - step(.5, abs(profile.z - 2.));
+      float experiment = 1. - step(.5, abs(profile.z - 4.));
 
-      // 03 EXPERIMENT: Deep Obsidian-Tungsten Steel + crisp ice-silver inlay
-      alloy = mix(alloy, vec3(.13, .15, .19), isExp * .76);
-      specTint = mix(specTint, vec3(.84, .90, .98), isExp * .60);
-      inlayColor = mix(inlayColor, vec3(.66, .86, 1.0), isExp * .78);
+      // 01 OBSERVE: Vivid Solar Amber-Gold
+      face = mix(face, mix(solarGold, porcelain, .06), observation);
+      // 02 CHANGE: Crisp Porcelain-Alabaster White (matches pure #FFFFFF headline & bright sphere highlight!)
+      face = mix(face, porcelain, change);
+      // 03 EXPERIMENT: Deep Slate-Obsidian with crisp Porcelain & Glacier rim catchlight
+      face = mix(face, vec3(.145, .170, .220), experiment);
 
-      // Couplers & Outer Rim: Cool Anodized Steel-Blue Titanium
-      alloy = mix(alloy, vec3(.17, .22, .29), (isCoupler * .55 + rim * .38));
-      inlayColor = mix(inlayColor, vec3(.58, .86, 1.0), isCoupler * .70);
+      accent = mix(accent, vec3(.72, .78, .86), change);
+      accent = mix(accent, vec3(.38, .66, .84), experiment);
 
-      // Physical studio shading
-      vec3 col = alloy * (.44 + .66 * kd + .18 * kFill + .24 * sky) * brush;
-      col += specTint * (.16 * softbox + .22 * broadSheen + .34 * specStrip + .24 * fresnel);
+      // Clean graphic cel-stepped studio lighting (vivid color blocks + crisp bevels!)
+      float light = dot(n, normalize(vec3(-.48, .66, .59)));
+      vec3 shade = mix(ink, mix(face, vec3(.28, .33, .42), .48), smoothstep(-.28, -.18, light));
+      vec3 color = mix(shade, face, smoothstep(-.01, .065, light));
+      color = mix(color, mix(porcelain, spec, .14), (.74 - .56 * experiment) * smoothstep(.76, .82, light));
+      color = mix(color, accent, .84 * smoothstep(.36, .42, groove));
 
-      // Machined end-cap & outer-shoulder chamfer highlights (clean CNC metallic bevel, zero black ink!)
-      float endBevel = 1. - smoothstep(0., .014, min(arcU, 1. - arcU));
-      float crestBevel = 1. - smoothstep(.04, .13, abs(abs(across) - .78));
-      col += specTint * endBevel * (.10 + .16 * kd);
-      col += specTint * crestBevel * (.06 + .10 * softbox) * (1. - .45 * rim);
+      // Clean architectural graphic contour & recessed keyline (sleeker & sharper than raw comic ink, zero messy /// scratches!)
+      float edge = max(smoothstep(.86, .95, abs(across)), 1. - smoothstep(.14, .21, abs(dot(n, view))));
+      edge = max(edge, 1. - smoothstep(.009, .018, min(arcU, 1. - arcU)));
+      float strip = 1. - smoothstep(.026, .060, abs(across + .25));
+      color = mix(color, ink, max(edge * .92, strip * .72));
 
-      // Recessed precision optical groove & hairline inlay
-      float channel = smoothstep(.46, .58, groove);
-      float grooveLip = 1. - smoothstep(.022, .095, abs(groove - .50));
-      float hairWidth = mix(.065, .095, rim);
-      float hair = 1. - smoothstep(hairWidth, hairWidth * 1.85, abs(across));
-      vec3 litInlay = inlayColor * (.58 + .28 * kd + .18 * softbox + emphasis * (.16 + .22 * pow(sweep, 6.)));
+      // Crisp specular ribbon glint along the machined shoulder + bright rim on Experiment
+      float glint = (1. - smoothstep(.024, .062, abs(across - .68))) *
+                    smoothstep(.46, .51, arcU) * (1. - smoothstep(.84, .88, arcU));
+      color = mix(color, vec3(1.0), glint * .88);
 
-      col = mix(col, col * .56 + litInlay * .16, channel);
-      col = mix(col, litInlay, hair * (.68 + .28 * emphasis));
-      col += specTint * grooveLip * (.11 + .17 * specStrip);
-      col += inlayColor * emphasis * (.06 + .14 * fresnel);
+      float expRim = (1. - smoothstep(.065, .120, abs(across - .74))) +
+                     .65 * (1. - smoothstep(.026, .064, abs(across + .77)));
+      color = mix(color, mix(porcelain, glacier, .32), clamp(expRim, 0., 1.) * experiment);
 
-      return col * mix(1., .79, ghost);
+      color = mix(color, mix(accent, enamel, .50), .28 * emphasis * (1. - edge) * (.70 + .30 * sweep));
+      return color * mix(1., .79, ghost);
     }
   `;
   const points=model.profile.map(([r,z],i)=>({r,z,groove:i>=3&&i<=5?1:0})).map((p,i,a)=>{
@@ -7108,7 +7094,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         float cover=smoothstep(q-.035,q+.035,uPeel);
         if(cover<.008)discard;
         vec3 color=mvChassisMetal(vNormal,-vWorld,vSurface.z,vSurface.x,vSurface.y,vec3(1.30,.048,-1.),
-                                 uBase,uSpec,vec3(.64,.88,1.),0.,0.,0.);
+                                 uBase,uSpec,vec3(.56,.86,1.),0.,0.,0.);
         gl_FragColor=vec4(color,uAlpha*cover);
       }
     `;
@@ -7193,9 +7179,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     if(fade<.005)return;
     const light=!!frame.light;
     ctx.save();ctx.translate(-rect.left,-rect.top);ctx.globalAlpha=.75*fade;
-    const dark=["#282e37","#3a424f","#4b5461","#27343f","#506979","#3a444e","#4b5562","#323b46","#222833","#191e28","#191f29","#242b35"];
-    const pale=["#535a62","#65717c","#78808a","#46505a","#677e8c","#5b6570","#717c86","#56616c","#414a55","#393f48","#393f48","#4b525b"];
-    const shades=light?pale:dark;
+    const ink="#141821", mid=light?"#68899c":"#6ca3be", face=light?"#9cc6da":"#b6dff2", paper="#f1f5f9";
+    const shades=[ink,mid,face,ink,mid,face,paper,ink,ink,mid,ink,ink];
     eachRail(h,0,8,rows=>{
       const side=(r,p)=>[r.p.x+r.dx*p.r+r.zx*p.z,r.p.y+r.dy*p.r+r.zy*p.z];
       for(const j of [9,10,8,11,0,7,1,6,2,5,3,4]){
@@ -13652,8 +13637,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     };
     return grain;
   });
-  const inkRGB = [[148,163,184], [241,245,249], [242,201,76]];
-  const metalRGB = [[226,232,240], [245,208,107], [255,255,255], [125,211,252], [186,198,214]];
+  const inkRGB = [[110,198,236], [241,245,249], [255,196,57]];
+  const metalRGB = [[241,245,249], [255,196,57], [255,255,255], [110,198,236], [188,227,245]];
   const palettes = inkRGB.map(ink => metalRGB.map(metal => Array.from({length: 25}, (_, i) => {
     const rgb = ink.map((v, j) => Math.round(mix(v, metal[j], i / 24)));
     return 'rgb(' + rgb.join(',') + ')';
