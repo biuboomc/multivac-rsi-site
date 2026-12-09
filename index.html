@@ -3800,10 +3800,11 @@ body.intro-is-active #atomicShatterCanvas {
   }
 </script>
 <style>
+/* Sleek Obsidian + Chrome + Monumental White Architectural Opening (Cohesive with 3D Chrome Sphere & White Display Type) */
 #comicOpening {
-  --paper: #eee8d9;
-  --carbon: #211f1d;
-  --gold: #ffc439;
+  --paper: #070A11;
+  --carbon: #F8FAFC;
+  --gold: #F2C94C;
   position: fixed; inset: 0; z-index: 6000; isolation: isolate;
   overflow: hidden; color: var(--carbon); touch-action: none;
 }
@@ -3816,44 +3817,54 @@ html.comic-on #mvChronoCanvas, html.comic-on .intro-static-ring { opacity: var(-
 .comic-paper, .comic-print, .comic-wall, .comic-streaks, #comicDust {
   position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
 }
-.comic-paper { background: var(--paper); }
+.comic-paper {
+  background: radial-gradient(circle at 50% 48%, #101726 0%, #070A11 68%, #04060B 100%);
+}
 .comic-print {
-  background-image: radial-gradient(circle at center, #393126 0 0.65px, transparent 1px);
-  background-size: 5px 5px; opacity: .31;
-  mask-image: linear-gradient(144deg, #000 0, transparent 18%, transparent 82%, #000 100%);
+  background-image: radial-gradient(circle at center, rgba(148, 163, 184, 0.28) 0 0.75px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.45;
 }
-.comic-wall { fill: none; stroke: #28231f; stroke-width: 1; overflow: visible; }
+.comic-wall { fill: none; stroke: rgba(148, 163, 184, 0.35); stroke-width: 1; overflow: visible; }
 .comic-board {
-  width: min(79vmin, 810px); aspect-ratio: 1; position: absolute;
-  left: 50%; top: 49.6%; transform: translate(-50%, -50%);
+  width: min(74vmin, 720px); aspect-ratio: 1; position: absolute;
+  left: 50%; top: 49.5%; transform: translate(-50%, -50%);
 }
-#ink-plate { display: block; width: 100%; height: 100%; overflow: visible; }
+#ink-plate { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 18px 48px rgba(0, 0, 0, 0.72)); }
 #ink-plate > g[id^="ink-"] { transform-box: view-box; transform-origin: 50% 50%; }
 #ink-observe, #ink-change, #ink-experiment { opacity: 0; }
-html[lang^="zh"] .ink-en { display: none; }
-html[lang^="zh"] .ink-zh { display: inline; }
 .comic-streaks { overflow: visible; opacity: 0; }
 .comic-stamp {
-  position: absolute; left: 50%; top: 45.5%; width: min(80vw, 118vh, 1190px);
-  aspect-ratio: 668 / 116; transform-origin: 50% 85%; opacity: 0; pointer-events: none;
-  will-change: transform; overflow: visible;
+  position: absolute; left: 50%; top: 47.5%;
+  width: auto;
+  transform-origin: 50% 50%;
+  opacity: 0; pointer-events: none;
+  will-change: transform, opacity;
+  white-space: nowrap;
+  font: 700 clamp(84px, 14.5vw, 206px)/0.88 var(--display);
+  letter-spacing: -0.018em;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  text-shadow: 0 0 48px rgba(248, 250, 252, 0.28), 0 16px 48px rgba(0, 0, 0, 0.85);
 }
 #comicSkip {
   position: absolute; right: max(28px, env(safe-area-inset-right)); bottom: max(25px, env(safe-area-inset-bottom));
-  display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 6px 15px;
-  border: 1.5px solid #211f1d; border-radius: 30px; color: #211f1d; background: var(--paper);
-  font: 600 13px/1.2 Arial, sans-serif; letter-spacing: .025em; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 15px;
+  border: 1px solid rgba(203, 213, 225, 0.28); border-radius: 999px;
+  color: #E2E8F0; background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  font: 600 12px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+  transition: border-color 0.16s, color 0.16s, background 0.16s;
 }
-#comicSkip span { font: 18px/1 Arial, sans-serif; }
-#comicSkip:hover, #comicSkip:focus-visible { color: #171410; background: var(--gold); }
-#comicSkip:focus-visible { outline: 2px solid var(--carbon); outline-offset: 4px; }
+#comicSkip span { font: 14px/1 var(--sans); }
+#comicSkip:hover, #comicSkip:focus-visible { color: #0F172A; background: #F2C94C; border-color: #F2C94C; }
+#comicSkip:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
 @media (max-width: 640px) {
-  .comic-board { width: min(96vw, 71vh); }
-  .comic-stamp { width: 93vw; }
-  #comicSkip { bottom: max(24px, env(safe-area-inset-bottom)); right: 21px; }
+  .comic-board { width: min(92vw, 68vh); }
+  #comicSkip { bottom: max(20px, env(safe-area-inset-bottom)); right: 18px; }
 }
 @media (max-height: 470px) and (orientation: landscape) {
-  .comic-board { width: min(77vh, 58vw); }
+  .comic-board { width: min(74vh, 56vw); }
 }
 </style>
 </head>
@@ -3861,108 +3872,107 @@ html[lang^="zh"] .ink-zh { display: inline; }
 <div id="comicOpening" role="dialog" aria-modal="true" aria-label="RSI. Observe, change, experiment." data-phase="core">
   <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="comic-paper-tear" clipPathUnits="userSpaceOnUse"><path id="comicCut" clip-rule="evenodd"/></clipPath></defs></svg>
   <div class="comic-paper"><div class="comic-print"></div><svg class="comic-wall" aria-hidden="true"></svg></div>
-  <div class="comic-board" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" id="ink-plate" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-  <defs>
-    <path id="ink-sector-shape" d="M72.9 163.5 A265 265 0 0 1 524.7 159.6 L501.2 218.7 443.3 210.4 A169 169 0 0 0 155.1 213 L136.2 157.6Z"/>
-    <clipPath id="ink-sector-cut"><use href="#ink-sector-shape"/></clipPath>
-    <pattern id="ink-screen-tone" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
-      <circle cx="2" cy="2" r="1.05" fill="#221f1b"/>
-    </pattern>
-    <pattern id="ink-paper-tone" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
-      <circle cx="2" cy="2" r="1.05" fill="#f9f1dd"/>
-    </pattern>
-    <g id="ink-edge-cuts" fill="none" stroke-linecap="butt" stroke-linejoin="miter">
-      <path d="M100.6 144.2 A253 253 0 0 1 169.7 83.1 M382.4 60.8 A253 253 0 0 1 499.4 144.2" stroke-width="2.1"/>
-      <path d="m466 177 16.2 2.2 5.6-15.1 m-11 25 13.2 1.7 5.9-15.4" stroke-width="3.5"/>
-      <path d="m149.5 176 9.7-5.7 m-7.9 11.3 9.6-5.7 m-7.8 11.3 9.6-5.7" stroke-width="2"/>
-    </g>
-    <path id="ink-register-shadow" d="M72.9 163.5 A265 265 0 0 1 524.7 159.6 L501.2 218.7 443.3 210.4 A169 169 0 0 0 155.1 213 L136.2 157.6Z"/>
-    <path id="ink-rsi-lettering" fill-rule="evenodd" d="M0 0H60L77 16V48L62 63H50L76 99H44L24 67H22V99H0Z M22 19V45H49L55 39V25L49 19Z M106 0H163V21H117L110 28V38H146L161 53V81L143 99H80V78H132L138 72V60H103L87 44V19Z M171 0H218V15L205 22V77L213 83V99H165V84L177 77V22L169 16Z"/>
-  </defs>
-  <g id="ink-core">
-    <g transform="translate(194 235) scale(1.1) skewX(-13)" stroke-linejoin="round">
-      <use href="#ink-rsi-lettering" transform="translate(2 7)" stroke="#211f1c" stroke-width="9" fill="#211f1c"/>
-      <use href="#ink-rsi-lettering" transform="translate(1 4)" stroke="#211f1c" stroke-width="4" fill="#ffc439"/>
-      <use href="#ink-rsi-lettering" stroke="#211f1c" stroke-width="5.8" fill="#fff7e4"/>
-      <path d="M7 7h34 M112 7h26 M178 7h17" stroke="#fff" stroke-width="2.6" fill="none"/>
-      <g stroke="#211f1c" stroke-width="1.2">
-        <path d="m2 85 8 8 m-8-3 5 5 m38-10 12 12 m-8-13 13 13 m25-9 8 8 m-8-3 3 3 m51-22 7 7 m-5-12 8 8 m29 6 12 12 m-8-13 13 13"/>
+  <div class="comic-board" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" id="ink-plate" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+      <defs>
+        <path id="ink-sector-shape" d="M72.9 163.5 A265 265 0 0 1 524.7 159.6 L501.2 218.7 443.3 210.4 A169 169 0 0 0 155.1 213 L136.2 157.6Z"/>
+        <linearGradient id="archObsFill" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#292318"/>
+          <stop offset="52%" stop-color="#1C1914"/>
+          <stop offset="100%" stop-color="#12151E"/>
+        </linearGradient>
+        <linearGradient id="archChgFill" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2E3543"/>
+          <stop offset="50%" stop-color="#1E2430"/>
+          <stop offset="100%" stop-color="#121722"/>
+        </linearGradient>
+        <linearGradient id="archExpFill" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#172030"/>
+          <stop offset="55%" stop-color="#101622"/>
+          <stop offset="100%" stop-color="#0B0F19"/>
+        </linearGradient>
+        <linearGradient id="archChromeText" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="55%" stop-color="#F1F5F9"/>
+          <stop offset="100%" stop-color="#CBD5E1"/>
+        </linearGradient>
+        <radialGradient id="archCoreSphere" cx="36%" cy="32%" r="68%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+          <stop offset="55%" stop-color="#1E293B" stop-opacity="0.38"/>
+          <stop offset="100%" stop-color="#070A11" stop-opacity="0.88"/>
+        </radialGradient>
+      </defs>
+
+      <!-- CENTER ARCHITECTURAL RSI EMBLEM (Crisp upright white display typography + precision chrome bezel) -->
+      <g id="ink-core">
+        <circle cx="300" cy="300" r="146" fill="url(#archCoreSphere)" stroke="rgba(226, 232, 240, 0.22)" stroke-width="1.4"/>
+        <circle cx="300" cy="300" r="134" fill="none" stroke="rgba(148, 163, 184, 0.22)" stroke-width="1" stroke-dasharray="3 6"/>
+        <text x="300" y="294" text-anchor="middle" dominant-baseline="middle"
+              font-family="'Loop Display', 'Barlow Condensed', Impact, sans-serif"
+              font-size="126" font-weight="700" letter-spacing="3"
+              fill="url(#archChromeText)">RSI</text>
+        <text x="300" y="366" text-anchor="middle"
+              font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
+              font-size="11.5" font-weight="700" letter-spacing="3.2"
+              fill="rgba(226, 232, 240, 0.76)">RECURSIVE</text>
+        <text x="300" y="383" text-anchor="middle"
+              font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
+              font-size="11.5" font-weight="700" letter-spacing="3.2"
+              fill="rgba(226, 232, 240, 0.76)">SELF-IMPROVEMENT</text>
       </g>
-    </g>
-    <g font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="800" letter-spacing="2" text-anchor="middle" fill="#211f1c">
-      <text x="300" y="372">RECURSIVE</text>
-      <text x="301" y="390">SELF-IMPROVEMENT</text>
-    </g>
-  </g>
-  <g id="ink-observe">
-    <g stroke="#211f1c" stroke-linejoin="round">
-      <use href="#ink-register-shadow" transform="translate(0 4.5)" fill="#211f1c" stroke-width="6"/>
-      <use href="#ink-sector-shape" fill="#ffc439" stroke-width="5.2"/>
-    </g>
-    <g clip-path="url(#ink-sector-cut)">
-      <path d="M54 139 165 72 118 169 165 219 82 223Z" fill="url(#ink-screen-tone)"/>
-      <use href="#ink-edge-cuts" stroke="#211f1c"/>
-    </g>
-    <g transform="translate(300 85)" fill="#211f1c">
-      <g transform="translate(-68 0)" stroke="#211f1c" stroke-width="2.8" fill="none" stroke-linejoin="round">
-        <path d="M-16 0Q0-18 16 0Q0 18-16 0Z"/>
-        <circle r="5.3" fill="#211f1c" stroke="none"/><circle cx="1.8" cy="-1.7" r="1.4" fill="#ffc439" stroke="none"/>
+
+      <!-- SECTOR 01: OBSERVE (Champagne Gold Anodized Titanium + Eye Icon + Crisp White Type) -->
+      <g id="ink-observe">
+        <use href="#ink-sector-shape" fill="url(#archObsFill)" stroke="#F2C94C" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M104 152 A248 248 0 0 1 496 150" fill="none" stroke="rgba(242, 201, 76, 0.35)" stroke-width="1.2"/>
+        <g transform="translate(300 86)">
+          <g transform="translate(-74 0)" stroke="#F2C94C" stroke-width="2.3" fill="none" stroke-linejoin="round">
+            <path d="M-15 0 Q0 -15 15 0 Q0 15 -15 0 Z"/>
+            <circle r="4.5" fill="#F2C94C" stroke="none"/>
+          </g>
+          <text x="14" y="8" text-anchor="middle"
+                font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+                font-size="22" font-weight="700" letter-spacing="2.4" fill="#FFFFFF">OBSERVE</text>
+        </g>
       </g>
-      <g text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="900" letter-spacing="-.9">
-        <text class="ink-en" x="18" y="9">OBSERVE</text>
+
+      <!-- SECTOR 02: CHANGE (Brushed Platinum-Silver Titanium + Mutation Arrows Icon + Crisp White Type) -->
+      <g id="ink-change">
+        <g transform="rotate(120 300 300)">
+          <use href="#ink-sector-shape" fill="url(#archChgFill)" stroke="#E2E8F0" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M104 152 A248 248 0 0 1 496 150" fill="none" stroke="rgba(248, 250, 252, 0.32)" stroke-width="1.2"/>
+        </g>
+        <g transform="translate(487 408) rotate(-60)">
+          <g transform="translate(-68 0)" fill="none" stroke="#E2E8F0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-14 6h5L5-8h9 M8-13l6 5-6 5 M-14-8h5l4 4 M0 2l5 4h9 M8 1l6 5-6 5"/>
+          </g>
+          <text x="16" y="8" text-anchor="middle"
+                font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+                font-size="22" font-weight="700" letter-spacing="2.4" fill="#FFFFFF">CHANGE</text>
+        </g>
       </g>
-    </g>
-  </g>
-  <g id="ink-change">
-    <g transform="rotate(120 300 300)">
-      <g stroke="#211f1c" stroke-linejoin="round">
-        <use href="#ink-register-shadow" transform="translate(3.9 -2.25)" fill="#211f1c" stroke-width="6"/>
-        <use href="#ink-sector-shape" fill="#f4eddc" stroke-width="5.2"/>
+
+      <!-- SECTOR 03: EXPERIMENT (Deep Tungsten-Steel + Ice-Cyan Flask Icon + Crisp White Type) -->
+      <g id="ink-experiment">
+        <g transform="rotate(240 300 300)">
+          <use href="#ink-sector-shape" fill="url(#archExpFill)" stroke="#7DD3FC" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M104 152 A248 248 0 0 1 496 150" fill="none" stroke="rgba(125, 211, 252, 0.30)" stroke-width="1.2"/>
+        </g>
+        <g transform="translate(113 408) rotate(60)">
+          <g transform="translate(-88 0)" fill="none" stroke="#7DD3FC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-5-12H5 M-3.5-11v8l-9 14q-1 2.5 2 2.5h21q3 0 2-2.5l-9-14v-8 M-6 4h12"/>
+          </g>
+          <text x="14" y="8" text-anchor="middle"
+                font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+                font-size="20.5" font-weight="700" letter-spacing="2.1" fill="#FFFFFF">EXPERIMENT</text>
+        </g>
       </g>
-      <g clip-path="url(#ink-sector-cut)">
-        <path d="M53 143 160 84 124 166 168 219 82 223Z" fill="url(#ink-screen-tone)"/>
-        <use href="#ink-edge-cuts" stroke="#211f1c"/>
-      </g>
-    </g>
-    <g transform="translate(487 408) rotate(-60)" fill="#211f1c">
-      <g transform="translate(-66 0)" fill="none" stroke="#211f1c" stroke-width="3" stroke-linejoin="miter">
-        <path d="M-15 7h5L6-9h9 M8-15l7 6-7 6 M-15-9h5l4 4 M0 2l5 5h10 M8 1l7 6-7 6"/>
-      </g>
-      <g text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="900" letter-spacing="-.9">
-        <text class="ink-en" x="18" y="9">CHANGE</text>
-      </g>
-    </g>
-  </g>
-  <g id="ink-experiment">
-    <g transform="rotate(240 300 300)">
-      <g stroke="#211f1c" stroke-linejoin="round">
-        <use href="#ink-register-shadow" transform="translate(-3.9 -2.25)" fill="#211f1c" stroke-width="6"/>
-        <use href="#ink-sector-shape" fill="#302e2b" stroke-width="5.2"/>
-      </g>
-      <g clip-path="url(#ink-sector-cut)">
-        <path d="M53 143 160 84 124 166 168 219 82 223Z" fill="url(#ink-paper-tone)" opacity=".68"/>
-        <use href="#ink-edge-cuts" stroke="#f5edd9"/>
-      </g>
-    </g>
-    <g transform="translate(113 408) rotate(60)" fill="#fff6e2">
-      <g transform="translate(-84 0)" fill="none" stroke="#ffc439" stroke-width="2.8" stroke-linejoin="round">
-        <path d="M-6-13H6 M-4-12v9l-10 15q-1 3 2 3h24q3 0 2-3L4-3v-9 M-7 5h14"/>
-        <circle cx="-2" cy="10" r="1.3" fill="#ffc439" stroke="none"/><circle cx="4" cy="8" r="1.1" fill="#ffc439" stroke="none"/>
-      </g>
-      <g text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24.5" font-weight="900" letter-spacing="-.9">
-        <text class="ink-en" x="15" y="9">EXPERIMENT</text>
-      </g>
-    </g>
-  </g>
-</svg></div>
+    </svg>
+  </div>
   <svg class="comic-streaks" aria-hidden="true"></svg>
   <canvas id="comicDust" aria-hidden="true"></canvas>
-  <svg class="comic-stamp" id="comicStamp" viewBox="-8 -4 657 116" aria-label="MULTIVAC" role="img">
-  <defs><g id="comic-stamp-face" transform="translate(15 0) skewX(-9)"><path transform="translate(0 0)" fill-rule="evenodd" d="M0 94V7H25L46 44 67 7H94V94H66V53L47 81H43L27 55V94Z"/><path transform="translate(101 0)" fill-rule="evenodd" d="M0 7H28V62L33 68H49L55 62V7H83V72L63 94H19L0 73Z"/><path transform="translate(187 0)" fill-rule="evenodd" d="M0 7H28V68H69V94H0Z"/><path transform="translate(258 0)" fill-rule="evenodd" d="M0 7H77V32H53V94H25V32H0Z"/><path transform="translate(338 0)" fill-rule="evenodd" d="M0 7H32V94H0Z"/><path transform="translate(377 0)" fill-rule="evenodd" d="M0 7H29L44 58 61 7H90L58 94H28Z"/><path transform="translate(463 0)" fill-rule="evenodd" d="M0 94 33 7H64L88 94H59L56 79H36L30 94ZM43 59H52L50 39Z"/><path transform="translate(554 0)" fill-rule="evenodd" d="M18 7H75V33H33L27 40V61L33 68H74V94H18L0 76V27Z"/></g></defs>
-  <g stroke-linejoin="round" stroke="#201d1a"><use href="#comic-stamp-face" x="3" y="10" fill="#201d1a" stroke-width="10"/>
-  <use href="#comic-stamp-face" fill="#fff3d6" stroke-width="10"/><use href="#comic-stamp-face" fill="#ffc439" stroke-width="3"/></g>
-</svg>
-  <button type="button" id="comicSkip">Skip intro <span aria-hidden="true">↗</span></button>
+  <div class="comic-stamp" id="comicStamp" aria-label="MULTIVAC">MULTIVAC</div>
+  <button type="button" id="comicSkip">Skip <span aria-hidden="true">↗</span></button>
 </div>
 
 <!-- Minimal Drop-In Header -->
@@ -4121,48 +4131,52 @@ html[lang^="zh"] .ink-zh { display: inline; }
   <circle cx="872" cy="326" r="4" fill="#334155"/>
 
   <!-- ============================================================
-       CENTERPIECE: THE UNIFIED MULTIVAC-RSI RING (cx=640, cy=226)
-       Matches the 3-tone comic-enamel ring (Gold / Cream / Charcoal + Cobalt Rim)
+       CENTERPIECE: SLEEK ARCHITECTURAL MULTIVAC-RSI RING + CHROME SPHERE (cx=640, cy=226)
        ============================================================ -->
+  <defs>
+    <radialGradient id="f1ChromeBall" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="28%" stop-color="#E2E8F0"/>
+      <stop offset="68%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </radialGradient>
+    <path id="f1ArcObs" d="M -68.4 -61.6 A 92 92 0 0 1 68.4 -61.6"/>
+    <path id="f1ArcChg" d="M 19.1 90.0 A 92 92 0 0 0 87.5 -28.4"/>
+    <path id="f1ArcExp" d="M -87.5 -28.4 A 92 92 0 0 0 -19.1 90.0"/>
+  </defs>
   <g transform="translate(640 226)">
     <!-- Outer 12-Segment Gate & Compute Rim -->
-    <circle r="134" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
-    <circle r="126" fill="none" stroke="#64748B" stroke-width="6" stroke-dasharray="28 7" opacity="0.45"/>
+    <circle r="134" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+    <circle r="124" fill="none" stroke="#94A3B8" stroke-width="5.5" stroke-dasharray="28 7" opacity="0.52"/>
 
     <!-- Inner Working Track -->
-    <circle r="92" fill="none" stroke="#CBD5E1" stroke-width="22" opacity="0.45"/>
+    <circle r="92" fill="none" stroke="#E2E8F0" stroke-width="22"/>
 
-    <!-- 3 Main Enamel Arcs (12 o'clock Gold Observe, 4 o'clock Cream Change, 8 o'clock Charcoal Experiment) -->
-    <!-- Observe (-138 deg to -42 deg) -->
-    <path d="M -68.4 -61.6 A 92 92 0 0 1 68.4 -61.6" fill="none" stroke="#211F1D" stroke-width="25" stroke-linecap="round"/>
-    <path d="M -68.4 -61.6 A 92 92 0 0 1 68.4 -61.6" fill="none" stroke="#FFC439" stroke-width="20" stroke-linecap="round"/>
-    <!-- Change (-18 deg to +78 deg) -->
-    <path d="M 87.5 -28.4 A 92 92 0 0 1 19.1 90.0" fill="none" stroke="#211F1D" stroke-width="25" stroke-linecap="round"/>
-    <path d="M 87.5 -28.4 A 92 92 0 0 1 19.1 90.0" fill="none" stroke="#F4EDDC" stroke-width="20" stroke-linecap="round"/>
-    <!-- Experiment (+102 deg to +198 deg) -->
-    <path d="M -19.1 90.0 A 92 92 0 0 1 -87.5 -28.4" fill="none" stroke="#211F1D" stroke-width="25" stroke-linecap="round"/>
-    <path d="M -19.1 90.0 A 92 92 0 0 1 -87.5 -28.4" fill="none" stroke="#302E2B" stroke-width="20" stroke-linecap="round"/>
+    <!-- 3 Machined Architectural Station Arcs (Champagne Gold / Satin Platinum / Deep Slate-Tungsten) -->
+    <!-- 01 Observe -->
+    <path d="M -68.4 -61.6 A 92 92 0 0 1 68.4 -61.6" fill="none" stroke="#B45309" stroke-width="22" stroke-linecap="round"/>
+    <path d="M -68.4 -61.6 A 92 92 0 0 1 68.4 -61.6" fill="none" stroke="#FDE68A" stroke-width="19" stroke-linecap="round"/>
+    <!-- 02 Change -->
+    <path d="M 87.5 -28.4 A 92 92 0 0 1 19.1 90.0" fill="none" stroke="#64748B" stroke-width="22" stroke-linecap="round"/>
+    <path d="M 87.5 -28.4 A 92 92 0 0 1 19.1 90.0" fill="none" stroke="#F1F5F9" stroke-width="19" stroke-linecap="round"/>
+    <!-- 03 Experiment -->
+    <path d="M -19.1 90.0 A 92 92 0 0 1 -87.5 -28.4" fill="none" stroke="#0F172A" stroke-width="22" stroke-linecap="round"/>
+    <path d="M -19.1 90.0 A 92 92 0 0 1 -87.5 -28.4" fill="none" stroke="#1E293B" stroke-width="19" stroke-linecap="round"/>
 
-    <!-- 3 Handoff Coupler Keystones (h1, h2, h3) -->
-    <circle cx="79.7" cy="-46.0" r="8.5" fill="#DCEEF2" stroke="#211F1D" stroke-width="2"/>
-    <circle cx="0" cy="92.0" r="8.5" fill="#DCEEF2" stroke="#211F1D" stroke-width="2"/>
-    <circle cx="-79.7" cy="-46.0" r="8.5" fill="#DCEEF2" stroke="#211F1D" stroke-width="2"/>
+    <!-- 3 Anodized Coupler Keystones (h1, h2, h3) -->
+    <circle cx="79.7" cy="-46.0" r="7.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+    <circle cx="0" cy="92.0" r="7.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+    <circle cx="-79.7" cy="-46.0" r="7.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
 
-    <!-- Curved Centerline Paths (r=92) so Station Labels Sit Dead-Center Inside Each Enamel Band -->
-    <defs>
-      <path id="f1ArcObs" d="M -68.4 -61.6 A 92 92 0 0 1 68.4 -61.6"/>
-      <path id="f1ArcChg" d="M 19.1 90.0 A 92 92 0 0 0 87.5 -28.4"/>
-      <path id="f1ArcExp" d="M -87.5 -28.4 A 92 92 0 0 0 -19.1 90.0"/>
-    </defs>
-    <text fill="#211F1D" font-size="10.5" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.1" dy="3.5"><textPath href="#f1ArcObs" startOffset="50%" text-anchor="middle">OBSERVE</textPath></text>
-    <text fill="#211F1D" font-size="10.5" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.1" dy="3.5"><textPath href="#f1ArcChg" startOffset="50%" text-anchor="middle">CHANGE</textPath></text>
-    <text fill="#FFF7E4" font-size="9.8" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="0.9" dy="3.5"><textPath href="#f1ArcExp" startOffset="50%" text-anchor="middle">EXPERIMENT</textPath></text>
+    <!-- Curved Centerline Labels -->
+    <text fill="#78350F" font-size="10.2" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.1" dy="3.5"><textPath href="#f1ArcObs" startOffset="50%" text-anchor="middle">OBSERVE</textPath></text>
+    <text fill="#0F172A" font-size="10.2" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.1" dy="3.5"><textPath href="#f1ArcChg" startOffset="50%" text-anchor="middle">CHANGE</textPath></text>
+    <text fill="#F8FAFC" font-size="9.6" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="0.9" dy="3.5"><textPath href="#f1ArcExp" startOffset="50%" text-anchor="middle">EXPERIMENT</textPath></text>
 
-    <!-- Central Chrome Agent Core -->
-    <circle r="44" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-    <circle r="24" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
-    <circle cx="-7" cy="-7" r="6.5" fill="#F8FAFC" opacity="0.85"/>
-    <text x="0" y="36" fill="#475569" font-size="9.8" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" text-anchor="middle" letter-spacing="1.2">AGENT</text>
+    <!-- Central Polished Chrome Agent Sphere -->
+    <circle r="44" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+    <circle r="24" fill="url(#f1ChromeBall)" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="0" y="37" fill="#475569" font-size="9.5" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" text-anchor="middle" letter-spacing="1.3">AGENT</text>
     <text x="0" y="152" fill="#64748B" font-size="11" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" text-anchor="middle" letter-spacing="1.4">ONE UNIFIED LOOP</text>
   </g>
 
@@ -6712,10 +6726,10 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       const length = growth * module.spanDeg * radians;
       const steps = Math.max(1, Math.ceil(module.steps * (shape.detail || .6) * growth));
       const color = shape.accent || (outer || (generation === 0 && module.isMain) ? "#aa925c" : "#819baa");
-      const panel = module.isMain && i === 0 ? [[28,26,26],[151,126,76],[246,191,58],[250,223,154],[234,173,48]]
-        : module.isMain && i === 2 ? [[28,26,26],[151,145,130],[239,230,204],[251,245,221],[202,184,148]]
-        : module.isMain && i === 4 ? [[28,26,26],[45,43,40],[57,54,51],[86,82,75],[67,64,58],[238,226,198]]
-        : [[28,26,26],[99,113,117],[173,196,195],[224,229,213],[97,157,173]];
+      const panel = module.isMain && i === 0 ? [[26,30,38],[92,78,52],[168,142,88],[242,212,138],[242,201,76]]
+        : module.isMain && i === 2 ? [[28,33,42],[96,104,116],[164,174,188],[236,242,248],[226,232,240]]
+        : module.isMain && i === 4 ? [[18,22,30],[44,52,66],[72,84,102],[168,186,208],[125,211,252],[203,213,225]]
+        : [[22,28,38],[62,78,96],[108,132,156],[196,216,232],[125,211,252]];
       let prev = strip(start, module);
       face(prev, panel, -1, null);
       for (let j=1;j<=steps;j++) {
@@ -6938,85 +6952,117 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
 
 </script>
 <script>
-/* Shared machined finish and the outer protective rails that accompany the working ring. */
+/* Shared machined aerospace-metal finish and outer protective rails — tuned to match the chrome center sphere & white display typography. */
 (function () {
   "use strict";
   const model=window.MVRingModel, shell=model.casing, tau=2*Math.PI;
-  const steel=[.13,.20,.32];
+  const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+  const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+  const steel=[.15,.19,.26];
   const metalGLSL = `
     vec3 mvChassisMetal(vec3 n, vec3 view, float radial, float arcU, float groove, vec3 profile,
                         vec3 base, vec3 spec, vec3 enamel, float emphasis, float sweep, float ghost) {
-      view=normalize(view);
-      n=faceforward(normalize(n),-view,normalize(n));
-      float across=(radial-profile.x)/profile.y;
-      float rim=step(1.18,profile.x);
-      float broad=step(.113,profile.y);
-      float paleMode=smoothstep(.4,.72,dot(base,vec3(.25,.55,.20)));
-      vec3 ink=vec3(.102,.100,.101);
-      vec3 cream=mix(vec3(.961,.922,.808),vec3(.895,.85,.744),paleMode);
-      vec3 gold=vec3(.97,.725,.185), cobalt=vec3(.345,.566,.650);
-      vec3 accent=mix(cobalt,gold,smoothstep(-.10,.20,enamel.r-enamel.b));
-      accent=mix(accent,enamel,.26);
-      vec3 face=mix(mix(accent,cream,.42),cream,.50*broad);
-      face=mix(face,mix(cobalt,cream,.37),rim);
-      float observation=1.-step(.5,abs(profile.z));
-      float change=1.-step(.5,abs(profile.z-2.));
-      float experiment=1.-step(.5,abs(profile.z-4.));
-      face=mix(face,mix(gold,cream,.09),observation);
-      face=mix(face,cream,change);
-      face=mix(face,vec3(.165,.157,.150),experiment);
-      accent=mix(accent,vec3(.79,.72,.58),change);
-      accent=mix(accent,vec3(.275,.26,.235),experiment);
-      float light=dot(n,normalize(vec3(-.48,.66,.59)));
-      vec3 shade=mix(ink,mix(face,vec3(.39,.39,.36),.56),smoothstep(-.27,-.21,light));
-      vec3 color=mix(shade,face,smoothstep(.01,.055,light));
-      color=mix(color,mix(cream,spec,.12),(.72-.59*experiment)*smoothstep(.79,.82,light));
-      color=mix(color,accent,.86*smoothstep(.36,.42,groove));
+      view = normalize(view);
+      n = faceforward(normalize(n), -view, normalize(n));
 
-      // Contour, printed spot colour and a fine keyline across the face.
-      float edge=max(smoothstep(.85,.94,abs(across)),1.-smoothstep(.16,.23,abs(dot(n,view))));
-      edge=max(edge,1.-smoothstep(.010,.020,min(arcU,1.-arcU)));
-      float strip=1.-smoothstep(.030,.068,abs(across+.25));
-      color=mix(color,ink,max(edge,strip*.82));
+      // Studio lighting matched directly to MVChromeMaterial sphere (top-left key + cool rim + softbox strip)
+      vec3 key = normalize(vec3(-.58, .76, .58));
+      vec3 fill = normalize(vec3(.64, -.28, .71));
+      vec3 reflected = reflect(-view, n);
 
-      // Three diagonal strokes at one shoulder, with a paper glint on the rim.
-      float hatchU=arcU+.070*across;
-      float hatch=1.-smoothstep(.004,.009,min(abs(hatchU-.143),min(abs(hatchU-.169),abs(hatchU-.195))));
-      hatch*=smoothstep(.30,.38,across)*(1.-smoothstep(.69,.77,across));
-      color=mix(color,ink,hatch*(1.-rim)*.90);
-      float glint=(1.-smoothstep(.026,.065,abs(across-.68)))*
-                  smoothstep(.50,.53,arcU)*(1.-smoothstep(.83,.86,arcU));
-      color=mix(color,cream,glint);
-      float bone=(1.-smoothstep(.070,.125,abs(across-.74)))+
-                 .66*(1.-smoothstep(.028,.067,abs(across+.77)));
-      color=mix(color,cream,clamp(bone,0.,1.)*experiment);
-      color=mix(color,mix(accent,enamel,.50),.27*emphasis*(1.-edge)*(.70+.30*sweep));
-      return color*mix(1.,.79,ghost);
+      float kd = max(dot(n, key), 0.);
+      float kFill = max(dot(n, fill), 0.);
+      float sky = n.y * .5 + .5;
+      float fresnel = pow(1. - max(dot(view, n), 0.), 3.2);
+      float softbox = smoothstep(-.08, .92, dot(reflected, key));
+      float specStrip = pow(max(dot(reflected, normalize(vec3(.48, .44, .76))), 0.), 18.);
+      float broadSheen = pow(max(dot(reflected, normalize(vec3(-.32, .68, .66))), 0.), 5.5);
+
+      // Fine CNC radial micro-brushing
+      float across = (radial - profile.x) / max(.01, profile.y);
+      float rim = step(1.18, profile.x);
+      float brush = mix(.968, 1.032, .5 + .5 * sin(radial * 310. + .35 * sin(arcU * 28.)));
+
+      // Subtle, cohesive 3-station anodized metallic differentiation (NO cartoon flat paint or black ink!)
+      float isObs = 1. - step(.5, abs(profile.z));
+      float isChg = 1. - step(.5, abs(profile.z - 2.));
+      float isExp = 1. - step(.5, abs(profile.z - 4.));
+      float isCoupler = (1. - rim) * (1. - clamp(isObs + isChg + isExp, 0., 1.));
+
+      // Base alloy: deep satin titanium, subtly shifted per station to harmonize with chrome ball + white title
+      vec3 alloy = mix(vec3(.19, .21, .25), base, .36);
+      vec3 specTint = mix(vec3(.88, .91, .95), spec, .24);
+      vec3 inlayColor = enamel;
+
+      // 01 OBSERVE: Warm Champagne-Titanium alloy + luminous gold optical inlay
+      alloy = mix(alloy, vec3(.28, .24, .17), isObs * .72);
+      specTint = mix(specTint, vec3(1.0, .93, .76), isObs * .65);
+      inlayColor = mix(inlayColor, vec3(1.0, .82, .34), isObs * .85);
+
+      // 02 CHANGE: Crisp Satin-Platinum / Silver-White Titanium (bridges the chrome sphere & white display headline!)
+      alloy = mix(alloy, vec3(.34, .36, .40), isChg * .78);
+      specTint = mix(specTint, vec3(.97, .98, 1.0), isChg * .85);
+      inlayColor = mix(inlayColor, vec3(.94, .97, 1.0), isChg * .82);
+
+      // 03 EXPERIMENT: Deep Obsidian-Tungsten Steel + crisp ice-silver inlay
+      alloy = mix(alloy, vec3(.13, .15, .19), isExp * .76);
+      specTint = mix(specTint, vec3(.84, .90, .98), isExp * .60);
+      inlayColor = mix(inlayColor, vec3(.66, .86, 1.0), isExp * .78);
+
+      // Couplers & Outer Rim: Cool Anodized Steel-Blue Titanium
+      alloy = mix(alloy, vec3(.17, .22, .29), (isCoupler * .55 + rim * .38));
+      inlayColor = mix(inlayColor, vec3(.58, .86, 1.0), isCoupler * .70);
+
+      // Physical studio shading
+      vec3 col = alloy * (.44 + .66 * kd + .18 * kFill + .24 * sky) * brush;
+      col += specTint * (.16 * softbox + .22 * broadSheen + .34 * specStrip + .24 * fresnel);
+
+      // Machined end-cap & outer-shoulder chamfer highlights (clean CNC metallic bevel, zero black ink!)
+      float endBevel = 1. - smoothstep(0., .014, min(arcU, 1. - arcU));
+      float crestBevel = 1. - smoothstep(.04, .13, abs(abs(across) - .78));
+      col += specTint * endBevel * (.10 + .16 * kd);
+      col += specTint * crestBevel * (.06 + .10 * softbox) * (1. - .45 * rim);
+
+      // Recessed precision optical groove & hairline inlay
+      float channel = smoothstep(.46, .58, groove);
+      float grooveLip = 1. - smoothstep(.022, .095, abs(groove - .50));
+      float hairWidth = mix(.065, .095, rim);
+      float hair = 1. - smoothstep(hairWidth, hairWidth * 1.85, abs(across));
+      vec3 litInlay = inlayColor * (.58 + .28 * kd + .18 * softbox + emphasis * (.16 + .22 * pow(sweep, 6.)));
+
+      col = mix(col, col * .56 + litInlay * .16, channel);
+      col = mix(col, litInlay, hair * (.68 + .28 * emphasis));
+      col += specTint * grooveLip * (.11 + .17 * specStrip);
+      col += inlayColor * emphasis * (.06 + .14 * fresnel);
+
+      return col * mix(1., .79, ghost);
     }
   `;
-  const smooth=(lo,hi,x)=>{const t=Math.max(0,Math.min(1,(x-lo)/(hi-lo)));return t*t*(3-2*t);};
-  const points=model.profile.map(([r,z],i,profile)=>{
-    const before=profile[(i+profile.length-1)%profile.length],after=profile[(i+1)%profile.length];
-    const dr=(after[0]-before[0])*shell.halfWidth,dz=(after[1]-before[1])*shell.halfHeight;
-    const len=Math.hypot(dr,dz);
-    return {r,z,nr:dz/len,nz:-dr/len,groove:i===3||i===4||i===5?1:0};
+  const points=model.profile.map(([r,z],i)=>({r,z,groove:i>=3&&i<=5?1:0})).map((p,i,a)=>{
+    const prev=a[(i-1+a.length)%a.length],next=a[(i+1)%a.length];
+    const dr=next.r-prev.r,dz=(next.z-prev.z)*model.zScale,len=Math.hypot(dr,dz)||1;
+    return {...p,nr:dz/len,nz:-dr/len};
   });
-
-  // The same material coordinate that winds the six inner elements also owns the
-  // twelve rails. Rail zero crosses the seam, so its two ends join in the rest pose.
-  function eachRail(h,phase,steps,render) {
-    const half=shell.spanDeg/720, sourceZ=shell.halfHeight*model.zScale;
-    const intervals=h.survivors;
-    if (!intervals.length) return;
-    for(let k=0;k<=shell.count;k++) {
-      const centre=k/shell.count;
-      for(const intact of intervals){
-        const start=Math.max(centre-half,intact.start),end=Math.min(centre+half,intact.end);
-        if(end<=start+1e-7)continue;
-        const pieces=Math.max(1,Math.ceil(steps*(end-start)/(2*half)-1e-7)),rows=[];
-        for(let i=0;i<=pieces;i++){
-          const m=start+(end-start)*i/pieces,angle=(1/3-m)*tau,polar=angle+phase;
-          const project=(r,z)=>h.projectCasing(m,r,z,polar);
+  function eachRail(h,phase,baseSteps,render){
+    const project=(r,z)=>({x:h.sx+r*h.scale,y:h.sy-z*h.scale*.47515,depth:-r*h.scale*1.55e-4});
+    for(const slot of h.survivors){
+      const base=slot*tau/shell.count+phase, span=shell.spanDeg*Math.PI/180;
+      const centre=base-h.wind*slot*tau/shell.count, half=.5*(span+h.wind*(tau-span));
+      const keep=[[centre-half,centre+half]];
+      if(h.cutFront>0){
+        const front=1.5*Math.PI,cut=h.cutFront*Math.PI,next=[];
+        for(const [a,b] of keep)for(const shift of [-tau,0,tau]){
+          const lo=Math.max(a,front-cut+shift),hi=Math.min(b,front+cut+shift);
+          if(hi-lo>1e-4)next.push([lo,hi]);
+        }
+        keep.splice(0,keep.length,...next);
+      }
+      for(const [a,b] of keep){
+        const steps=Math.max(3,Math.ceil(baseSteps*(b-a)/span)),rows=[];
+        const start=(centre+half-b)/(2*half),end=(centre+half-a)/(2*half);
+        for(let i=0;i<=steps;i++){
+          const m=a+(b-a)*i/steps, sourceZ=-Math.sin(m-centre)*shell.radius*h.wind;
+          const angle=base-(m-centre)/(1+h.wind*(shell.count-1));
           const p=project(shell.radius,0),r=project(shell.radius+shell.halfWidth,0),z=project(shell.radius,sourceZ);
           rows.push({p,dx:r.x-p.x,dy:r.y-p.y,dd:r.depth-p.depth,zx:z.x-p.x,zy:z.y-p.y,zd:z.depth-p.depth,
             radialAngle:Math.atan2((p.y-r.y)/.8799,r.x-p.x),
@@ -7062,7 +7108,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         float cover=smoothstep(q-.035,q+.035,uPeel);
         if(cover<.008)discard;
         vec3 color=mvChassisMetal(vNormal,-vWorld,vSurface.z,vSurface.x,vSurface.y,vec3(1.30,.048,-1.),
-                                 uBase,uSpec,vec3(.64,.90,1.),0.,0.,0.);
+                                 uBase,uSpec,vec3(.64,.88,1.),0.,0.,0.);
         gl_FragColor=vec4(color,uAlpha*cover);
       }
     `;
@@ -7147,11 +7193,11 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     if(fade<.005)return;
     const light=!!frame.light;
     ctx.save();ctx.translate(-rect.left,-rect.top);ctx.globalAlpha=.75*fade;
-    const ink="#201f20", mid=light?"#77898c":"#6e858c", face=light?"#9fb4b5":"#afc6c5", paper="#efe6cd";
-    const shades=[ink,mid,face,ink,mid,face,paper,ink,ink,mid,ink,ink];
+    const dark=["#282e37","#3a424f","#4b5461","#27343f","#506979","#3a444e","#4b5562","#323b46","#222833","#191e28","#191f29","#242b35"];
+    const pale=["#535a62","#65717c","#78808a","#46505a","#677e8c","#5b6570","#717c86","#56616c","#414a55","#393f48","#393f48","#4b525b"];
+    const shades=light?pale:dark;
     eachRail(h,0,8,rows=>{
       const side=(r,p)=>[r.p.x+r.dx*p.r+r.zx*p.z,r.p.y+r.dy*p.r+r.zy*p.z];
-      // Paint the back/bottom first and the machined crest last, retaining the thin groove.
       for(const j of [9,10,8,11,0,7,1,6,2,5,3,4]){
         const face=points[j],next=points[(j+1)%points.length];
         ctx.fillStyle=shades[j];ctx.beginPath();
@@ -7165,7 +7211,6 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   }
   window.MVAssemblyCasing=Object.freeze({metalGLSL,drawGL,draw2D});
 })();
-
 </script>
 <script>
 /* Multivac-RSI · the shared WebGL stage. The algorithm chapter owns its local particle surface. */
@@ -13569,8 +13614,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const ctx = canvas.getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const tau = Math.PI * 2;
-  const impactTime = 3.66;
-  const endTime = 5.94;
+  const impactTime = 2.76;
+  const endTime = 4.78;
   const clamp = x => Math.max(0, Math.min(1, x));
   const mix = (a, b, t) => a + (b - a) * t;
   const ramp = (begin, end, t) => clamp((t - begin) / (end - begin));
@@ -13607,8 +13652,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     };
     return grain;
   });
-  const inkRGB = [[34,31,29], [246,238,213], [255,194,48]];
-  const metalRGB = [[182,192,196], [230,192,118], [245,230,196], [130,142,153], [219,218,206]];
+  const inkRGB = [[148,163,184], [241,245,249], [242,201,76]];
+  const metalRGB = [[226,232,240], [245,208,107], [255,255,255], [125,211,252], [186,198,214]];
   const palettes = inkRGB.map(ink => metalRGB.map(metal => Array.from({length: 25}, (_, i) => {
     const rgb = ink.map((v, j) => Math.round(mix(v, metal[j], i / 24)));
     return 'rgb(' + rgb.join(',') + ')';
@@ -13658,7 +13703,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       rays.push('M' + at(a, inner) + 'L' + at(a - tip, radius) + ' ' + at(a + tip, radius) + 'Z');
     }
     streaks.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
-    streaks.innerHTML = '<path fill="#27221f" d="' + rays.join('') + '"/>';
+    streaks.innerHTML = '<path fill="rgba(226,232,240,0.22)" d="' + rays.join('') + '"/>';
   }
   function projector() {
     const project = window.MVChrono?.projectComicPoint;
@@ -13723,31 +13768,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     ctx.globalAlpha = 1;
   }
   function render(t) {
-    const phase = t < .60 ? 'core' : t < 1.23 ? 'observe' : t < 1.86 ? 'change'
+    const phase = t < .42 ? 'core' : t < .94 ? 'observe' : t < 1.46 ? 'change'
       : t < impactTime ? 'experiment' : t < impactTime + .57 ? 'impact' : 'collect';
     if (opening.dataset.phase !== phase) opening.dataset.phase = phase;
     // Hold the hero renderer while the opening covers it. Wake it just before impact.
     if (t > impactTime - .15) root.classList.remove('comic-hold');
     const shrink = 1 - ease(.36, .98, t);
     core.style.transform = 'scale(' + (1 + .43 * shrink) + ')';
-    const starts = [.60, 1.23, 1.86];
+    const starts = [.42, .94, 1.46];
     panels.forEach((el, i) => {
-      const u = ease(starts[i], starts[i] + .26, t);
+      const u = ease(starts[i], starts[i] + .30, t);
       el.style.opacity = u;
-      el.style.transform = 'rotate(' + (-13 * (1 - u)) + 'deg) scale(' + (.93 + u * .07) + ')';
+      el.style.transform = 'rotate(' + (-10 * (1 - u)) + 'deg) scale(' + (.94 + u * .06) + ')';
     });
     const strikeAge = t - impactTime;
     const ripple = Math.max(0, strikeAge);
-    board.style.opacity = 1 - ease(.016, .19, strikeAge);
-    const crush = ease(-.03, .14, strikeAge);
-    board.style.transform = 'translate(-50%, -50%) scale(' + (1 + .032 * crush) + ',' + (1 - .085 * crush) + ')';
-    const fall = ramp(impactTime - .40, impactTime, t);
-    const jump = ease(.27, .76, strikeAge);
-    const dy = -height * 1.05 * (1 - fall ** 2.7) - jump * height * .17;
-    const recoil = Math.sin(ripple * 22) * Math.exp(-ripple * 10) * .13;
-    stamp.style.opacity = fall > 0 ? 1 - ease(.24, .77, strikeAge) : 0;
-    stamp.style.transform = 'translate(-50%,-50%) translateY(' + dy + 'px) rotate(' + (-6 + 3 * fall) +
-      'deg) scale(' + (1 + recoil) + ',' + (1 - recoil) + ')';
+    board.style.opacity = 1 - ease(.01, .16, strikeAge);
+    const crush = ease(-.03, .13, strikeAge);
+    board.style.transform = 'translate(-50%, -50%) scale(' + (1 + .04 * crush) + ',' + (1 - .09 * crush) + ')';
+    const fall = ramp(impactTime - .36, impactTime, t);
+    const glide = ease(.22, .88, strikeAge);
+    const dy = -height * 1.02 * (1 - fall ** 2.6) - glide * height * .14;
+    const recoil = Math.sin(ripple * 24) * Math.exp(-ripple * 11) * .065;
+    stamp.style.opacity = fall > 0 ? 1 - ease(.32, .86, strikeAge) : 0;
+    /* Upright architectural white MULTIVAC (0 deg comic tilt!) */
+    stamp.style.transform = 'translate(-50%,-50%) translateY(' + dy + 'px) scale(' + (1 + recoil) + ',' + (1 - recoil) + ')';
     streaks.style.opacity = .87 * ease(impactTime - .23, impactTime + .025, t) * (1 - ease(.075, .40, strikeAge));
     const tear = ease(.13, 1.03, strikeAge);
     paper.style.visibility = tear === 1 ? 'hidden' : 'visible';
