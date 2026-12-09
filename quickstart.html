@@ -1455,9 +1455,9 @@ header.top.on-paper .brand svg circle {
   --pl-card: #FFFFFF;
   --pl-sub: #F1F5F9;
   --pl-rule: #CBD5E1;
-  --pl-steel: #64748B;
+  --pl-steel: #475569;
   --pl-ink: #0F172A;
-  --pl-soft: #475569;
+  --pl-soft: #1E293B;
   --pl-ice: #1D4ED8;
   --pl-ochre: #92400E;
   --pl-gold: #B45309;
@@ -1630,8 +1630,9 @@ footer.site-foot .back-to-top { color: #B45309; }
     border-radius: 0;
   }
 }
-html[lang="zh-CN"] .mv-plate text[letter-spacing] {
-  letter-spacing: 1.4px;
+html[lang="zh-CN"] .mv-plate text {
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Collapsible JSON Configuration Disclosure */
