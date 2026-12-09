@@ -3467,6 +3467,77 @@ body.intro-is-active .hstage-bar {
   }
 }
 
+
+/* ==================================================================
+   V16 · PURE MONUMENTAL BANNER (NO SMALL TEXT, NO BOTTOM PROGRESS BAR) & MINIMAL TOP NAV
+   ================================================================== */
+.hstage-bar {
+  display: none !important;
+}
+/* Vertically center the unchanging left headline anchor cleanly in the upper-middle left */
+.hstage-fixed-hud {
+  top: clamp(118px, 16svh, 168px) !important;
+  left: clamp(36px, 5vw, 72px) !important;
+  width: min(540px, 44vw) !important;
+}
+.hstage-atomic-layer .atomic-v4-arena {
+  left: clamp(36px, 5vw, 72px) !important;
+  right: clamp(36px, 5vw, 72px) !important;
+  top: 53.5% !important;
+}
+.hstage-algo-badge {
+  right: clamp(36px, 5vw, 72px) !important;
+  top: 42% !important;
+}
+.hstage-edge-nav {
+  appearance: none;
+  position: absolute;
+  top: 43%;
+  transform: translateY(-50%);
+  z-index: 9;
+  border: 0;
+  background: transparent;
+  color: rgba(248, 250, 252, 0.75);
+  font-family: var(--sans);
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1;
+  width: 44px;
+  height: 72px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.22s ease, color 0.16s ease, transform 0.16s ease;
+}
+.opening-sequence.hstage-root:hover .hstage-edge-nav {
+  opacity: 0.42;
+}
+.hstage-edge-nav:hover {
+  opacity: 1 !important;
+  color: #FFD24C;
+}
+.hstage-edge-nav.prev { left: 10px; }
+.hstage-edge-nav.next { right: 10px; }
+body.intro-is-active .hstage-edge-nav {
+  display: none !important;
+}
+.hud-arc-txt {
+  display: none !important;
+}
+.hud-txt {
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+}
+header.top nav {
+  gap: 32px !important;
+}
+header.top nav a {
+  font-size: 14.5px !important;
+  font-weight: 550;
+}
+header.top nav a.on {
+  font-weight: 700;
+}
+
 </style>
 </head>
 <body class="intro-is-active">
@@ -3499,13 +3570,8 @@ body.intro-is-active .hstage-bar {
     Multivac-RSI
   </a>
   <nav id="topNav">
-    <a href="#openingReel" data-i18n="nav.stage">Stage ↑</a>
-    <a href="#sec-overview" data-i18n="nav.overview">Overview</a>
-    <a href="#sec-architecture" data-i18n="nav.arch">Architecture</a>
-    <a href="#sec-case-tasr" data-i18n="nav.case">Case &amp; Demos</a>
     <a href="mechanisms.html">Mechanisms</a>
-    <a href="cost.html">Cost Analysis</a>
-    <a href="quickstart.html">Quick Start</a>
+    <a href="cost.html">Analysis</a>
   </nav>
   <div class="top-utils">
     <button type="button" class="u-link" id="replayIntroBtn" aria-label="Replay intro" title="Replay intro">↻</button>
@@ -3526,78 +3592,40 @@ body.intro-is-active .hstage-bar {
 <!-- ==================================================================
      SINGLE-VIEWPORT HORIZONTAL 3D ARCHITECTURAL STAGE (FIXED TEXT ANCHOR)
      ================================================================== -->
-<div class="opening-sequence hstage-root" id="openingReel" role="region" aria-label="Multivac-RSI Interactive Ring Architecture">
+<div class="opening-sequence hstage-root" id="openingReel" role="region" aria-label="Multivac-RSI Opening Stage">
 
-  <!-- INVARIANT FIXED TOP-LEFT TYPOGRAPHY ANCHOR (Text position NEVER shifts across slides!) -->
+  <!-- INVARIANT FIXED TOP-LEFT HEADLINE ANCHOR (Monumental titles only, zero small print, 0px shift!) -->
   <div class="hstage-fixed-hud" id="stageFixedHud">
-    <!-- Slide 01: Unified Ring & Hero Dock Target -->
     <div class="hstage-slide-copy is-active" data-hslide="0" id="hero">
-      <div class="hstage-eyebrow">01 / 05 · UNIFIED LOOP ARCHITECTURE</div>
       <h1 class="hero-title hstage-h1" id="heroPanel">
         <span class="ht-brand"><span id="heroMultivacWord">MULTIVAC</span><span id="heroRsiTail" class="ht-rsi-tail">-RSI</span></span>
         <em class="ht-sub" data-i18n="hero.sub">One loop. Infinite forms.</em>
       </h1>
-      <p class="hstage-map">
-        <b>Ring ↔ Framework:</b> 3 main stations (<code>Observe</code> · <code>Change</code> · <code>Experiment</code>) + 3 couplers around 1 <code>Agent Core</code> and a 12-segment <code>Compute &amp; Gate Rim</code>.
-      </p>
     </div>
 
-    <!-- Slide 02: Declarative Configuration -->
     <div class="hstage-slide-copy" data-hslide="1" id="ch-config">
-      <div class="hstage-eyebrow">02 / 05 · DECLARATIVE CONFIGURATION</div>
       <h2 class="hstage-h2">Everything is configuration.</h2>
-      <p class="hstage-map">
-        <b>Ring ↔ Framework:</b> One declarative config binds all 5 physical ring parts to pluggable abstractions — inspect any part:
-      </p>
-      <div class="hstage-chips" id="hstageCfgChips" role="group" aria-label="Inspect ring configuration parts">
-        <button type="button" class="hstage-chip is-on" data-cfg-zone="0">01 Observe ← Evaluation</button>
-        <button type="button" class="hstage-chip" data-cfg-zone="2">02 Change ← Target</button>
-        <button type="button" class="hstage-chip" data-cfg-zone="4">03 Experiment ← Task</button>
-        <button type="button" class="hstage-chip" data-cfg-zone="6">Core ← Harness &amp; Model</button>
-        <button type="button" class="hstage-chip" data-cfg-zone="7">Rim ← Compute &amp; Gate</button>
-      </div>
     </div>
 
-    <!-- Slide 03: Six-Slot Loop Shatter -->
     <div class="hstage-slide-copy" data-hslide="2">
-      <div class="hstage-eyebrow">03 / 05 · SIX-SLOT SCHEDULE ALGEBRA</div>
       <h2 class="hstage-h2" id="algorithmHeadline">Shatter the loop for any algorithm.</h2>
-      <p class="hstage-map">
-        <b>Ring ↔ Framework:</b> The 3 main arcs + 3 couplers unbend into 6 pluggable operation slots — switch schedules live:
-      </p>
-      <div class="hstage-chips" id="hstageAlgoChips" role="group" aria-label="Switch six-slot algorithm">
-        <button type="button" class="hstage-chip is-on" data-algo-pick="gepa">GEPA</button>
-        <button type="button" class="hstage-chip" data-algo-pick="ace">ACE</button>
-        <button type="button" class="hstage-chip" data-algo-pick="opro">FlashRSI · OPRO</button>
-        <button type="button" class="hstage-chip ghost" id="hstageReplayShatter">Replay Shatter ↻</button>
-      </div>
     </div>
 
-    <!-- Slide 04: Multi-Layer Recursion -->
     <div class="hstage-slide-copy" data-hslide="3" id="ch-layers">
-      <div class="hstage-eyebrow">04 / 05 · RECURSIVE DEPTH</div>
       <h2 class="hstage-h2">Loops outside loops.</h2>
-      <p class="hstage-map">
-        <b>Ring ↔ Framework:</b> Identical 6-slot rings stack concentrically — <code>L0</code> optimizes task artifacts, <code>L1</code> rewrites <code>L0</code>'s harness &amp; schedule, <code>L2</code> governs <code>L1</code>.
-      </p>
     </div>
 
-    <!-- Slide 05: Sandboxed Boundary & Gate -->
     <div class="hstage-slide-copy" data-hslide="4" id="ch-gate">
-      <div class="hstage-eyebrow">05 / 05 · SANDBOXED ISOLATION</div>
       <h2 class="hstage-h2">Guard the boundary.</h2>
-      <p class="hstage-map">
-        <b>Ring ↔ Framework:</b> Five coaxial layers — Agent calls traverse <code>Permission</code>, <code>Fail-Closed Gate</code>, <code>Budget</code>, and <code>Sandbox</code>; held-out scorers stay unreachable.
-      </p>
-      <div class="hstage-chips" role="group" aria-label="Test gate boundary">
-        <button type="button" class="hstage-chip is-on" id="gateAllowBtn">Authorised Call ✓</button>
-        <button type="button" class="hstage-chip" id="gateDenyBtn">Blocked Probe ✕</button>
-        <button type="button" class="hstage-chip" id="gateToggleExplode" hidden>Stack</button>
+      <div hidden>
+        <button type="button" id="gateAllowBtn"></button>
+        <button type="button" id="gateDenyBtn"></button>
+        <button type="button" id="gateToggleExplode"></button>
       </div>
     </div>
   </div>
 
-  <!-- INVARIANT FIXED SHATTER ARENA (Slide 03 measurement & landing zone; 0px vertical scroll drift!) -->
+  <!-- INVARIANT FIXED SHATTER ARENA (Slide 03) -->
   <div class="hstage-atomic-layer" id="ch-atomic" data-scene="particles" data-algorithm="gepa">
     <span class="atomic-v4-algo hstage-algo-badge" id="atomicAlgoName">GEPA</span>
     <div class="atomic-v4-arena atomic-stage" id="atomicArenaV4">
@@ -3611,21 +3639,9 @@ body.intro-is-active .hstage-bar {
     </div>
   </div>
 
-  <!-- HORIZONTAL STAGE STEPPER RAIL (Bottom) -->
-  <div class="hstage-bar" id="stageHorizBar">
-    <div class="hstage-arrows">
-      <button type="button" class="hstage-arr" id="hstagePrev" aria-label="Previous stage">←</button>
-      <button type="button" class="hstage-arr" id="hstageNext" aria-label="Next stage">→</button>
-    </div>
-    <div class="hstage-tabs" id="hstageTabs" role="tablist" aria-label="Ring architecture chapters">
-      <button type="button" class="hstage-tab is-active" role="tab" aria-selected="true" data-hgo="0"><span>01</span> Unified Ring<i></i></button>
-      <button type="button" class="hstage-tab" role="tab" aria-selected="false" data-hgo="1"><span>02</span> Configuration<i></i></button>
-      <button type="button" class="hstage-tab" role="tab" aria-selected="false" data-hgo="2"><span>03</span> Six-Slot Shatter<i></i></button>
-      <button type="button" class="hstage-tab" role="tab" aria-selected="false" data-hgo="3"><span>04</span> Recursive Depth<i></i></button>
-      <button type="button" class="hstage-tab" role="tab" aria-selected="false" data-hgo="4"><span>05</span> Isolation Gate<i></i></button>
-    </div>
-    <a class="hstage-down" href="#docsRoot">Overview ↓</a>
-  </div>
+  <!-- Frameless subtle hover-only edge chevrons (zero bottom progress bar!) -->
+  <button type="button" class="hstage-edge-nav prev" id="hstagePrev" aria-label="Previous chapter">‹</button>
+  <button type="button" class="hstage-edge-nav next" id="hstageNext" aria-label="Next chapter">›</button>
 </div>
 
 <!-- ==================================================================
@@ -3640,11 +3656,6 @@ body.intro-is-active .hstage-bar {
       <a href="#sec-architecture">Architecture</a>
       <a href="#sec-case-tasr">Concrete Case</a>
       <a href="#sec-results">Validation Demos</a>
-      <div class="rm-outline-div"></div>
-      <div class="rm-outline-hdr">Subpages</div>
-      <a class="is-subpage" href="mechanisms.html">Mechanisms ↗</a>
-      <a class="is-subpage" href="cost.html">Cost Analysis ↗</a>
-      <a class="is-subpage" href="quickstart.html">Quick Start ↗</a>
     </aside>
 
     <div class="rm-content">
@@ -3778,31 +3789,6 @@ body.intro-is-active .hstage-bar {
       <div class="mv-gdlg-in" id="mvGroupDialogBody"></div>
     </dialog>
   </section>
-
-      <!-- SUBPAGES DIRECTORY -->
-      <section class="rm-mod rm-major" id="sec-subpages" aria-label="Explore subpages">
-        <div class="rm-prose">
-          <h2 class="rm-h2">Deep-Dive Subpages</h2>
-          <p class="rm-sub">Explore isolation &amp; loop mechanisms, 24-run runtime cost analysis, and quick-start deployment.</p>
-        </div>
-        <div class="rm-subpages-grid">
-          <a class="rm-subpage-card" href="mechanisms.html">
-            <span class="rm-sp-kicker">Subpage 01</span>
-            <span class="rm-sp-title">System Mechanisms →</span>
-            <span class="rm-sp-desc">Sandboxed isolation gate, six-slot loop algebra, recursive layer stacking, and open-model self-weight evolution.</span>
-          </a>
-          <a class="rm-subpage-card" href="cost.html">
-            <span class="rm-sp-kicker">Subpage 02</span>
-            <span class="rm-sp-title">Cost Analysis →</span>
-            <span class="rm-sp-desc">Observe, Change, and Experiment runtime distribution across 24 formal runs, 580 rounds, and 577.2 effective hours.</span>
-          </a>
-          <a class="rm-subpage-card" href="quickstart.html">
-            <span class="rm-sp-kicker">Subpage 03</span>
-            <span class="rm-sp-title">Quick Start →</span>
-            <span class="rm-sp-desc">Delegate runs from your own Coding Agent via inbound commands or launch directly from a repository checkout.</span>
-          </a>
-        </div>
-      </section>
     </div>
   </div>
 </main>
@@ -8446,6 +8432,20 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   });
   document.getElementById("hstagePrev")?.addEventListener("click", () => goToHorizontalSlide(hSlideTarget - 1, true));
   document.getElementById("hstageNext")?.addEventListener("click", () => goToHorizontalSlide(hSlideTarget + 1, true));
+  let hstageDragStartX = null;
+  openingReelEl?.addEventListener("pointerdown", e => {
+    if (e.button !== 0 || e.target.closest("button, a")) return;
+    hstageDragStartX = e.clientX;
+  });
+  window.addEventListener("pointerup", e => {
+    if (hstageDragStartX == null) return;
+    const dx = e.clientX - hstageDragStartX;
+    hstageDragStartX = null;
+    if (Math.abs(dx) > 48) {
+      goToHorizontalSlide(hSlideTarget + (dx < 0 ? 1 : -1), true);
+    }
+  }, { passive: true });
+
 
   cfgChipEls.forEach(btn => {
     const z = parseInt(btn.dataset.cfgZone || "0", 10);
@@ -9139,16 +9139,16 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   const SCRATCH_HUD_MAT_A = new Float32Array(16);
   const SCRATCH_HUD_MAT_B = new Float32Array(16);
   const HERO_TRIAD = [
-    { z: 0, deg: 112, ox: -34, oy: -22, lbl: "[01] OBSERVE",    sub: "trace · held-out eval" },
-    { z: 2, deg: -30, ox:  32, oy:  18, lbl: "[02] CHANGE",     sub: "code · prompt · weights" },
-    { z: 4, deg:-154, ox:  26, oy: -26, lbl: "[03] EXPERIMENT", sub: "sandboxed trial" }
+    { z: 0, deg: 112, ox: -34, oy: -22, lbl: "[01] OBSERVE",    sub: null },
+    { z: 2, deg: -30, ox:  32, oy:  18, lbl: "[02] CHANGE",     sub: null },
+    { z: 4, deg:-154, ox:  26, oy: -26, lbl: "[03] EXPERIMENT", sub: null }
   ];
   const CFG_JOINTS = [
-    { z: 0, deg:  90, rad: 1.06, hiRad: 0.085, ox:  36, oy: -42, name: { zh: "01 · OBSERVE", en: "01 · OBSERVE" },       sub: { zh: "← Evaluation Suite", en: "← Evaluation Suite" } },
-    { z: 2, deg: -30, rad: 1.06, hiRad: 0.085, ox:  36, oy:  30, name: { zh: "02 · CHANGE", en: "02 · CHANGE" },         sub: { zh: "← Target Artifact", en: "← Target (Code · Harness · Weights)" } },
-    { z: 4, deg:-150, rad: 1.06, hiRad: 0.085, ox:  36, oy:  40, name: { zh: "03 · EXPERIMENT", en: "03 · EXPERIMENT" }, sub: { zh: "← Isolated Task", en: "← Isolated Task Trial" } },
-    { z: 6, deg:   0, rad: 0.0,  hiRad: 0.0,   ox:  44, oy: -44, name: { zh: "AGENT CORE", en: "AGENT CORE" },           sub: { zh: "← Harness & Model", en: "← Agent Harness & Model" } },
-    { z: 7, deg:  64, rad: 1.32, hiRad: 0.065, ox:  30, oy: -54, name: { zh: "COMPUTE & GATE", en: "COMPUTE & GATE" },   sub: { zh: "← Sandboxed Compute", en: "← Compute Medium & Sandbox" } }
+    { z: 0, deg:  90, rad: 1.06, hiRad: 0.085, ox:  36, oy: -42, name: { zh: "OBSERVE", en: "OBSERVE" },               sub: { zh: "Evaluation", en: "Evaluation" } },
+    { z: 2, deg: -30, rad: 1.06, hiRad: 0.085, ox:  36, oy:  30, name: { zh: "CHANGE", en: "CHANGE" },                 sub: { zh: "Code · Harness · Weights", en: "Code · Harness · Weights" } },
+    { z: 4, deg:-150, rad: 1.06, hiRad: 0.085, ox:  36, oy:  40, name: { zh: "EXPERIMENT", en: "EXPERIMENT" },         sub: { zh: "Isolated Task", en: "Isolated Task" } },
+    { z: 6, deg:   0, rad: 0.0,  hiRad: 0.0,   ox:  44, oy: -44, name: { zh: "AGENT CORE", en: "AGENT CORE" },         sub: { zh: "Model & Harness", en: "Model & Harness" } },
+    { z: 7, deg:  64, rad: 1.32, hiRad: 0.065, ox:  30, oy: -54, name: { zh: "COMPUTE & GATE", en: "COMPUTE & GATE" }, sub: { zh: "Sandbox Medium", en: "Sandbox Medium" } }
   ];
   const GATE_STEM_OFFS = [34, 62, 92, 50, 78];
   const FORMS_SUB_OFFS = [[28, -10], [26, 20], [-24, 22]];
@@ -9212,7 +9212,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       if (!pinShown && effZone === 6) {
         const pCore = pin3D(baseModel, 0, 0, 0);
         if (pCore) {
-          pool.heroPin.update(pCore[0], pCore[1], 24, 14, "[CORE] AGENT", "driving model + orbit", true, 14, vw - 14);
+          pool.heroPin.update(pCore[0], pCore[1], 24, 14, "[CORE] AGENT", null, true, 14, vw - 14);
           pinShown = true;
         }
       }
@@ -9282,9 +9282,9 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         hudAttr(row.g, "opacity", easeRange(.82,.98,sweep).toFixed(2));
         row.pin.update(point[0], point[1], ox, oy, label, sub, true, leftGuard, vw - 20, hub, "layer");
       };
-      updateLayerPin(0, 2, layerState.l2, -24,  30,  26, L({zh:"L2 · 外层元环", en:"L2 · META LOOP"}),    L({zh:"跨轮审计并调控 L1", en:"audits & governs L1"}));
-      updateLayerPin(1, 1, layerState.l1,  88,  28, -28, L({zh:"L1 · 中层策略环", en:"L1 · HARNESS LOOP"}), L({zh:"改写 L0 手册与算子", en:"rewrites L0 playbook"}));
-      updateLayerPin(2, 0, 1,             196, -32,  24, L({zh:"L0 · 内层任务环", en:"L0 · TASK LOOP"}),    L({zh:"执行观察·改动·实验", en:"runs task trials"}));
+      updateLayerPin(0, 2, layerState.l2, -24,  30,  26, "L2 · META LOOP", null);
+      updateLayerPin(1, 1, layerState.l1,  88,  28, -28, "L1 · HARNESS LOOP", null);
+      updateLayerPin(2, 0, 1,             196, -32,  24, "L0 · TASK LOOP", null);
     } else {
       hudShow(pool.gLayers, false);
     }
@@ -9728,7 +9728,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       }
     }
 
-    const autoHeroZone = (pose.wHero > 0.65 && hoverRayZone < 0 && hoverConfigZone < 0 && introSettled) ? [0, 2, 4, 6][Math.floor((sceneTime * 0.62) % 4)] : -1;
+    const autoHeroZone = -1;
     const effZone = hoverConfigZone >= 0 ? hoverConfigZone : (hoverRayZone >= 0 ? hoverRayZone : autoHeroZone);
     if (pose.wHero > 0.5 && introSettled) {
       const lg = I18N.lang || "en";

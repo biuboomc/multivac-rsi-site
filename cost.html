@@ -3459,6 +3459,68 @@ body.intro-is-active .hstage-bar {
   }
 }
 
+
+/* ==================================================================
+   V16 · PURE MONUMENTAL BANNER (NO SMALL TEXT, NO BOTTOM PROGRESS BAR) & MINIMAL TOP NAV
+   ================================================================== */
+.hstage-bar {
+  display: none !important;
+}
+/* Vertically center the unchanging left headline anchor cleanly in the upper-middle left */
+.hstage-fixed-hud {
+  top: clamp(118px, 16svh, 168px) !important;
+  left: clamp(36px, 5vw, 72px) !important;
+  width: min(540px, 44vw) !important;
+}
+.hstage-edge-nav {
+  appearance: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9;
+  border: 0;
+  background: transparent;
+  color: rgba(248, 250, 252, 0.75);
+  font-family: var(--sans);
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1;
+  width: 44px;
+  height: 72px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.22s ease, color 0.16s ease, transform 0.16s ease;
+}
+.opening-sequence.hstage-root:hover .hstage-edge-nav {
+  opacity: 0.42;
+}
+.hstage-edge-nav:hover {
+  opacity: 1 !important;
+  color: #FFD24C;
+}
+.hstage-edge-nav.prev { left: 10px; }
+.hstage-edge-nav.next { right: 10px; }
+body.intro-is-active .hstage-edge-nav {
+  display: none !important;
+}
+.hud-arc-txt {
+  display: none !important;
+}
+.hud-txt {
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+}
+header.top nav {
+  gap: 32px !important;
+}
+header.top nav a {
+  font-size: 14.5px !important;
+  font-weight: 550;
+}
+header.top nav a.on {
+  font-weight: 700;
+}
+
 </style>
 <style>
   body {
@@ -3508,12 +3570,8 @@ body.intro-is-active .hstage-bar {
     Multivac-RSI
   </a>
   <nav id="topNav">
-    <a href="index.html#sec-overview">Overview</a>
-    <a href="index.html#sec-architecture">Architecture</a>
-    <a href="index.html#sec-case-tasr">Case &amp; Demos</a>
     <a href="mechanisms.html">Mechanisms</a>
-    <a href="cost.html" class="on">Cost Analysis</a>
-    <a href="quickstart.html">Quick Start</a>
+    <a href="cost.html" class="on">Analysis</a>
   </nav>
   <div class="top-utils">
     <a class="u-gh" href="https://github.com/biuboomc/rsi-platform" target="_blank" rel="noopener">GitHub</a>
