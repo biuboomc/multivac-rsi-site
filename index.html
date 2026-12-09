@@ -3716,76 +3716,253 @@ body.intro-is-active #atomicShatterCanvas {
   color: #334155;
 }
 </style>
-</head>
-<body class="intro-is-active">
+<style>
+/* ==================================================================
+   V18 · NATURAL BANNER SCROLL-TOGETHER & VISUAL-FIRST HIGH-LEVEL HOMEPAGE CHAPTER 1
+   ================================================================== */
+.opening-sequence.hstage-root {
+  position: relative;
+  background: #070A11;
+  overflow: hidden;
+}
+/* #chronoStage lives INSIDE #openingReel and scrolls up physically together with the page! */
+.opening-sequence.hstage-root > .chrono-stage {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 1 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none;
+}
 
-<!-- Persistent Full-Viewport 52k-Quanta WebGL 3D Segmented Assembly + Diegetic SVG Overlay -->
-<div class="chrono-stage" id="chronoStage" aria-hidden="true">
-  <div class="dot-grid-bg"></div>
-  <div class="ambient-veil" id="ambientVeil"></div>
-  <canvas id="mvChronoCanvas"></canvas>
-  <canvas id="atomicShatterCanvas" aria-hidden="true"></canvas>
-  <canvas id="introSmashCanvas" aria-hidden="true"></canvas>
-  <div class="intro-slam-stage" id="introSlamStage" aria-hidden="true">
-    <div class="is-victim" id="introVictim">
-      <svg class="intro-rsi-svg" id="introRsiSvg" viewBox="0 0 560 560" aria-hidden="true">
-        <defs>
-          <linearGradient id="rsiCoreGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="46%" stop-color="#F1F5F9"/>
-            <stop offset="54%" stop-color="#CBD5E1"/>
-            <stop offset="100%" stop-color="#FFE082"/>
-          </linearGradient>
-          <linearGradient id="rsiSegGrad0" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#1E293B" stop-opacity="0.96"/>
-            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.96"/>
-          </linearGradient>
-          <linearGradient id="rsiSegGrad1" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#172554" stop-opacity="0.95"/>
-            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.96"/>
-          </linearGradient>
-          <linearGradient id="rsiSegGrad2" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stop-color="#272015" stop-opacity="0.95"/>
-            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.96"/>
-          </linearGradient>
-          <path id="introTxtArc0" d="M 138.06 152.20 A 191.00 191.00 0 0 1 421.94 152.20"/><path id="introTxtArc1" d="M 312.65 465.14 A 188.00 188.00 0 0 0 458.80 221.90"/><path id="introTxtArc2" d="M 105.69 209.57 A 188.00 188.00 0 0 0 247.35 465.14"/>
-        </defs>
-        <g id="introRsiCore">
-          <circle cx="280" cy="280" r="127" fill="rgba(7,11,22,0.86)" stroke="rgba(255,210,76,0.34)" stroke-width="1.6"/>
-          <circle cx="280" cy="280" r="112" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1" stroke-dasharray="4 5"/>
-          <line x1="398.0" y1="280.0" x2="407.0" y2="280.0" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="399.2" y1="301.0" x2="405.1" y2="302.1" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="393.7" y1="321.4" x2="399.3" y2="323.4" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="382.2" y1="339.0" x2="390.0" y2="343.5" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="372.7" y1="357.8" x2="377.3" y2="361.6" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="357.8" y1="372.7" x2="361.6" y2="377.3" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="339.0" y1="382.2" x2="343.5" y2="390.0" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="321.4" y1="393.7" x2="323.4" y2="399.3" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="301.0" y1="399.2" x2="302.1" y2="405.1" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="280.0" y1="398.0" x2="280.0" y2="407.0" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="259.0" y1="399.2" x2="257.9" y2="405.1" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="238.6" y1="393.7" x2="236.6" y2="399.3" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="221.0" y1="382.2" x2="216.5" y2="390.0" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="202.2" y1="372.7" x2="198.4" y2="377.3" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="187.3" y1="357.8" x2="182.7" y2="361.6" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="177.8" y1="339.0" x2="170.0" y2="343.5" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="166.3" y1="321.4" x2="160.7" y2="323.4" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="160.8" y1="301.0" x2="154.9" y2="302.1" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="162.0" y1="280.0" x2="153.0" y2="280.0" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="160.8" y1="259.0" x2="154.9" y2="257.9" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="166.3" y1="238.6" x2="160.7" y2="236.6" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="177.8" y1="221.0" x2="170.0" y2="216.5" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="187.3" y1="202.2" x2="182.7" y2="198.4" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="202.2" y1="187.3" x2="198.4" y2="182.7" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="221.0" y1="177.8" x2="216.5" y2="170.0" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="238.6" y1="166.3" x2="236.6" y2="160.7" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="259.0" y1="160.8" x2="257.9" y2="154.9" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="280.0" y1="162.0" x2="280.0" y2="153.0" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="301.0" y1="160.8" x2="302.1" y2="154.9" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="321.4" y1="166.3" x2="323.4" y2="160.7" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="339.0" y1="177.8" x2="343.5" y2="170.0" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="357.8" y1="187.3" x2="361.6" y2="182.7" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="372.7" y1="202.2" x2="377.3" y2="198.4" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="382.2" y1="221.0" x2="390.0" y2="216.5" stroke="rgba(255,210,76,0.55)" stroke-width="1.6"/><line x1="393.7" y1="238.6" x2="399.3" y2="236.6" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/><line x1="399.2" y1="259.0" x2="405.1" y2="257.9" stroke="rgba(148,163,184,0.28)" stroke-width="1.0"/>
-          <text x="280" y="292" text-anchor="middle" dominant-baseline="middle" class="intro-rsi-word" fill="url(#rsiCoreGrad)" stroke="rgba(255,224,130,0.42)" stroke-width="1.4">RSI</text>
-        </g>
-        <g class="intro-rsi-seg" id="introArc0">
-          <path d="M 93.21 156.37 A 224.00 224.00 0 0 1 466.79 156.37 L 443.64 202.65 L 395.08 203.83 A 138.00 138.00 0 0 0 164.92 203.83 L 144.86 159.59 Z" fill="url(#rsiSegGrad0)" stroke="#FFD24C" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M 185.37 149.75 A 161.00 161.00 0 0 1 379.12 153.13" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="5.2" stroke-linecap="round"/>
-          <path d="M 368.32 134.16 L 386.05 158.86 L 358.48 150.41" fill="none" stroke="#FFD24C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <text class="intro-seg-lbl" dy="5">
-            <textPath href="#introTxtArc0" startOffset="50%" text-anchor="middle">01 · OBSERVE</textPath>
-          </text>
-        </g>
-        <g class="intro-rsi-seg" id="introArc1">
-          <path d="M 480.47 180.05 A 224.00 224.00 0 0 1 293.67 503.58 L 265.17 460.39 L 288.42 417.74 A 138.00 138.00 0 0 0 403.50 218.42 L 451.85 223.17 Z" fill="url(#rsiSegGrad1)" stroke="#7DD3FC" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M 439.12 263.28 A 160.00 160.00 0 0 1 339.94 428.35" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="5.2" stroke-linecap="round"/>
-          <path d="M 361.66 428.53 L 331.56 431.46 L 352.50 411.88" fill="none" stroke="#FFD24C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <text class="intro-seg-lbl" dy="5">
-            <textPath href="#introTxtArc1" startOffset="50%" text-anchor="middle">02 · CHANGE</textPath>
-          </text>
-        </g>
-        <g class="intro-rsi-seg" id="introArc2">
-          <path d="M 266.33 503.58 A 224.00 224.00 0 0 1 79.53 180.05 L 131.19 176.96 L 156.50 218.42 A 138.00 138.00 0 0 0 271.58 417.74 L 243.30 457.24 Z" fill="url(#rsiSegGrad2)" stroke="#F59E0B" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M 214.92 426.17 A 160.00 160.00 0 0 1 121.56 257.73" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="5.2" stroke-linecap="round"/>
-          <path d="M 110.54 276.45 L 123.05 248.92 L 129.53 276.85" fill="none" stroke="#FFD24C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <text class="intro-seg-lbl" dy="5">
-            <textPath href="#introTxtArc2" startOffset="50%" text-anchor="middle">03 · EXPERIMENT</textPath>
-          </text>
-        </g>
-      </svg>
-    </div>
-    <div class="is-shock" id="introShock"></div>
-    <div class="is-multivac" id="introMultivac">MULTIVAC</div>
-  </div>
-  <svg class="chrono-hud-svg" id="mvHudSvg"></svg>
+/* Visual-First High-Level Chapter 1 Pillars Strip */
+.hp-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 6px;
+}
+.hp-pillar {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: border-color 0.16s, background 0.16s;
+}
+.hp-pillar:hover {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+}
+.hp-pillar-kicker {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+}
+.hp-pillar.p1 .hp-pillar-kicker { color: #B45309; }
+.hp-pillar.p2 .hp-pillar-kicker { color: #1D4ED8; }
+.hp-pillar.p3 .hp-pillar-kicker { color: #0F766E; }
+.hp-pillar.p4 .hp-pillar-kicker { color: #334155; }
+.hp-pillar-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0F172A;
+  letter-spacing: -0.01em;
+}
+.hp-pillar-line {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.42;
+  color: #475569;
+}
+@media (max-width: 920px) {
+  .hp-pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 540px) {
+  .hp-pillars-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      (!location.hash || ['#hero', '#openingReel'].includes(location.hash)) && window.scrollY < 160) {
+    document.documentElement.classList.add('comic-on','comic-hold');
+  }
+</script>
+<style>
+#comicOpening {
+  --paper: #eee8d9;
+  --carbon: #211f1d;
+  --gold: #ffc439;
+  position: fixed; inset: 0; z-index: 6000; isolation: isolate;
+  overflow: hidden; color: var(--carbon); touch-action: none;
+}
+#comicOpening[hidden], html:not(.comic-on) #comicOpening { display: none; }
+html.comic-on, html.comic-on body { overflow: hidden; overscroll-behavior: none; }
+html.comic-on #heroPanel, html.comic-on #stageFixedHud, html.comic-on .hstage-edge-nav, html.comic-on header.top, html.comic-on #mvHudSvg {
+  opacity: var(--comic-page-ink, 0);
+}
+html.comic-on #mvChronoCanvas, html.comic-on .intro-static-ring { opacity: var(--comic-form, 0); }
+.comic-paper, .comic-print, .comic-wall, .comic-streaks, #comicDust {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}
+.comic-paper { background: var(--paper); }
+.comic-print {
+  background-image: radial-gradient(circle at center, #393126 0 0.65px, transparent 1px);
+  background-size: 5px 5px; opacity: .31;
+  mask-image: linear-gradient(144deg, #000 0, transparent 18%, transparent 82%, #000 100%);
+}
+.comic-wall { fill: none; stroke: #28231f; stroke-width: 1; overflow: visible; }
+.comic-board {
+  width: min(79vmin, 810px); aspect-ratio: 1; position: absolute;
+  left: 50%; top: 49.6%; transform: translate(-50%, -50%);
+}
+#ink-plate { display: block; width: 100%; height: 100%; overflow: visible; }
+#ink-plate > g[id^="ink-"] { transform-box: view-box; transform-origin: 50% 50%; }
+#ink-observe, #ink-change, #ink-experiment { opacity: 0; }
+html[lang^="zh"] .ink-en { display: none; }
+html[lang^="zh"] .ink-zh { display: inline; }
+.comic-streaks { overflow: visible; opacity: 0; }
+.comic-stamp {
+  position: absolute; left: 50%; top: 45.5%; width: min(80vw, 118vh, 1190px);
+  aspect-ratio: 668 / 116; transform-origin: 50% 85%; opacity: 0; pointer-events: none;
+  will-change: transform; overflow: visible;
+}
+#comicSkip {
+  position: absolute; right: max(28px, env(safe-area-inset-right)); bottom: max(25px, env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 6px 15px;
+  border: 1.5px solid #211f1d; border-radius: 30px; color: #211f1d; background: var(--paper);
+  font: 600 13px/1.2 Arial, sans-serif; letter-spacing: .025em; cursor: pointer;
+}
+#comicSkip span { font: 18px/1 Arial, sans-serif; }
+#comicSkip:hover, #comicSkip:focus-visible { color: #171410; background: var(--gold); }
+#comicSkip:focus-visible { outline: 2px solid var(--carbon); outline-offset: 4px; }
+@media (max-width: 640px) {
+  .comic-board { width: min(96vw, 71vh); }
+  .comic-stamp { width: 93vw; }
+  #comicSkip { bottom: max(24px, env(safe-area-inset-bottom)); right: 21px; }
+}
+@media (max-height: 470px) and (orientation: landscape) {
+  .comic-board { width: min(77vh, 58vw); }
+}
+</style>
+</head>
+<body class="intro-is-complete rsi-docked labels-ready">
+<div id="comicOpening" role="dialog" aria-modal="true" aria-label="RSI. Observe, change, experiment." data-phase="core">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="comic-paper-tear" clipPathUnits="userSpaceOnUse"><path id="comicCut" clip-rule="evenodd"/></clipPath></defs></svg>
+  <div class="comic-paper"><div class="comic-print"></div><svg class="comic-wall" aria-hidden="true"></svg></div>
+  <div class="comic-board" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" id="ink-plate" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="ink-sector-shape" d="M72.9 163.5 A265 265 0 0 1 524.7 159.6 L501.2 218.7 443.3 210.4 A169 169 0 0 0 155.1 213 L136.2 157.6Z"/>
+    <clipPath id="ink-sector-cut"><use href="#ink-sector-shape"/></clipPath>
+    <pattern id="ink-screen-tone" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+      <circle cx="2" cy="2" r="1.05" fill="#221f1b"/>
+    </pattern>
+    <pattern id="ink-paper-tone" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+      <circle cx="2" cy="2" r="1.05" fill="#f9f1dd"/>
+    </pattern>
+    <g id="ink-edge-cuts" fill="none" stroke-linecap="butt" stroke-linejoin="miter">
+      <path d="M100.6 144.2 A253 253 0 0 1 169.7 83.1 M382.4 60.8 A253 253 0 0 1 499.4 144.2" stroke-width="2.1"/>
+      <path d="m466 177 16.2 2.2 5.6-15.1 m-11 25 13.2 1.7 5.9-15.4" stroke-width="3.5"/>
+      <path d="m149.5 176 9.7-5.7 m-7.9 11.3 9.6-5.7 m-7.8 11.3 9.6-5.7" stroke-width="2"/>
+    </g>
+    <path id="ink-register-shadow" d="M72.9 163.5 A265 265 0 0 1 524.7 159.6 L501.2 218.7 443.3 210.4 A169 169 0 0 0 155.1 213 L136.2 157.6Z"/>
+    <path id="ink-rsi-lettering" fill-rule="evenodd" d="M0 0H60L77 16V48L62 63H50L76 99H44L24 67H22V99H0Z M22 19V45H49L55 39V25L49 19Z M106 0H163V21H117L110 28V38H146L161 53V81L143 99H80V78H132L138 72V60H103L87 44V19Z M171 0H218V15L205 22V77L213 83V99H165V84L177 77V22L169 16Z"/>
+  </defs>
+  <g id="ink-core">
+    <g transform="translate(194 235) scale(1.1) skewX(-13)" stroke-linejoin="round">
+      <use href="#ink-rsi-lettering" transform="translate(2 7)" stroke="#211f1c" stroke-width="9" fill="#211f1c"/>
+      <use href="#ink-rsi-lettering" transform="translate(1 4)" stroke="#211f1c" stroke-width="4" fill="#ffc439"/>
+      <use href="#ink-rsi-lettering" stroke="#211f1c" stroke-width="5.8" fill="#fff7e4"/>
+      <path d="M7 7h34 M112 7h26 M178 7h17" stroke="#fff" stroke-width="2.6" fill="none"/>
+      <g stroke="#211f1c" stroke-width="1.2">
+        <path d="m2 85 8 8 m-8-3 5 5 m38-10 12 12 m-8-13 13 13 m25-9 8 8 m-8-3 3 3 m51-22 7 7 m-5-12 8 8 m29 6 12 12 m-8-13 13 13"/>
+      </g>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="800" letter-spacing="2" text-anchor="middle" fill="#211f1c">
+      <text x="300" y="372">RECURSIVE</text>
+      <text x="301" y="390">SELF-IMPROVEMENT</text>
+    </g>
+  </g>
+  <g id="ink-observe">
+    <g stroke="#211f1c" stroke-linejoin="round">
+      <use href="#ink-register-shadow" transform="translate(0 4.5)" fill="#211f1c" stroke-width="6"/>
+      <use href="#ink-sector-shape" fill="#ffc439" stroke-width="5.2"/>
+    </g>
+    <g clip-path="url(#ink-sector-cut)">
+      <path d="M54 139 165 72 118 169 165 219 82 223Z" fill="url(#ink-screen-tone)"/>
+      <use href="#ink-edge-cuts" stroke="#211f1c"/>
+    </g>
+    <g transform="translate(300 85)" fill="#211f1c">
+      <g transform="translate(-68 0)" stroke="#211f1c" stroke-width="2.8" fill="none" stroke-linejoin="round">
+        <path d="M-16 0Q0-18 16 0Q0 18-16 0Z"/>
+        <circle r="5.3" fill="#211f1c" stroke="none"/><circle cx="1.8" cy="-1.7" r="1.4" fill="#ffc439" stroke="none"/>
+      </g>
+      <g text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="900" letter-spacing="-.9">
+        <text class="ink-en" x="18" y="9">OBSERVE</text>
+      </g>
+    </g>
+  </g>
+  <g id="ink-change">
+    <g transform="rotate(120 300 300)">
+      <g stroke="#211f1c" stroke-linejoin="round">
+        <use href="#ink-register-shadow" transform="translate(3.9 -2.25)" fill="#211f1c" stroke-width="6"/>
+        <use href="#ink-sector-shape" fill="#f4eddc" stroke-width="5.2"/>
+      </g>
+      <g clip-path="url(#ink-sector-cut)">
+        <path d="M53 143 160 84 124 166 168 219 82 223Z" fill="url(#ink-screen-tone)"/>
+        <use href="#ink-edge-cuts" stroke="#211f1c"/>
+      </g>
+    </g>
+    <g transform="translate(487 408) rotate(-60)" fill="#211f1c">
+      <g transform="translate(-66 0)" fill="none" stroke="#211f1c" stroke-width="3" stroke-linejoin="miter">
+        <path d="M-15 7h5L6-9h9 M8-15l7 6-7 6 M-15-9h5l4 4 M0 2l5 5h10 M8 1l7 6-7 6"/>
+      </g>
+      <g text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="900" letter-spacing="-.9">
+        <text class="ink-en" x="18" y="9">CHANGE</text>
+      </g>
+    </g>
+  </g>
+  <g id="ink-experiment">
+    <g transform="rotate(240 300 300)">
+      <g stroke="#211f1c" stroke-linejoin="round">
+        <use href="#ink-register-shadow" transform="translate(-3.9 -2.25)" fill="#211f1c" stroke-width="6"/>
+        <use href="#ink-sector-shape" fill="#302e2b" stroke-width="5.2"/>
+      </g>
+      <g clip-path="url(#ink-sector-cut)">
+        <path d="M53 143 160 84 124 166 168 219 82 223Z" fill="url(#ink-paper-tone)" opacity=".68"/>
+        <use href="#ink-edge-cuts" stroke="#f5edd9"/>
+      </g>
+    </g>
+    <g transform="translate(113 408) rotate(60)" fill="#fff6e2">
+      <g transform="translate(-84 0)" fill="none" stroke="#ffc439" stroke-width="2.8" stroke-linejoin="round">
+        <path d="M-6-13H6 M-4-12v9l-10 15q-1 3 2 3h24q3 0 2-3L4-3v-9 M-7 5h14"/>
+        <circle cx="-2" cy="10" r="1.3" fill="#ffc439" stroke="none"/><circle cx="4" cy="8" r="1.1" fill="#ffc439" stroke="none"/>
+      </g>
+      <g text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24.5" font-weight="900" letter-spacing="-.9">
+        <text class="ink-en" x="15" y="9">EXPERIMENT</text>
+      </g>
+    </g>
+  </g>
+</svg></div>
+  <svg class="comic-streaks" aria-hidden="true"></svg>
+  <canvas id="comicDust" aria-hidden="true"></canvas>
+  <svg class="comic-stamp" id="comicStamp" viewBox="-8 -4 657 116" aria-label="MULTIVAC" role="img">
+  <defs><g id="comic-stamp-face" transform="translate(15 0) skewX(-9)"><path transform="translate(0 0)" fill-rule="evenodd" d="M0 94V7H25L46 44 67 7H94V94H66V53L47 81H43L27 55V94Z"/><path transform="translate(101 0)" fill-rule="evenodd" d="M0 7H28V62L33 68H49L55 62V7H83V72L63 94H19L0 73Z"/><path transform="translate(187 0)" fill-rule="evenodd" d="M0 7H28V68H69V94H0Z"/><path transform="translate(258 0)" fill-rule="evenodd" d="M0 7H77V32H53V94H25V32H0Z"/><path transform="translate(338 0)" fill-rule="evenodd" d="M0 7H32V94H0Z"/><path transform="translate(377 0)" fill-rule="evenodd" d="M0 7H29L44 58 61 7H90L58 94H28Z"/><path transform="translate(463 0)" fill-rule="evenodd" d="M0 94 33 7H64L88 94H59L56 79H36L30 94ZM43 59H52L50 39Z"/><path transform="translate(554 0)" fill-rule="evenodd" d="M18 7H75V33H33L27 40V61L33 68H74V94H18L0 76V27Z"/></g></defs>
+  <g stroke-linejoin="round" stroke="#201d1a"><use href="#comic-stamp-face" x="3" y="10" fill="#201d1a" stroke-width="10"/>
+  <use href="#comic-stamp-face" fill="#fff3d6" stroke-width="10"/><use href="#comic-stamp-face" fill="#ffc439" stroke-width="3"/></g>
+</svg>
+  <button type="button" id="comicSkip">Skip intro <span aria-hidden="true">↗</span></button>
 </div>
 
 <!-- Minimal Drop-In Header -->
@@ -3799,8 +3976,10 @@ body.intro-is-active #atomicShatterCanvas {
     Multivac-RSI
   </a>
   <nav id="topNav">
+    <a href="index.html" id="topNavHome" class="on">Home</a>
     <a href="mechanisms.html">Mechanisms</a>
     <a href="cost.html">Analysis</a>
+    <a href="quickstart.html">Quick Start</a>
   </nav>
   <div class="top-utils">
     <button type="button" class="u-link" id="replayIntroBtn" aria-label="Replay intro" title="Replay intro">↻</button>
@@ -3822,6 +4001,13 @@ body.intro-is-active #atomicShatterCanvas {
      SINGLE-VIEWPORT HORIZONTAL 3D ARCHITECTURAL STAGE (FIXED TEXT ANCHOR)
      ================================================================== -->
 <div class="opening-sequence hstage-root" id="openingReel" role="region" aria-label="Multivac-RSI Opening Stage">
+  <div class="chrono-stage" id="chronoStage" aria-hidden="true">
+    <div class="dot-grid-bg"></div>
+    <div class="ambient-veil" id="ambientVeil"></div>
+    <canvas id="mvChronoCanvas"></canvas>
+    <canvas id="atomicShatterCanvas" aria-hidden="true"></canvas>
+    <svg class="chrono-hud-svg" id="mvHudSvg"></svg>
+  </div>
 
   <!-- INVARIANT FIXED TOP-LEFT HEADLINE ANCHOR (Monumental titles only, zero small print, 0px shift!) -->
   <div class="hstage-fixed-hud" id="stageFixedHud">
@@ -3908,55 +4094,246 @@ body.intro-is-active #atomicShatterCanvas {
 
       <section class="rm-mod" id="mod-abstraction">
     <div class="rm-prose">
-      <h2 class="rm-h2" data-i18n="m1.h2">How one unified loop delivers all four.</h2>
-      <p class="rm-sub" data-i18n="m1.sub">Change a single declarative configuration — without touching framework code — to choose what evolves, which medium it connects to, which algorithm drives the search, and what goal it serves.</p>
-    </div>
-    <div class="rm-highlights-grid">
-      <article class="rm-hl-card">
-        <div class="rm-hl-top">
-          <span class="rm-hl-tag" data-i18n="hl.c1.tag">Evolve Anything</span>
-          <span class="rm-hl-pill" data-i18n="hl.c1.pill">Code · Prompts · Harnesses · Weights</span>
-        </div>
-        <h3 class="rm-hl-h" data-i18n="hl.c1.h">Algorithms, Prompts, Agent Harnesses, or Model Weights</h3>
-        <p class="rm-hl-p" data-i18n="hl.c1.p">Optimize solver source code, refine prompt templates, rewrite Agent harnesses (playbooks, skills, and tool workflows), or evolve open-model weights through self-generated trajectories and on-demand GPU training.</p>
-      </article>
-      <article class="rm-hl-card">
-        <div class="rm-hl-top">
-          <span class="rm-hl-tag" data-i18n="hl.c2.tag">Connect Any Medium</span>
-          <span class="rm-hl-pill" data-i18n="hl.c2.pill">Clusters · VMs · Simulators · Devices</span>
-        </div>
-        <h3 class="rm-hl-h" data-i18n="hl.c2.h">Pluggable Adapters &amp; One Sandboxed Gate</h3>
-        <p class="rm-hl-p" data-i18n="hl.c2.p">Typed backend abstractions and a single permission-checked Gate bridge any Coding Agent (Claude Code, Codex, DSH, OpenCode, Pi) to CPU/GPU clusters, KVM desktop VMs, simulators, and lab instruments without exposing host credentials.</p>
-      </article>
-      <article class="rm-hl-card">
-        <div class="rm-hl-top">
-          <span class="rm-hl-tag" data-i18n="hl.c3.tag">Experiment with Any Algorithm</span>
-          <span class="rm-hl-pill" data-i18n="hl.c3.pill">Algorithms · Libraries · Meta-Loops</span>
-        </div>
-        <h3 class="rm-hl-h" data-i18n="hl.c3.h">Six Composable Ring Slots, Libraries &amp; Outer Loops</h3>
-        <p class="rm-hl-p" data-i18n="hl.c3.p">Every round splits into three main stations and three handoff slots: run concrete algorithms (GEPA, ACE), mount algorithm libraries (RSIHub, FlashRSI), leave slots open to a free Agent, or stack outer meta-loops (L2→L1→L0).</p>
-      </article>
-      <article class="rm-hl-card">
-        <div class="rm-hl-top">
-          <span class="rm-hl-tag" data-i18n="hl.c4.tag">Serve Any Purpose</span>
-          <span class="rm-hl-pill" data-i18n="hl.c4.pill">One Config · 37+ Tasks · Sealed Eval</span>
-        </div>
-        <h3 class="rm-hl-h" data-i18n="hl.c4.h">Task-Agnostic Loop + Isolated Goal-Driven Evaluation</h3>
-        <p class="rm-hl-p" data-i18n="hl.c4.p">The loop core contains zero task-specific hardcoding: declare any objective, budget, and isolated evaluation suite in one configuration to drive telecom routing, multimodal speech, molecular chemistry, desktop GUI automation, or self-training.</p>
-      </article>
+      <h2 class="rm-h2">One invariant loop. Four degrees of freedom.</h2>
     </div>
     <figure class="rm-figure">
-      <svg class="mv-plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 444" width="1280" height="444" role="img" aria-labelledby="pl-cfg-t pl-cfg-d"><title id="pl-cfg-t">One loop across tasks, models, and mediums</title><desc id="pl-cfg-d">Task columns map directly onto Model, Evaluation, Improves, and Compute &amp; Depth on one invariant ring.</desc><rect width="1280" height="444" rx="8" fill="var(--pl-bg)"/><rect x="0.75" y="0.75" width="1278.5" height="442.5" rx="7.5" fill="none" stroke="var(--pl-rule)" stroke-width="1.2"/><text x="40" y="38" fill="var(--pl-ochre)" font-size="11.5" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle" letter-spacing="2.2">FIG. 01 · DECLARATIVE TASK CONFIGURATION</text><text x="40" y="72" fill="var(--pl-ink)" font-size="19.5" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Same loop across tasks — only what evolves, evaluates, and runs changes.</text><ellipse cx="154" cy="266" rx="78" ry="70.0" fill="none" stroke="var(--pl-steel)" stroke-width="2"/><line x1="225.3" y1="294.5" x2="226.8" y2="291.1" stroke="var(--pl-gold)" stroke-width="4.80" stroke-linecap="round" opacity="1.000"/><line x1="226.8" y1="291.1" x2="228.2" y2="287.6" stroke="var(--pl-gold)" stroke-width="4.67" stroke-linecap="round" opacity="0.963"/><line x1="228.2" y1="287.6" x2="229.3" y2="284.1" stroke="var(--pl-gold)" stroke-width="4.54" stroke-linecap="round" opacity="0.927"/><line x1="229.3" y1="284.1" x2="230.3" y2="280.6" stroke="var(--pl-gold)" stroke-width="4.41" stroke-linecap="round" opacity="0.890"/><line x1="230.3" y1="280.6" x2="231.0" y2="277.0" stroke="var(--pl-gold)" stroke-width="4.28" stroke-linecap="round" opacity="0.853"/><line x1="231.0" y1="277.0" x2="231.6" y2="273.3" stroke="var(--pl-gold)" stroke-width="4.15" stroke-linecap="round" opacity="0.817"/><line x1="231.6" y1="273.3" x2="231.9" y2="269.7" stroke="var(--pl-gold)" stroke-width="4.02" stroke-linecap="round" opacity="0.780"/><line x1="231.9" y1="269.7" x2="232.0" y2="266.0" stroke="var(--pl-gold)" stroke-width="3.90" stroke-linecap="round" opacity="0.743"/><line x1="232.0" y1="266.0" x2="231.9" y2="262.3" stroke="var(--pl-gold)" stroke-width="3.77" stroke-linecap="round" opacity="0.707"/><line x1="231.9" y1="262.3" x2="231.6" y2="258.7" stroke="var(--pl-gold)" stroke-width="3.64" stroke-linecap="round" opacity="0.670"/><line x1="231.6" y1="258.7" x2="231.0" y2="255.0" stroke="var(--pl-gold)" stroke-width="3.51" stroke-linecap="round" opacity="0.633"/><line x1="231.0" y1="255.0" x2="230.3" y2="251.4" stroke="var(--pl-gold)" stroke-width="3.38" stroke-linecap="round" opacity="0.597"/><line x1="230.3" y1="251.4" x2="229.3" y2="247.9" stroke="var(--pl-gold)" stroke-width="3.25" stroke-linecap="round" opacity="0.560"/><line x1="229.3" y1="247.9" x2="228.2" y2="244.4" stroke="var(--pl-gold)" stroke-width="3.12" stroke-linecap="round" opacity="0.523"/><line x1="228.2" y1="244.4" x2="226.8" y2="240.9" stroke="var(--pl-gold)" stroke-width="2.99" stroke-linecap="round" opacity="0.487"/><line x1="226.8" y1="240.9" x2="225.3" y2="237.5" stroke="var(--pl-gold)" stroke-width="2.86" stroke-linecap="round" opacity="0.450"/><line x1="225.3" y1="237.5" x2="223.5" y2="234.2" stroke="var(--pl-gold)" stroke-width="2.73" stroke-linecap="round" opacity="0.413"/><line x1="223.5" y1="234.2" x2="221.5" y2="231.0" stroke="var(--pl-gold)" stroke-width="2.60" stroke-linecap="round" opacity="0.377"/><line x1="221.5" y1="231.0" x2="219.4" y2="227.9" stroke="var(--pl-gold)" stroke-width="2.47" stroke-linecap="round" opacity="0.340"/><line x1="219.4" y1="227.9" x2="217.1" y2="224.9" stroke="var(--pl-gold)" stroke-width="2.35" stroke-linecap="round" opacity="0.303"/><line x1="217.1" y1="224.9" x2="214.6" y2="221.9" stroke="var(--pl-gold)" stroke-width="2.22" stroke-linecap="round" opacity="0.267"/><line x1="214.6" y1="221.9" x2="212.0" y2="219.2" stroke="var(--pl-gold)" stroke-width="2.09" stroke-linecap="round" opacity="0.230"/><line x1="212.0" y1="219.2" x2="209.2" y2="216.5" stroke="var(--pl-gold)" stroke-width="1.96" stroke-linecap="round" opacity="0.193"/><line x1="209.2" y1="216.5" x2="206.2" y2="214.0" stroke="var(--pl-gold)" stroke-width="1.83" stroke-linecap="round" opacity="0.157"/><circle cx="225.3" cy="294.5" r="5.2" fill="var(--pl-ink)" stroke="var(--pl-bg)" stroke-width="2"/><circle cx="154.0" cy="196.0" r="14.5" fill="var(--pl-card)" stroke="var(--pl-ice)" stroke-width="1.8"/><text x="154.0" y="170.0" fill="var(--pl-ink)" font-size="12" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">Observe</text><circle cx="221.5" cy="231.0" r="4.2" fill="var(--pl-bg)" stroke="var(--pl-ice)" stroke-width="1.6"/><circle cx="221.5" cy="301.0" r="14.5" fill="var(--pl-card)" stroke="var(--pl-ice)" stroke-width="1.8"/><text x="240.5" y="315.0" fill="var(--pl-ink)" font-size="12" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Change</text><circle cx="154.0" cy="336.0" r="4.2" fill="var(--pl-bg)" stroke="var(--pl-ice)" stroke-width="1.6"/><circle cx="86.5" cy="301.0" r="14.5" fill="var(--pl-card)" stroke="var(--pl-ice)" stroke-width="1.8"/><text x="67.5" y="315.0" fill="var(--pl-ink)" font-size="12" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="end" dominant-baseline="middle">Experiment</text><circle cx="86.5" cy="231.0" r="4.2" fill="var(--pl-bg)" stroke="var(--pl-ice)" stroke-width="1.6"/><line x1="242" y1="266" x2="280" y2="266" stroke="var(--pl-gold)" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/><circle cx="280" cy="266" r="3.2" fill="var(--pl-gold)"/><rect x="292" y="112" width="948" height="300" rx="5" fill="var(--pl-card)" stroke="var(--pl-rule)" stroke-width="1.2"/><path d="M293 168 V117 Q293 113 297 113 H1235 Q1239 113 1239 117 V168 Z" fill="var(--pl-sub)"/><line x1="292" y1="112" x2="1240" y2="112" stroke="var(--pl-gold)" stroke-width="1.8"/><line x1="440.0" y1="113" x2="440.0" y2="411" stroke="var(--pl-rule)" stroke-width="1"/><line x1="600.0" y1="113" x2="600.0" y2="411" stroke="var(--pl-rule)" stroke-width="1"/><line x1="760.0" y1="113" x2="760.0" y2="411" stroke="var(--pl-rule)" stroke-width="1"/><line x1="920.0" y1="113" x2="920.0" y2="411" stroke="var(--pl-rule)" stroke-width="1"/><line x1="1080.0" y1="113" x2="1080.0" y2="411" stroke="var(--pl-rule)" stroke-width="1"/><text x="308" y="133" fill="var(--pl-ink)" font-size="13.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Task</text><text x="308" y="152" fill="var(--pl-ochre)" font-size="11" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">→ Experiment</text><text x="454.0" y="133" fill="var(--pl-ice)" font-size="13.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Telecom Routing</text><text x="454.0" y="152" fill="var(--pl-soft)" font-size="11" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">Engineering</text><text x="614.0" y="133" fill="var(--pl-ice)" font-size="13.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">WildClaw Agent</text><text x="614.0" y="152" fill="var(--pl-soft)" font-size="11" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">Multimodal</text><text x="774.0" y="133" fill="var(--pl-ice)" font-size="13.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Mu-Bench</text><text x="774.0" y="152" fill="var(--pl-soft)" font-size="11" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">Omni Speech</text><text x="934.0" y="133" fill="var(--pl-ice)" font-size="13.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Molecular pKa</text><text x="934.0" y="152" fill="var(--pl-soft)" font-size="11" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">Chemistry</text><text x="1094.0" y="133" fill="var(--pl-ice)" font-size="13.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Desktop GUI</text><text x="1094.0" y="152" fill="var(--pl-soft)" font-size="11" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">OSWorld</text><line x1="293" y1="168" x2="1239" y2="168" stroke="var(--pl-rule)" stroke-width="1"/><text x="308" y="190" fill="var(--pl-ink)" font-size="13.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Model</text><text x="308" y="209" fill="var(--pl-ochre)" font-size="11" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">→ Centre</text><circle cx="456.0" cy="198.5" r="2.8" fill="var(--pl-gold)"/><text x="466.0" y="198.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">API LLM (GPT-6.2)</text><circle cx="616.0" cy="198.5" r="2.8" fill="var(--pl-gold)"/><text x="626.0" y="198.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">API LLM → 27B VLM</text><circle cx="776.0" cy="198.5" r="2.8" fill="var(--pl-gold)"/><text x="786.0" y="198.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">API LLM → OmniLM</text><circle cx="936.0" cy="198.5" r="2.8" fill="var(--pl-gold)"/><text x="946.0" y="198.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">27B Open LLM</text><circle cx="1096.0" cy="198.5" r="2.8" fill="var(--pl-gold)"/><text x="1106.0" y="198.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">27B Open VLM</text><line x1="293" y1="229" x2="1239" y2="229" stroke="var(--pl-rule)" stroke-width="1"/><text x="308" y="251" fill="var(--pl-ink)" font-size="13.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Evaluation</text><text x="308" y="270" fill="var(--pl-ochre)" font-size="11" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">→ Observe</text><circle cx="456.0" cy="259.5" r="2.8" fill="var(--pl-gold)"/><text x="466.0" y="259.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Tournament pool</text><circle cx="616.0" cy="259.5" r="2.8" fill="var(--pl-gold)"/><text x="626.0" y="259.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Paired blind eval</text><circle cx="776.0" cy="259.5" r="2.8" fill="var(--pl-gold)"/><text x="786.0" y="259.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Voice TTS/ASR eval</text><circle cx="936.0" cy="259.5" r="2.8" fill="var(--pl-gold)"/><text x="946.0" y="259.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Held-out molecules</text><circle cx="1096.0" cy="259.5" r="2.8" fill="var(--pl-gold)"/><text x="1106.0" y="259.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">30 desktop VMs</text><line x1="293" y1="290" x2="1239" y2="290" stroke="var(--pl-rule)" stroke-width="1"/><text x="308" y="312" fill="var(--pl-ink)" font-size="13.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Improves</text><text x="308" y="331" fill="var(--pl-ochre)" font-size="11" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">→ Change</text><circle cx="456.0" cy="320.5" r="2.8" fill="var(--pl-ice)"/><text x="466.0" y="320.5" fill="var(--pl-ink)" font-size="12.8" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Code + harness</text><circle cx="616.0" cy="320.5" r="2.8" fill="var(--pl-ice)"/><text x="626.0" y="320.5" fill="var(--pl-ink)" font-size="12.8" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Model weights</text><circle cx="776.0" cy="320.5" r="2.8" fill="var(--pl-ice)"/><text x="786.0" y="320.5" fill="var(--pl-ink)" font-size="12.8" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Model weights</text><circle cx="936.0" cy="320.5" r="2.8" fill="var(--pl-ice)"/><text x="946.0" y="320.5" fill="var(--pl-ink)" font-size="12.8" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Weights (self)</text><circle cx="1096.0" cy="320.5" r="2.8" fill="var(--pl-ice)"/><text x="1106.0" y="320.5" fill="var(--pl-ink)" font-size="12.8" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Agent harness</text><line x1="293" y1="351" x2="1239" y2="351" stroke="var(--pl-rule)" stroke-width="1"/><text x="308" y="373" fill="var(--pl-ink)" font-size="13.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Compute · Depth</text><text x="308" y="392" fill="var(--pl-ochre)" font-size="11" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">→ Stack</text><circle cx="456.0" cy="381.5" r="2.8" fill="var(--pl-gold)"/><text x="466.0" y="381.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">3L · CPU cluster</text><circle cx="616.0" cy="381.5" r="2.8" fill="var(--pl-gold)"/><text x="626.0" y="381.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">2L · On-demand GPU</text><circle cx="776.0" cy="381.5" r="2.8" fill="var(--pl-gold)"/><text x="786.0" y="381.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">2L · Speech + GPU</text><circle cx="936.0" cy="381.5" r="2.8" fill="var(--pl-gold)"/><text x="946.0" y="381.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">2L · On-demand GPU</text><circle cx="1096.0" cy="381.5" r="2.8" fill="var(--pl-gold)"/><text x="1106.0" y="381.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">2L · KVM desktop</text></svg>
+      <svg class="mv-plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 452" width="1280" height="452" role="img" aria-labelledby="pl-cfg-t pl-cfg-d">
+  <title id="pl-cfg-t">One invariant loop across four degrees of freedom</title>
+  <desc id="pl-cfg-d">The central Multivac-RSI loop connects symmetrically to four high-level dimensions: Evolve Anything, Connect Any Medium, Any Algorithm, and Serve Any Purpose.</desc>
+  <rect width="1280" height="452" rx="10" fill="#FFFFFF"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="450.5" rx="9.5" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Subtle Radial Blueprint Grid Behind Central Ring -->
+  <circle cx="640" cy="226" r="196" fill="none" stroke="#F1F5F9" stroke-width="1.2"/>
+  <circle cx="640" cy="226" r="158" fill="none" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4 6"/>
+
+  <!-- 4 Symmetrical Connector Spokes from Central Ring to 4 Quadrant Cards -->
+  <path d="M 520 158 C 476 132, 444 126, 408 126" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="408" cy="126" r="4" fill="#D97706"/>
+
+  <path d="M 760 158 C 804 132, 836 126, 872 126" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="872" cy="126" r="4" fill="#1D4ED8"/>
+
+  <path d="M 520 294 C 476 320, 444 326, 408 326" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="408" cy="326" r="4" fill="#0F766E"/>
+
+  <path d="M 760 294 C 804 320, 836 326, 872 326" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="872" cy="326" r="4" fill="#334155"/>
+
+  <!-- ============================================================
+       CENTERPIECE: THE UNIFIED MULTIVAC-RSI RING (cx=640, cy=226)
+       Matches the 3-tone comic-enamel ring (Gold / Cream / Charcoal + Cobalt Rim)
+       ============================================================ -->
+  <g transform="translate(640 226)">
+    <!-- Outer 12-Segment Gate & Compute Rim -->
+    <circle r="134" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+    <circle r="126" fill="none" stroke="#64748B" stroke-width="6" stroke-dasharray="28 7" opacity="0.45"/>
+
+    <!-- Inner Working Track -->
+    <circle r="92" fill="none" stroke="#CBD5E1" stroke-width="22" opacity="0.45"/>
+
+    <!-- 3 Main Enamel Arcs (12 o'clock Gold Observe, 4 o'clock Cream Change, 8 o'clock Charcoal Experiment) -->
+    <!-- Observe (-138 deg to -42 deg) -->
+    <path d="M -68.4 -61.6 A 92 92 0 0 1 68.4 -61.6" fill="none" stroke="#211F1D" stroke-width="25" stroke-linecap="round"/>
+    <path d="M -68.4 -61.6 A 92 92 0 0 1 68.4 -61.6" fill="none" stroke="#FFC439" stroke-width="20" stroke-linecap="round"/>
+    <!-- Change (-18 deg to +78 deg) -->
+    <path d="M 87.5 -28.4 A 92 92 0 0 1 19.1 90.0" fill="none" stroke="#211F1D" stroke-width="25" stroke-linecap="round"/>
+    <path d="M 87.5 -28.4 A 92 92 0 0 1 19.1 90.0" fill="none" stroke="#F4EDDC" stroke-width="20" stroke-linecap="round"/>
+    <!-- Experiment (+102 deg to +198 deg) -->
+    <path d="M -19.1 90.0 A 92 92 0 0 1 -87.5 -28.4" fill="none" stroke="#211F1D" stroke-width="25" stroke-linecap="round"/>
+    <path d="M -19.1 90.0 A 92 92 0 0 1 -87.5 -28.4" fill="none" stroke="#302E2B" stroke-width="20" stroke-linecap="round"/>
+
+    <!-- 3 Handoff Coupler Keystones (h1, h2, h3) -->
+    <circle cx="79.7" cy="-46.0" r="8.5" fill="#DCEEF2" stroke="#211F1D" stroke-width="2"/>
+    <circle cx="0" cy="92.0" r="8.5" fill="#DCEEF2" stroke="#211F1D" stroke-width="2"/>
+    <circle cx="-79.7" cy="-46.0" r="8.5" fill="#DCEEF2" stroke="#211F1D" stroke-width="2"/>
+
+    <!-- Curved Centerline Paths (r=92) so Station Labels Sit Dead-Center Inside Each Enamel Band -->
+    <defs>
+      <path id="f1ArcObs" d="M -68.4 -61.6 A 92 92 0 0 1 68.4 -61.6"/>
+      <path id="f1ArcChg" d="M 19.1 90.0 A 92 92 0 0 0 87.5 -28.4"/>
+      <path id="f1ArcExp" d="M -87.5 -28.4 A 92 92 0 0 0 -19.1 90.0"/>
+    </defs>
+    <text fill="#211F1D" font-size="10.5" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.1" dy="3.5"><textPath href="#f1ArcObs" startOffset="50%" text-anchor="middle">OBSERVE</textPath></text>
+    <text fill="#211F1D" font-size="10.5" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.1" dy="3.5"><textPath href="#f1ArcChg" startOffset="50%" text-anchor="middle">CHANGE</textPath></text>
+    <text fill="#FFF7E4" font-size="9.8" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="0.9" dy="3.5"><textPath href="#f1ArcExp" startOffset="50%" text-anchor="middle">EXPERIMENT</textPath></text>
+
+    <!-- Central Chrome Agent Core -->
+    <circle r="44" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <circle r="24" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+    <circle cx="-7" cy="-7" r="6.5" fill="#F8FAFC" opacity="0.85"/>
+    <text x="0" y="36" fill="#475569" font-size="9.8" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" text-anchor="middle" letter-spacing="1.2">AGENT</text>
+    <text x="0" y="152" fill="#64748B" font-size="11" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" text-anchor="middle" letter-spacing="1.4">ONE UNIFIED LOOP</text>
+  </g>
+
+  <!-- ============================================================
+       QUADRANT 1 (TOP-LEFT): EVOLVE ANYTHING
+       ============================================================ -->
+  <g transform="translate(40 36)">
+    <rect width="368" height="174" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="16" y="0" width="84" height="3" rx="1.5" fill="#D97706"/>
+    <text x="22" y="30" fill="#B45309" font-size="11" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.4">01 · EVOLVE ANYTHING</text>
+    <text x="346" y="30" fill="#64748B" font-size="11" font-weight="600" font-family="'Inter',-apple-system,sans-serif" text-anchor="end">Target Artifact</text>
+
+    <!-- 4 Visual Artifact Icon Tiles -->
+    <g transform="translate(20 52)">
+      <rect width="74" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <path d="M27 25 L19 33 L27 41 M47 25 L55 33 L47 41 M40 21 L34 45" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="37" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Code</text>
+    </g>
+    <g transform="translate(104 52)">
+      <rect width="74" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <rect x="20" y="19" width="34" height="26" rx="5" fill="none" stroke="#D97706" stroke-width="2.1"/>
+      <line x1="27" y1="28" x2="47" y2="28" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+      <line x1="27" y1="36" x2="40" y2="36" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+      <text x="37" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Prompts</text>
+    </g>
+    <g transform="translate(188 52)">
+      <rect width="74" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <circle cx="27" cy="24" r="4.5" fill="none" stroke="#D97706" stroke-width="2"/>
+      <circle cx="47" cy="24" r="4.5" fill="none" stroke="#D97706" stroke-width="2"/>
+      <circle cx="37" cy="41" r="4.5" fill="none" stroke="#D97706" stroke-width="2"/>
+      <path d="M31 26 L43 26 M29 28 L35 37 M45 28 L39 37" stroke="#D97706" stroke-width="1.8"/>
+      <text x="37" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Harnesses</text>
+    </g>
+    <g transform="translate(272 52)">
+      <rect width="76" height="76" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+      <circle cx="26" cy="24" r="3" fill="#B45309"/><circle cx="38" cy="24" r="3" fill="#B45309"/><circle cx="50" cy="24" r="3" fill="#B45309"/>
+      <circle cx="26" cy="40" r="3" fill="#B45309"/><circle cx="38" cy="40" r="3" fill="#B45309"/><circle cx="50" cy="40" r="3" fill="#B45309"/>
+      <path d="M26 24 L38 40 L50 24 M26 40 L38 24 L50 40" stroke="#D97706" stroke-width="1.4" opacity="0.75"/>
+      <text x="38" y="62" fill="#92400E" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Weights</text>
+    </g>
+
+    <text x="22" y="152" fill="#475569" font-size="12.5" font-weight="500" font-family="'Inter',-apple-system,sans-serif">Any mutable representation — from text to parameters.</text>
+  </g>
+
+  <!-- ============================================================
+       QUADRANT 2 (TOP-RIGHT): CONNECT ANY MEDIUM
+       ============================================================ -->
+  <g transform="translate(872 36)">
+    <rect width="368" height="174" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="16" y="0" width="84" height="3" rx="1.5" fill="#1D4ED8"/>
+    <text x="22" y="30" fill="#1D4ED8" font-size="11" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.4">02 · CONNECT ANY MEDIUM</text>
+    <text x="346" y="30" fill="#64748B" font-size="11" font-weight="600" font-family="'Inter',-apple-system,sans-serif" text-anchor="end">Execution World</text>
+
+    <!-- 4 Visual Medium Tiles -->
+    <g transform="translate(20 52)">
+      <rect width="74" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <rect x="22" y="19" width="30" height="10" rx="2.5" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+      <rect x="22" y="33" width="30" height="10" rx="2.5" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+      <circle cx="27" cy="24" r="1.5" fill="#1D4ED8"/><circle cx="27" cy="38" r="1.5" fill="#1D4ED8"/>
+      <text x="37" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Clusters</text>
+    </g>
+    <g transform="translate(104 52)">
+      <rect width="74" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <rect x="20" y="19" width="34" height="24" rx="3.5" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+      <line x1="20" y1="25" x2="54" y2="25" stroke="#1D4ED8" stroke-width="1.6"/>
+      <text x="37" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Desktops</text>
+    </g>
+    <g transform="translate(188 52)">
+      <rect width="74" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <polygon points="37,17 53,26 53,42 37,49 21,42 21,26" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M21 26 L37 34 L53 26 M37 34 L37 49" fill="none" stroke="#1D4ED8" stroke-width="1.6"/>
+      <text x="37" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Simulators</text>
+    </g>
+    <g transform="translate(272 52)">
+      <rect width="76" height="76" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.3"/>
+      <path d="M26 43 H50 M33 43 V33 L43 24 L50 29" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="33" cy="33" r="2.8" fill="#1D4ED8"/><circle cx="43" cy="24" r="2.8" fill="#1D4ED8"/>
+      <text x="38" y="62" fill="#1E40AF" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Devices</text>
+    </g>
+
+    <text x="22" y="152" fill="#475569" font-size="12.5" font-weight="500" font-family="'Inter',-apple-system,sans-serif">Any compute or physical medium behind one isolated Gate.</text>
+  </g>
+
+  <!-- ============================================================
+       QUADRANT 3 (BOTTOM-LEFT): EXPERIMENT WITH ANY ALGORITHM
+       ============================================================ -->
+  <g transform="translate(40 242)">
+    <rect width="368" height="174" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="16" y="0" width="84" height="3" rx="1.5" fill="#0F766E"/>
+    <text x="22" y="30" fill="#0F766E" font-size="11" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.4">03 · ANY ALGORITHM</text>
+    <text x="346" y="30" fill="#64748B" font-size="11" font-weight="600" font-family="'Inter',-apple-system,sans-serif" text-anchor="end">Search Schedule</text>
+
+    <!-- 4 Visual Algorithm Tiles -->
+    <g transform="translate(20 52)">
+      <rect width="74" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <circle cx="37" cy="31" r="13" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+      <circle cx="37" cy="18" r="3.2" fill="#0F766E"/><circle cx="48.3" cy="24.5" r="2.2" fill="#64748B"/>
+      <circle cx="48.3" cy="37.5" r="3.2" fill="#0F766E"/><circle cx="37" cy="44" r="2.2" fill="#64748B"/>
+      <circle cx="25.7" cy="37.5" r="3.2" fill="#0F766E"/><circle cx="25.7" cy="24.5" r="2.2" fill="#64748B"/>
+      <text x="37" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">6-Slot Ops</text>
+    </g>
+    <g transform="translate(104 52)">
+      <rect width="74" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <rect x="21" y="20" width="14" height="10" rx="2" fill="none" stroke="#0F766E" stroke-width="1.9"/>
+      <rect x="39" y="20" width="14" height="10" rx="2" fill="none" stroke="#0F766E" stroke-width="1.9"/>
+      <rect x="21" y="34" width="14" height="10" rx="2" fill="none" stroke="#0F766E" stroke-width="1.9"/>
+      <rect x="39" y="34" width="14" height="10" rx="2" fill="none" stroke="#0F766E" stroke-width="1.9"/>
+      <text x="37" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Libraries</text>
+    </g>
+    <g transform="translate(188 52)">
+      <rect width="74" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <circle cx="37" cy="31" r="11" fill="none" stroke="#0F766E" stroke-width="2" stroke-dasharray="4 3"/>
+      <circle cx="37" cy="31" r="4" fill="#0F766E"/>
+      <text x="37" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Free Agent</text>
+    </g>
+    <g transform="translate(272 52)">
+      <rect width="76" height="76" rx="8" fill="#F0FDFA" stroke="#2DD4BF" stroke-width="1.3"/>
+      <circle cx="38" cy="31" r="15" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+      <circle cx="38" cy="31" r="9.5" fill="none" stroke="#0F766E" stroke-width="1.8"/>
+      <circle cx="38" cy="31" r="4" fill="#0F766E"/>
+      <text x="38" y="62" fill="#115E59" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Meta-Loops</text>
+    </g>
+
+    <text x="22" y="152" fill="#475569" font-size="12.5" font-weight="500" font-family="'Inter',-apple-system,sans-serif">Algorithms, libraries, free Agents, or nested outer loops.</text>
+  </g>
+
+  <!-- ============================================================
+       QUADRANT 4 (BOTTOM-RIGHT): SERVE ANY PURPOSE
+       ============================================================ -->
+  <g transform="translate(872 242)">
+    <rect width="368" height="174" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="16" y="0" width="84" height="3" rx="1.5" fill="#334155"/>
+    <text x="22" y="30" fill="#0F172A" font-size="11" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.4">04 · SERVE ANY PURPOSE</text>
+    <text x="346" y="30" fill="#64748B" font-size="11" font-weight="600" font-family="'Inter',-apple-system,sans-serif" text-anchor="end">Declarative Goal</text>
+
+    <!-- 3 Wider Visual Flow Tiles: One Config -> Any Domain -> Sealed Eval -->
+    <g transform="translate(20 52)">
+      <rect width="102" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <rect x="37" y="17" width="28" height="28" rx="4" fill="none" stroke="#334155" stroke-width="2"/>
+      <line x1="43" y1="25" x2="59" y2="25" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+      <line x1="43" y1="31" x2="55" y2="31" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+      <line x1="43" y1="37" x2="57" y2="37" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+      <text x="51" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">One Config</text>
+    </g>
+    <g transform="translate(133 52)">
+      <rect width="102" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <circle cx="51" cy="31" r="13" fill="none" stroke="#334155" stroke-width="2"/>
+      <ellipse cx="51" cy="31" rx="6" ry="13" fill="none" stroke="#334155" stroke-width="1.5"/>
+      <line x1="38" y1="31" x2="64" y2="31" stroke="#334155" stroke-width="1.5"/>
+      <text x="51" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Any Domain</text>
+    </g>
+    <g transform="translate(246 52)">
+      <rect width="102" height="76" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
+      <path d="M51 18 L63 23 V32 C63 39 57.8 44 51 46 C44.2 44 39 39 39 32 V23 Z" fill="none" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M46.5 31.5 L49.8 34.8 L56 28.5" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="51" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Sealed Signal</text>
+    </g>
+
+    <text x="22" y="152" fill="#475569" font-size="12.5" font-weight="500" font-family="'Inter',-apple-system,sans-serif">Zero task branches in core — swap goals declaratively.</text>
+  </g>
+</svg>
     </figure>
   </section>
 
       <section class="rm-mod rm-major" id="sec-architecture">
     <div class="rm-prose">
       <h2 class="rm-h2" data-i18n="m2.h2">One task-agnostic core. Six pluggable abstractions.</h2>
-      <p class="rm-sub" data-i18n="m2.sub">The core engine contains zero benchmark-specific branches. Every execution medium, Agent harness, loop operation, trainer, evaluator, and task connects through six modular contracts.</p>
+      <p class="rm-sub">Zero task-specific branches in the core — every medium, Agent, algorithm, and evaluator plugs into six typed contracts.</p>
     </div>
     <figure class="rm-figure">
-      <svg class="mv-plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 492" width="1280" height="492" role="img" aria-labelledby="pl-eco-t pl-eco-d"><title id="pl-eco-t">One task-agnostic core and six pluggable abstractions</title><desc id="pl-eco-d">The invariant core connects to six typed abstractions: Compute Medium, Agent Harness, Loop Operation, Training &amp; Serving, Evaluation Suite, and Task Definition.</desc><rect width="1280" height="492" rx="8" fill="var(--pl-bg)"/><rect x="0.75" y="0.75" width="1278.5" height="490.5" rx="7.5" fill="none" stroke="var(--pl-rule)" stroke-width="1.2"/><text x="40" y="38" fill="var(--pl-ochre)" font-size="11.5" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle" letter-spacing="2.2">FIG. 02 · INVARIANT CORE &amp; SIX ABSTRACTIONS</text><text x="40" y="72" fill="var(--pl-ink)" font-size="19.5" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">One task-agnostic engine connected to six modular abstractions.</text><rect x="40" y="112" width="464" height="348" rx="5" fill="var(--pl-card)" stroke="var(--pl-rule)" stroke-width="1.2"/><line x1="40" y1="112" x2="504" y2="112" stroke="var(--pl-gold)" stroke-width="1.8"/><line x1="41" y1="158" x2="503" y2="158" stroke="var(--pl-rule)" stroke-width="1"/><text x="60" y="136" fill="var(--pl-gold)" font-size="13" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle" letter-spacing="0.8">TASK-AGNOSTIC LOOP CORE</text><text x="486" y="136" fill="var(--pl-soft)" font-size="11.5" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">0 task branches</text><rect x="56" y="172" width="432" height="78" rx="4" fill="var(--pl-sub)" stroke="var(--pl-rule)" stroke-width="1"/><text x="72" y="197" fill="var(--pl-ochre)" font-size="12" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle" letter-spacing="1.0">LOOP &amp; META-STACK</text><text x="72" y="224" fill="var(--pl-ink)" font-size="13.2" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Unified six-slot cycle, L2→L1→L0 commits &amp; inbound control</text><rect x="56" y="264" width="432" height="78" rx="4" fill="var(--pl-sub)" stroke="var(--pl-rule)" stroke-width="1"/><text x="72" y="289" fill="var(--pl-ochre)" font-size="12" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle" letter-spacing="1.0">SANDBOXED GATE &amp; BUDGET</text><text x="72" y="316" fill="var(--pl-ink)" font-size="13.2" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Fail-closed permissions, token/GPU metering &amp; audit ledger</text><rect x="56" y="356" width="432" height="78" rx="4" fill="var(--pl-sub)" stroke="var(--pl-rule)" stroke-width="1"/><text x="72" y="381" fill="var(--pl-ochre)" font-size="12" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle" letter-spacing="1.0">LINEAGE &amp; OBSERVATION</text><text x="72" y="408" fill="var(--pl-ink)" font-size="13.2" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Content-addressed artifacts, typed views &amp; live run console</text><rect x="516" y="96" width="104" height="22" rx="11" fill="var(--pl-op-fill)" stroke="var(--pl-op-stroke)" stroke-width="1.1"/><text x="568" y="107" fill="var(--pl-op-ink)" font-size="10.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">6 CONTRACTS</text><line x1="568" y1="122" x2="568" y2="446" stroke="var(--pl-gold)" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.85"/><line x1="504" y1="136.5" x2="632" y2="136.5" stroke="var(--pl-steel)" stroke-width="1.3"/><circle cx="568" cy="136.5" r="4.5" fill="var(--pl-gold)" stroke="var(--pl-bg)" stroke-width="1.6"/><rect x="632" y="112.0" width="608" height="49" rx="4.5" fill="var(--pl-card)" stroke="var(--pl-rule)" stroke-width="1.2"/><text x="648" y="136.5" fill="var(--pl-ochre)" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">01</text><text x="676" y="136.5" fill="var(--pl-ink)" font-size="14.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Compute Medium</text><line x1="846" y1="122.0" x2="846" y2="151.0" stroke="var(--pl-rule)" stroke-width="1"/><text x="862" y="136.5" fill="var(--pl-soft)" font-size="13" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">CPU/GPU clusters · Containers · Desktop VMs · Simulators</text><line x1="504" y1="196.3" x2="632" y2="196.3" stroke="var(--pl-steel)" stroke-width="1.3"/><circle cx="568" cy="196.3" r="4.5" fill="var(--pl-gold)" stroke="var(--pl-bg)" stroke-width="1.6"/><rect x="632" y="171.8" width="608" height="49" rx="4.5" fill="var(--pl-card)" stroke="var(--pl-rule)" stroke-width="1.2"/><text x="648" y="196.3" fill="var(--pl-ochre)" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">02</text><text x="676" y="196.3" fill="var(--pl-ink)" font-size="14.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Agent Harness</text><line x1="846" y1="181.8" x2="846" y2="210.8" stroke="var(--pl-rule)" stroke-width="1"/><text x="862" y="196.3" fill="var(--pl-soft)" font-size="13" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Claude Code · Codex · DSH · OpenCode · Pi</text><line x1="504" y1="256.1" x2="632" y2="256.1" stroke="var(--pl-steel)" stroke-width="1.3"/><circle cx="568" cy="256.1" r="4.5" fill="var(--pl-gold)" stroke="var(--pl-bg)" stroke-width="1.6"/><rect x="632" y="231.6" width="608" height="49" rx="4.5" fill="var(--pl-card)" stroke="var(--pl-rule)" stroke-width="1.2"/><text x="648" y="256.1" fill="var(--pl-ochre)" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">03</text><text x="676" y="256.1" fill="var(--pl-ink)" font-size="14.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Loop Operation</text><line x1="846" y1="241.6" x2="846" y2="270.6" stroke="var(--pl-rule)" stroke-width="1"/><text x="862" y="256.1" fill="var(--pl-soft)" font-size="13" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Atomic steps · Algorithm libraries (RSIHub, FlashRSI)</text><line x1="504" y1="315.9" x2="632" y2="315.9" stroke="var(--pl-steel)" stroke-width="1.3"/><circle cx="568" cy="315.9" r="4.5" fill="var(--pl-gold)" stroke="var(--pl-bg)" stroke-width="1.6"/><rect x="632" y="291.4" width="608" height="49" rx="4.5" fill="var(--pl-card)" stroke="var(--pl-rule)" stroke-width="1.2"/><text x="648" y="315.9" fill="var(--pl-ochre)" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">04</text><text x="676" y="315.9" fill="var(--pl-ink)" font-size="14.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Training &amp; Serving</text><line x1="846" y1="301.4" x2="846" y2="330.4" stroke="var(--pl-rule)" stroke-width="1"/><text x="862" y="315.9" fill="var(--pl-soft)" font-size="13" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">On-demand weight trainers · Live model serving</text><line x1="504" y1="375.7" x2="632" y2="375.7" stroke="var(--pl-steel)" stroke-width="1.3"/><circle cx="568" cy="375.7" r="4.5" fill="var(--pl-gold)" stroke="var(--pl-bg)" stroke-width="1.6"/><rect x="632" y="351.2" width="608" height="49" rx="4.5" fill="var(--pl-card)" stroke="var(--pl-rule)" stroke-width="1.2"/><text x="648" y="375.7" fill="var(--pl-ochre)" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">05</text><text x="676" y="375.7" fill="var(--pl-ink)" font-size="14.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Evaluation Suite</text><line x1="846" y1="361.2" x2="846" y2="390.2" stroke="var(--pl-rule)" stroke-width="1"/><text x="862" y="375.7" fill="var(--pl-soft)" font-size="13" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Isolated solver checkers · Harbor · Eval frameworks</text><line x1="504" y1="435.5" x2="632" y2="435.5" stroke="var(--pl-steel)" stroke-width="1.3"/><circle cx="568" cy="435.5" r="4.5" fill="var(--pl-gold)" stroke="var(--pl-bg)" stroke-width="1.6"/><rect x="632" y="411.0" width="608" height="49" rx="4.5" fill="var(--pl-card)" stroke="var(--pl-rule)" stroke-width="1.2"/><text x="648" y="435.5" fill="var(--pl-ochre)" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">06</text><text x="676" y="435.5" fill="var(--pl-ink)" font-size="14.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Task Definition</text><line x1="846" y1="421.0" x2="846" y2="450.0" stroke="var(--pl-rule)" stroke-width="1"/><text x="862" y="435.5" fill="var(--pl-soft)" font-size="13" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Domain problem, objective &amp; sealed evaluation splits</text></svg>
+      <svg class="mv-plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 492" width="1280" height="492" role="img" aria-labelledby="pl-eco-t pl-eco-d"><title id="pl-eco-t">One task-agnostic core and six pluggable abstractions</title><desc id="pl-eco-d">The invariant core connects to six typed abstractions: Compute Medium, Agent Harness, Loop Operation, Training &amp; Serving, Evaluation Suite, and Task Definition.</desc><rect width="1280" height="492" rx="8" fill="var(--pl-bg)"/><rect x="0.75" y="0.75" width="1278.5" height="490.5" rx="7.5" fill="none" stroke="var(--pl-rule)" stroke-width="1.2"/><text x="40" y="38" fill="var(--pl-ochre)" font-size="11.5" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle" letter-spacing="2.2">FIG. 02 · INVARIANT CORE &amp; SIX ABSTRACTIONS</text><text x="40" y="72" fill="var(--pl-ink)" font-size="19.5" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">One task-agnostic engine connected to six modular abstractions.</text><rect x="40" y="112" width="464" height="348" rx="5" fill="var(--pl-card)" stroke="var(--pl-rule)" stroke-width="1.2"/><line x1="40" y1="112" x2="504" y2="112" stroke="var(--pl-gold)" stroke-width="1.8"/><line x1="41" y1="158" x2="503" y2="158" stroke="var(--pl-rule)" stroke-width="1"/><text x="60" y="136" fill="var(--pl-gold)" font-size="13" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle" letter-spacing="0.8">TASK-AGNOSTIC LOOP CORE</text><text x="486" y="136" fill="var(--pl-soft)" font-size="11.5" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">0 task branches</text><rect x="56" y="172" width="432" height="78" rx="4" fill="var(--pl-sub)" stroke="var(--pl-rule)" stroke-width="1"/><text x="72" y="197" fill="var(--pl-ochre)" font-size="12" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle" letter-spacing="1.0">LOOP &amp; META-STACK</text><text x="72" y="224" fill="var(--pl-ink)" font-size="13.2" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Unified six-slot cycle &amp; recursive meta-loop commits</text><rect x="56" y="264" width="432" height="78" rx="4" fill="var(--pl-sub)" stroke="var(--pl-rule)" stroke-width="1"/><text x="72" y="289" fill="var(--pl-ochre)" font-size="12" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle" letter-spacing="1.0">SANDBOXED GATE &amp; BUDGET</text><text x="72" y="316" fill="var(--pl-ink)" font-size="13.2" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Fail-closed permissions, budget metering &amp; audit boundary</text><rect x="56" y="356" width="432" height="78" rx="4" fill="var(--pl-sub)" stroke="var(--pl-rule)" stroke-width="1"/><text x="72" y="381" fill="var(--pl-ochre)" font-size="12" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle" letter-spacing="1.0">LINEAGE &amp; OBSERVATION</text><text x="72" y="408" fill="var(--pl-ink)" font-size="13.2" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Artifact lineage &amp; structured trajectory observation</text><rect x="516" y="96" width="104" height="22" rx="11" fill="var(--pl-op-fill)" stroke="var(--pl-op-stroke)" stroke-width="1.1"/><text x="568" y="107" fill="var(--pl-op-ink)" font-size="10.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">6 CONTRACTS</text><line x1="568" y1="122" x2="568" y2="446" stroke="var(--pl-gold)" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.85"/><line x1="504" y1="136.5" x2="632" y2="136.5" stroke="var(--pl-steel)" stroke-width="1.3"/><circle cx="568" cy="136.5" r="4.5" fill="var(--pl-gold)" stroke="var(--pl-bg)" stroke-width="1.6"/><rect x="632" y="112.0" width="608" height="49" rx="4.5" fill="var(--pl-card)" stroke="var(--pl-rule)" stroke-width="1.2"/><text x="648" y="136.5" fill="var(--pl-ochre)" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">01</text><text x="676" y="136.5" fill="var(--pl-ink)" font-size="14.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Compute Medium</text><line x1="846" y1="122.0" x2="846" y2="151.0" stroke="var(--pl-rule)" stroke-width="1"/><text x="862" y="136.5" fill="var(--pl-soft)" font-size="13" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">CPU/GPU clusters · Containers · Desktop VMs · Simulators</text><line x1="504" y1="196.3" x2="632" y2="196.3" stroke="var(--pl-steel)" stroke-width="1.3"/><circle cx="568" cy="196.3" r="4.5" fill="var(--pl-gold)" stroke="var(--pl-bg)" stroke-width="1.6"/><rect x="632" y="171.8" width="608" height="49" rx="4.5" fill="var(--pl-card)" stroke="var(--pl-rule)" stroke-width="1.2"/><text x="648" y="196.3" fill="var(--pl-ochre)" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">02</text><text x="676" y="196.3" fill="var(--pl-ink)" font-size="14.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Agent Harness</text><line x1="846" y1="181.8" x2="846" y2="210.8" stroke="var(--pl-rule)" stroke-width="1"/><text x="862" y="196.3" fill="var(--pl-soft)" font-size="13" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Autonomous coding Agents &amp; tool harnesses</text><line x1="504" y1="256.1" x2="632" y2="256.1" stroke="var(--pl-steel)" stroke-width="1.3"/><circle cx="568" cy="256.1" r="4.5" fill="var(--pl-gold)" stroke="var(--pl-bg)" stroke-width="1.6"/><rect x="632" y="231.6" width="608" height="49" rx="4.5" fill="var(--pl-card)" stroke="var(--pl-rule)" stroke-width="1.2"/><text x="648" y="256.1" fill="var(--pl-ochre)" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">03</text><text x="676" y="256.1" fill="var(--pl-ink)" font-size="14.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Loop Operation</text><line x1="846" y1="241.6" x2="846" y2="270.6" stroke="var(--pl-rule)" stroke-width="1"/><text x="862" y="256.1" fill="var(--pl-soft)" font-size="13" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Composable slot operators &amp; algorithm libraries</text><line x1="504" y1="315.9" x2="632" y2="315.9" stroke="var(--pl-steel)" stroke-width="1.3"/><circle cx="568" cy="315.9" r="4.5" fill="var(--pl-gold)" stroke="var(--pl-bg)" stroke-width="1.6"/><rect x="632" y="291.4" width="608" height="49" rx="4.5" fill="var(--pl-card)" stroke="var(--pl-rule)" stroke-width="1.2"/><text x="648" y="315.9" fill="var(--pl-ochre)" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">04</text><text x="676" y="315.9" fill="var(--pl-ink)" font-size="14.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Training &amp; Serving</text><line x1="846" y1="301.4" x2="846" y2="330.4" stroke="var(--pl-rule)" stroke-width="1"/><text x="862" y="315.9" fill="var(--pl-soft)" font-size="13" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">On-demand weight trainers · Live model serving</text><line x1="504" y1="375.7" x2="632" y2="375.7" stroke="var(--pl-steel)" stroke-width="1.3"/><circle cx="568" cy="375.7" r="4.5" fill="var(--pl-gold)" stroke="var(--pl-bg)" stroke-width="1.6"/><rect x="632" y="351.2" width="608" height="49" rx="4.5" fill="var(--pl-card)" stroke="var(--pl-rule)" stroke-width="1.2"/><text x="648" y="375.7" fill="var(--pl-ochre)" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">05</text><text x="676" y="375.7" fill="var(--pl-ink)" font-size="14.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Evaluation Suite</text><line x1="846" y1="361.2" x2="846" y2="390.2" stroke="var(--pl-rule)" stroke-width="1"/><text x="862" y="375.7" fill="var(--pl-soft)" font-size="13" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Sealed evaluators &amp; isolated scoring suites</text><line x1="504" y1="435.5" x2="632" y2="435.5" stroke="var(--pl-steel)" stroke-width="1.3"/><circle cx="568" cy="435.5" r="4.5" fill="var(--pl-gold)" stroke="var(--pl-bg)" stroke-width="1.6"/><rect x="632" y="411.0" width="608" height="49" rx="4.5" fill="var(--pl-card)" stroke="var(--pl-rule)" stroke-width="1.2"/><text x="648" y="435.5" fill="var(--pl-ochre)" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">06</text><text x="676" y="435.5" fill="var(--pl-ink)" font-size="14.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Task Definition</text><line x1="846" y1="421.0" x2="846" y2="450.0" stroke="var(--pl-rule)" stroke-width="1"/><text x="862" y="435.5" fill="var(--pl-soft)" font-size="13" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Domain problem, objective &amp; sealed evaluation splits</text></svg>
     </figure>
   </section>
 
@@ -6311,7 +6688,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
           d:depth*screen.depthScale, u, v:up, w:depth};
       });
     }
-    function face(points, base, inlay) {
+    function face(points, panel, band, inlay) {
       const [a,b,c] = points;
       const ux=b.u-a.u, uy=b.v-a.v, uz=b.w-a.w;
       const vx=c.u-a.u, vy=c.v-a.v, vz=c.w-a.w;
@@ -6319,13 +6696,13 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       const norm = Math.hypot(nx,ny,nz) || 1;
       const sign = nz < 0 ? -1/norm : 1/norm;
       const vxNormal=nx*sign, vyNormal=ny*sign, vzNormal=nz*sign;
-      const diffuse = Math.max(0,-.63*vxNormal+.78*vyNormal+.56*vzNormal);
-      const rx=2*vzNormal*vxNormal, ry=2*vzNormal*vyNormal, rz=2*vzNormal*vzNormal-1;
-      const reflection = clamp((.56*rx+.38*ry+.74*rz-.71)/.28,0,1);
-      const level = (base + 35*diffuse + 39*reflection*reflection + 20*(1-vzNormal)**3) * dim;
+      const light = -.48*vxNormal+.66*vyNormal+.59*vzNormal;
+      const edge = band === -1 || band === 7 || band === 11 || vzNormal < .19;
+      const tone = edge ? 0 : band === 3 ? 4 : light < -.22 ? 0 : light < .035 ? 1 : light > .80 ? 3 : 2;
+      const channels = band === 6 && panel[5] ? panel[5] : panel[tone];
       let x=0,y=0,d=0;
       for (const p of points) {x+=p.x; y+=p.y; d+=p.d;}
-      const color = "rgb("+Math.round(level*.91)+","+Math.round(level*.98+2)+","+Math.round(level*(outer?1.04:1.13)+6)+")";
+      const color = "rgb("+Math.round(channels[0]*dim)+","+Math.round(channels[1]*dim)+","+Math.round(channels[2]*dim)+")";
       add({x:x/points.length, y:y/points.length, d:d/points.length, pts:points, color, inlay, inlayAlpha:dim*.83});
     }
     (shape.modules || model.modules).forEach((module, i) => {
@@ -6335,18 +6712,21 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       const length = growth * module.spanDeg * radians;
       const steps = Math.max(1, Math.ceil(module.steps * (shape.detail || .6) * growth));
       const color = shape.accent || (outer || (generation === 0 && module.isMain) ? "#aa925c" : "#819baa");
-      const base = screen.light ? 43 : 29;
+      const panel = module.isMain && i === 0 ? [[28,26,26],[151,126,76],[246,191,58],[250,223,154],[234,173,48]]
+        : module.isMain && i === 2 ? [[28,26,26],[151,145,130],[239,230,204],[251,245,221],[202,184,148]]
+        : module.isMain && i === 4 ? [[28,26,26],[45,43,40],[57,54,51],[86,82,75],[67,64,58],[238,226,198]]
+        : [[28,26,26],[99,113,117],[173,196,195],[224,229,213],[97,157,173]];
       let prev = strip(start, module);
-      face(prev, base+2, null);
+      face(prev, panel, -1, null);
       for (let j=1;j<=steps;j++) {
         const next=strip(start-length*j/steps,module);
         for (let k=0;k<prev.length;k++) {
           const n=(k+1)%prev.length;
-          face([prev[k],next[k],next[n],prev[n]],base,k===3?color:null);
+          face([prev[k],next[k],next[n],prev[n]],panel,k,k===3?color:null);
         }
         prev=next;
       }
-      face(prev, base+2, null);
+      face(prev, panel, -1, null);
     });
   }
   const casingModules = Array.from({length:model.casing.count}, (_,i) => ({
@@ -6564,28 +6944,54 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   const model=window.MVRingModel, shell=model.casing, tau=2*Math.PI;
   const steel=[.13,.20,.32];
   const metalGLSL = `
-    vec3 mvChassisMetal(vec3 n, vec3 view, vec2 worldXY, float radial, float arcU, float groove,
-                        vec3 base, vec3 spec, vec3 inlayColor, float emphasis, float sweep, float ghost) {
+    vec3 mvChassisMetal(vec3 n, vec3 view, float radial, float arcU, float groove, vec3 profile,
+                        vec3 base, vec3 spec, vec3 enamel, float emphasis, float sweep, float ghost) {
       view=normalize(view);
       n=faceforward(normalize(n),-view,normalize(n));
-      vec3 key=normalize(vec3(-.63,.78,.56)), reflected=reflect(-view,n);
-      float kd=max(dot(n,key),0.),sky=n.y*.5+.5,edge=pow(1.-max(dot(view,n),0.),3.5);
-      float softbox=smoothstep(-.12,.93,dot(reflected,key));
-      float strip=smoothstep(.80,.98,dot(reflected,normalize(vec3(.56,.38,.74))));
-      float brush=mix(.962,1.038,.5+.5*sin(radial*280.+.48*sin(arcU*25.)));
-      float falloff=mix(.53,1.,smoothstep(-.82,.59,dot(worldXY,vec2(-.54,.84))));
-      vec3 titanium=mix(vec3(.205,.213,.220),base,.38), reflector=mix(vec3(.80,.82,.83),spec,.23);
-      vec3 col=titanium*(.48+.61*kd+.27*sky)*brush+reflector*(.15*softbox+.29*strip+.21*edge);
-      col+=reflector*(1.-smoothstep(0.,.010,min(arcU,1.-arcU)))*(.08+.13*kd);
-      float channel=smoothstep(.48,.58,groove), border=1.-smoothstep(.025,.105,abs(groove-.52));
-      float rim=step(1.18,radial), width=mix(.0058,.0031,rim);
-      float hair=1.-smoothstep(width,width*1.68,abs(radial-mix(1.,1.30,rim)));
-      vec3 inlay=inlayColor*(.51+.26*kd+.14*softbox+emphasis*(.09+.18*pow(sweep,7.)));
-      col=mix(col,col*.59+inlay*.11,channel);
-      col=mix(col,inlay,hair*(.72+.27*emphasis));
-      col+=reflector*border*(.10+.16*strip);
-      col+=inlayColor*emphasis*(.04+.095*edge);
-      return col*falloff*mix(1.,.79,ghost);
+      float across=(radial-profile.x)/profile.y;
+      float rim=step(1.18,profile.x);
+      float broad=step(.113,profile.y);
+      float paleMode=smoothstep(.4,.72,dot(base,vec3(.25,.55,.20)));
+      vec3 ink=vec3(.102,.100,.101);
+      vec3 cream=mix(vec3(.961,.922,.808),vec3(.895,.85,.744),paleMode);
+      vec3 gold=vec3(.97,.725,.185), cobalt=vec3(.345,.566,.650);
+      vec3 accent=mix(cobalt,gold,smoothstep(-.10,.20,enamel.r-enamel.b));
+      accent=mix(accent,enamel,.26);
+      vec3 face=mix(mix(accent,cream,.42),cream,.50*broad);
+      face=mix(face,mix(cobalt,cream,.37),rim);
+      float observation=1.-step(.5,abs(profile.z));
+      float change=1.-step(.5,abs(profile.z-2.));
+      float experiment=1.-step(.5,abs(profile.z-4.));
+      face=mix(face,mix(gold,cream,.09),observation);
+      face=mix(face,cream,change);
+      face=mix(face,vec3(.165,.157,.150),experiment);
+      accent=mix(accent,vec3(.79,.72,.58),change);
+      accent=mix(accent,vec3(.275,.26,.235),experiment);
+      float light=dot(n,normalize(vec3(-.48,.66,.59)));
+      vec3 shade=mix(ink,mix(face,vec3(.39,.39,.36),.56),smoothstep(-.27,-.21,light));
+      vec3 color=mix(shade,face,smoothstep(.01,.055,light));
+      color=mix(color,mix(cream,spec,.12),(.72-.59*experiment)*smoothstep(.79,.82,light));
+      color=mix(color,accent,.86*smoothstep(.36,.42,groove));
+
+      // Contour, printed spot colour and a fine keyline across the face.
+      float edge=max(smoothstep(.85,.94,abs(across)),1.-smoothstep(.16,.23,abs(dot(n,view))));
+      edge=max(edge,1.-smoothstep(.010,.020,min(arcU,1.-arcU)));
+      float strip=1.-smoothstep(.030,.068,abs(across+.25));
+      color=mix(color,ink,max(edge,strip*.82));
+
+      // Three diagonal strokes at one shoulder, with a paper glint on the rim.
+      float hatchU=arcU+.070*across;
+      float hatch=1.-smoothstep(.004,.009,min(abs(hatchU-.143),min(abs(hatchU-.169),abs(hatchU-.195))));
+      hatch*=smoothstep(.30,.38,across)*(1.-smoothstep(.69,.77,across));
+      color=mix(color,ink,hatch*(1.-rim)*.90);
+      float glint=(1.-smoothstep(.026,.065,abs(across-.68)))*
+                  smoothstep(.50,.53,arcU)*(1.-smoothstep(.83,.86,arcU));
+      color=mix(color,cream,glint);
+      float bone=(1.-smoothstep(.070,.125,abs(across-.74)))+
+                 .66*(1.-smoothstep(.028,.067,abs(across+.77)));
+      color=mix(color,cream,clamp(bone,0.,1.)*experiment);
+      color=mix(color,mix(accent,enamel,.50),.27*emphasis*(1.-edge)*(.70+.30*sweep));
+      return color*mix(1.,.79,ghost);
     }
   `;
   const smooth=(lo,hi,x)=>{const t=Math.max(0,Math.min(1,(x-lo)/(hi-lo)));return t*t*(3-2*t);};
@@ -6655,7 +7061,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
         float q=.05+.80*vSurface.x+.10*clamp((vSurface.z-.86)/.28,0.,1.);
         float cover=smoothstep(q-.035,q+.035,uPeel);
         if(cover<.008)discard;
-        vec3 color=mvChassisMetal(vNormal,-vWorld,vWorld.xy,vSurface.z,vSurface.x,vSurface.y,
+        vec3 color=mvChassisMetal(vNormal,-vWorld,vSurface.z,vSurface.x,vSurface.y,vec3(1.30,.048,-1.),
                                  uBase,uSpec,vec3(.64,.90,1.),0.,0.,0.);
         gl_FragColor=vec4(color,uAlpha*cover);
       }
@@ -6741,9 +7147,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     if(fade<.005)return;
     const light=!!frame.light;
     ctx.save();ctx.translate(-rect.left,-rect.top);ctx.globalAlpha=.75*fade;
-    const dark=["#282e37","#3a424f","#4b5461","#27343f","#506979","#3a444e","#4b5562","#323b46","#222833","#191e28","#191f29","#242b35"];
-    const pale=["#535a62","#65717c","#78808a","#46505a","#677e8c","#5b6570","#717c86","#56616c","#414a55","#393f48","#393f48","#4b525b"];
-    const shades=light?pale:dark;
+    const ink="#201f20", mid=light?"#77898c":"#6e858c", face=light?"#9fb4b5":"#afc6c5", paper="#efe6cd";
+    const shades=[ink,mid,face,ink,mid,face,paper,ink,ink,mid,ink,ink];
     eachRail(h,0,8,rows=>{
       const side=(r,p)=>[r.p.x+r.dx*p.r+r.zx*p.z,r.p.y+r.dy*p.r+r.zy*p.z];
       // Paint the back/bottom first and the machined crest last, retaining the thin groove.
@@ -7047,7 +7452,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   const INTRO_END = 3.86;
   const INTRO_SETTLE_MAX = 4.60;
   const INTRO_IMPACT_T = 2.14;
-  const skipOpening = sysReduce || window.scrollY > (window.innerHeight * 0.65) || (location.hash && location.hash !== "#hero" && location.hash !== "#openingReel");
+  const skipOpening = true; // #comicOpening drives the entrance independently of WebGL.
   let paused = !!sysReduce;
   let introSettled = !!skipOpening;
   let introAge = introSettled ? INTRO_SETTLE_MAX : 0;
@@ -7419,44 +7824,33 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   applyIntroClasses(introSettled);
 
   function triggerIntroReplay() {
-    if (!introAvailable || sysReduce) return;
+    if (sysReduce) return;
     hideAllHud();
+    window.MVAtomV9?.clear?.();
     if (paused) {
       paused = false;
       syncMotionUI();
-      lastTs = 0;
-      requestAnimationFrame(tick);
     }
-    if (stageSleeping) {
-      stageSleeping = false;
-      if (!paused && !document.hidden) { lastTs = 0; requestAnimationFrame(tick); }
-    }
+    stageSleeping = false;
     window.scrollTo({ top: 0, behavior: "instant" });
-    window.MVAtomV9?.clear?.();
-    armAutoGlide(0.25);
-    syncStageScroll();
-    introAge = 0;
-    lastTs = 0;
-    sceneTime = 0;
-    spinAngle = 0;
-    housingPhase = 0;
-    wakeUniform.fill(0);
-    pointer.active = false;
-    pointer.nx = pointer.ny = 0;
-    dockRects = null;
-    introSettled = false;
-    drawAnchor(0);
-    applyIntroClasses(false);
+    armAutoGlide(0.35);
+    drawScene(sceneTime, 0.016);
+    if (!document.hidden) { lastTs = 0; requestAnimationFrame(tick); }
+    window.MVComicOpening?.play();
   }
 
   const replayIntroBtn = document.getElementById("replayIntroBtn");
   const brandHomeLink = document.getElementById("brandHomeLink");
   if (replayIntroBtn) replayIntroBtn.addEventListener("click", triggerIntroReplay);
-  document.querySelectorAll('a[href="#openingReel"]').forEach(link => {
-    link.addEventListener("click", e => {
+  if (brandHomeLink) {
+    brandHomeLink.addEventListener("click", e => {
       e.preventDefault();
-      triggerIntroReplay();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
+  }
+  document.getElementById("topNavHome")?.addEventListener("click", e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   const motionBtn = document.getElementById("motionBtn");
@@ -7740,8 +8134,12 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
 
   window.addEventListener("pointermove", e => {
     if (!introSettled) return;
-    const nx = (e.clientX / Math.max(1, vw)) * 2 - 1;
-    const ny = -((e.clientY / Math.max(1, vh)) * 2 - 1);
+    const rr = openingReelEl ? openingReelEl.getBoundingClientRect() : { left: 0, top: 0 };
+    const lx = e.clientX - rr.left;
+    const ly = e.clientY - rr.top;
+    if (ly < -40 || ly > vh + 40) return;
+    const nx = (lx / Math.max(1, vw)) * 2 - 1;
+    const ny = -((ly / Math.max(1, vh)) * 2 - 1);
     const vx = pointer.active ? Math.max(-0.25, Math.min(0.25, nx - pointer.nx)) : 0;
     const vy = pointer.active ? Math.max(-0.25, Math.min(0.25, ny - pointer.ny)) : 0;
     if (Math.hypot(vx, vy) > 0.004) {
@@ -7937,7 +8335,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     gl.bindBuffer(gl.ARRAY_BUFFER, bufNorm); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(normals), gl.STATIC_DRAW);
     gl.bindBuffer(gl.ARRAY_BUFFER, bufUv); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uvs), gl.STATIC_DRAW);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufIdx); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
-    return { pos: bufPos, norm: bufNorm, uv: bufUv, idx: bufIdx, count: indices.length };
+    return { pos: bufPos, norm: bufNorm, uv: bufUv, idx: bufIdx, radius: rCenter, halfWidth: halfW, count: indices.length };
   }
 
   function buildWireframeBuffers() {
@@ -8212,10 +8610,11 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       uniform float uPhaseOffset;
       uniform float uGhostMode;
       uniform float uFacePeel;
+      uniform vec3 uPrintProfile;
       ${window.MVAssemblyCasing.metalGLSL}
       void main() {
         float sweep = .5 + .5*cos((vArcU+uTime*uPulseSpeed+uPhaseOffset)*6.2831853);
-        vec3 col = mvChassisMetal(vWorldNorm,-vWorldPos,vWorldPos.xy,vRad,vArcU,vGroove,
+        vec3 col = mvChassisMetal(vWorldNorm,-vWorldPos,vRad,vArcU,vGroove,uPrintProfile,
                                   uBaseCol,uSpecCol,uGrooveCol,clamp(uHiBoost,0.,1.),sweep,uGhostMode);
         // The same arc coordinate and radial profile select the grains that leave this surface.
         float surfaceOrder = .05 + .80*vArcU + .10*clamp((vRad-.86)/.28, 0., 1.);
@@ -8649,7 +9048,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
     }
     meshInputs = shaderLocations(ringProg, ["aPos", "aNorm", "aUv"], [
-      "uFacePeel", "uBuildArc", "uBarMorph", "uProj", "uModel", "uBaseCol", "uSpecCol", "uGrooveCol",
+      "uFacePeel", "uPrintProfile", "uBuildArc", "uBarMorph", "uProj", "uModel", "uBaseCol", "uSpecCol", "uGrooveCol",
       "uTime", "uAlpha", "uPulseSpeed", "uHiBoost", "uPhaseOffset", "uWaveAmp",
       "uGhostMode"
     ]);
@@ -9875,7 +10274,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   const SPOTLIGHT_INFO = { domW: SPOTLIGHT_DOM, subs: SPOTLIGHT_SUBS };
   const RING_BATCH_ORDER = [0, 2, 4, 1, 3, 5];
 
-  function drawMesh(mesh, projMat, modelMat, baseCol, specCol, grooveCol, alpha, nowSec, pulseSpeed, hiBoost, phaseOff, waveAmp, ghostMode, facePeel = 0, growth = 1, halfSpan = 0, barMorph = null) {
+  function drawMesh(mesh, projMat, modelMat, baseCol, specCol, grooveCol, alpha, nowSec, pulseSpeed, hiBoost, phaseOff, waveAmp, ghostMode, facePeel = 0, growth = 1, halfSpan = 0, barMorph = null, printedSlot = -1) {
     if (!gl || !ringProg || !mesh || alpha < 0.006) return;
     setDepthMask(alpha > 0.45 && (ghostMode || 0) < 0.35);
     if (glState.prog !== ringProg) {
@@ -9897,6 +10296,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.idx);
       glState.mesh = mesh;
     }
+    gl.uniform3f(meshInputs.uPrintProfile, mesh.radius, mesh.halfWidth, printedSlot);
     gl.uniform1f(meshInputs.uFacePeel, facePeel);
     gl.uniform2f(meshInputs.uBuildArc, growth, halfSpan);
     if (barMorph) gl.uniform3f(meshInputs.uBarMorph, barMorph[0], barMorph[1], barMorph[2]);
@@ -9955,7 +10355,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
           for (let s = -1; s <= 1; s++) {
             const subRad = angRad + (s * 24.0 * HALF_TURN) / 180.0;
             const mSub = matModelBlock(tx, ty, tz, rx, ry, subRad, scale, zOff, push, SCRATCH_BLK_MAT);
-            drawMesh(meshSubStage, projMat, mSub, baseCol, specCol, grooveCol, segmentAlpha, nowSec, pulseSpeed, isHi ? 1.0 : 0.15, (i + s * 0.25) * 0.18, 0, ghostMode);
+            drawMesh(meshSubStage, projMat, mSub, baseCol, specCol, grooveCol, segmentAlpha, nowSec, pulseSpeed, isHi ? 1.0 : 0.15, (i + s * 0.25) * 0.18, 0, ghostMode, 0, 1, 0, null, i);
           }
         } else {
           const span = window.MVRingModel.modules[i].spanDeg;
@@ -9981,7 +10381,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       if (growth <= .0001) continue;
       const mBlk = matModelBlock(tx, ty, tz, rx, ry, angRad, scale, zOff, push, SCRATCH_BLK_MAT);
       const cCol = mod.isMain ? grooveCol : COL_KEYSTONE;
-      drawMesh(mod.isMain ? meshMainBlock : meshKeystone, projMat, mBlk, baseCol, specCol, cCol, segmentAlpha, nowSec, pulseSpeed, isHi ? 1.0 : 0.0, i * 0.17, 0, ghostMode, facePeel, growth, span * Math.PI / 360);
+      drawMesh(mod.isMain ? meshMainBlock : meshKeystone, projMat, mBlk, baseCol, specCol, cCol, segmentAlpha, nowSec, pulseSpeed, isHi ? 1.0 : 0.0, i * 0.17, 0, ghostMode, facePeel, growth, span * Math.PI / 360, null, mod.isMain ? i : -1);
     }
   }
 
@@ -9991,7 +10391,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     for (let m = 0; m < 3; m++) {
       const angRad = baseSpin + ((90 - m * 120) * HALF_TURN) / 180.0;
       const mSub = matModelBlock(tx, ty, tz, rx, ry, angRad, scale, 0, 0, SCRATCH_BLK_MAT);
-      drawMesh(meshMainBlock, projMat, mSub, baseCol, specCol, grooveCol, alpha, nowSec, 0.55, 0.25, m * 0.33, 0, 0);
+      drawMesh(meshMainBlock, projMat, mSub, baseCol, specCol, grooveCol, alpha, nowSec, 0.55, 0.25, m * 0.33, 0, 0, 0, 1, 0, null, m * 2);
     }
   }
 
@@ -10010,8 +10410,9 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
 
   function resize() {
     dockRects = null;
-    vw = window.innerWidth;
-    vh = window.innerHeight;
+    const rr = openingReelEl ? openingReelEl.getBoundingClientRect() : null;
+    vw = (rr && rr.width > 100) ? Math.round(rr.width) : window.innerWidth;
+    vh = (rr && rr.height > 100) ? Math.round(rr.height) : window.innerHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(vw * dpr);
     canvas.height = Math.round(vh * dpr);
@@ -10285,7 +10686,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
             projMat, mBlk,
             pose.baseCol, pose.specCol, cCol,
             mainAlpha * dimL0, nowSec, 0.28, hi, i * 0.17, 0, 0,
-            pl, 1, halfSpanRad, SCRATCH_BAR_MORPH
+            pl, 1, halfSpanRad, SCRATCH_BAR_MORPH, mod.isMain ? i : -1
           );
         }
       } else {
@@ -10603,22 +11004,13 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   function syncStageScroll() {
     const y = window.scrollY || document.documentElement.scrollTop || 0;
     const layout = measureSceneLayout();
-    const h = Math.max(1, vh || layout.docClientH || 800);
     const docsTop = layout.docsTop;
-    const fadeStart = docsTop - h * 0.62;
-    const fadeSpan = Math.max(1, h * 0.54);
-    const fade = y <= fadeStart ? 1 : Math.max(0, Math.min(1, 1 - (y - fadeStart) / fadeSpan));
-    stageScrollFade = fade;
-    if (chronoStageEl) {
-      const opStr = fade.toFixed(3);
-      const visStr = fade <= 0.005 ? "hidden" : "visible";
-      if (lastStageOp !== opStr) { chronoStageEl.style.opacity = opStr; lastStageOp = opStr; }
-      if (lastStageVis !== visStr) { chronoStageEl.style.visibility = visStr; lastStageVis = visStr; }
-    }
+    stageScrollFade = 1;
     if (introAvailable && (paused || stageSleeping)) {
-      syncWorldPalette(pose.wConfig * fade);
+      syncWorldPalette(pose.wConfig);
     }
-    const shouldSleep = y >= docsTop - h * 0.08;
+    /* Only sleep once #openingReel has scrolled completely off the top of the viewport! */
+    const shouldSleep = y >= docsTop + 32;
     if (shouldSleep !== stageSleeping) {
       stageSleeping = shouldSleep;
       if (stageSleeping) {
@@ -10643,11 +11035,12 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   new MutationObserver(requestSceneDraw).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
   function tick(ts) {
     if (paused || document.hidden || stageSleeping) { lastTs = 0; return; }
+    if (document.documentElement.classList.contains("comic-hold")) { lastTs = 0; requestAnimationFrame(tick); return; }
     const nowSec = ts * 0.001;
     const dt = lastTs ? Math.min(0.05, nowSec - lastTs) : 0.016;
     lastTs = nowSec;
     sceneTime += dt;
-    advanceAutoGlide(dt);
+    if (!document.documentElement.classList.contains("comic-on")) advanceAutoGlide(dt);
     drawScene(sceneTime, dt);
     requestAnimationFrame(tick);
   }
@@ -10690,17 +11083,22 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       path.setAttribute("fill","none");
       diagram.appendChild(path);
     }
-    for (const part of hardware.modules) {
+    for (let slot=0; slot<hardware.modules.length; slot++) {
+      const part=hardware.modules[slot];
       const radius=100*part.radius, width=200*part.halfWidth;
-      arc(radius,part.deg,part.spanDeg,width,"#333b48");
-      arc(radius+.40*width,part.deg,part.spanDeg,.09*width,"#52606b");
-      arc(radius-.40*width,part.deg,part.spanDeg,.12*width,"#252c35");
-      arc(radius,part.deg,part.spanDeg,1.25,part.isMain?"#b79952":"#8299ad");
+      const ink="#211f20", stock=slot===0?"#fac440":slot===2?"#eee7d3":slot===4?"#35322f":"#a9c1c2";
+      const spot=slot===0?"#eab638":slot===2?"#cbbd9e":slot===4?"#504b44":"#669ba9";
+      arc(radius,part.deg,part.spanDeg,width+1.2,ink);
+      arc(radius,part.deg,part.spanDeg-1.7,width*.83,stock);
+      arc(radius-.16*width,part.deg,part.spanDeg-2.6,width*.18,spot);
+      arc(radius-.26*width,part.deg,part.spanDeg-2.6,.9,ink);
+      arc(radius+.32*width,part.deg+part.spanDeg*.15,part.spanDeg*.32,1.1,"#fff2d4");
+      if (slot===4) arc(radius+.34*width,part.deg,part.spanDeg-1.8,width*.10,"#eee4cf");
     }
     for (let i=0;i<hardware.casing.count;i++) {
-      const p=hardware.casing,deg=i*360/p.count;
-      arc(100*p.radius,deg,p.spanDeg,200*p.halfWidth,"#29303a");
-      arc(100*(p.radius+.62*p.halfWidth),deg,p.spanDeg,.85,"#4a5764");
+      const p=hardware.casing,deg=i*360/p.count,w=200*p.halfWidth;
+      arc(100*p.radius,deg,p.spanDeg,w+1.1,"#211f20");
+      arc(100*p.radius,deg,p.spanDeg-1.4,w*.68,"#9fb5b8");
     }
     // One static exposure of the same stream, including separate grains at its inlet.
     const grainPaths = Array.from({length:4},()=>[]);
@@ -10773,8 +11171,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   });
 
   syncStageScroll();
+  drawScene(sceneTime, 0.016);
   if (!paused && !stageSleeping) requestAnimationFrame(tick);
-  else drawScene(0, 0.016);
 
   function openAllRuns() {
     if (!allRunsDlg) return;
@@ -10783,7 +11181,13 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     else allRunsDlg.setAttribute("open", "");
   }
 
-  window.MVChrono = { openTrace, openAllRuns, triggerIntroReplay, stopAutoGlide, getLayout: measureSceneLayout, invalidateLayout: invalidateSceneLayout };
+  function projectComicPoint(x, y, z, out) {
+    if (!introAvailable || !gl || !SCRATCH_BASE_MODEL[15]) return null;
+    const point = transformVec3(SCRATCH_BASE_MODEL, x, y, z, SCRATCH_V3_HUB);
+    return worldToScreen(SCRATCH_PROJ, point[0], point[1], point[2], out);
+  }
+
+  window.MVChrono = { projectComicPoint, armAutoGlide, openTrace, openAllRuns, triggerIntroReplay, stopAutoGlide, getLayout: measureSceneLayout, invalidateLayout: invalidateSceneLayout };
 })();
 
 </script>
@@ -11058,8 +11462,9 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   }
 
   function measureAndSample() {
-    W = Math.max(1, window.innerWidth || 1440);
-    H = Math.max(1, window.innerHeight || 900);
+    const reelBox = (document.getElementById("openingReel") || section).getBoundingClientRect();
+    W = Math.max(1, Math.round(reelBox.width) || window.innerWidth || 1440);
+    H = Math.max(1, Math.round(reelBox.height) || window.innerHeight || 900);
     /* Full Retina DPR (up to 2.5x) for 100% razor-sharp vector & particle rendering! */
     dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
@@ -11304,8 +11709,7 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
       animTime += dt;
     }
 
-    const reelElNow = document.getElementById("openingReel");
-    const shiftY = reelElNow ? reelElNow.getBoundingClientRect().top : 0;
+    const shiftY = 0;
     const shiftX = 0;
 
     let sumSlam = 0, maxSlam = 0;
@@ -13145,6 +13549,280 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 })();
 
+</script>
+<script>
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const opening = document.getElementById('comicOpening');
+  const board = opening.querySelector('.comic-board');
+  const paper = opening.querySelector('.comic-paper');
+  const cut = document.getElementById('comicCut');
+  const frame = opening.querySelector('.comic-wall');
+  const streaks = opening.querySelector('.comic-streaks');
+  const core = document.getElementById('ink-core');
+  const panels = ['observe', 'change', 'experiment'].map(key => document.getElementById('ink-' + key));
+  const stamp = document.getElementById('comicStamp');
+  const skip = document.getElementById('comicSkip');
+  const replay = document.getElementById('replayIntroBtn');
+  const canvas = document.getElementById('comicDust');
+  const ctx = canvas.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const tau = Math.PI * 2;
+  const impactTime = 3.66;
+  const endTime = 5.94;
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const ramp = (begin, end, t) => clamp((t - begin) / (end - begin));
+  const ease = (begin, end, t) => {
+    const v = ramp(begin, end, t);
+    return v * v * (3 - 2 * v);
+  };
+  const grainData = [[103,248,3,0],[193,174,1,0],[108,261,3,0],[528,424,2,1],[252,480,3,0],[275,73,1,2],[175,459,3,0],[559,317,2,1],[293,326,0,1],[165,182,1,2],[328,263,0,0],[321,551,2,1],[132,427,3,2],[198,288,0,1],[210,490,3,0],[140,489,3,0],[129,120,1,0],[387,233,0,0],[521,177,1,0],[283,254,0,0],[115,394,3,2],[353,504,2,1],[385,262,0,2],[304,271,0,0],[372,339,0,1],[230,84,1,0],[196,531,3,1],[267,95,1,2],[328,502,2,1],[529,289,2,1],[187,280,0,1],[392,512,2,1],[206,239,0,1],[467,482,2,1],[238,286,0,2],[63,213,3,2],[270,64,1,2],[417,254,0,0],[108,375,3,0],[235,355,0,0],[337,347,0,0],[314,256,0,1],[315,542,2,1],[334,369,0,0],[167,199,1,0],[227,89,1,2],[248,279,0,1],[274,389,0,0],[543,402,2,0],[207,311,0,0],[279,521,2,1],[241,119,1,2],[339,311,0,1],[319,534,2,1],[298,363,0,0],[322,531,2,2],[90,387,3,2],[199,285,0,1],[384,266,0,0],[135,168,1,0],[477,241,2,2],[498,144,1,0],[196,311,0,1],[178,313,0,0],[513,298,2,1],[215,549,3,0],[352,296,0,1],[257,141,1,0],[546,212,2,1],[383,232,0,0],[246,384,0,0],[528,388,2,1],[243,467,3,0],[191,508,3,0],[281,561,3,2],[200,76,1,2],[333,319,0,2],[526,351,2,0],[349,255,0,0],[325,543,2,1],[215,329,0,1],[263,387,0,0],[339,36,1,0],[395,468,2,1],[237,332,0,1],[177,333,0,2],[280,544,3,2],[262,366,0,0],[463,243,2,1],[368,552,2,1],[229,53,1,2],[296,563,3,0],[545,204,2,0],[497,241,2,1],[246,254,0,2],[539,368,2,1],[466,442,2,2],[515,431,2,1],[374,551,2,2],[348,286,0,0],[548,384,2,0],[309,58,1,2],[335,93,1,0],[493,131,1,2],[523,451,2,0],[174,334,0,0],[324,85,1,0],[408,537,2,1],[203,145,1,2],[207,308,0,1],[117,219,3,0],[343,315,0,1],[249,536,3,0],[456,477,2,0],[197,338,0,0],[439,511,2,0],[136,159,1,0],[125,146,1,0],[491,139,1,2],[182,510,3,0],[468,140,1,2],[468,492,2,1],[275,87,1,0],[265,278,0,2],[387,109,1,2],[335,380,0,0],[135,423,3,0],[152,466,3,1],[96,190,3,2],[472,101,1,0],[478,175,1,2],[120,102,1,0],[175,183,1,0],[114,391,3,0],[153,463,3,1],[350,310,0,2],[107,223,3,0],[429,133,1,2],[58,246,3,0],[429,484,2,1],[175,146,1,2],[233,254,0,0],[423,422,2,1],[88,349,3,1],[416,544,2,0],[431,158,1,2],[235,340,0,2],[292,538,2,1],[141,155,1,2],[386,47,1,0],[70,423,3,0],[287,320,0,0],[381,269,0,0],[120,431,3,2],[463,247,2,2],[263,553,3,2],[377,333,0,2],[475,114,1,2],[145,375,3,0],[397,543,2,2],[359,42,1,0],[379,314,0,1],[93,356,3,2],[500,378,2,2],[296,128,1,2],[198,323,0,0],[294,479,2,0],[137,124,1,0],[359,54,1,2],[504,182,1,2],[311,254,0,1],[239,523,3,0],[475,489,2,1],[86,380,3,2],[255,368,0,0],[175,468,3,0],[233,266,0,0],[451,480,2,2],[487,363,2,1],[89,391,3,0],[355,303,0,0],[72,168,1,0],[109,361,3,0],[124,422,3,2],[523,341,2,0],[147,237,3,0],[267,290,0,0],[104,454,3,0],[234,484,3,0],[401,296,0,1],[266,347,0,0],[497,279,2,1],[197,529,3,0],[402,260,0,1],[101,128,1,0],[299,36,1,0],[264,302,0,0],[477,214,1,0],[559,342,2,0],[396,130,1,2],[206,334,0,0],[70,336,3,0],[397,321,0,0],[338,328,0,1],[339,80,1,2],[437,425,2,1],[106,353,3,0],[213,353,0,0],[181,342,0,0],[252,295,0,2],[191,260,0,1],[268,520,2,0],[524,400,2,1],[394,139,1,2],[509,199,1,0],[113,157,1,0],[147,227,3,0],[306,332,0,1],[284,495,2,0],[400,340,0,2],[435,251,0,0],[471,301,2,2],[201,235,0,0],[368,309,0,0],[245,535,3,0],[294,484,2,0],[474,468,2,1],[511,372,2,0],[370,47,1,2],[214,351,0,0],[286,309,0,0],[255,80,1,0],[284,384,0,0],[177,527,3,0],[241,279,0,0],[160,435,3,0],[101,192,3,1],[263,103,1,2],[66,285,3,0],[229,246,0,1],[264,479,3,0],[388,48,1,0],[454,469,2,2],[303,244,0,2],[67,434,3,0],[307,571,2,0],[188,249,0,0],[190,465,3,0],[272,561,3,2],[108,407,3,0],[443,190,1,2],[182,274,0,0],[303,265,0,1],[442,389,2,0],[374,118,1,2],[383,89,1,2],[387,273,0,1],[270,271,0,0],[161,123,1,2],[260,109,1,2],[66,355,3,2],[386,385,0,0],[103,126,1,2],[370,248,0,0],[362,80,1,0],[182,298,0,2],[304,243,0,0],[212,51,1,0],[262,255,0,1],[159,480,3,2],[504,363,2,0],[109,438,3,0],[160,175,1,0],[98,183,3,0],[410,270,0,0],[250,523,3,2],[400,326,0,1],[173,182,1,2],[514,388,2,1],[511,165,1,2],[535,421,2,0],[186,449,3,0],[57,344,3,2],[95,359,3,0],[231,553,3,0],[367,248,0,0],[297,480,2,0],[232,530,3,0],[152,487,3,0],[158,205,1,0],[224,342,0,0],[60,340,3,0],[471,332,2,1],[233,540,3,2],[524,213,2,1],[382,275,0,2],[421,521,2,0],[94,148,1,2],[415,116,1,2],[553,265,2,2],[506,430,2,1],[212,380,0,0],[344,465,2,0],[434,256,0,0],[485,130,1,2],[287,362,0,0],[177,320,0,2],[132,325,3,0],[415,255,0,0],[324,366,0,0],[312,352,0,0],[398,104,1,2],[179,464,3,0],[391,126,1,2],[326,288,0,1],[424,124,1,2],[514,256,2,1],[402,532,2,0],[507,346,2,1],[277,126,1,2],[103,421,3,0],[270,383,0,0],[395,509,2,1],[337,559,2,2],[79,153,1,0],[489,264,2,1],[75,209,3,0],[104,378,3,1],[424,70,1,2],[191,106,1,2],[389,285,0,1],[283,514,2,1],[227,522,3,0],[367,246,0,2],[263,522,3,0],[252,104,1,2],[128,422,3,1],[470,197,1,2],[433,419,2,1],[220,530,3,0],[207,280,0,0],[476,400,2,1],[443,528,2,0],[375,144,1,2],[173,344,0,0],[526,220,2,0],[512,174,1,2],[266,479,3,2],[369,517,2,1],[374,244,0,0],[427,111,1,2],[357,136,1,2],[121,156,1,0],[532,377,2,1],[553,291,2,0],[500,217,1,0],[560,311,2,1],[179,290,0,0],[192,255,0,2],[119,244,3,0],[116,457,3,0],[290,566,3,0],[555,382,2,0],[369,460,2,1],[318,240,0,1],[479,122,1,0],[251,288,0,1],[303,131,1,0],[402,437,2,0],[327,297,0,1],[367,484,2,1],[503,388,2,0],[67,347,3,0],[189,268,0,2],[500,306,2,1],[506,135,1,0],[480,424,2,0],[453,222,2,1],[206,551,3,0],[382,277,0,1],[432,155,1,2],[122,207,3,0],[484,396,2,0],[216,256,0,0],[420,172,1,2],[113,109,1,0],[262,556,3,0],[364,67,1,2],[219,283,0,0],[487,483,2,2],[208,535,3,1],[50,264,3,2],[421,421,2,2],[285,289,0,0],[448,94,1,0],[157,187,1,2],[268,531,3,2],[141,454,3,1],[81,326,3,2],[356,347,0,0],[374,316,0,1],[534,357,2,1],[221,128,1,2],[309,87,1,0],[374,81,1,2],[263,286,0,2],[216,160,1,0],[378,506,2,1],[214,255,0,0],[258,77,1,0],[219,71,1,2],[402,539,2,1],[494,118,1,0],[197,525,3,0],[128,100,1,0],[201,298,0,1],[477,126,1,2],[323,349,0,0],[367,146,1,0],[350,497,2,1],[338,550,2,0],[472,224,2,0],[548,288,2,1],[151,161,1,2],[191,322,0,1],[151,193,1,2],[383,61,1,0],[333,337,0,0],[396,309,0,1],[215,327,0,1],[234,239,0,1],[97,191,3,1],[445,449,2,0],[280,496,3,0],[140,354,3,0],[59,251,3,0],[456,141,1,2],[368,320,0,0],[387,54,1,2],[102,297,3,0],[402,335,0,0],[168,486,3,2],[98,271,3,0],[352,292,0,2],[54,221,3,0],[215,469,3,0],[567,309,2,0],[470,269,2,1],[70,410,3,0],[187,544,3,0],[428,82,1,0],[274,363,0,0],[134,432,3,1],[224,135,1,2],[341,300,0,1],[166,492,3,1],[143,468,3,1],[191,130,1,2],[367,315,0,0],[306,337,0,1],[240,548,3,0],[537,255,2,1],[331,297,0,1],[332,279,0,0],[277,352,0,0],[224,380,0,0],[365,545,2,2],[84,151,1,2],[57,367,3,0],[141,207,3,0],[330,335,0,1],[381,537,2,1],[319,469,2,0],[178,70,1,2],[133,504,3,0],[371,496,2,1],[327,300,0,0],[322,254,0,1],[510,348,2,0],[377,351,0,0],[539,248,2,2],[112,390,3,1],[146,448,3,2],[369,99,1,2],[279,568,3,0],[119,193,3,0],[47,271,3,2],[533,240,2,2],[83,249,3,0],[306,512,2,0],[265,268,0,1],[125,286,3,0],[334,333,0,2],[104,393,3,2],[370,236,0,0],[447,396,2,1],[359,388,0,0],[266,248,0,2],[472,255,2,1],[261,130,1,2],[467,175,1,0],[91,360,3,0],[194,246,0,2],[103,118,1,0],[354,340,0,2],[329,351,0,0],[369,50,1,2],[294,85,1,2],[163,85,1,2],[338,364,0,0],[276,548,3,2],[512,143,1,0],[93,214,3,0],[350,490,2,1],[136,433,3,1],[196,315,0,2],[222,536,3,0],[369,267,0,0],[58,273,3,0],[450,82,1,0],[161,423,3,0],[446,505,2,0],[296,56,1,2],[205,276,0,2],[400,160,1,2],[122,488,3,0],[291,136,1,0],[526,357,2,2],[398,317,0,0],[480,103,1,0],[361,321,0,0],[112,338,3,0],[293,514,2,1],[375,257,0,0],[462,218,2,0],[365,537,2,1],[221,79,1,0],[84,431,3,0],[289,535,2,2],[288,256,0,0],[335,385,0,0],[304,266,0,2],[288,280,0,1],[224,537,3,0],[178,63,1,0],[233,315,0,1],[188,503,3,0],[124,230,3,0],[173,534,3,0],[121,306,3,0],[349,325,0,0],[233,93,1,0],[444,452,2,1],[76,226,3,0],[373,352,0,0],[181,306,0,1],[511,357,2,2],[208,263,0,2],[367,348,0,0],[103,409,3,1],[111,120,1,0],[530,250,2,1],[460,223,2,1],[152,403,3,0],[461,111,1,2],[377,550,2,2],[220,483,3,0],[318,470,2,2],[531,186,2,1],[349,306,0,1],[189,344,0,0],[509,365,2,1],[143,198,3,0],[412,85,1,2],[290,295,0,0],[233,250,0,1],[546,404,2,0],[63,289,3,0],[215,46,1,0],[280,263,0,0],[523,412,2,1],[127,456,3,0],[145,474,3,0],[347,278,0,0],[428,248,0,0],[319,471,2,1],[491,280,2,1],[554,367,2,0],[183,294,0,2],[560,274,2,1],[108,163,1,0],[267,341,0,0],[219,85,1,2],[191,247,0,0],[344,67,1,2],[427,69,1,0],[208,65,1,2],[233,313,0,2],[263,337,0,1],[399,81,1,2],[101,406,3,2],[525,435,2,0],[42,246,3,0],[208,287,0,0],[188,272,0,2],[223,324,0,1],[476,230,2,2],[342,68,1,2],[410,450,2,1],[351,268,0,0],[288,255,0,0],[367,553,2,2],[264,239,0,0],[178,333,0,0],[308,261,0,2],[353,559,2,0],[445,81,1,0],[267,370,0,0],[243,249,0,1],[537,273,2,1],[336,333,0,0],[310,126,1,2],[296,384,0,0],[204,280,0,2],[82,449,3,0],[237,105,1,2],[355,462,2,2],[141,463,3,0],[89,227,3,0],[316,569,2,0],[335,107,1,2],[139,468,3,2],[269,321,0,0],[510,226,2,1],[91,204,3,1],[520,341,2,1],[435,524,2,2],[280,505,2,2],[447,218,2,0],[222,478,3,0],[60,331,3,0],[325,319,0,2],[239,66,1,2],[161,77,1,2],[222,265,0,0],[385,238,0,1],[496,359,2,1],[396,484,2,1],[264,261,0,1],[103,216,3,0],[321,105,1,2],[360,256,0,0],[436,86,1,0],[506,223,2,0],[80,300,3,0],[72,437,3,0],[185,290,0,1],[135,396,3,0],[118,487,3,0],[246,340,0,2],[458,127,1,2],[356,329,0,2],[539,406,2,2],[410,260,0,2],[289,489,2,0],[416,133,1,2],[229,281,0,0],[216,151,1,0],[304,264,0,1],[347,320,0,1],[304,544,2,1],[232,340,0,1],[477,119,1,0],[439,168,1,2],[503,206,1,0],[376,293,0,0],[259,84,1,2],[347,293,0,1],[394,523,2,1],[415,174,1,0],[301,297,0,1],[303,276,0,0],[335,322,0,0],[137,214,3,0],[377,338,0,1],[538,291,2,1],[515,369,2,0],[327,383,0,0],[338,381,0,0],[105,206,3,1],[54,271,3,0],[264,247,0,1],[409,70,1,2],[180,307,0,2],[209,314,0,2],[140,98,1,2],[294,253,0,1],[463,442,2,1],[344,110,1,2],[111,146,1,2],[551,285,2,2],[69,306,3,0],[200,99,1,2],[502,302,2,1],[244,380,0,0],[454,101,1,2],[275,253,0,0],[424,530,2,1],[475,437,2,2],[539,405,2,1],[536,205,2,2],[353,237,0,0],[448,384,2,0],[166,84,1,0],[248,259,0,0],[203,327,0,0],[177,413,3,0],[272,552,3,2],[260,71,1,2],[289,384,0,0],[357,266,0,0],[382,355,0,0],[280,486,3,0],[514,392,2,1],[80,267,3,0],[46,316,3,2],[364,63,1,2],[166,464,3,0],[423,414,2,0],[237,300,0,1],[92,268,3,0],[359,481,2,1],[92,304,3,0],[237,527,3,2],[449,514,2,1],[406,505,2,1],[143,236,3,0],[301,342,0,0],[359,462,2,1],[222,489,3,0],[223,250,0,1],[89,187,3,0],[181,162,1,2],[259,531,3,2],[155,490,3,1],[131,310,3,0],[296,352,0,0],[308,297,0,1],[266,109,1,2],[72,393,3,0],[108,151,1,0],[242,297,0,1],[339,502,2,1],[131,494,3,0],[250,298,0,0],[372,296,0,0],[282,287,0,0],[79,280,3,0],[344,538,2,1],[128,300,3,0],[490,192,1,0],[236,90,1,2],[546,246,2,0],[392,55,1,2],[193,124,1,2],[112,199,3,2],[303,95,1,2],[72,355,3,1],[480,177,1,0],[316,43,1,2],[392,545,2,2],[335,129,1,2],[303,469,2,0],[305,325,0,1],[97,163,1,0],[103,205,3,2],[303,270,0,2],[545,218,2,2],[537,426,2,0],[493,390,2,1],[409,548,2,0],[508,405,2,1],[209,156,1,0],[211,385,0,0],[379,151,1,0],[229,545,3,2],[399,544,2,0],[510,188,1,0],[375,455,2,1],[353,536,2,1],[255,386,0,0],[284,268,0,0],[508,261,2,1],[330,255,0,0],[272,273,0,0],[307,76,1,2],[233,335,0,0],[293,551,2,0],[457,89,1,0],[548,222,2,1],[277,502,2,0],[322,321,0,0],[160,460,3,0],[388,308,0,1],[225,320,0,1],[306,559,2,0],[457,474,2,1],[183,525,3,1],[259,340,0,0],[255,354,0,0],[334,288,0,1],[286,262,0,2],[383,331,0,1],[118,434,3,0],[286,544,2,0],[206,468,3,0],[249,381,0,0],[433,514,2,0],[161,495,3,0],[426,264,0,0],[273,504,3,0],[137,470,3,0],[126,107,1,2],[496,403,2,0],[63,207,3,2],[191,338,0,0],[215,317,0,1],[459,85,1,0],[327,235,0,0],[367,74,1,2],[155,517,3,0],[224,48,1,0],[247,278,0,2],[389,155,1,0],[471,311,2,1],[43,254,3,0],[302,81,1,2],[54,230,3,0],[46,282,3,2],[408,88,1,2],[272,551,3,0],[434,70,1,0],[457,462,2,1],[527,245,2,0],[351,139,1,0],[102,434,3,0],[334,519,2,1],[298,319,0,0],[202,56,1,0],[119,110,1,2],[251,476,3,0],[430,201,1,0],[169,517,3,0],[555,359,2,2],[176,192,1,0],[266,272,0,1],[300,519,2,0],[310,301,0,0],[363,327,0,1],[293,311,0,0],[96,362,3,1],[400,167,1,0],[114,490,3,0],[54,241,3,1],[482,307,2,1],[287,259,0,1],[84,349,3,1],[64,357,3,0],[296,542,2,1],[123,444,3,2],[343,280,0,0],[305,514,2,1],[99,193,3,2],[215,294,0,1],[230,250,0,1],[513,464,2,0],[368,240,0,1],[499,213,1,2],[410,72,1,0],[197,311,0,0],[307,318,0,0],[296,81,1,0],[153,385,3,0],[336,510,2,1],[266,565,3,0],[178,501,3,0],[335,549,2,2],[435,181,1,2],[312,38,1,2],[550,332,2,1],[35,266,3,0],[277,326,0,1],[390,481,2,1],[367,491,2,1],[127,138,1,2],[491,224,1,0],[481,234,2,1],[137,263,3,0],[138,379,3,0],[535,313,2,1],[241,238,0,1],[296,323,0,0],[311,87,1,2],[433,465,2,1],[228,550,3,0],[467,299,2,0],[126,418,3,0],[53,289,3,0],[354,127,1,2],[545,234,2,2],[274,483,3,1],[459,218,1,0],[199,84,1,2],[337,51,1,2],[260,333,0,0],[384,267,0,2],[328,319,0,1],[231,76,1,0],[249,258,0,2],[380,245,0,0],[134,98,1,2],[165,427,3,0],[501,427,2,1],[560,328,2,1],[280,335,0,1],[537,420,2,0],[537,408,2,1],[125,344,3,0],[299,307,0,0],[379,263,0,0],[267,526,3,0],[180,438,3,0],[435,512,2,2],[405,248,0,1],[318,79,1,2],[119,149,1,0],[291,275,0,1],[234,337,0,0],[477,240,2,0],[238,233,0,0],[308,40,1,2],[142,365,3,0],[263,561,3,2],[392,334,0,1],[131,217,3,0],[84,361,3,2],[399,77,1,2],[95,173,3,0],[400,303,0,2],[146,461,3,2],[505,393,2,0],[425,412,2,0],[466,269,2,0],[105,157,1,2],[450,488,2,1],[355,84,1,0],[107,380,3,2],[472,442,2,0],[380,450,2,0],[264,280,0,1],[230,63,1,2],[151,465,3,1],[368,238,0,1],[242,242,0,1],[178,355,0,0],[524,308,2,1],[459,200,1,2],[449,79,1,0],[241,77,1,0],[121,418,3,1],[250,242,0,1],[474,141,1,2],[452,447,2,0],[122,472,3,0],[200,271,0,1],[117,444,3,0],[525,343,2,2],[371,153,1,0],[125,321,3,0],[408,327,0,0],[291,491,2,2],[71,168,1,0],[341,58,1,2],[387,103,1,2],[249,255,0,1],[345,302,0,1],[290,381,0,0],[513,283,2,1],[267,478,3,1],[69,440,3,0],[238,546,3,2],[344,284,0,1],[206,336,0,0],[117,423,3,0],[117,231,3,0],[256,536,3,0],[465,490,2,2],[397,450,2,1],[138,448,3,0],[431,261,0,0],[378,337,0,2],[469,338,2,1],[62,212,3,1],[371,329,0,1],[442,499,2,1],[132,415,3,0],[312,117,1,2],[205,499,3,0],[470,133,1,2],[408,167,1,0],[358,337,0,1],[265,330,0,1],[138,132,1,2],[182,182,1,0],[206,272,0,0],[496,177,1,0],[421,101,1,2],[285,273,0,1],[130,270,3,0],[304,472,2,0],[295,100,1,2],[371,341,0,0],[331,239,0,1],[118,358,3,0],[347,135,1,0],[193,329,0,0],[303,238,0,0],[471,285,2,1],[48,282,3,2],[184,278,0,0],[159,487,3,1],[530,351,2,1],[78,368,3,0],[181,112,1,2],[401,65,1,2],[87,345,3,0],[254,510,3,0],[420,232,0,0],[157,473,3,1],[234,506,3,0],[224,68,1,2],[310,94,1,2],[290,123,1,2],[102,156,1,2],[308,275,0,0],[345,380,0,0],[161,135,1,2],[184,463,3,0],[71,354,3,1],[287,288,0,1],[273,329,0,1],[482,497,2,0],[422,525,2,1],[104,329,3,0],[348,38,1,0],[365,353,0,0],[151,493,3,2],[452,208,1,2],[151,174,1,0],[354,326,0,0],[270,43,1,2],[45,273,3,0],[130,155,1,2],[448,192,1,2],[214,327,0,2],[255,294,0,0],[391,64,1,0],[421,442,2,1],[119,177,3,0],[452,453,2,1],[463,348,2,0],[477,405,2,2],[424,234,0,0],[88,253,3,0],[83,404,3,0],[150,494,3,0],[74,252,3,0],[478,346,2,1],[184,289,0,0],[390,264,0,1],[400,265,0,1],[520,440,2,1],[242,458,3,0],[260,518,3,0],[226,256,0,0],[455,227,2,2],[447,451,2,2],[457,361,2,0],[468,267,2,2],[122,504,3,0],[515,158,1,2],[478,189,1,0],[228,511,3,0],[117,145,1,2],[390,349,0,0],[209,338,0,0],[212,528,3,2],[155,76,1,0],[319,297,0,1],[68,378,3,0],[355,60,1,2],[372,127,1,2],[497,127,1,2],[198,146,1,2],[308,381,0,0],[243,527,3,0],[142,520,3,0],[265,490,3,1],[514,217,2,2],[446,170,1,2],[189,65,1,2],[485,355,2,1],[203,305,0,2],[248,515,3,0],[194,116,1,2],[175,331,0,1],[285,284,0,1],[548,246,2,2],[520,272,2,1],[225,296,0,1],[198,453,3,0],[187,340,0,1],[219,549,3,0],[392,529,2,1],[415,238,0,1],[322,465,2,0],[442,512,2,1],[388,341,0,0],[200,143,1,2],[530,227,2,2],[528,183,2,0],[108,188,3,2],[188,259,0,0],[303,555,2,0],[343,568,2,0],[167,347,0,0],[427,248,0,2],[128,133,1,0],[531,307,2,1],[531,436,2,0],[481,285,2,1],[426,248,0,1],[541,261,2,0],[234,285,0,0],[498,126,1,0],[284,552,3,0],[409,100,1,2],[499,231,2,1],[204,161,1,0],[451,454,2,2],[165,100,1,2],[133,360,3,0],[210,253,0,1],[371,476,2,1],[47,278,3,1],[328,337,0,1],[268,265,0,2],[540,242,2,0],[381,77,1,0],[524,327,2,1],[238,47,1,2],[379,288,0,2],[136,332,3,0],[368,241,0,2],[540,281,2,1],[403,53,1,0],[204,124,1,2],[229,527,3,2],[58,351,3,0],[541,343,2,1],[141,496,3,0],[221,528,3,2],[469,216,1,0],[285,324,0,1],[96,288,3,0],[99,452,3,0],[111,291,3,0],[540,311,2,1],[428,469,2,1],[492,469,2,1],[303,271,0,0],[396,499,2,1],[365,109,1,2],[112,426,3,0],[327,280,0,1],[393,349,0,0],[108,208,3,2],[107,230,3,0],[552,393,2,0],[465,185,1,2],[201,283,0,1],[309,236,0,0],[113,414,3,2],[491,384,2,0],[179,461,3,0],[522,172,1,0],[412,261,0,0],[189,534,3,0],[441,133,1,2],[538,394,2,1],[291,570,3,0],[469,224,2,0],[79,174,3,0],[102,316,3,0],[194,353,0,0],[90,378,3,2],[281,345,0,0],[282,280,0,2],[309,239,0,2],[467,211,1,0],[267,548,3,2],[297,467,3,0],[250,366,0,0],[429,197,1,0],[191,527,3,1],[539,243,2,2],[375,294,0,0],[445,198,1,2],[289,561,3,2],[485,248,2,1],[196,62,1,2],[282,81,1,2],[409,166,1,2],[307,308,0,0],[231,302,0,0],[221,136,1,2],[288,535,2,0],[116,200,3,1],[251,271,0,1],[81,331,3,0],[170,87,1,2],[247,291,0,1],[200,252,0,1],[55,411,3,0],[281,36,1,0],[459,407,2,1],[485,392,2,1],[427,513,2,1],[374,284,0,0],[110,470,3,0],[175,521,3,0],[462,457,2,0],[349,288,0,2],[135,144,1,2],[152,174,1,0],[416,457,2,1],[49,210,3,0],[162,182,1,0],[326,469,2,2],[487,434,2,1],[170,536,3,0],[458,183,1,2],[62,411,3,0],[172,428,3,0],[318,494,2,1],[330,569,2,0],[394,554,2,0],[178,300,0,0],[423,251,0,2],[94,340,3,0],[450,402,2,1],[437,195,1,2],[550,250,2,2],[147,458,3,1],[204,63,1,2],[178,80,1,2],[505,453,2,1],[506,443,2,1],[546,342,2,1],[121,116,1,2],[354,516,2,1],[341,233,0,0],[236,97,1,2],[51,368,3,0],[237,320,0,0],[83,416,3,0],[329,337,0,2],[388,476,2,1],[241,286,0,1],[363,127,1,2],[292,90,1,2],[492,184,1,0],[462,236,2,1],[120,366,3,0],[353,295,0,1],[284,69,1,2],[354,94,1,2],[453,428,2,1],[248,330,0,0],[402,517,2,1],[358,245,0,1],[216,385,0,0],[187,142,1,2],[397,256,0,1],[185,285,0,2],[238,541,3,0],[56,321,3,0],[72,240,3,0],[417,430,2,1],[175,302,0,0],[283,135,1,0],[423,540,2,0],[142,240,3,0],[209,331,0,0],[134,467,3,0],[238,552,3,2],[129,331,3,0],[363,253,0,1],[161,447,3,0],[216,296,0,1],[379,380,0,0],[173,337,0,2],[133,177,3,0],[138,342,3,0],[222,383,0,0],[262,280,0,1],[323,343,0,0],[354,334,0,0],[187,306,0,1],[396,246,0,1],[488,424,2,1],[252,119,1,2],[326,114,1,2],[212,146,1,2],[337,246,0,1],[116,395,3,0],[491,223,1,0],[210,163,1,0],[226,336,0,1],[488,118,1,2],[276,540,3,2],[402,278,0,1],[527,215,2,2],[547,394,2,0],[302,109,1,2],[434,164,1,2],[47,379,3,0],[527,248,2,1],[236,302,0,0],[497,379,2,1],[70,252,3,0],[228,488,3,0],[411,131,1,2],[344,561,2,0],[138,189,3,0],[416,264,0,0],[267,539,3,2],[486,163,1,2],[154,146,1,2],[504,217,1,0],[294,554,2,0],[321,504,2,1],[85,175,3,0],[556,295,2,1],[436,73,1,0],[355,307,0,0],[480,344,2,1],[367,142,1,0],[559,345,2,0],[449,447,2,2],[432,536,2,0],[485,128,1,0],[171,355,0,0],[70,163,1,0],[90,321,3,0],[221,536,3,2],[153,98,1,2],[382,79,1,2],[346,248,0,1],[52,354,3,0],[297,48,1,2],[263,482,3,1],[325,498,2,1],[342,132,1,2],[280,98,1,2],[99,196,3,0],[404,295,0,0],[101,415,3,0],[183,175,1,0],[294,297,0,1],[124,161,1,0],[100,379,3,1],[265,324,0,1],[301,100,1,2],[239,325,0,2],[264,324,0,2],[240,98,1,2],[450,107,1,2],[271,73,1,2],[263,352,0,0],[39,363,3,0],[368,107,1,2],[185,269,0,0],[102,138,1,2],[200,319,0,0],[378,539,2,2],[338,288,0,1],[522,293,2,1],[276,39,1,2],[214,279,0,0],[298,248,0,2],[275,507,2,0],[122,218,3,0],[328,323,0,1],[247,140,1,0],[331,367,0,0],[492,379,2,1],[234,134,1,2],[318,80,1,2],[248,336,0,0],[285,95,1,2],[270,486,3,1],[522,281,2,1],[250,520,3,0],[444,83,1,2],[355,110,1,2],[318,89,1,2],[378,53,1,2],[397,316,0,2],[367,333,0,1],[204,52,1,0],[93,285,3,0],[511,388,2,1],[320,255,0,0],[466,258,2,2],[141,485,3,0],[302,261,0,1],[351,351,0,0],[470,421,2,0],[327,305,0,0],[208,474,3,0],[292,352,0,0],[178,98,1,2],[392,341,0,0],[145,447,3,1],[234,258,0,0],[228,541,3,2],[224,310,0,1],[345,324,0,2],[76,448,3,0],[188,521,3,0],[544,206,2,1],[332,320,0,2],[504,285,2,1],[196,519,3,0],[230,305,0,0],[199,245,0,1],[71,257,3,0],[360,386,0,0],[271,339,0,1],[291,265,0,1],[513,352,2,2],[376,341,0,0],[433,92,1,2],[559,338,2,2],[280,75,1,0],[89,202,3,0],[483,408,2,1],[503,405,2,1],[432,236,0,0],[276,370,0,0],[389,337,0,1],[192,157,1,2],[289,288,0,1],[313,370,0,0],[78,338,3,0],[111,118,1,2],[360,564,2,0],[336,255,0,0],[156,204,1,2],[334,312,0,0],[77,273,3,0],[306,472,2,2],[169,72,1,0],[115,128,1,2],[120,130,1,0],[212,271,0,0],[118,402,3,1],[314,365,0,0],[107,314,3,0],[403,328,0,2],[281,129,1,2],[261,369,0,0],[512,188,1,0],[438,401,2,2],[90,295,3,0],[259,568,3,0],[174,342,0,0],[406,280,0,0],[213,528,3,0],[110,341,3,0],[152,225,3,0],[442,470,2,2],[375,323,0,1],[83,375,3,0],[327,318,0,1],[217,335,0,0],[309,108,1,2],[223,332,0,1],[382,90,1,0],[291,331,0,1],[511,144,1,0],[105,388,3,1],[161,89,1,0],[127,343,3,0],[293,318,0,0],[225,234,0,0],[371,382,0,0],[511,412,2,1],[475,389,2,1],[262,490,3,2],[269,249,0,0],[98,256,3,0],[177,323,0,1],[295,303,0,0],[395,336,0,1],[511,215,2,0],[456,229,2,2],[557,355,2,0],[287,264,0,1],[225,126,1,2],[119,103,1,0],[333,471,2,1],[78,150,1,0],[273,490,3,0],[559,369,2,0],[341,467,2,1],[255,567,3,0],[259,124,1,2],[479,193,1,2],[132,136,1,2],[67,275,3,0],[203,461,3,0],[408,334,0,0],[424,245,0,1],[404,542,2,0],[261,337,0,2],[310,239,0,1],[376,274,0,0],[68,314,3,0],[180,66,1,0],[199,345,0,0],[255,304,0,0],[296,115,1,2],[123,120,1,2],[241,90,1,0],[47,285,3,1],[302,525,2,2],[153,471,3,0],[452,236,2,0],[533,320,2,1],[339,540,2,1],[270,117,1,2],[457,433,2,1],[396,460,2,1],[298,332,0,1],[209,323,0,0],[553,264,2,0],[561,267,2,0],[325,238,0,1],[487,111,1,0],[560,270,2,2],[113,273,3,0],[430,183,1,2],[332,311,0,1],[246,547,3,1],[456,175,1,2],[201,272,0,1],[346,508,2,1],[543,300,2,1],[232,311,0,2],[51,205,3,0],[319,560,2,1],[209,72,1,2],[471,293,2,2],[371,546,2,1],[410,431,2,2],[272,67,1,2],[219,145,1,2],[313,257,0,2],[154,473,3,2],[124,374,3,0],[117,166,3,0],[516,340,2,0],[509,294,2,1],[221,239,0,1],[463,459,2,2],[67,187,3,0],[446,518,2,0],[319,257,0,0],[292,253,0,2],[297,247,0,0],[160,92,1,2],[409,274,0,0],[409,446,2,1],[360,88,1,0],[306,342,0,0],[49,340,3,1],[222,554,3,0],[108,411,3,1],[66,180,3,0],[56,338,3,2],[224,345,0,0],[376,301,0,2],[97,358,3,0],[231,332,0,1],[353,253,0,1],[191,336,0,2],[167,189,1,2],[513,400,2,1],[450,379,2,0],[132,272,3,0],[181,445,3,0],[127,379,3,0],[286,318,0,0],[198,434,3,0],[127,449,3,1],[303,246,0,1],[166,355,0,0],[295,486,2,2],[400,283,0,1],[424,540,2,0],[420,186,1,0],[135,248,3,0],[329,79,1,2],[444,201,1,2],[77,422,3,0],[391,246,0,1],[130,378,3,0],[185,122,1,2],[238,75,1,2],[70,426,3,0],[166,106,1,2],[526,296,2,1],[297,519,2,2],[118,320,3,0],[249,62,1,2],[62,257,3,0],[128,169,3,0],[39,244,3,0],[478,135,1,2],[338,41,1,2],[416,425,2,0],[273,262,0,0],[510,303,2,1],[263,548,3,0],[91,409,3,0],[260,239,0,0],[308,469,2,0],[118,414,3,1],[517,344,2,1],[242,515,3,0],[120,233,3,0],[477,235,2,0],[461,436,2,2],[532,171,2,0],[175,318,0,0],[227,334,0,2],[344,363,0,0],[280,370,0,0],[463,384,2,1],[369,489,2,1],[418,248,0,1],[108,216,3,1],[221,353,0,0],[208,257,0,1],[251,38,1,0],[264,463,3,0],[246,309,0,0],[148,502,3,0],[226,487,3,0],[265,248,0,1],[490,274,2,1],[462,357,2,1],[292,469,3,0],[361,306,0,0],[296,569,3,0],[542,259,2,1],[359,257,0,0],[391,302,0,1]];
+  let seed = 1956;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  const sectors = window.MVRingModel.modules;
+  const grains = grainData.map(([x, y, group, tone]) => {
+    const depth = random();
+    const r = random();
+    // Each outer panel lands in its corresponding hardware station. A minority
+    // of the flakes form the protective rim; the wordmark seeds the Agent stream.
+    const station = group ? sectors[(group - 1) * 2] : null;
+    const casing = group && depth > .78;
+    const inlet = !group && r > .22;
+    const phase = station ? (station.deg + (r - .5) * station.spanDeg * .95) * Math.PI / 180
+      : inlet ? 2.02 - 5.6 * r : random() * tau;
+    const radius = station ? (casing ? window.MVRingModel.casing.radius : station.radius)
+      + (random() - .5) * (casing ? .07 : station.halfWidth * 1.65)
+      : inlet ? mix(.875, .15, r) + (random() - .5) * .016 : .14 * Math.sqrt(random());
+    const grain = {
+      x: x / 600 - .5, y: y / 600 - .5, tone, depth,
+      gx: radius * Math.cos(phase), gy: radius * Math.sin(phase), gz: casing ? .035 : .018,
+      delay: ((y / 600) * .095 + random() * .053), drift: random(), size: .9 + 2.35 * random() ** 2,
+      skew: random() * tau, spin: random() * 7 - 3.5, energy: .55 + .8 * random(),
+      tint: Math.floor(random() * 5)
+    };
+    return grain;
+  });
+  const inkRGB = [[34,31,29], [246,238,213], [255,194,48]];
+  const metalRGB = [[182,192,196], [230,192,118], [245,230,196], [130,142,153], [219,218,206]];
+  const palettes = inkRGB.map(ink => metalRGB.map(metal => Array.from({length: 25}, (_, i) => {
+    const rgb = ink.map((v, j) => Math.round(mix(v, metal[j], i / 24)));
+    return 'rgb(' + rgb.join(',') + ')';
+  })));
+  const dot = [0, 0], centre = [0, 0];
+  // A torn ink edge opens the paper from the point of contact.
+  const tearEdge = Array.from({length: 88}, (_, i) => {
+    const angle = tau * i / 88;
+    const radius = .91 + .041 * Math.sin(angle * 5 + .8)
+      + .038 * Math.sin(angle * 9) + .031 * Math.cos(angle * 14) + (i % 4 === 1 ? .066 : 0);
+    return [Math.cos(angle) * radius, Math.sin(angle) * radius];
+  });
+  let view, width, height, originX, originY, side, pixelRatio;
+  let raf = 0, elapsed = 0, last = null, playing = false, returnFocus = null;
+  let protectedElements = [];
+
+  function measure() {
+    if (opening.hidden) return;
+    view = opening.getBoundingClientRect();
+    width = view.width;
+    height = view.height;
+    const rect = board.getBoundingClientRect();
+    side = rect.width;
+    originX = rect.left + rect.width / 2;
+    originY = rect.top + rect.height / 2;
+    pixelRatio = Math.min(1.6, devicePixelRatio || 1);
+    canvas.width = Math.max(1, Math.round(width * pixelRatio));
+    canvas.height = Math.max(1, Math.round(height * pixelRatio));
+    if (ctx) ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    const trim = Math.max(16, Math.min(43, width * .028));
+    const tick = Math.max(11, Math.min(27, width * .023));
+    let marks = '';
+    for (const x of [trim, width - trim]) for (const y of [trim, height - trim]) {
+      const sx = x < width / 2 ? 1 : -1, sy = y < height / 2 ? 1 : -1;
+      marks += 'M' + (x + sx * tick) + ',' + y + 'h' + (-sx * tick) + 'v' + sy * tick;
+      marks += 'M' + (x - sx * 5) + ',' + (y - sy * 5) + 'h' + (-sx * 3);
+    }
+    frame.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    frame.innerHTML = '<path d="' + marks + '" opacity=".72" stroke-width="1.6"/>';
+    const rays = [];
+    const radius = Math.hypot(width, height);
+    for (let i = 0; i < 59; i++) {
+      const a = i * tau / 59 + .016 * Math.sin(i * 39.3);
+      const inner = side * (.41 + .39 * (.5 + .5 * Math.sin(i * 14.7)));
+      const tip = .002 + .0034 * (.5 + .5 * Math.cos(i * 4.17));
+      const at = (angle, r) => (originX + Math.cos(angle) * r).toFixed(1) + ',' + (originY + Math.sin(angle) * r).toFixed(1);
+      rays.push('M' + at(a, inner) + 'L' + at(a - tip, radius) + ' ' + at(a + tip, radius) + 'Z');
+    }
+    streaks.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    streaks.innerHTML = '<path fill="#27221f" d="' + rays.join('') + '"/>';
+  }
+  function projector() {
+    const project = window.MVChrono?.projectComicPoint;
+    if (project && project(0, 0, 0, centre)) return project;
+    const matrix = document.querySelector('.intro-static-ring #mv-static-orbit')?.getScreenCTM();
+    if (matrix) {
+      centre[0] = matrix.e; centre[1] = matrix.f;
+      return (x, y, z, out) => {
+        out[0] = matrix.e + 100 * (matrix.a * x - matrix.c * y);
+        out[1] = matrix.f + 100 * (matrix.b * x - matrix.d * y);
+        return out;
+      };
+    }
+    centre[0] = width * (width < 920 ? .5 : .67);
+    centre[1] = height * (width < 920 ? .34 : .5);
+    const scale = Math.min(width * .31, height * .31);
+    return (x, y, z, out) => {
+      out[0] = centre[0] + scale * x; out[1] = centre[1] - scale * y * .76; return out;
+    };
+  }
+  function paintGrains(t) {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, width, height);
+    const project = projector();
+    const detail = Math.min(1.22, Math.max(.70, side / 550));
+    const stride = width < 580 ? 2 : 1;
+    for (let i = 0; i < grains.length; i += stride) {
+      const g = grains[i];
+      const dt = t - impactTime - g.delay;
+      if (dt < 0) continue;
+      const p = clamp(dt / (1.47 + .45 * g.depth));
+      if (p === 1) continue;
+      project(g.gx, g.gy, g.gz, dot);
+      const sourceX = g.x * side, sourceY = g.y * side;
+      const a0 = Math.atan2(sourceY, sourceX);
+      const dx = dot[0] - centre[0], dy = dot[1] - centre[1];
+      const a1 = Math.atan2(dy, dx);
+      const turn = ((a1 - a0 + 2 * tau) % tau);
+      const travel = ease(.085, 1, p);
+      const angle = a0 + turn * travel;
+      const impulse = Math.sin(Math.PI * ease(0, .71, p)) * side * (.13 + g.drift * .14) * g.energy;
+      const radius = mix(Math.hypot(sourceX, sourceY), Math.hypot(dx, dy), ease(.12, .96, p)) + impulse;
+      const carry = ease(.11, .94, p);
+      const x = mix(originX, centre[0], carry) + radius * Math.cos(angle);
+      const y = mix(originY, centre[1], carry) + radius * Math.sin(angle) + impulse * .17;
+      const fade = (1 - ease(.79, 1, p)) * ease(0, .055, dt);
+      const face = g.skew + g.spin * p * 2.5 + angle;
+      const size = detail * g.size * (1 + .32 * Math.sin(Math.PI * p));
+      const lx = Math.cos(face) * size * 1.5, ly = Math.sin(face) * size * 1.5;
+      const sx = -Math.sin(face) * size * .66, sy = Math.cos(face) * size * .66;
+      ctx.globalAlpha = fade;
+      ctx.fillStyle = palettes[g.tone][g.tint][Math.round(ease(.035, .38, p) * 24)];
+      ctx.beginPath();
+      ctx.moveTo(x - lx, y - ly); ctx.lineTo(x + sx, y + sy);
+      ctx.lineTo(x + lx, y + ly); ctx.lineTo(x - sx, y - sy); ctx.closePath(); ctx.fill();
+      if (size > 1.7 && p > .09) {
+        ctx.fillStyle = 'rgba(255,249,225,.85)';
+        ctx.beginPath(); ctx.moveTo(x - lx, y - ly); ctx.lineTo(x - sx, y - sy);
+        ctx.lineTo(x + lx * .58, y + ly * .58); ctx.closePath(); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  function render(t) {
+    const phase = t < .60 ? 'core' : t < 1.23 ? 'observe' : t < 1.86 ? 'change'
+      : t < impactTime ? 'experiment' : t < impactTime + .57 ? 'impact' : 'collect';
+    if (opening.dataset.phase !== phase) opening.dataset.phase = phase;
+    // Hold the hero renderer while the opening covers it. Wake it just before impact.
+    if (t > impactTime - .15) root.classList.remove('comic-hold');
+    const shrink = 1 - ease(.36, .98, t);
+    core.style.transform = 'scale(' + (1 + .43 * shrink) + ')';
+    const starts = [.60, 1.23, 1.86];
+    panels.forEach((el, i) => {
+      const u = ease(starts[i], starts[i] + .26, t);
+      el.style.opacity = u;
+      el.style.transform = 'rotate(' + (-13 * (1 - u)) + 'deg) scale(' + (.93 + u * .07) + ')';
+    });
+    const strikeAge = t - impactTime;
+    const ripple = Math.max(0, strikeAge);
+    board.style.opacity = 1 - ease(.016, .19, strikeAge);
+    const crush = ease(-.03, .14, strikeAge);
+    board.style.transform = 'translate(-50%, -50%) scale(' + (1 + .032 * crush) + ',' + (1 - .085 * crush) + ')';
+    const fall = ramp(impactTime - .40, impactTime, t);
+    const jump = ease(.27, .76, strikeAge);
+    const dy = -height * 1.05 * (1 - fall ** 2.7) - jump * height * .17;
+    const recoil = Math.sin(ripple * 22) * Math.exp(-ripple * 10) * .13;
+    stamp.style.opacity = fall > 0 ? 1 - ease(.24, .77, strikeAge) : 0;
+    stamp.style.transform = 'translate(-50%,-50%) translateY(' + dy + 'px) rotate(' + (-6 + 3 * fall) +
+      'deg) scale(' + (1 + recoil) + ',' + (1 - recoil) + ')';
+    streaks.style.opacity = .87 * ease(impactTime - .23, impactTime + .025, t) * (1 - ease(.075, .40, strikeAge));
+    const tear = ease(.13, 1.03, strikeAge);
+    paper.style.visibility = tear === 1 ? 'hidden' : 'visible';
+    if (tear > 0 && tear < 1) {
+      const radius = Math.hypot(Math.max(originX, width-originX), Math.max(originY, height-originY)) * 1.34 * tear;
+      const edge = tearEdge.map(([x, y]) => (originX + radius * x).toFixed(1) + ' ' + (originY + radius * y).toFixed(1));
+      cut.setAttribute('d', 'M0 0H' + width + 'V' + height + 'H0Z M' + edge.join('L') + 'Z');
+      paper.style.clipPath = 'url(#comic-paper-tear)';
+    } else { paper.style.clipPath = ''; }
+    root.style.setProperty('--comic-form', String(ease(.61, 1.63, strikeAge)));
+    root.style.setProperty('--comic-page-ink', String(ease(.95, 1.99, strikeAge)));
+    if (strikeAge >= 0) paintGrains(t);
+  }
+  function finish() {
+    const hadFocus = opening.contains(document.activeElement);
+    playing = false; last = null; cancelAnimationFrame(raf); raf = 0;
+    root.classList.remove('comic-on', 'comic-hold');
+    root.style.removeProperty('--comic-page-ink'); root.style.removeProperty('--comic-form');
+    opening.hidden = true; opening.dataset.phase = 'done';
+    protectedElements.forEach(el => { el.inert = false; }); protectedElements = [];
+    if (ctx) ctx.clearRect(0, 0, width || 0, height || 0);
+    if (hadFocus && returnFocus?.isConnected) returnFocus.focus({preventScroll: true});
+    returnFocus = null;
+  }
+  function tick(now) {
+    raf = 0;
+    if (!playing || document.hidden) { last = null; return; }
+    if (last !== null) elapsed += (now - last) / 1000;
+    last = now;
+    if (elapsed >= endTime) { finish(); return; }
+    render(elapsed); raf = requestAnimationFrame(tick);
+  }
+  function play(initial = false) {
+    if (reduced.matches || (initial && !root.classList.contains('comic-on'))) { finish(); return; }
+    if (playing) return;
+    if (!initial) {
+      window.MVChrono?.armAutoGlide?.(0.35);
+      if (window.scrollY) window.scrollTo({top: 0, behavior: 'instant'});
+    }
+    returnFocus = initial ? document.getElementById('brandHomeLink') : document.activeElement;
+    if (!returnFocus || returnFocus === document.body) returnFocus = replay;
+    protectedElements = Array.from(document.querySelectorAll('body > header, body > main, body > footer, body > nav, #openingReel')).filter(el => !el.inert);
+    protectedElements.forEach(el => { el.inert = true; });
+    root.classList.add('comic-on', 'comic-hold');
+    opening.hidden = false; opening.dataset.phase = 'core'; playing = true; elapsed = 0; last = null;
+    board.style.transform = 'translate(-50%, -50%)';
+    measure(); render(0);
+    if (!initial || document.activeElement !== document.body) skip.focus({preventScroll:true});
+    raf = requestAnimationFrame(tick);
+  }
+  skip.addEventListener('click', finish);
+  document.addEventListener('keydown', e => {
+    if (!playing) return;
+    if (e.key === 'Escape') { e.preventDefault(); finish(); }
+    if (e.key === 'Tab') { e.preventDefault(); skip.focus({preventScroll:true}); }
+  }, true);
+  document.addEventListener('visibilitychange', () => {
+    if (!playing) return;
+    last = null; cancelAnimationFrame(raf); raf = document.hidden ? 0 : requestAnimationFrame(tick);
+  });
+  window.addEventListener('resize', () => {
+    if (!playing) return;
+    board.style.transform = 'translate(-50%, -50%)'; measure(); render(elapsed);
+  });
+  window.addEventListener('hashchange', () => {
+    if (playing && location.hash && !['#openingReel','#hero'].includes(location.hash)) finish();
+  });
+  reduced.addEventListener('change', () => {
+    if (replay) replay.hidden = reduced.matches;
+    if (playing && reduced.matches) finish();
+  });
+  if (replay) replay.hidden = reduced.matches;
+  window.MVComicOpening = { play };
+  play(true);
+})();
 </script>
 </body>
 </html>

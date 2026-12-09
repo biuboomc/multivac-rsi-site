@@ -1,1 +1,227 @@
-<svg class="mv-plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 444" width="1280" height="444" role="img" aria-labelledby="pl-cfg-t pl-cfg-d"><title id="pl-cfg-t">One loop across tasks, models, and mediums</title><desc id="pl-cfg-d">Task columns map directly onto Model, Evaluation, Improves, and Compute &amp; Depth on one invariant ring.</desc><style>:root{--pl-bg:#F8FAFC;--pl-card:#FFFFFF;--pl-sub:#F1F5F9;--pl-rule:#CBD5E1;--pl-steel:#64748B;--pl-ink:#0F172A;--pl-soft:#475569;--pl-ice:#1D4ED8;--pl-ochre:#92400E;--pl-gold:#B45309;--pl-op-fill:#FEF3C7;--pl-op-stroke:#D97706;--pl-op-ink:#78350F;--pl-up:#15803D;--pl-down:#DC2626}</style><rect width="1280" height="444" rx="8" fill="var(--pl-bg)"/><rect x="0.75" y="0.75" width="1278.5" height="442.5" rx="7.5" fill="none" stroke="var(--pl-rule)" stroke-width="1.2"/><text x="40" y="38" fill="var(--pl-ochre)" font-size="11.5" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle" letter-spacing="2.2">FIG. 01 · DECLARATIVE TASK CONFIGURATION</text><text x="40" y="72" fill="var(--pl-ink)" font-size="19.5" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Same loop across tasks — only what evolves, evaluates, and runs changes.</text><ellipse cx="154" cy="266" rx="78" ry="70.0" fill="none" stroke="var(--pl-steel)" stroke-width="2"/><line x1="225.3" y1="294.5" x2="226.8" y2="291.1" stroke="var(--pl-gold)" stroke-width="4.80" stroke-linecap="round" opacity="1.000"/><line x1="226.8" y1="291.1" x2="228.2" y2="287.6" stroke="var(--pl-gold)" stroke-width="4.67" stroke-linecap="round" opacity="0.963"/><line x1="228.2" y1="287.6" x2="229.3" y2="284.1" stroke="var(--pl-gold)" stroke-width="4.54" stroke-linecap="round" opacity="0.927"/><line x1="229.3" y1="284.1" x2="230.3" y2="280.6" stroke="var(--pl-gold)" stroke-width="4.41" stroke-linecap="round" opacity="0.890"/><line x1="230.3" y1="280.6" x2="231.0" y2="277.0" stroke="var(--pl-gold)" stroke-width="4.28" stroke-linecap="round" opacity="0.853"/><line x1="231.0" y1="277.0" x2="231.6" y2="273.3" stroke="var(--pl-gold)" stroke-width="4.15" stroke-linecap="round" opacity="0.817"/><line x1="231.6" y1="273.3" x2="231.9" y2="269.7" stroke="var(--pl-gold)" stroke-width="4.02" stroke-linecap="round" opacity="0.780"/><line x1="231.9" y1="269.7" x2="232.0" y2="266.0" stroke="var(--pl-gold)" stroke-width="3.90" stroke-linecap="round" opacity="0.743"/><line x1="232.0" y1="266.0" x2="231.9" y2="262.3" stroke="var(--pl-gold)" stroke-width="3.77" stroke-linecap="round" opacity="0.707"/><line x1="231.9" y1="262.3" x2="231.6" y2="258.7" stroke="var(--pl-gold)" stroke-width="3.64" stroke-linecap="round" opacity="0.670"/><line x1="231.6" y1="258.7" x2="231.0" y2="255.0" stroke="var(--pl-gold)" stroke-width="3.51" stroke-linecap="round" opacity="0.633"/><line x1="231.0" y1="255.0" x2="230.3" y2="251.4" stroke="var(--pl-gold)" stroke-width="3.38" stroke-linecap="round" opacity="0.597"/><line x1="230.3" y1="251.4" x2="229.3" y2="247.9" stroke="var(--pl-gold)" stroke-width="3.25" stroke-linecap="round" opacity="0.560"/><line x1="229.3" y1="247.9" x2="228.2" y2="244.4" stroke="var(--pl-gold)" stroke-width="3.12" stroke-linecap="round" opacity="0.523"/><line x1="228.2" y1="244.4" x2="226.8" y2="240.9" stroke="var(--pl-gold)" stroke-width="2.99" stroke-linecap="round" opacity="0.487"/><line x1="226.8" y1="240.9" x2="225.3" y2="237.5" stroke="var(--pl-gold)" stroke-width="2.86" stroke-linecap="round" opacity="0.450"/><line x1="225.3" y1="237.5" x2="223.5" y2="234.2" stroke="var(--pl-gold)" stroke-width="2.73" stroke-linecap="round" opacity="0.413"/><line x1="223.5" y1="234.2" x2="221.5" y2="231.0" stroke="var(--pl-gold)" stroke-width="2.60" stroke-linecap="round" opacity="0.377"/><line x1="221.5" y1="231.0" x2="219.4" y2="227.9" stroke="var(--pl-gold)" stroke-width="2.47" stroke-linecap="round" opacity="0.340"/><line x1="219.4" y1="227.9" x2="217.1" y2="224.9" stroke="var(--pl-gold)" stroke-width="2.35" stroke-linecap="round" opacity="0.303"/><line x1="217.1" y1="224.9" x2="214.6" y2="221.9" stroke="var(--pl-gold)" stroke-width="2.22" stroke-linecap="round" opacity="0.267"/><line x1="214.6" y1="221.9" x2="212.0" y2="219.2" stroke="var(--pl-gold)" stroke-width="2.09" stroke-linecap="round" opacity="0.230"/><line x1="212.0" y1="219.2" x2="209.2" y2="216.5" stroke="var(--pl-gold)" stroke-width="1.96" stroke-linecap="round" opacity="0.193"/><line x1="209.2" y1="216.5" x2="206.2" y2="214.0" stroke="var(--pl-gold)" stroke-width="1.83" stroke-linecap="round" opacity="0.157"/><circle cx="225.3" cy="294.5" r="5.2" fill="var(--pl-ink)" stroke="var(--pl-bg)" stroke-width="2"/><circle cx="154.0" cy="196.0" r="14.5" fill="var(--pl-card)" stroke="var(--pl-ice)" stroke-width="1.8"/><text x="154.0" y="170.0" fill="var(--pl-ink)" font-size="12" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">Observe</text><circle cx="221.5" cy="231.0" r="4.2" fill="var(--pl-bg)" stroke="var(--pl-ice)" stroke-width="1.6"/><circle cx="221.5" cy="301.0" r="14.5" fill="var(--pl-card)" stroke="var(--pl-ice)" stroke-width="1.8"/><text x="240.5" y="315.0" fill="var(--pl-ink)" font-size="12" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Change</text><circle cx="154.0" cy="336.0" r="4.2" fill="var(--pl-bg)" stroke="var(--pl-ice)" stroke-width="1.6"/><circle cx="86.5" cy="301.0" r="14.5" fill="var(--pl-card)" stroke="var(--pl-ice)" stroke-width="1.8"/><text x="67.5" y="315.0" fill="var(--pl-ink)" font-size="12" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="end" dominant-baseline="middle">Experiment</text><circle cx="86.5" cy="231.0" r="4.2" fill="var(--pl-bg)" stroke="var(--pl-ice)" stroke-width="1.6"/><line x1="242" y1="266" x2="280" y2="266" stroke="var(--pl-gold)" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/><circle cx="280" cy="266" r="3.2" fill="var(--pl-gold)"/><rect x="292" y="112" width="948" height="300" rx="5" fill="var(--pl-card)" stroke="var(--pl-rule)" stroke-width="1.2"/><path d="M293 168 V117 Q293 113 297 113 H1235 Q1239 113 1239 117 V168 Z" fill="var(--pl-sub)"/><line x1="292" y1="112" x2="1240" y2="112" stroke="var(--pl-gold)" stroke-width="1.8"/><line x1="440.0" y1="113" x2="440.0" y2="411" stroke="var(--pl-rule)" stroke-width="1"/><line x1="600.0" y1="113" x2="600.0" y2="411" stroke="var(--pl-rule)" stroke-width="1"/><line x1="760.0" y1="113" x2="760.0" y2="411" stroke="var(--pl-rule)" stroke-width="1"/><line x1="920.0" y1="113" x2="920.0" y2="411" stroke="var(--pl-rule)" stroke-width="1"/><line x1="1080.0" y1="113" x2="1080.0" y2="411" stroke="var(--pl-rule)" stroke-width="1"/><text x="308" y="133" fill="var(--pl-ink)" font-size="13.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Task</text><text x="308" y="152" fill="var(--pl-ochre)" font-size="11" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">→ Experiment</text><text x="454.0" y="133" fill="var(--pl-ice)" font-size="13.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Telecom Routing</text><text x="454.0" y="152" fill="var(--pl-soft)" font-size="11" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">Engineering</text><text x="614.0" y="133" fill="var(--pl-ice)" font-size="13.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">WildClaw Agent</text><text x="614.0" y="152" fill="var(--pl-soft)" font-size="11" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">Multimodal</text><text x="774.0" y="133" fill="var(--pl-ice)" font-size="13.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Mu-Bench</text><text x="774.0" y="152" fill="var(--pl-soft)" font-size="11" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">Omni Speech</text><text x="934.0" y="133" fill="var(--pl-ice)" font-size="13.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Molecular pKa</text><text x="934.0" y="152" fill="var(--pl-soft)" font-size="11" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">Chemistry</text><text x="1094.0" y="133" fill="var(--pl-ice)" font-size="13.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Desktop GUI</text><text x="1094.0" y="152" fill="var(--pl-soft)" font-size="11" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">OSWorld</text><line x1="293" y1="168" x2="1239" y2="168" stroke="var(--pl-rule)" stroke-width="1"/><text x="308" y="190" fill="var(--pl-ink)" font-size="13.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Model</text><text x="308" y="209" fill="var(--pl-ochre)" font-size="11" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">→ Centre</text><circle cx="456.0" cy="198.5" r="2.8" fill="var(--pl-gold)"/><text x="466.0" y="198.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">API LLM (GPT-6.2)</text><circle cx="616.0" cy="198.5" r="2.8" fill="var(--pl-gold)"/><text x="626.0" y="198.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">API LLM → 27B VLM</text><circle cx="776.0" cy="198.5" r="2.8" fill="var(--pl-gold)"/><text x="786.0" y="198.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">API LLM → OmniLM</text><circle cx="936.0" cy="198.5" r="2.8" fill="var(--pl-gold)"/><text x="946.0" y="198.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">27B Open LLM</text><circle cx="1096.0" cy="198.5" r="2.8" fill="var(--pl-gold)"/><text x="1106.0" y="198.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">27B Open VLM</text><line x1="293" y1="229" x2="1239" y2="229" stroke="var(--pl-rule)" stroke-width="1"/><text x="308" y="251" fill="var(--pl-ink)" font-size="13.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Evaluation</text><text x="308" y="270" fill="var(--pl-ochre)" font-size="11" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">→ Observe</text><circle cx="456.0" cy="259.5" r="2.8" fill="var(--pl-gold)"/><text x="466.0" y="259.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Tournament pool</text><circle cx="616.0" cy="259.5" r="2.8" fill="var(--pl-gold)"/><text x="626.0" y="259.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Paired blind eval</text><circle cx="776.0" cy="259.5" r="2.8" fill="var(--pl-gold)"/><text x="786.0" y="259.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Voice TTS/ASR eval</text><circle cx="936.0" cy="259.5" r="2.8" fill="var(--pl-gold)"/><text x="946.0" y="259.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Held-out molecules</text><circle cx="1096.0" cy="259.5" r="2.8" fill="var(--pl-gold)"/><text x="1106.0" y="259.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">30 desktop VMs</text><line x1="293" y1="290" x2="1239" y2="290" stroke="var(--pl-rule)" stroke-width="1"/><text x="308" y="312" fill="var(--pl-ink)" font-size="13.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Improves</text><text x="308" y="331" fill="var(--pl-ochre)" font-size="11" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">→ Change</text><circle cx="456.0" cy="320.5" r="2.8" fill="var(--pl-ice)"/><text x="466.0" y="320.5" fill="var(--pl-ink)" font-size="12.8" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Code + harness</text><circle cx="616.0" cy="320.5" r="2.8" fill="var(--pl-ice)"/><text x="626.0" y="320.5" fill="var(--pl-ink)" font-size="12.8" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Model weights</text><circle cx="776.0" cy="320.5" r="2.8" fill="var(--pl-ice)"/><text x="786.0" y="320.5" fill="var(--pl-ink)" font-size="12.8" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Model weights</text><circle cx="936.0" cy="320.5" r="2.8" fill="var(--pl-ice)"/><text x="946.0" y="320.5" fill="var(--pl-ink)" font-size="12.8" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Weights (self)</text><circle cx="1096.0" cy="320.5" r="2.8" fill="var(--pl-ice)"/><text x="1106.0" y="320.5" fill="var(--pl-ink)" font-size="12.8" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Agent harness</text><line x1="293" y1="351" x2="1239" y2="351" stroke="var(--pl-rule)" stroke-width="1"/><text x="308" y="373" fill="var(--pl-ink)" font-size="13.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Compute · Depth</text><text x="308" y="392" fill="var(--pl-ochre)" font-size="11" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle">→ Stack</text><circle cx="456.0" cy="381.5" r="2.8" fill="var(--pl-gold)"/><text x="466.0" y="381.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">3L · CPU cluster</text><circle cx="616.0" cy="381.5" r="2.8" fill="var(--pl-gold)"/><text x="626.0" y="381.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">2L · On-demand GPU</text><circle cx="776.0" cy="381.5" r="2.8" fill="var(--pl-gold)"/><text x="786.0" y="381.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">2L · Speech + GPU</text><circle cx="936.0" cy="381.5" r="2.8" fill="var(--pl-gold)"/><text x="946.0" y="381.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">2L · On-demand GPU</text><circle cx="1096.0" cy="381.5" r="2.8" fill="var(--pl-gold)"/><text x="1106.0" y="381.5" fill="var(--pl-ink)" font-size="12.8" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">2L · KVM desktop</text></svg>
+<svg class="mv-plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 452" width="1280" height="452" role="img" aria-labelledby="pl-cfg-t pl-cfg-d">
+  <title id="pl-cfg-t">One invariant loop across four degrees of freedom</title>
+  <desc id="pl-cfg-d">The central Multivac-RSI loop connects symmetrically to four high-level dimensions: Evolve Anything, Connect Any Medium, Any Algorithm, and Serve Any Purpose.</desc>
+  <rect width="1280" height="452" rx="10" fill="#FFFFFF"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="450.5" rx="9.5" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Subtle Radial Blueprint Grid Behind Central Ring -->
+  <circle cx="640" cy="226" r="196" fill="none" stroke="#F1F5F9" stroke-width="1.2"/>
+  <circle cx="640" cy="226" r="158" fill="none" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4 6"/>
+
+  <!-- 4 Symmetrical Connector Spokes from Central Ring to 4 Quadrant Cards -->
+  <path d="M 520 158 C 476 132, 444 126, 408 126" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="408" cy="126" r="4" fill="#D97706"/>
+
+  <path d="M 760 158 C 804 132, 836 126, 872 126" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="872" cy="126" r="4" fill="#1D4ED8"/>
+
+  <path d="M 520 294 C 476 320, 444 326, 408 326" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="408" cy="326" r="4" fill="#0F766E"/>
+
+  <path d="M 760 294 C 804 320, 836 326, 872 326" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="872" cy="326" r="4" fill="#334155"/>
+
+  <!-- ============================================================
+       CENTERPIECE: THE UNIFIED MULTIVAC-RSI RING (cx=640, cy=226)
+       Matches the 3-tone comic-enamel ring (Gold / Cream / Charcoal + Cobalt Rim)
+       ============================================================ -->
+  <g transform="translate(640 226)">
+    <!-- Outer 12-Segment Gate & Compute Rim -->
+    <circle r="134" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+    <circle r="126" fill="none" stroke="#64748B" stroke-width="6" stroke-dasharray="28 7" opacity="0.45"/>
+
+    <!-- Inner Working Track -->
+    <circle r="92" fill="none" stroke="#CBD5E1" stroke-width="22" opacity="0.45"/>
+
+    <!-- 3 Main Enamel Arcs (12 o'clock Gold Observe, 4 o'clock Cream Change, 8 o'clock Charcoal Experiment) -->
+    <!-- Observe (-138 deg to -42 deg) -->
+    <path d="M -68.4 -61.6 A 92 92 0 0 1 68.4 -61.6" fill="none" stroke="#211F1D" stroke-width="25" stroke-linecap="round"/>
+    <path d="M -68.4 -61.6 A 92 92 0 0 1 68.4 -61.6" fill="none" stroke="#FFC439" stroke-width="20" stroke-linecap="round"/>
+    <!-- Change (-18 deg to +78 deg) -->
+    <path d="M 87.5 -28.4 A 92 92 0 0 1 19.1 90.0" fill="none" stroke="#211F1D" stroke-width="25" stroke-linecap="round"/>
+    <path d="M 87.5 -28.4 A 92 92 0 0 1 19.1 90.0" fill="none" stroke="#F4EDDC" stroke-width="20" stroke-linecap="round"/>
+    <!-- Experiment (+102 deg to +198 deg) -->
+    <path d="M -19.1 90.0 A 92 92 0 0 1 -87.5 -28.4" fill="none" stroke="#211F1D" stroke-width="25" stroke-linecap="round"/>
+    <path d="M -19.1 90.0 A 92 92 0 0 1 -87.5 -28.4" fill="none" stroke="#302E2B" stroke-width="20" stroke-linecap="round"/>
+
+    <!-- 3 Handoff Coupler Keystones (h1, h2, h3) -->
+    <circle cx="79.7" cy="-46.0" r="8.5" fill="#DCEEF2" stroke="#211F1D" stroke-width="2"/>
+    <circle cx="0" cy="92.0" r="8.5" fill="#DCEEF2" stroke="#211F1D" stroke-width="2"/>
+    <circle cx="-79.7" cy="-46.0" r="8.5" fill="#DCEEF2" stroke="#211F1D" stroke-width="2"/>
+
+    <!-- Curved Centerline Paths (r=92) so Station Labels Sit Dead-Center Inside Each Enamel Band -->
+    <defs>
+      <path id="f1ArcObs" d="M -68.4 -61.6 A 92 92 0 0 1 68.4 -61.6"/>
+      <path id="f1ArcChg" d="M 19.1 90.0 A 92 92 0 0 0 87.5 -28.4"/>
+      <path id="f1ArcExp" d="M -87.5 -28.4 A 92 92 0 0 0 -19.1 90.0"/>
+    </defs>
+    <text fill="#211F1D" font-size="10.5" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.1" dy="3.5"><textPath href="#f1ArcObs" startOffset="50%" text-anchor="middle">OBSERVE</textPath></text>
+    <text fill="#211F1D" font-size="10.5" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.1" dy="3.5"><textPath href="#f1ArcChg" startOffset="50%" text-anchor="middle">CHANGE</textPath></text>
+    <text fill="#FFF7E4" font-size="9.8" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="0.9" dy="3.5"><textPath href="#f1ArcExp" startOffset="50%" text-anchor="middle">EXPERIMENT</textPath></text>
+
+    <!-- Central Chrome Agent Core -->
+    <circle r="44" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <circle r="24" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+    <circle cx="-7" cy="-7" r="6.5" fill="#F8FAFC" opacity="0.85"/>
+    <text x="0" y="36" fill="#475569" font-size="9.8" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" text-anchor="middle" letter-spacing="1.2">AGENT</text>
+    <text x="0" y="152" fill="#64748B" font-size="11" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" text-anchor="middle" letter-spacing="1.4">ONE UNIFIED LOOP</text>
+  </g>
+
+  <!-- ============================================================
+       QUADRANT 1 (TOP-LEFT): EVOLVE ANYTHING
+       ============================================================ -->
+  <g transform="translate(40 36)">
+    <rect width="368" height="174" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="16" y="0" width="84" height="3" rx="1.5" fill="#D97706"/>
+    <text x="22" y="30" fill="#B45309" font-size="11" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.4">01 · EVOLVE ANYTHING</text>
+    <text x="346" y="30" fill="#64748B" font-size="11" font-weight="600" font-family="'Inter',-apple-system,sans-serif" text-anchor="end">Target Artifact</text>
+
+    <!-- 4 Visual Artifact Icon Tiles -->
+    <g transform="translate(20 52)">
+      <rect width="74" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <path d="M27 25 L19 33 L27 41 M47 25 L55 33 L47 41 M40 21 L34 45" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="37" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Code</text>
+    </g>
+    <g transform="translate(104 52)">
+      <rect width="74" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <rect x="20" y="19" width="34" height="26" rx="5" fill="none" stroke="#D97706" stroke-width="2.1"/>
+      <line x1="27" y1="28" x2="47" y2="28" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+      <line x1="27" y1="36" x2="40" y2="36" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+      <text x="37" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Prompts</text>
+    </g>
+    <g transform="translate(188 52)">
+      <rect width="74" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <circle cx="27" cy="24" r="4.5" fill="none" stroke="#D97706" stroke-width="2"/>
+      <circle cx="47" cy="24" r="4.5" fill="none" stroke="#D97706" stroke-width="2"/>
+      <circle cx="37" cy="41" r="4.5" fill="none" stroke="#D97706" stroke-width="2"/>
+      <path d="M31 26 L43 26 M29 28 L35 37 M45 28 L39 37" stroke="#D97706" stroke-width="1.8"/>
+      <text x="37" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Harnesses</text>
+    </g>
+    <g transform="translate(272 52)">
+      <rect width="76" height="76" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+      <circle cx="26" cy="24" r="3" fill="#B45309"/><circle cx="38" cy="24" r="3" fill="#B45309"/><circle cx="50" cy="24" r="3" fill="#B45309"/>
+      <circle cx="26" cy="40" r="3" fill="#B45309"/><circle cx="38" cy="40" r="3" fill="#B45309"/><circle cx="50" cy="40" r="3" fill="#B45309"/>
+      <path d="M26 24 L38 40 L50 24 M26 40 L38 24 L50 40" stroke="#D97706" stroke-width="1.4" opacity="0.75"/>
+      <text x="38" y="62" fill="#92400E" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Weights</text>
+    </g>
+
+    <text x="22" y="152" fill="#475569" font-size="12.5" font-weight="500" font-family="'Inter',-apple-system,sans-serif">Any mutable representation — from text to parameters.</text>
+  </g>
+
+  <!-- ============================================================
+       QUADRANT 2 (TOP-RIGHT): CONNECT ANY MEDIUM
+       ============================================================ -->
+  <g transform="translate(872 36)">
+    <rect width="368" height="174" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="16" y="0" width="84" height="3" rx="1.5" fill="#1D4ED8"/>
+    <text x="22" y="30" fill="#1D4ED8" font-size="11" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.4">02 · CONNECT ANY MEDIUM</text>
+    <text x="346" y="30" fill="#64748B" font-size="11" font-weight="600" font-family="'Inter',-apple-system,sans-serif" text-anchor="end">Execution World</text>
+
+    <!-- 4 Visual Medium Tiles -->
+    <g transform="translate(20 52)">
+      <rect width="74" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <rect x="22" y="19" width="30" height="10" rx="2.5" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+      <rect x="22" y="33" width="30" height="10" rx="2.5" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+      <circle cx="27" cy="24" r="1.5" fill="#1D4ED8"/><circle cx="27" cy="38" r="1.5" fill="#1D4ED8"/>
+      <text x="37" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Clusters</text>
+    </g>
+    <g transform="translate(104 52)">
+      <rect width="74" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <rect x="20" y="19" width="34" height="24" rx="3.5" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+      <line x1="20" y1="25" x2="54" y2="25" stroke="#1D4ED8" stroke-width="1.6"/>
+      <text x="37" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Desktops</text>
+    </g>
+    <g transform="translate(188 52)">
+      <rect width="74" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <polygon points="37,17 53,26 53,42 37,49 21,42 21,26" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M21 26 L37 34 L53 26 M37 34 L37 49" fill="none" stroke="#1D4ED8" stroke-width="1.6"/>
+      <text x="37" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Simulators</text>
+    </g>
+    <g transform="translate(272 52)">
+      <rect width="76" height="76" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.3"/>
+      <path d="M26 43 H50 M33 43 V33 L43 24 L50 29" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="33" cy="33" r="2.8" fill="#1D4ED8"/><circle cx="43" cy="24" r="2.8" fill="#1D4ED8"/>
+      <text x="38" y="62" fill="#1E40AF" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Devices</text>
+    </g>
+
+    <text x="22" y="152" fill="#475569" font-size="12.5" font-weight="500" font-family="'Inter',-apple-system,sans-serif">Any compute or physical medium behind one isolated Gate.</text>
+  </g>
+
+  <!-- ============================================================
+       QUADRANT 3 (BOTTOM-LEFT): EXPERIMENT WITH ANY ALGORITHM
+       ============================================================ -->
+  <g transform="translate(40 242)">
+    <rect width="368" height="174" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="16" y="0" width="84" height="3" rx="1.5" fill="#0F766E"/>
+    <text x="22" y="30" fill="#0F766E" font-size="11" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.4">03 · ANY ALGORITHM</text>
+    <text x="346" y="30" fill="#64748B" font-size="11" font-weight="600" font-family="'Inter',-apple-system,sans-serif" text-anchor="end">Search Schedule</text>
+
+    <!-- 4 Visual Algorithm Tiles -->
+    <g transform="translate(20 52)">
+      <rect width="74" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <circle cx="37" cy="31" r="13" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+      <circle cx="37" cy="18" r="3.2" fill="#0F766E"/><circle cx="48.3" cy="24.5" r="2.2" fill="#64748B"/>
+      <circle cx="48.3" cy="37.5" r="3.2" fill="#0F766E"/><circle cx="37" cy="44" r="2.2" fill="#64748B"/>
+      <circle cx="25.7" cy="37.5" r="3.2" fill="#0F766E"/><circle cx="25.7" cy="24.5" r="2.2" fill="#64748B"/>
+      <text x="37" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">6-Slot Ops</text>
+    </g>
+    <g transform="translate(104 52)">
+      <rect width="74" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <rect x="21" y="20" width="14" height="10" rx="2" fill="none" stroke="#0F766E" stroke-width="1.9"/>
+      <rect x="39" y="20" width="14" height="10" rx="2" fill="none" stroke="#0F766E" stroke-width="1.9"/>
+      <rect x="21" y="34" width="14" height="10" rx="2" fill="none" stroke="#0F766E" stroke-width="1.9"/>
+      <rect x="39" y="34" width="14" height="10" rx="2" fill="none" stroke="#0F766E" stroke-width="1.9"/>
+      <text x="37" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Libraries</text>
+    </g>
+    <g transform="translate(188 52)">
+      <rect width="74" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <circle cx="37" cy="31" r="11" fill="none" stroke="#0F766E" stroke-width="2" stroke-dasharray="4 3"/>
+      <circle cx="37" cy="31" r="4" fill="#0F766E"/>
+      <text x="37" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Free Agent</text>
+    </g>
+    <g transform="translate(272 52)">
+      <rect width="76" height="76" rx="8" fill="#F0FDFA" stroke="#2DD4BF" stroke-width="1.3"/>
+      <circle cx="38" cy="31" r="15" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+      <circle cx="38" cy="31" r="9.5" fill="none" stroke="#0F766E" stroke-width="1.8"/>
+      <circle cx="38" cy="31" r="4" fill="#0F766E"/>
+      <text x="38" y="62" fill="#115E59" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Meta-Loops</text>
+    </g>
+
+    <text x="22" y="152" fill="#475569" font-size="12.5" font-weight="500" font-family="'Inter',-apple-system,sans-serif">Algorithms, libraries, free Agents, or nested outer loops.</text>
+  </g>
+
+  <!-- ============================================================
+       QUADRANT 4 (BOTTOM-RIGHT): SERVE ANY PURPOSE
+       ============================================================ -->
+  <g transform="translate(872 242)">
+    <rect width="368" height="174" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="16" y="0" width="84" height="3" rx="1.5" fill="#334155"/>
+    <text x="22" y="30" fill="#0F172A" font-size="11" font-weight="800" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" letter-spacing="1.4">04 · SERVE ANY PURPOSE</text>
+    <text x="346" y="30" fill="#64748B" font-size="11" font-weight="600" font-family="'Inter',-apple-system,sans-serif" text-anchor="end">Declarative Goal</text>
+
+    <!-- 3 Wider Visual Flow Tiles: One Config -> Any Domain -> Sealed Eval -->
+    <g transform="translate(20 52)">
+      <rect width="102" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <rect x="37" y="17" width="28" height="28" rx="4" fill="none" stroke="#334155" stroke-width="2"/>
+      <line x1="43" y1="25" x2="59" y2="25" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+      <line x1="43" y1="31" x2="55" y2="31" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+      <line x1="43" y1="37" x2="57" y2="37" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+      <text x="51" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">One Config</text>
+    </g>
+    <g transform="translate(133 52)">
+      <rect width="102" height="76" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <circle cx="51" cy="31" r="13" fill="none" stroke="#334155" stroke-width="2"/>
+      <ellipse cx="51" cy="31" rx="6" ry="13" fill="none" stroke="#334155" stroke-width="1.5"/>
+      <line x1="38" y1="31" x2="64" y2="31" stroke="#334155" stroke-width="1.5"/>
+      <text x="51" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Any Domain</text>
+    </g>
+    <g transform="translate(246 52)">
+      <rect width="102" height="76" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
+      <path d="M51 18 L63 23 V32 C63 39 57.8 44 51 46 C44.2 44 39 39 39 32 V23 Z" fill="none" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M46.5 31.5 L49.8 34.8 L56 28.5" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="51" y="62" fill="#0F172A" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,sans-serif" text-anchor="middle">Sealed Signal</text>
+    </g>
+
+    <text x="22" y="152" fill="#475569" font-size="12.5" font-weight="500" font-family="'Inter',-apple-system,sans-serif">Zero task branches in core — swap goals declaratively.</text>
+  </g>
+</svg>
