@@ -3906,17 +3906,17 @@ html.comic-on #mvChronoCanvas, html.comic-on .intro-static-ring { opacity: var(-
 }
 #ink-plate {
   display: block; width: 100%; height: 100%; overflow: visible;
-  filter: drop-shadow(0 24px 52px rgba(0, 0, 0, 0.72));
+  filter: none;
 }
-#ink-plate > g[id^="ink-"] { transform-box: view-box; transform-origin: 320px 320px; }
+#ink-plate > g[id^="ink-"] { transform-box: view-box; transform-origin: 320px 320px; will-change: transform, opacity; }
 #ink-observe, #ink-change, #ink-experiment { opacity: 0; }
 .comic-shockwave {
   position: absolute; left: 50%; top: 50%;
   width: min(66vmin, 590px); aspect-ratio: 1;
   transform: translate(-50%, -50%) scale(0.5);
   border-radius: 50%;
-  border: 1.8px solid rgba(242, 201, 76, 0.72);
-  box-shadow: 0 0 42px rgba(91, 181, 232, 0.28), inset 0 0 24px rgba(242, 201, 76, 0.18);
+  border: 2px solid rgba(242, 201, 76, 0.78);
+  box-shadow: none;
   opacity: 0; pointer-events: none;
   will-change: transform, opacity;
 }
@@ -3931,7 +3931,32 @@ html.comic-on #mvChronoCanvas, html.comic-on .intro-static-ring { opacity: var(-
   letter-spacing: -0.01em;
   color: #FFFFFF;
   text-transform: uppercase;
-  text-shadow: 0 0 44px rgba(255, 255, 255, 0.22), 0 18px 48px rgba(0, 0, 0, 0.88);
+  text-shadow: 0 10px 22px rgba(0, 0, 0, 0.72);
+}
+/* 5-Epoch Concrete Case Grid (3 early/mid pivots on row 1 + 2 long late-stage sieges on row 2) */
+.rm-case-grid.rm-case-grid-5 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.rm-case-grid.rm-case-grid-5 > .rm-case-card.s-a,
+.rm-case-grid.rm-case-grid-5 > .rm-case-card.s-b,
+.rm-case-grid.rm-case-grid-5 > .rm-case-card.s-c {
+  grid-column: span 2;
+}
+.rm-case-grid.rm-case-grid-5 > .rm-case-card.s-d {
+  grid-column: span 3;
+  border-top: 3px solid #B45309;
+}
+.rm-case-grid.rm-case-grid-5 > .rm-case-card.s-e {
+  grid-column: span 3;
+  border-top: 3px solid #BE123C;
+}
+@media (max-width: 920px) {
+  .rm-case-grid.rm-case-grid-5 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rm-case-grid.rm-case-grid-5 > .rm-case-card {
+    grid-column: 1 / -1 !important;
+  }
 }
 #comicSkip {
   position: absolute; right: max(28px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom));
@@ -4520,21 +4545,21 @@ html.comic-on #mvChronoCanvas, html.comic-on .intro-static-ring { opacity: var(-
 
       <section class="rm-mod rm-major" id="sec-case-tasr">
     <div class="rm-prose">
-      <h2 class="rm-h2" data-i18n="mc.h2">Concrete Case: Multi-Period Network Traffic Routing (3-Layer, 37 Rounds).</h2>
-      <p class="rm-sub" data-i18n="mc.sub">Problem: route thousands of time-varying traffic demands across a capacity-constrained network so peak link congestion across all links and time periods is minimized. Across 37 rounds, every time inner-loop tuning stalled in a local optimum, an outer L1 harness update triggered a paradigm breakthrough on the very next round.</p>
+      <h2 class="rm-h2" data-i18n="mc.h2">Concrete Case: Multi-Period Network Traffic Routing (3-Layer, 72 Attempts).</h2>
+      <p class="rm-sub" data-i18n="mc.sub">Problem: route thousands of time-varying traffic demands across a capacity-constrained network so peak link congestion across all links and time periods is minimized. Across 72 attempts, evolution encountered five multi-round local-optimum plateaus — and every single plateau broke immediately after an outer L1 harness shift redirected the search tier.</p>
     </div>
     <figure class="rm-figure">
-      <svg class="mv-plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 636" width="1280" height="636" role="img" aria-labelledby="pl-case-t pl-case-d"><title id="pl-case-t">37-round 3-layer evolution trajectory on multi-period network traffic routing</title><desc id="pl-case-d">Three multi-round local-optimum plateaus (#10-#12, #14-#16, #18-#25) are each broken on the very first round (#13, #17 V24, #26) after outer L1 harness updates (v002, v004, v012).</desc><rect width="1280" height="636" rx="10" fill="#FFFFFF"/><rect x="0.75" y="0.75" width="1278.5" height="634.5" rx="9.5" fill="none" stroke="#CBD5E1" stroke-width="1.4"/><text x="40" y="34" fill="#92400E" font-size="14" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle" letter-spacing="1.5">FIG. 06 · 3-LAYER EVOLUTION TRAJECTORY (MULTI-PERIOD NETWORK ROUTING · 37 ROUNDS)</text><text x="40" y="66" fill="#0F172A" font-size="22.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Three local-optimum plateaus — each broken on the first round after an L1 harness shift.</text><rect x="400.4" y="291.7" width="111.8" height="106.0" rx="4" fill="#0F766E" fill-opacity="0.075"/><rect x="518.1" y="237.0" width="111.8" height="99.2" rx="4" fill="#1D4ED8" fill-opacity="0.068"/><rect x="635.8" y="189.1" width="260.4" height="184.7" rx="4" fill="#6D28D9" fill-opacity="0.058"/><path d="M 147.4 438.8 C 162.1 434.2, 206.3 421.7, 235.7 411.4 C 265.1 401.1, 299.4 386.9, 323.9 377.2 C 348.5 367.5, 358.3 356.1, 382.8 353.3 C 407.3 350.4, 451.4 369.2, 471.1 360.1 C 490.7 351.0, 480.9 308.2, 500.5 298.5 C 520.1 288.8, 569.1 311.1, 588.7 302.0 C 608.4 292.8, 598.5 252.4, 618.2 243.8 C 637.8 235.3, 677.0 247.2, 706.4 250.7 C 735.8 254.1, 770.2 263.2, 794.7 264.3 C 819.2 265.5, 838.8 269.5, 853.5 257.5 C 868.2 245.5, 858.4 202.8, 882.9 192.5 C 907.5 182.3, 961.4 195.4, 1000.6 195.9 C 1039.9 196.5, 1084.0 196.5, 1118.3 195.9 C 1152.6 195.4, 1191.9 193.1, 1206.6 192.5 L 1206.6 226.7 1206.6 226.7 C 1191.9 229.0, 1152.6 238.7, 1118.3 240.4 C 1084.0 242.1, 1039.9 238.1, 1000.6 237.0 C 961.4 235.8, 907.5 219.9, 882.9 233.6 C 858.4 247.2, 868.2 297.4, 853.5 319.1 C 838.8 340.7, 819.2 368.6, 794.7 363.5 C 770.2 358.4, 735.8 302.0, 706.4 288.3 C 677.0 274.6, 637.8 274.0, 618.2 281.4 C 598.5 288.8, 608.4 323.6, 588.7 332.7 C 569.1 341.9, 520.1 326.5, 500.5 336.2 C 480.9 345.8, 490.7 382.3, 471.1 390.9 C 451.4 399.4, 407.3 382.9, 382.8 387.5 C 358.3 392.0, 348.5 407.4, 323.9 418.2 C 299.4 429.1, 265.1 442.2, 235.7 452.4 C 206.3 462.7, 162.1 475.2, 147.4 479.8 Z" fill="#CBD5E1" fill-opacity="0.54"/><path d="M 147.4 459.3 C 162.1 454.7, 206.3 442.2, 235.7 431.9 C 265.1 421.7, 299.4 408.0, 323.9 397.7 C 348.5 387.5, 358.3 374.1, 382.8 370.4 C 407.3 366.7, 451.4 384.3, 471.1 375.5 C 490.7 366.7, 480.9 327.0, 500.5 317.4 C 520.1 307.7, 569.1 326.5, 588.7 317.4 C 608.4 308.2, 598.5 270.6, 618.2 262.6 C 637.8 254.6, 677.0 260.9, 706.4 269.5 C 735.8 278.0, 770.2 310.8, 794.7 313.9 C 819.2 317.1, 838.8 305.1, 853.5 288.3 C 868.2 271.5, 858.4 225.0, 882.9 213.0 C 907.5 201.1, 961.4 215.6, 1000.6 216.5 C 1039.9 217.3, 1084.0 219.3, 1118.3 218.2 C 1152.6 217.0, 1191.9 211.0, 1206.6 209.6" fill="none" stroke="#64748B" stroke-width="2.0" opacity="0.88"/><path d="M 382.8 366.9 L 500.5 366.9 L 500.5 308.8 L 618.2 308.8 L 618.2 254.1 L 882.9 254.1 L 882.9 202.8 L 1206.6 202.8" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.78"/><text x="756.4" y="241.1" fill="#1D4ED8" font-size="13" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">V24 ceiling (8 rounds)</text><line x1="484.3" y1="278.8" x2="484.3" y2="397.7" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="3.5 3" opacity="0.9"/><rect x="431.6" y="256.8" width="70" height="22" rx="11" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.35"/><text x="466.6" y="268.3" fill="#0F766E" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">L1 v002</text><line x1="602.0" y1="224.0" x2="602.0" y2="336.2" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="3.5 3" opacity="0.9"/><rect x="549.3" y="202.0" width="70" height="22" rx="11" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.35"/><text x="584.3" y="213.5" fill="#1D4ED8" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">L1 v004</text><line x1="866.8" y1="186.4" x2="866.8" y2="373.8" stroke="#6D28D9" stroke-width="1.8" stroke-dasharray="3.5 3" opacity="0.9"/><rect x="808.2" y="164.4" width="70" height="22" rx="11" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.35"/><text x="843.2" y="175.9" fill="#6D28D9" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">L1 v012</text><path d="M 625.2 259.1 Q 667.6 305.6 735.8 315.6" fill="none" stroke="#6D28D9" stroke-width="1.35" stroke-dasharray="3 2.5" opacity="0.58"/><path d="M 625.2 259.1 Q 679.9 326.2 765.3 336.2" fill="none" stroke="#6D28D9" stroke-width="1.35" stroke-dasharray="3 2.5" opacity="0.58"/><path d="M 625.2 259.1 Q 692.3 346.7 794.7 356.7" fill="none" stroke="#6D28D9" stroke-width="1.35" stroke-dasharray="3 2.5" opacity="0.58"/><path d="M 625.2 259.1 Q 704.7 302.2 824.1 312.2" fill="none" stroke="#6D28D9" stroke-width="1.35" stroke-dasharray="3 2.5" opacity="0.58"/><path d="M 625.2 259.1 Q 717.0 285.1 853.5 295.1" fill="none" stroke="#6D28D9" stroke-width="1.35" stroke-dasharray="3 2.5" opacity="0.58"/><line x1="474.1" y1="375.6" x2="495.5" y2="317.8" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round"/><line x1="591.7" y1="317.5" x2="613.2" y2="263.1" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round"/><line x1="856.5" y1="290.1" x2="877.9" y2="211.8" stroke="#6D28D9" stroke-width="2.5" stroke-linecap="round"/><rect x="428.6" y="390.6" width="6.0" height="6.0" fill="#0F766E" opacity="0.88"/><rect x="438.6" y="390.6" width="6.0" height="6.0" fill="#0F766E" opacity="0.88"/><rect x="448.6" y="390.6" width="6.0" height="6.0" fill="#0F766E" opacity="0.88"/><circle cx="147.4" cy="462.7" r="4.5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><circle cx="176.8" cy="445.6" r="4.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><circle cx="206.3" cy="428.5" r="4.9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><circle cx="235.7" cy="435.3" r="4.1" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><circle cx="265.1" cy="411.4" r="5.1" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><circle cx="294.5" cy="397.7" r="4.8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><circle cx="323.9" cy="404.6" r="4.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><circle cx="353.4" cy="384.0" r="4.9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><circle cx="382.8" cy="366.9" r="6.2" fill="#F1F5F9" stroke="#334155" stroke-width="2.2"/><text x="382.8" y="351.9" fill="#1E293B" font-size="13" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">#9</text><circle cx="412.2" cy="373.8" r="5.4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.9"/><circle cx="441.6" cy="366.9" r="5.4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.9"/><circle cx="471.1" cy="380.6" r="5.4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.9"/><circle cx="500.5" cy="308.8" r="12.2" fill="#CCFBF1" fill-opacity="0.6" stroke="#0F766E" stroke-width="1.8"/><circle cx="500.5" cy="308.8" r="8.1" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.6"/><text x="516.5" y="304.8" fill="#0F766E" font-size="13.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start">#13</text><circle cx="529.9" cy="319.1" r="5.4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.9"/><circle cx="559.3" cy="312.2" r="5.6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.9"/><circle cx="588.7" cy="322.5" r="5.4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.9"/><circle cx="618.2" cy="254.1" r="12.6" fill="#DBEAFE" fill-opacity="0.65" stroke="#1D4ED8" stroke-width="1.8"/><circle cx="618.2" cy="254.1" r="8.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.6"/><text x="618.2" y="278.1" fill="#1D4ED8" font-size="13.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">#17</text><circle cx="647.6" cy="267.8" r="5.4" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.8"/><circle cx="677.0" cy="260.9" r="5.6" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.8"/><circle cx="706.4" cy="274.6" r="5.4" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.8"/><circle cx="735.8" cy="315.6" r="5.6" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.0"/><circle cx="765.3" cy="336.2" r="5.4" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.0"/><circle cx="794.7" cy="356.7" r="5.4" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.0"/><circle cx="824.1" cy="312.2" r="5.6" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.0"/><circle cx="853.5" cy="295.1" r="5.8" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.0"/><circle cx="882.9" cy="202.8" r="13.4" fill="#EDE9FE" fill-opacity="0.82" stroke="#6D28D9" stroke-width="1.9"/><circle cx="882.9" cy="202.8" r="9.1" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.7"/><text x="899.9" y="205.8" fill="#6D28D9" font-size="13.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start">#26</text><circle cx="912.4" cy="219.9" r="5.1" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><circle cx="941.8" cy="213.0" r="5.5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><circle cx="971.2" cy="230.1" r="4.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><circle cx="1000.6" cy="209.6" r="5.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><circle cx="1030.1" cy="223.3" r="4.8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><circle cx="1059.5" cy="216.5" r="5.1" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><circle cx="1088.9" cy="237.0" r="4.5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><circle cx="1118.3" cy="213.0" r="5.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><circle cx="1147.7" cy="219.9" r="5.1" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><circle cx="1177.2" cy="209.6" r="5.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><polygon points="1206.6,192.2 1209.3,199.1 1216.7,199.5 1211.0,204.2 1212.8,211.4 1206.6,207.4 1200.3,211.4 1202.2,204.2 1196.5,199.5 1203.9,199.1" fill="#D97706" stroke="#92400E" stroke-width="1.3"/><text x="727.8" y="300.6" fill="#5B21B6" font-size="12.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="end" dominant-baseline="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.8" stroke-linejoin="round">crossover</text><text x="756.3" y="351.2" fill="#5B21B6" font-size="12.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="end" dominant-baseline="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.8" stroke-linejoin="round">time-exp IP</text><text x="794.7" y="375.7" fill="#5B21B6" font-size="12.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" dominant-baseline="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.8" stroke-linejoin="round">empty-resid</text><text x="833.1" y="328.2" fill="#5B21B6" font-size="12.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.8" stroke-linejoin="round">window LNS</text><text x="845.5" y="279.1" fill="#5B21B6" font-size="12.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="end" dominant-baseline="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.8" stroke-linejoin="round">cut-witness</text><line x1="378.0" y1="157.0" x2="494.5" y2="296.8" stroke="#0F766E" stroke-width="1.45" opacity="0.88"/><circle cx="494.5" cy="296.8" r="2.6" fill="#0F766E"/><rect x="130" y="102" width="330" height="55" rx="5.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/><text x="142" y="119.5" fill="#0F766E" font-size="13.4" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800" text-decoration="underline">L1 v002 → #13</tspan> (1st rd · 9.429 · 16W/0L)</text><text x="142" y="140.5" fill="#0F766E" font-size="13.4" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">New <tspan font-weight="800">Restricted Integer Master</tspan> menu</text><line x1="624.0" y1="149.0" x2="615.2" y2="241.1" stroke="#1D4ED8" stroke-width="1.45" opacity="0.88"/><circle cx="615.2" cy="241.1" r="2.6" fill="#1D4ED8"/><rect x="476" y="94" width="338" height="55" rx="5.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/><text x="488" y="111.5" fill="#1D4ED8" font-size="13.4" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800" text-decoration="underline">L1 v004 → #17 V24</tspan> (1st rd · 9.111)</text><text x="488" y="132.5" fill="#1D4ED8" font-size="13.4" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800">Global Schedule Relaxation</tspan> (8-rd reign)</text><line x1="922.0" y1="145.0" x2="884.9" y2="188.8" stroke="#6D28D9" stroke-width="1.45" opacity="0.88"/><circle cx="884.9" cy="188.8" r="2.6" fill="#6D28D9"/><rect x="830" y="90" width="380" height="55" rx="5.5" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.5"/><text x="842" y="107.5" fill="#6D28D9" font-size="13.4" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800" text-decoration="underline">L1 v012 → #26</tspan> (1st rd · 9.286 · #1/37)</text><text x="842" y="128.5" fill="#6D28D9" font-size="13.4" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800">Feasible Worsening Kicks</tspan> + 6-dec rollback</text><text x="1204.6" y="164.8" fill="#C2410C" font-size="14.2" font-weight="800" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="end" dominant-baseline="middle">reigning #1 / 37 pool</text><text x="1204.6" y="185.8" fill="#B45309" font-size="12.6" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">undefeated #26 → #37</text><line x1="304.0" y1="452.0" x2="441.6" y2="394.6" stroke="#0F766E" stroke-width="1.45" opacity="0.88"/><circle cx="441.6" cy="394.6" r="2.6" fill="#0F766E"/><rect x="124" y="452" width="304" height="55" rx="5.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/><text x="136" y="469.5" fill="#0F766E" font-size="13.4" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800" text-decoration="underline">Stalled 3 rds (#10–#12)</tspan> in #9 basin</text><text x="136" y="490.5" fill="#0F766E" font-size="13.4" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">2-demand patches &amp; 0-logic speedup (■■■)</text><line x1="562.0" y1="408.0" x2="559.3" y2="332.5" stroke="#1D4ED8" stroke-width="1.45" opacity="0.88"/><circle cx="559.3" cy="332.5" r="2.6" fill="#1D4ED8"/><rect x="434" y="408" width="260" height="55" rx="5.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/><text x="446" y="425.5" fill="#1D4ED8" font-size="13.4" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800" text-decoration="underline">Stalled 3 rds (#14–#16)</tspan> ceiling</text><text x="446" y="446.5" fill="#1D4ED8" font-size="13.4" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">6→8 demand blocks &amp; arc contention</text><line x1="714.0" y1="420.0" x2="682.9" y2="285.6" stroke="#6D28D9" stroke-width="1.45" opacity="0.88"/><circle cx="682.9" cy="285.6" r="2.6" fill="#6D28D9"/><line x1="804.0" y1="420.0" x2="794.7" y2="384.7" stroke="#6D28D9" stroke-width="1.45" stroke-dasharray="3 2.5" opacity="0.82"/><rect x="700" y="420" width="294" height="76" rx="5.5" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.5"/><text x="712" y="437.5" fill="#6D28D9" font-size="13.4" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800" text-decoration="underline">Stalled 8 rds (#18–#25)</tspan> vs. V24</text><text x="712" y="458.5" fill="#6D28D9" font-size="13.4" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">#18–#20: 3 local relaxation tweaks</text><text x="712" y="479.5" fill="#6D28D9" font-size="13.4" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">#21–#25: <tspan font-weight="800">5 radical rewrites</tspan> (time-capped)</text><rect x="998" y="391" width="24" height="10" rx="2" fill="#CBD5E1" fill-opacity="0.8"/><line x1="998" y1="396" x2="1022" y2="396" stroke="#64748B" stroke-width="1.8"/><text x="1030" y="396" fill="#1E293B" font-size="13.0" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">rolling candidate score envelope</text><circle cx="1005" cy="421" r="3.6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/><circle cx="1016" cy="421" r="5.2" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/><text x="1030" y="421" fill="#1E293B" font-size="13.0" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">circle = one L0 round evaluation</text><line x1="1010" y1="438" x2="1010" y2="454" stroke="#334155" stroke-width="1.9" stroke-dasharray="3 2.5"/><text x="1030" y="446" fill="#1E293B" font-size="13.0" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">dashed gate = L1 harness update</text><circle cx="1010" cy="471" r="7.4" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.6"/><circle cx="1010" cy="471" r="4.1" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.3"/><text x="1030" y="471" fill="#0F172A" font-size="13.0" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">double ring = 1st-round breakthrough</text><polygon points="1010.0,488.2 1012.1,493.2 1017.4,493.6 1013.3,497.1 1014.6,502.3 1010.0,499.5 1005.4,502.3 1006.7,497.1 1002.6,493.6 1007.9,493.2" fill="#D97706" stroke="#92400E" stroke-width="1.1"/><text x="1030" y="496" fill="#1E293B" font-size="13.0" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">star = reigning #1 / 37 pool leader</text><line x1="118.0" y1="112.0" x2="118.0" y2="540.0" stroke="#1E293B" stroke-width="1.5"/><line x1="118.0" y1="540.0" x2="1236.0" y2="540.0" stroke="#1E293B" stroke-width="1.5"/><line x1="112.0" y1="462.7" x2="118.0" y2="462.7" stroke="#1E293B" stroke-width="1.4"/><text x="108.0" y="462.7" fill="#1E293B" font-size="13.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">Init</text><line x1="112.0" y1="366.9" x2="118.0" y2="366.9" stroke="#1E293B" stroke-width="1.4"/><text x="108.0" y="366.9" fill="#1E293B" font-size="13.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">#9 Basin</text><line x1="112.0" y1="308.8" x2="118.0" y2="308.8" stroke="#1E293B" stroke-width="1.4"/><text x="108.0" y="308.8" fill="#1E293B" font-size="13.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">#13 Peak</text><line x1="112.0" y1="254.1" x2="118.0" y2="254.1" stroke="#1E293B" stroke-width="1.4"/><text x="108.0" y="254.1" fill="#1E293B" font-size="13.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">V24</text><line x1="112.0" y1="202.8" x2="118.0" y2="202.8" stroke="#1E293B" stroke-width="1.4"/><text x="108.0" y="202.8" fill="#1E293B" font-size="13.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">#1 / 37</text><text x="26" y="326.0" fill="#0F172A" font-size="15.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 26 326.0)">Same-Pool Tournament Dominance</text><line x1="147.4" y1="540.0" x2="147.4" y2="546.0" stroke="#1E293B" stroke-width="1.4"/><text x="147.4" y="561.0" fill="#334155" font-size="13.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#1</text><line x1="265.1" y1="540.0" x2="265.1" y2="546.0" stroke="#1E293B" stroke-width="1.4"/><text x="265.1" y="561.0" fill="#334155" font-size="13.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#5</text><line x1="382.8" y1="540.0" x2="382.8" y2="546.0" stroke="#1E293B" stroke-width="1.4"/><text x="382.8" y="561.0" fill="#334155" font-size="13.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#9</text><line x1="471.1" y1="540.0" x2="471.1" y2="546.0" stroke="#1E293B" stroke-width="1.4"/><text x="471.1" y="561.0" fill="#334155" font-size="13.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#12</text><line x1="500.5" y1="540.0" x2="500.5" y2="546.0" stroke="#1E293B" stroke-width="1.4"/><text x="500.5" y="561.0" fill="#0F172A" font-size="13.0" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#13</text><line x1="588.7" y1="540.0" x2="588.7" y2="546.0" stroke="#1E293B" stroke-width="1.4"/><text x="588.7" y="561.0" fill="#334155" font-size="13.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#16</text><line x1="618.2" y1="540.0" x2="618.2" y2="546.0" stroke="#1E293B" stroke-width="1.4"/><text x="618.2" y="561.0" fill="#0F172A" font-size="13.0" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#17</text><line x1="706.4" y1="540.0" x2="706.4" y2="546.0" stroke="#1E293B" stroke-width="1.4"/><text x="706.4" y="561.0" fill="#334155" font-size="13.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#20</text><line x1="853.5" y1="540.0" x2="853.5" y2="546.0" stroke="#1E293B" stroke-width="1.4"/><text x="853.5" y="561.0" fill="#334155" font-size="13.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#25</text><line x1="882.9" y1="540.0" x2="882.9" y2="546.0" stroke="#1E293B" stroke-width="1.4"/><text x="882.9" y="561.0" fill="#0F172A" font-size="13.0" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#26</text><line x1="1000.6" y1="540.0" x2="1000.6" y2="546.0" stroke="#1E293B" stroke-width="1.4"/><text x="1000.6" y="561.0" fill="#334155" font-size="13.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#30</text><line x1="1147.7" y1="540.0" x2="1147.7" y2="546.0" stroke="#1E293B" stroke-width="1.4"/><text x="1147.7" y="561.0" fill="#334155" font-size="13.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#35</text><line x1="1206.6" y1="540.0" x2="1206.6" y2="546.0" stroke="#1E293B" stroke-width="1.4"/><text x="1206.6" y="561.0" fill="#0F172A" font-size="13.0" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#37</text><text x="677.0" y="604" fill="#0F172A" font-size="16.0" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">Evolution Round (3-Layer Stack · L0 Solver Attempts #1 → #37)</text></svg>
+      <svg class="mv-plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 676" width="1280" height="676" role="img" aria-labelledby="pl-case-t pl-case-d"><title id="pl-case-t">72-attempt 3-layer evolution trajectory on multi-period network traffic routing</title><desc id="pl-case-d">Five multi-round local-optimum plateaus (#10-#12, #14-#16, #18-#25, #27-#51, #56-#71) are each broken immediately after outer L1 harness updates (v002 -> #13, v004 -> #17 V24, v012 -> #26 V44, v037 -> #52 V93 / #55 V97, v054 -> #72 V131).</desc><rect width="1280" height="676" rx="10" fill="#FFFFFF"/><rect x="0.75" y="0.75" width="1278.5" height="674.5" rx="9.5" fill="none" stroke="#CBD5E1" stroke-width="1.4"/><text x="40" y="32" fill="#92400E" font-size="13.8" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start" dominant-baseline="middle" letter-spacing="1.4">FIG. 06 · 3-LAYER EVOLUTION TRAJECTORY (MULTI-PERIOD NETWORK ROUTING · 72 ATTEMPTS)</text><text x="40" y="63" fill="#0F172A" font-size="21.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">Five local-optimum plateaus across 72 attempts — each broken right after an L1 harness shift.</text><rect x="261.4" y="374.8" width="59.7" height="94.0" rx="4" fill="#0F766E" fill-opacity="0.075"/><rect x="323.2" y="325.9" width="59.7" height="94.0" rx="4" fill="#1D4ED8" fill-opacity="0.068"/><rect x="384.9" y="269.5" width="136.9" height="146.6" rx="4" fill="#6D28D9" fill-opacity="0.058"/><rect x="523.9" y="209.4" width="445.7" height="157.9" rx="4" fill="#B45309" fill-opacity="0.055"/><rect x="971.5" y="171.8" width="260.9" height="127.8" rx="4" fill="#BE123C" fill-opacity="0.052"/><path d="M 129.4 491.4 C 139.7 484.5, 170.6 461.3, 191.2 450.0 C 211.8 438.7, 234.9 426.8, 252.9 423.7 C 270.9 420.5, 289.0 438.7, 299.2 431.2 C 309.5 423.7, 304.4 386.1, 314.7 378.6 C 325.0 371.0, 350.7 394.2, 361.0 386.1 C 371.3 377.9, 366.1 337.8, 376.4 329.7 C 386.7 321.5, 407.3 333.4, 422.7 337.2 C 438.2 341.0, 456.2 351.0, 469.1 352.2 C 481.9 353.5, 492.2 357.9, 499.9 344.7 C 507.6 331.6, 499.9 282.7, 515.4 273.3 C 530.8 263.9, 566.8 286.4, 592.6 288.3 C 618.3 290.2, 644.0 284.6, 669.7 284.6 C 695.5 284.6, 718.6 286.4, 746.9 288.3 C 775.2 290.2, 813.8 295.2, 839.5 295.8 C 865.3 296.5, 888.4 304.6, 901.3 292.1 C 914.2 279.5, 906.4 233.8, 916.7 220.6 C 927.0 207.5, 945.0 211.9, 963.0 213.1 C 981.1 214.4, 1004.2 225.0, 1024.8 228.2 C 1045.4 231.3, 1068.5 231.9, 1086.5 231.9 C 1104.6 231.9, 1112.3 228.8, 1132.9 228.2 C 1153.4 227.5, 1194.6 237.6, 1210.0 228.2 C 1225.5 218.8, 1222.9 181.2, 1225.5 171.8 L 1225.5 213.1 1225.5 213.1 C 1222.9 221.9, 1225.5 253.2, 1210.0 265.8 C 1194.6 278.3, 1153.4 285.8, 1132.9 288.3 C 1112.3 290.8, 1104.6 283.3, 1086.5 280.8 C 1068.5 278.3, 1045.4 278.3, 1024.8 273.3 C 1004.2 268.3, 981.1 253.2, 963.0 250.7 C 945.0 248.2, 927.0 244.5, 916.7 258.2 C 906.4 272.0, 914.2 318.4, 901.3 333.4 C 888.4 348.5, 865.3 344.7, 839.5 348.5 C 813.8 352.2, 775.2 358.5, 746.9 356.0 C 718.6 353.5, 695.5 334.7, 669.7 333.4 C 644.0 332.2, 618.3 352.2, 592.6 348.5 C 566.8 344.7, 530.8 304.0, 515.4 310.9 C 499.9 317.8, 507.6 372.9, 499.9 389.8 C 492.2 406.8, 481.9 415.5, 469.1 412.4 C 456.2 409.3, 438.2 379.2, 422.7 371.0 C 407.3 362.9, 386.7 356.0, 376.4 363.5 C 366.1 371.0, 371.3 408.0, 361.0 416.2 C 350.7 424.3, 325.0 404.9, 314.7 412.4 C 304.4 419.9, 309.5 453.8, 299.2 461.3 C 289.0 468.8, 270.9 453.1, 252.9 457.5 C 234.9 461.9, 211.8 476.3, 191.2 487.6 C 170.6 498.9, 139.7 518.9, 129.4 525.2 Z" fill="#CBD5E1" fill-opacity="0.54"/><path d="M 129.4 508.3 C 139.7 501.7, 170.6 480.1, 191.2 468.8 C 211.8 457.5, 234.9 444.4, 252.9 440.6 C 270.9 436.8, 289.0 453.8, 299.2 446.2 C 309.5 438.7, 304.4 403.0, 314.7 395.5 C 325.0 388.0, 350.7 409.3, 361.0 401.1 C 371.3 393.0, 366.1 354.4, 376.4 346.6 C 386.7 338.8, 407.3 348.2, 422.7 354.1 C 438.2 360.1, 456.2 380.1, 469.1 382.3 C 481.9 384.5, 492.2 382.3, 499.9 367.3 C 507.6 352.2, 499.9 300.2, 515.4 292.1 C 530.8 283.9, 566.8 315.6, 592.6 318.4 C 618.3 321.2, 644.0 308.4, 669.7 309.0 C 695.5 309.6, 718.6 320.0, 746.9 322.2 C 775.2 324.4, 813.8 323.7, 839.5 322.2 C 865.3 320.6, 888.4 326.5, 901.3 312.8 C 914.2 299.0, 906.4 252.9, 916.7 239.4 C 927.0 226.0, 945.0 230.0, 963.0 231.9 C 981.1 233.8, 1004.2 246.6, 1024.8 250.7 C 1045.4 254.8, 1068.5 255.1, 1086.5 256.4 C 1104.6 257.6, 1112.3 259.8, 1132.9 258.2 C 1153.4 256.7, 1194.6 257.9, 1210.0 247.0 C 1225.5 236.0, 1222.9 201.5, 1225.5 192.4" fill="none" stroke="#64748B" stroke-width="2.0" opacity="0.88"/><path d="M 252.9 438.7 L 314.7 438.7 L 314.7 389.8 L 376.4 389.8 L 376.4 341.0 L 515.4 341.0 L 515.4 280.8 L 916.7 280.8 L 916.7 231.9 L 963.0 231.9 L 963.0 220.6 L 1225.5 220.6 L 1225.5 183.0" fill="none" stroke="#475569" stroke-width="1.55" stroke-dasharray="4 3" opacity="0.82"/><text x="441.3" y="330.0" fill="#1D4ED8" font-size="11.6" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">V24 (8 rds)</text><text x="708.3" y="268.8" fill="#B45309" font-size="12.0" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">V44 ceiling (25 rounds undefeated)</text><text x="1089.6" y="208.6" fill="#BE123C" font-size="11.8" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">V93/V97 ceiling (16 rds)</text><line x1="306.7" y1="366.5" x2="306.7" y2="465.0" stroke="#0F766E" stroke-width="1.75" stroke-dasharray="3.5 3" opacity="0.9"/><rect x="247.7" y="345.5" width="66" height="21" rx="10.5" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.35"/><text x="280.7" y="356.5" fill="#0F766E" font-size="11.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">L1 v002</text><line x1="368.4" y1="317.6" x2="368.4" y2="419.9" stroke="#1D4ED8" stroke-width="1.75" stroke-dasharray="3.5 3" opacity="0.9"/><rect x="309.5" y="296.6" width="66" height="21" rx="10.5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.35"/><text x="342.5" y="307.6" fill="#1D4ED8" font-size="11.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">L1 v004</text><line x1="507.3" y1="265.0" x2="507.3" y2="416.2" stroke="#6D28D9" stroke-width="1.75" stroke-dasharray="3.5 3" opacity="0.9"/><rect x="448.4" y="244.0" width="66" height="21" rx="10.5" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.35"/><text x="481.4" y="255.0" fill="#6D28D9" font-size="11.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">L1 v012</text><line x1="908.7" y1="212.3" x2="908.7" y2="363.5" stroke="#B45309" stroke-width="1.75" stroke-dasharray="3.5 3" opacity="0.9"/><rect x="843.6" y="191.3" width="66" height="21" rx="10.5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.35"/><text x="876.6" y="202.3" fill="#B45309" font-size="11.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">L1 v037</text><line x1="1217.4" y1="171.0" x2="1217.4" y2="295.8" stroke="#BE123C" stroke-width="1.75" stroke-dasharray="3.5 3" opacity="0.9"/><rect x="1143.1" y="150.0" width="66" height="21" rx="10.5" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.35"/><text x="1176.1" y="161.0" fill="#BE123C" font-size="11.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">L1 v054</text><path d="M 381.4 345.0 Q 402.4 397.8 438.2 389.8" fill="none" stroke="#6D28D9" stroke-width="1.25" stroke-dasharray="3 2.5" opacity="0.52"/><path d="M 381.4 345.0 Q 408.8 386.6 453.6 378.6" fill="none" stroke="#6D28D9" stroke-width="1.25" stroke-dasharray="3 2.5" opacity="0.52"/><path d="M 381.4 345.0 Q 415.3 412.9 469.1 404.9" fill="none" stroke="#6D28D9" stroke-width="1.25" stroke-dasharray="3 2.5" opacity="0.52"/><path d="M 381.4 345.0 Q 421.8 394.1 484.5 386.1" fill="none" stroke="#6D28D9" stroke-width="1.25" stroke-dasharray="3 2.5" opacity="0.52"/><path d="M 381.4 345.0 Q 428.3 382.8 499.9 374.8" fill="none" stroke="#6D28D9" stroke-width="1.25" stroke-dasharray="3 2.5" opacity="0.52"/><path d="M 520.4 284.8 Q 547.8 352.7 592.6 344.7" fill="none" stroke="#B45309" stroke-width="1.25" stroke-dasharray="3 2.5" opacity="0.52"/><path d="M 520.4 284.8 Q 612.6 364.0 746.9 356.0" fill="none" stroke="#B45309" stroke-width="1.25" stroke-dasharray="3 2.5" opacity="0.52"/><path d="M 520.4 284.8 Q 619.1 296.3 762.4 288.3" fill="none" stroke="#B45309" stroke-width="1.25" stroke-dasharray="3 2.5" opacity="0.52"/><path d="M 968.0 224.6 Q 1014.9 281.3 1086.5 273.3" fill="none" stroke="#BE123C" stroke-width="1.25" stroke-dasharray="3 2.5" opacity="0.52"/><path d="M 968.0 224.6 Q 1034.4 296.3 1132.9 288.3" fill="none" stroke="#BE123C" stroke-width="1.25" stroke-dasharray="3 2.5" opacity="0.52"/><path d="M 968.0 224.6 Q 1047.3 255.0 1163.7 247.0" fill="none" stroke="#BE123C" stroke-width="1.25" stroke-dasharray="3 2.5" opacity="0.52"/><line x1="301.2" y1="449.8" x2="311.7" y2="396.8" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round"/><line x1="363.0" y1="404.6" x2="373.4" y2="348.0" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round"/><line x1="501.9" y1="370.8" x2="512.4" y2="287.8" stroke="#6D28D9" stroke-width="2.4" stroke-linecap="round"/><line x1="903.3" y1="310.6" x2="913.7" y2="238.9" stroke="#B45309" stroke-width="2.4" stroke-linecap="round"/><line x1="949.6" y1="246.7" x2="960.0" y2="227.6" stroke="#B45309" stroke-width="2.4" stroke-linecap="round"/><line x1="1212.0" y1="243.0" x2="1222.5" y2="190.0" stroke="#BE123C" stroke-width="2.4" stroke-linecap="round"/><rect x="274.3" y="464.4" width="5.0" height="5.0" fill="#0F766E" opacity="0.88"/><rect x="281.3" y="464.4" width="5.0" height="5.0" fill="#0F766E" opacity="0.88"/><rect x="288.3" y="464.4" width="5.0" height="5.0" fill="#0F766E" opacity="0.88"/><circle cx="129.4" cy="510.2" r="3.8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/><circle cx="144.9" cy="498.9" r="3.8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/><circle cx="160.3" cy="487.6" r="4.0" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/><circle cx="175.7" cy="476.3" r="4.2" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/><circle cx="191.2" cy="468.8" r="4.0" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/><circle cx="206.6" cy="461.3" r="3.9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/><circle cx="222.1" cy="453.8" r="4.1" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/><circle cx="237.5" cy="446.2" r="4.1" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/><circle cx="252.9" cy="438.7" r="5.4" fill="#F1F5F9" stroke="#334155" stroke-width="2.1"/><text x="250.9" y="425.7" fill="#1E293B" font-size="12" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">#9</text><circle cx="268.4" cy="450.0" r="4.4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.7"/><circle cx="283.8" cy="442.5" r="4.4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.7"/><circle cx="299.2" cy="453.8" r="4.4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.7"/><circle cx="314.7" cy="389.8" r="10.8" fill="#CCFBF1" fill-opacity="0.65" stroke="#0F766E" stroke-width="1.7"/><circle cx="314.7" cy="389.8" r="7.1" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5"/><text x="326.7" y="384.8" fill="#0F766E" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start">#13</text><circle cx="330.1" cy="401.1" r="4.4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.7"/><circle cx="345.6" cy="397.4" r="4.5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.7"/><circle cx="361.0" cy="408.6" r="4.4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.7"/><circle cx="376.4" cy="341.0" r="11.0" fill="#DBEAFE" fill-opacity="0.68" stroke="#1D4ED8" stroke-width="1.7"/><circle cx="376.4" cy="341.0" r="7.3" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.5"/><text x="376.4" y="362.0" fill="#1D4ED8" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">#17</text><circle cx="391.9" cy="356.0" r="4.3" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.6"/><circle cx="407.3" cy="352.2" r="4.4" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.6"/><circle cx="422.7" cy="359.8" r="4.3" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.6"/><circle cx="438.2" cy="389.8" r="4.4" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.9"/><circle cx="453.6" cy="378.6" r="4.3" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.9"/><circle cx="469.1" cy="404.9" r="4.4" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.9"/><circle cx="484.5" cy="386.1" r="4.4" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.9"/><circle cx="499.9" cy="374.8" r="4.5" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.9"/><circle cx="515.4" cy="280.8" r="11.6" fill="#EDE9FE" fill-opacity="0.82" stroke="#6D28D9" stroke-width="1.8"/><circle cx="515.4" cy="280.8" r="7.7" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.6"/><text x="529.4" y="274.8" fill="#6D28D9" font-size="12.4" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="start">#26</text><circle cx="530.8" cy="310.9" r="3.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="546.2" cy="303.4" r="3.9" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="561.7" cy="292.1" r="4.2" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="577.1" cy="325.9" r="3.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="592.6" cy="344.7" r="3.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="608.0" cy="314.6" r="3.9" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="623.4" cy="344.7" r="3.7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="638.9" cy="337.2" r="3.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="654.3" cy="325.9" r="3.9" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="669.7" cy="299.6" r="4.2" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="685.2" cy="299.6" r="4.1" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="700.6" cy="329.7" r="3.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="716.0" cy="333.4" r="3.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="731.5" cy="329.7" r="3.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="746.9" cy="356.0" r="4.0" fill="#FFFFFF" stroke="#B45309" stroke-width="1.9"/><circle cx="762.4" cy="288.3" r="4.8" fill="#FDE68A" stroke="#B45309" stroke-width="2.0"/><circle cx="777.8" cy="318.4" r="3.9" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="793.2" cy="310.9" r="4.0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="808.7" cy="325.9" r="3.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="824.1" cy="333.4" r="3.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="839.5" cy="348.5" r="3.9" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="855.0" cy="314.6" r="3.9" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="870.4" cy="310.9" r="4.0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="885.9" cy="322.2" r="3.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="901.3" cy="314.6" r="4.0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="916.7" cy="231.9" r="11.6" fill="#FEF3C7" fill-opacity="0.85" stroke="#B45309" stroke-width="1.8"/><circle cx="916.7" cy="231.9" r="7.7" fill="#FFFFFF" stroke="#B45309" stroke-width="2.6"/><text x="916.7" y="252.9" fill="#B45309" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">#52</text><circle cx="932.2" cy="258.2" r="4.0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="947.6" cy="250.7" r="4.0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.45"/><circle cx="963.0" cy="220.6" r="8.6" fill="#FEF3C7" fill-opacity="0.75" stroke="#B45309" stroke-width="1.5"/><circle cx="963.0" cy="220.6" r="5.6" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/><text x="963.0" y="205.6" fill="#B45309" font-size="11.6" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">#55</text><circle cx="978.5" cy="254.5" r="3.9" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.45"/><circle cx="993.9" cy="239.4" r="4.1" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.45"/><circle cx="1009.4" cy="250.7" r="3.9" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.45"/><circle cx="1024.8" cy="269.5" r="3.8" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.45"/><circle cx="1040.2" cy="250.7" r="3.9" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.45"/><circle cx="1055.7" cy="247.0" r="4.0" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.45"/><circle cx="1071.1" cy="280.8" r="3.9" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.45"/><circle cx="1086.5" cy="273.3" r="4.4" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.9"/><circle cx="1102.0" cy="254.5" r="3.9" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.45"/><circle cx="1117.4" cy="247.0" r="4.0" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.45"/><circle cx="1132.9" cy="288.3" r="4.0" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.45"/><circle cx="1148.3" cy="231.9" r="4.4" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.45"/><circle cx="1163.7" cy="247.0" r="4.4" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.9"/><circle cx="1179.2" cy="250.7" r="3.9" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.45"/><circle cx="1194.6" cy="254.5" r="3.9" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.45"/><circle cx="1210.0" cy="247.0" r="4.1" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.45"/><circle cx="1225.5" cy="183.0" r="13.2" fill="#FFE4E6" fill-opacity="0.88" stroke="#BE123C" stroke-width="1.9"/><polygon points="1225.5,172.4 1228.2,179.3 1235.6,179.8 1229.9,184.5 1231.7,191.6 1225.5,187.6 1219.2,191.6 1221.1,184.5 1215.4,179.8 1222.8,179.3" fill="#D97706" stroke="#92400E" stroke-width="1.25"/><text x="1211.5" y="198.0" fill="#BE123C" font-size="12.4" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">#72</text><text x="469.1" y="419.9" fill="#5B21B6" font-size="11.4" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" dominant-baseline="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">5 radical rewrites</text><text x="592.6" y="359.7" fill="#92400E" font-size="11.4" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" dominant-baseline="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">arc-flow</text><text x="746.9" y="371.0" fill="#92400E" font-size="11.4" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" dominant-baseline="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">time-rev</text><text x="770.4" y="300.3" fill="#92400E" font-size="11.4" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">#42 lazy ECMP</text><text x="1082.5" y="288.3" fill="#9F1239" font-size="11.4" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="end" dominant-baseline="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">#63 col-gen</text><text x="1136.9" y="303.3" fill="#9F1239" font-size="11.4" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">#68 PB-thresh</text><line x1="292.0" y1="282.0" x2="310.7" y2="378.8" stroke="#0F766E" stroke-width="1.4" opacity="0.86"/><circle cx="310.7" cy="378.8" r="2.5" fill="#0F766E"/><rect x="122" y="232" width="260" height="50" rx="5.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/><text x="132" y="248.5" fill="#0F766E" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800" text-decoration="underline">L1 v002 → #13</tspan> (1st rd · 9.429)</text><text x="132" y="268.0" fill="#0F766E" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800">Restricted Integer Master</tspan> (16W/0L)</text><line x1="346.0" y1="214.0" x2="373.4" y2="329.0" stroke="#1D4ED8" stroke-width="1.4" opacity="0.86"/><circle cx="373.4" cy="329.0" r="2.5" fill="#1D4ED8"/><rect x="148" y="164" width="266" height="50" rx="5.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/><text x="158" y="180.5" fill="#1D4ED8" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800" text-decoration="underline">L1 v004 → #17 V24</tspan> (1st rd · 9.111)</text><text x="158" y="200.0" fill="#1D4ED8" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800">Global Schedule Relaxation</tspan> prices</text><line x1="516.0" y1="150.0" x2="515.4" y2="268.8" stroke="#6D28D9" stroke-width="1.4" opacity="0.86"/><circle cx="515.4" cy="268.8" r="2.5" fill="#6D28D9"/><rect x="424" y="100" width="270" height="50" rx="5.5" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.5"/><text x="434" y="116.5" fill="#6D28D9" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800" text-decoration="underline">L1 v012 → #26 V44</tspan> (1st rd · 9.286)</text><text x="434" y="136.0" fill="#6D28D9" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800">Feasible Worsening Kicks</tspan> (25-rd reign)</text><line x1="862.0" y1="142.0" x2="912.7" y2="219.9" stroke="#B45309" stroke-width="1.4" opacity="0.86"/><circle cx="912.7" cy="219.9" r="2.5" fill="#B45309"/><rect x="706" y="92" width="280" height="50" rx="5.5" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/><text x="716" y="108.5" fill="#B45309" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800" text-decoration="underline">L1 v037 → #52 V93</tspan> (+#55 V97 · 8.736)</text><text x="716" y="128.0" fill="#B45309" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800">Temporal Consensus</tspan> + primal recovery</text><line x1="1160.0" y1="136.0" x2="1219.5" y2="169.0" stroke="#BE123C" stroke-width="1.4" opacity="0.86"/><circle cx="1219.5" cy="169.0" r="2.5" fill="#BE123C"/><rect x="998" y="86" width="262" height="50" rx="5.5" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.5"/><text x="1008" y="102.5" fill="#BE123C" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800" text-decoration="underline">L1 v054 → #72 V131</tspan> (1st rd · #1/72 ★)</text><text x="1008" y="122.0" fill="#BE123C" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800">Verified Anytime Snapshots</tspan> (8.689)</text><line x1="290.0" y1="504.0" x2="283.8" y2="465.8" stroke="#0F766E" stroke-width="1.4" opacity="0.86"/><circle cx="283.8" cy="465.8" r="2.5" fill="#0F766E"/><rect x="162" y="504" width="274" height="50" rx="5.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/><text x="172" y="520.5" fill="#0F766E" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800" text-decoration="underline">Stalled 3 rds (#10–#12)</tspan> in #9 basin</text><text x="172" y="540.0" fill="#0F766E" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">2-demand patches &amp; 0-logic (■■■)</text><line x1="368.0" y1="434.0" x2="345.6" y2="418.6" stroke="#1D4ED8" stroke-width="1.4" opacity="0.86"/><circle cx="345.6" cy="418.6" r="2.5" fill="#1D4ED8"/><rect x="316" y="434" width="254" height="50" rx="5.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/><text x="326" y="450.5" fill="#1D4ED8" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800" text-decoration="underline">Stalled 3 rds (#14–#16)</tspan> ceiling</text><text x="326" y="470.0" fill="#1D4ED8" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">6→8 demand blocks &amp; arc contention</text><line x1="490.0" y1="494.0" x2="469.1" y2="427.9" stroke="#6D28D9" stroke-width="1.4" opacity="0.86"/><circle cx="469.1" cy="427.9" r="2.5" fill="#6D28D9"/><rect x="448" y="494" width="286" height="66" rx="5.5" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.5"/><text x="458" y="510.5" fill="#6D28D9" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800" text-decoration="underline">Stalled 8 rds (#18–#25)</tspan> vs. V24</text><text x="458" y="530.0" fill="#6D28D9" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">#18–#20: 3 local relaxation/DP tweaks</text><text x="458" y="549.5" fill="#6D28D9" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">#21–#25: <tspan font-weight="800">5 radical rewrites</tspan> (time-capped)</text><line x1="742.0" y1="398.0" x2="716.0" y2="343.4" stroke="#B45309" stroke-width="1.4" opacity="0.86"/><circle cx="716.0" cy="343.4" r="2.5" fill="#B45309"/><rect x="626" y="398" width="294" height="66" rx="5.5" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/><text x="636" y="414.5" fill="#B45309" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800" text-decoration="underline">Stalled 25 rds (#27–#51)</tspan> vs. V44</text><text x="636" y="434.0" fill="#B45309" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">20+ families: kicks, flow, B&amp;B, ranker</text><text x="636" y="453.5" fill="#B45309" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">#42 lazy temporal ECMP (oversized-only)</text><line x1="1072.0" y1="318.0" x2="1102.0" y2="264.5" stroke="#BE123C" stroke-width="1.4" opacity="0.86"/><circle cx="1102.0" cy="264.5" r="2.5" fill="#BE123C"/><rect x="936" y="318" width="308" height="66" rx="5.5" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.5"/><text x="946" y="334.5" fill="#BE123C" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle"><tspan font-weight="800" text-decoration="underline">Stalled 16 rds (#56–#71)</tspan> vs. V93/V97</text><text x="946" y="354.0" fill="#BE123C" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">worklists, histograms &amp; <tspan font-weight="800">col-gen (#63)</tspan></text><text x="946" y="373.5" fill="#BE123C" font-size="12.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="start" dominant-baseline="middle">run-DP &amp; <tspan font-weight="800">PB threshold selector (#68)</tspan></text><rect x="964" y="409" width="24" height="10" rx="2" fill="#CBD5E1" fill-opacity="0.8"/><line x1="964" y1="414" x2="988" y2="414" stroke="#64748B" stroke-width="1.8"/><text x="996" y="414" fill="#1E293B" font-size="12.6" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">rolling candidate score envelope</text><circle cx="971" cy="439" r="3.5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/><circle cx="982" cy="439" r="5.0" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/><text x="996" y="439" fill="#1E293B" font-size="12.6" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">circle = one L0 round evaluation</text><line x1="976" y1="456" x2="976" y2="472" stroke="#334155" stroke-width="1.9" stroke-dasharray="3 2.5"/><text x="996" y="464" fill="#1E293B" font-size="12.6" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">dashed gate = L1 harness update</text><circle cx="976" cy="489" r="7.2" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.6"/><circle cx="976" cy="489" r="4.0" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.3"/><text x="996" y="489" fill="#0F172A" font-size="12.6" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">double ring = 1st-round breakthrough</text><polygon points="976.0,506.4 977.9,511.3 983.2,511.7 979.1,515.0 980.5,520.1 976.0,517.3 971.5,520.1 972.9,515.0 968.8,511.7 974.1,511.3" fill="#D97706" stroke="#92400E" stroke-width="1.1"/><text x="996" y="514" fill="#1E293B" font-size="12.6" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">star = reigning #1 / 72 pool leader</text><line x1="114.0" y1="104.0" x2="114.0" y2="568.0" stroke="#1E293B" stroke-width="1.5"/><line x1="114.0" y1="568.0" x2="1244.0" y2="568.0" stroke="#1E293B" stroke-width="1.5"/><line x1="108.0" y1="510.2" x2="114.0" y2="510.2" stroke="#1E293B" stroke-width="1.4"/><text x="104.0" y="510.2" fill="#1E293B" font-size="12.4" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">Init</text><line x1="108.0" y1="438.7" x2="114.0" y2="438.7" stroke="#1E293B" stroke-width="1.4"/><text x="104.0" y="438.7" fill="#1E293B" font-size="12.4" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">#9 Basin</text><line x1="108.0" y1="389.8" x2="114.0" y2="389.8" stroke="#1E293B" stroke-width="1.4"/><text x="104.0" y="389.8" fill="#1E293B" font-size="12.4" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">#13 Peak</text><line x1="108.0" y1="341.0" x2="114.0" y2="341.0" stroke="#1E293B" stroke-width="1.4"/><text x="104.0" y="341.0" fill="#1E293B" font-size="12.4" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">V24</text><line x1="108.0" y1="280.8" x2="114.0" y2="280.8" stroke="#1E293B" stroke-width="1.4"/><text x="104.0" y="280.8" fill="#1E293B" font-size="12.4" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">V44</text><line x1="108.0" y1="228.2" x2="114.0" y2="228.2" stroke="#1E293B" stroke-width="1.4"/><text x="104.0" y="228.2" fill="#1E293B" font-size="12.4" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">V93/V97</text><line x1="108.0" y1="183.0" x2="114.0" y2="183.0" stroke="#1E293B" stroke-width="1.4"/><text x="104.0" y="183.0" fill="#1E293B" font-size="12.4" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">#1 / 72</text><text x="24" y="336.0" fill="#0F172A" font-size="15.0" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 24 336.0)">Same-Pool Tournament Dominance</text><line x1="129.4" y1="568.0" x2="129.4" y2="574.0" stroke="#1E293B" stroke-width="1.4"/><text x="129.4" y="589.0" fill="#334155" font-size="12.4" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#1</text><line x1="252.9" y1="568.0" x2="252.9" y2="574.0" stroke="#1E293B" stroke-width="1.4"/><text x="252.9" y="589.0" fill="#334155" font-size="12.4" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#9</text><line x1="314.7" y1="568.0" x2="314.7" y2="574.0" stroke="#1E293B" stroke-width="1.4"/><text x="314.7" y="589.0" fill="#0F172A" font-size="12.4" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#13</text><line x1="376.4" y1="568.0" x2="376.4" y2="574.0" stroke="#1E293B" stroke-width="1.4"/><text x="376.4" y="589.0" fill="#0F172A" font-size="12.4" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#17</text><line x1="515.4" y1="568.0" x2="515.4" y2="574.0" stroke="#1E293B" stroke-width="1.4"/><text x="515.4" y="589.0" fill="#0F172A" font-size="12.4" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#26</text><line x1="654.3" y1="568.0" x2="654.3" y2="574.0" stroke="#1E293B" stroke-width="1.4"/><text x="654.3" y="589.0" fill="#334155" font-size="12.4" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#35</text><line x1="762.4" y1="568.0" x2="762.4" y2="574.0" stroke="#1E293B" stroke-width="1.4"/><text x="762.4" y="589.0" fill="#334155" font-size="12.4" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#42</text><line x1="916.7" y1="568.0" x2="916.7" y2="574.0" stroke="#1E293B" stroke-width="1.4"/><text x="916.7" y="589.0" fill="#0F172A" font-size="12.4" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#52</text><line x1="963.0" y1="568.0" x2="963.0" y2="574.0" stroke="#1E293B" stroke-width="1.4"/><text x="963.0" y="589.0" fill="#0F172A" font-size="12.4" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#55</text><line x1="1086.5" y1="568.0" x2="1086.5" y2="574.0" stroke="#1E293B" stroke-width="1.4"/><text x="1086.5" y="589.0" fill="#334155" font-size="12.4" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#63</text><line x1="1163.7" y1="568.0" x2="1163.7" y2="574.0" stroke="#1E293B" stroke-width="1.4"/><text x="1163.7" y="589.0" fill="#334155" font-size="12.4" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#68</text><line x1="1225.5" y1="568.0" x2="1225.5" y2="574.0" stroke="#1E293B" stroke-width="1.4"/><text x="1225.5" y="589.0" fill="#0F172A" font-size="12.4" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">#72</text><text x="679.0" y="638" fill="#0F172A" font-size="15.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">Evolution Round (3-Layer Stack · L0 Solver Attempts #1 → #72)</text></svg>
     </figure>
-    <div class="rm-case-grid">
+    <div class="rm-case-grid rm-case-grid-5">
       <article class="rm-case-card s-a">
         <div class="rm-hl-top">
           <span class="rm-hl-tag" style="color:#0F766E;white-space:nowrap">Stage A · #10–#13</span>
           <span class="rm-hl-pill">L1 v002 → 9.429</span>
         </div>
         <h3 class="rm-hl-h">Local Patches → Integer Master</h3>
-        <p class="rm-case-lbl"><b>Stalled (3 rds):</b> Minor 2-demand local-search tweaks and zero-logic buffer speedups circled inside #9’s basin.</p>
-        <p class="rm-case-win"><b>+1 rd Breakthrough (#13):</b> Introduced a <b>Restricted Integer Schedule Master</b> over per-demand menus (16/20 dev wins, 0 losses).</p>
+        <p class="rm-case-lbl"><b>Stalled (3 rds, #10–#12):</b> Partner-aware 2-demand tweaks, zero-logic buffer speedups, and static beam bypass circled inside #9’s local basin.</p>
+        <p class="rm-case-win"><b>+1 rd Breakthrough (#13):</b> L1 v002 froze #9; L0 built a <b>Restricted Integer Schedule Master</b> over complete per-demand menus (16W/0L dev).</p>
       </article>
       <article class="rm-case-card s-b">
         <div class="rm-hl-top">
@@ -4542,17 +4567,35 @@ html.comic-on #mvChronoCanvas, html.comic-on .intro-static-ring { opacity: var(-
           <span class="rm-hl-pill">L1 v004 → V24 (9.111)</span>
         </div>
         <h3 class="rm-hl-h">Block Ceiling → Global Relaxation</h3>
-        <p class="rm-case-lbl"><b>Stalled (3 rds):</b> Expanding blocks (6→8 demands) and revisiting congested arcs hit the local small-block ceiling.</p>
-        <p class="rm-case-win"><b>+1 rd Breakthrough (#17):</b> Switched to <b>Global Schedule Relaxation</b> via congestion &amp; switch prices, reigning 8 rounds (V24).</p>
+        <p class="rm-case-lbl"><b>Stalled (3 rds, #14–#16):</b> Expanding blocks (6→8 demands), overlapping revisits, and congested-arc selection hit the small-block ceiling.</p>
+        <p class="rm-case-win"><b>+1 rd Breakthrough (#17):</b> L1 v004 retired block sweeps; L0 switched to <b>Global Schedule Relaxation</b> via congestion &amp; switch prices (V24).</p>
       </article>
       <article class="rm-case-card s-c">
         <div class="rm-hl-top">
           <span class="rm-hl-tag" style="color:#6D28D9;white-space:nowrap">Stage C · #18–#26</span>
-          <span class="rm-hl-pill">L1 v012 → #1/37 (9.286)</span>
+          <span class="rm-hl-pill">L1 v012 → V44 (9.286)</span>
         </div>
         <h3 class="rm-hl-h">8-Round Siege → Perturbation Kicks</h3>
-        <p class="rm-case-lbl"><b>Stalled (8 rds):</b> Three relaxation tweaks and five radical solver rewrites all trailed V24 under time limits.</p>
-        <p class="rm-case-win"><b>+1 rd Breakthrough (#26):</b> Added early <b>Feasible Worsening Kicks</b> + exact 6-decimal load rollback to dethrone V24 (<b>#1 / 37</b>).</p>
+        <p class="rm-case-lbl"><b>Stalled (8 rds, #18–#25):</b> Three relaxation/DP tweaks (#18–#20) and five time-capped radical solver rewrites (#21–#25) all trailed V24.</p>
+        <p class="rm-case-win"><b>+1 rd Breakthrough (#26):</b> L1 v012 targeted basin escape; L0 added <b>Feasible Worsening Kicks</b> + 6-decimal rollback for a 25-round reign (V44).</p>
+      </article>
+      <article class="rm-case-card s-d">
+        <div class="rm-hl-top">
+          <span class="rm-hl-tag" style="color:#B45309;white-space:nowrap">Stage D · #27–#55</span>
+          <span class="rm-hl-pill">L1 v037 → V93 / V97 (8.736)</span>
+        </div>
+        <h3 class="rm-hl-h">25-Round V44 Reign → Temporal Consensus Decomposition</h3>
+        <p class="rm-case-lbl"><b>Stalled (25 rds, #27–#51):</b> Across 20+ families — kick/ejection/arc-flow sweeps, solver portfolios, boundary B&amp;B, time reversal, oversized lazy temporal ECMP (#42), learned proposal ranking (#43), and budget-debt/slot scans — V44 stood undefeated.</p>
+        <p class="rm-case-win"><b>+1 rd Breakthrough (#52 → #55):</b> L1 v037 mandated <b>Temporal Consensus Decomposition</b>; L0 coordinated slot-wise routes with exact primal recovery (#52 V93) and positive-boundary capacity reservation (#55 V97).</p>
+      </article>
+      <article class="rm-case-card s-e">
+        <div class="rm-hl-top">
+          <span class="rm-hl-tag" style="color:#BE123C;white-space:nowrap">Stage E · #56–#72</span>
+          <span class="rm-hl-pill">L1 v054 → V131 (#1 / 72 ★)</span>
+        </div>
+        <h3 class="rm-hl-h">16-Round Consensus Saturation → Verified Anytime Checkpoints</h3>
+        <p class="rm-case-lbl"><b>Stalled (16 rds, #56–#71):</b> Salvage/phase swaps, event worklists, floor/histogram proposals, adaptive column generation (#63), run-level DP, and pseudo-Boolean threshold feasibility (#68) exhausted local representation edits against V93/V97.</p>
+        <p class="rm-case-win"><b>+1 rd Breakthrough (#72):</b> Pivoting from blocked external LP/MIP solvers under L1 v054, L0 added <b>Verified Anytime Snapshot Serialization</b> — atomically checker-validating static/joint/final checkpoints to claim <b>#1 / 72</b> (12/12 held-out test wins).</p>
       </article>
     </div>
   </section>
@@ -5446,8 +5489,8 @@ document.addEventListener("DOMContentLoaded", () => {
       "m8.sub": "Hand long-horizon optimization runs to Multivac-RSI from your own Coding Agent via inbound submit, status, and fetch, or run directly from the repository checkout.",
       "nav.case": "Case & Demos",
       "mc.kicker": "06 · Concrete Case",
-      "mc.h2": "Concrete Case: Multi-Period Network Traffic Routing (3-Layer, 37 Rounds).",
-      "mc.sub": "Problem: route thousands of time-varying traffic demands across a capacity-constrained network so peak link congestion across all links and time periods is minimized. Across 37 rounds, every time inner-loop tuning stalled in a local optimum, an outer L1 harness update triggered a paradigm breakthrough on the very next round.",
+      "mc.h2": "Concrete Case: Multi-Period Network Traffic Routing (3-Layer, 72 Attempts).",
+      "mc.sub": "Problem: route thousands of time-varying traffic demands across a capacity-constrained network so peak link congestion across all links and time periods is minimized. Across 72 attempts, evolution encountered five multi-round local-optimum plateaus — and every single plateau broke immediately after an outer L1 harness shift redirected the search tier.",
       "nav.diag": "Cost Analysis",
       "m9.kicker": "08 · Cost Analysis",
       "m9.h2": "Cost Analysis",
@@ -10779,6 +10822,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
     hubProjection.y = vh/2 - hubCenter[1]*projMat[5]*vh/(-2*hubCenter[2]);
     hubProjection.r = bodyRadius*projMat[5]*vh/(-2*hubCenter[2]);
 
+    if (document.documentElement.classList.contains("comic-hold")) return;
+
     hoverRayZone = -1;
     if (pointer.active && introSettled && (pose.wHero > 0.5 || pose.wConfig > 0.5 || pose.wAtomic > 0.5)) {
       const hit = raycastRingPlane(projMat, baseModel, pointer.nx, pointer.ny, SCRATCH_HIT);
@@ -13784,11 +13829,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const skip = document.getElementById('comicSkip');
   const replay = document.getElementById('replayIntroBtn');
   const canvas = document.getElementById('comicDust');
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true }) || canvas.getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const tau = Math.PI * 2;
-  const impactTime = 2.12;
-  const endTime = 4.08;
+  const impactTime = 2.10;
+  const endTime = 4.02;
   const clamp = x => Math.max(0, Math.min(1, x));
   const mix = (a, b, t) => a + (b - a) * t;
   const ramp = (begin, end, t) => clamp((t - begin) / (end - begin));
@@ -13796,7 +13841,30 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const v = ramp(begin, end, t);
     return v * v * (3 - 2 * v);
   };
-  const easeOutCubic = x => 1 - Math.pow(1 - clamp(x), 3);
+  const easeOutCubic = x => {
+    const c = 1 - clamp(x);
+    return 1 - c * c * c;
+  };
+
+  // Pre-rendered offscreen shear-flare sprite (eliminates per-frame createRadialGradient cost!)
+  const flareSprite = document.createElement('canvas');
+  flareSprite.width = 256;
+  flareSprite.height = 64;
+  const fctx = flareSprite.getContext('2d');
+  if (fctx) {
+    fctx.translate(128, 32);
+    fctx.scale(1, 0.25);
+    const fg = fctx.createRadialGradient(0, 0, 2, 0, 0, 126);
+    fg.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+    fg.addColorStop(0.28, 'rgba(255, 214, 92, 0.74)');
+    fg.addColorStop(0.66, 'rgba(91, 181, 232, 0.34)');
+    fg.addColorStop(1, 'rgba(7, 10, 17, 0)');
+    fctx.fillStyle = fg;
+    fctx.beginPath();
+    fctx.arc(0, 0, 126, 0, tau);
+    fctx.fill();
+  }
+
   const grainData = [[103,248,3,0],[193,174,1,0],[108,261,3,0],[528,424,2,1],[252,480,3,0],[275,73,1,2],[175,459,3,0],[559,317,2,1],[293,326,0,1],[165,182,1,2],[328,263,0,0],[321,551,2,1],[132,427,3,2],[198,288,0,1],[210,490,3,0],[140,489,3,0],[129,120,1,0],[387,233,0,0],[521,177,1,0],[283,254,0,0],[115,394,3,2],[353,504,2,1],[385,262,0,2],[304,271,0,0],[372,339,0,1],[230,84,1,0],[196,531,3,1],[267,95,1,2],[328,502,2,1],[529,289,2,1],[187,280,0,1],[392,512,2,1],[206,239,0,1],[467,482,2,1],[238,286,0,2],[63,213,3,2],[270,64,1,2],[417,254,0,0],[108,375,3,0],[235,355,0,0],[337,347,0,0],[314,256,0,1],[315,542,2,1],[334,369,0,0],[167,199,1,0],[227,89,1,2],[248,279,0,1],[274,389,0,0],[543,402,2,0],[207,311,0,0],[279,521,2,1],[241,119,1,2],[339,311,0,1],[319,534,2,1],[298,363,0,0],[322,531,2,2],[90,387,3,2],[199,285,0,1],[384,266,0,0],[135,168,1,0],[477,241,2,2],[498,144,1,0],[196,311,0,1],[178,313,0,0],[513,298,2,1],[215,549,3,0],[352,296,0,1],[257,141,1,0],[546,212,2,1],[383,232,0,0],[246,384,0,0],[528,388,2,1],[243,467,3,0],[191,508,3,0],[281,561,3,2],[200,76,1,2],[333,319,0,2],[526,351,2,0],[349,255,0,0],[325,543,2,1],[215,329,0,1],[263,387,0,0],[339,36,1,0],[395,468,2,1],[237,332,0,1],[177,333,0,2],[280,544,3,2],[262,366,0,0],[463,243,2,1],[368,552,2,1],[229,53,1,2],[296,563,3,0],[545,204,2,0],[497,241,2,1],[246,254,0,2],[539,368,2,1],[466,442,2,2],[515,431,2,1],[374,551,2,2],[348,286,0,0],[548,384,2,0],[309,58,1,2],[335,93,1,0],[493,131,1,2],[523,451,2,0],[174,334,0,0],[324,85,1,0],[408,537,2,1],[203,145,1,2],[207,308,0,1],[117,219,3,0],[343,315,0,1],[249,536,3,0],[456,477,2,0],[197,338,0,0],[439,511,2,0],[136,159,1,0],[125,146,1,0],[491,139,1,2],[182,510,3,0],[468,140,1,2],[468,492,2,1],[275,87,1,0],[265,278,0,2],[387,109,1,2],[335,380,0,0],[135,423,3,0],[152,466,3,1],[96,190,3,2],[472,101,1,0],[478,175,1,2],[120,102,1,0],[175,183,1,0],[114,391,3,0],[153,463,3,1],[350,310,0,2],[107,223,3,0],[429,133,1,2],[58,246,3,0],[429,484,2,1],[175,146,1,2],[233,254,0,0],[423,422,2,1],[88,349,3,1],[416,544,2,0],[431,158,1,2],[235,340,0,2],[292,538,2,1],[141,155,1,2],[386,47,1,0],[70,423,3,0],[287,320,0,0],[381,269,0,0],[120,431,3,2],[463,247,2,2],[263,553,3,2],[377,333,0,2],[475,114,1,2],[145,375,3,0],[397,543,2,2],[359,42,1,0],[379,314,0,1],[93,356,3,2],[500,378,2,2],[296,128,1,2],[198,323,0,0],[294,479,2,0],[137,124,1,0],[359,54,1,2],[504,182,1,2],[311,254,0,1],[239,523,3,0],[475,489,2,1],[86,380,3,2],[255,368,0,0],[175,468,3,0],[233,266,0,0],[451,480,2,2],[487,363,2,1],[89,391,3,0],[355,303,0,0],[72,168,1,0],[109,361,3,0],[124,422,3,2],[523,341,2,0],[147,237,3,0],[267,290,0,0],[104,454,3,0],[234,484,3,0],[401,296,0,1],[266,347,0,0],[497,279,2,1],[197,529,3,0],[402,260,0,1],[101,128,1,0],[299,36,1,0],[264,302,0,0],[477,214,1,0],[559,342,2,0],[396,130,1,2],[206,334,0,0],[70,336,3,0],[397,321,0,0],[338,328,0,1],[339,80,1,2],[437,425,2,1],[106,353,3,0],[213,353,0,0],[181,342,0,0],[252,295,0,2],[191,260,0,1],[268,520,2,0],[524,400,2,1],[394,139,1,2],[509,199,1,0],[113,157,1,0],[147,227,3,0],[306,332,0,1],[284,495,2,0],[400,340,0,2],[435,251,0,0],[471,301,2,2],[201,235,0,0],[368,309,0,0],[245,535,3,0],[294,484,2,0],[474,468,2,1],[511,372,2,0],[370,47,1,2],[214,351,0,0],[286,309,0,0],[255,80,1,0],[284,384,0,0],[177,527,3,0],[241,279,0,0],[160,435,3,0],[101,192,3,1],[263,103,1,2],[66,285,3,0],[229,246,0,1],[264,479,3,0],[388,48,1,0],[454,469,2,2],[303,244,0,2],[67,434,3,0],[307,571,2,0],[188,249,0,0],[190,465,3,0],[272,561,3,2],[108,407,3,0],[443,190,1,2],[182,274,0,0],[303,265,0,1],[442,389,2,0],[374,118,1,2],[383,89,1,2],[387,273,0,1],[270,271,0,0],[161,123,1,2],[260,109,1,2],[66,355,3,2],[386,385,0,0],[103,126,1,2],[370,248,0,0],[362,80,1,0],[182,298,0,2],[304,243,0,0],[212,51,1,0],[262,255,0,1],[159,480,3,2],[504,363,2,0],[109,438,3,0],[160,175,1,0],[98,183,3,0],[410,270,0,0],[250,523,3,2],[400,326,0,1],[173,182,1,2],[514,388,2,1],[511,165,1,2],[535,421,2,0],[186,449,3,0],[57,344,3,2],[95,359,3,0],[231,553,3,0],[367,248,0,0],[297,480,2,0],[232,530,3,0],[152,487,3,0],[158,205,1,0],[224,342,0,0],[60,340,3,0],[471,332,2,1],[233,540,3,2],[524,213,2,1],[382,275,0,2],[421,521,2,0],[94,148,1,2],[415,116,1,2],[553,265,2,2],[506,430,2,1],[212,380,0,0],[344,465,2,0],[434,256,0,0],[485,130,1,2],[287,362,0,0],[177,320,0,2],[132,325,3,0],[415,255,0,0],[324,366,0,0],[312,352,0,0],[398,104,1,2],[179,464,3,0],[391,126,1,2],[326,288,0,1],[424,124,1,2],[514,256,2,1],[402,532,2,0],[507,346,2,1],[277,126,1,2],[103,421,3,0],[270,383,0,0],[395,509,2,1],[337,559,2,2],[79,153,1,0],[489,264,2,1],[75,209,3,0],[104,378,3,1],[424,70,1,2],[191,106,1,2],[389,285,0,1],[283,514,2,1],[227,522,3,0],[367,246,0,2],[263,522,3,0],[252,104,1,2],[128,422,3,1],[470,197,1,2],[433,419,2,1],[220,530,3,0],[207,280,0,0],[476,400,2,1],[443,528,2,0],[375,144,1,2],[173,344,0,0],[526,220,2,0],[512,174,1,2],[266,479,3,2],[369,517,2,1],[374,244,0,0],[427,111,1,2],[357,136,1,2],[121,156,1,0],[532,377,2,1],[553,291,2,0],[500,217,1,0],[560,311,2,1],[179,290,0,0],[192,255,0,2],[119,244,3,0],[116,457,3,0],[290,566,3,0],[555,382,2,0],[369,460,2,1],[318,240,0,1],[479,122,1,0],[251,288,0,1],[303,131,1,0],[402,437,2,0],[327,297,0,1],[367,484,2,1],[503,388,2,0],[67,347,3,0],[189,268,0,2],[500,306,2,1],[506,135,1,0],[480,424,2,0],[453,222,2,1],[206,551,3,0],[382,277,0,1],[432,155,1,2],[122,207,3,0],[484,396,2,0],[216,256,0,0],[420,172,1,2],[113,109,1,0],[262,556,3,0],[364,67,1,2],[219,283,0,0],[487,483,2,2],[208,535,3,1],[50,264,3,2],[421,421,2,2],[285,289,0,0],[448,94,1,0],[157,187,1,2],[268,531,3,2],[141,454,3,1],[81,326,3,2],[356,347,0,0],[374,316,0,1],[534,357,2,1],[221,128,1,2],[309,87,1,0],[374,81,1,2],[263,286,0,2],[216,160,1,0],[378,506,2,1],[214,255,0,0],[258,77,1,0],[219,71,1,2],[402,539,2,1],[494,118,1,0],[197,525,3,0],[128,100,1,0],[201,298,0,1],[477,126,1,2],[323,349,0,0],[367,146,1,0],[350,497,2,1],[338,550,2,0],[472,224,2,0],[548,288,2,1],[151,161,1,2],[191,322,0,1],[151,193,1,2],[383,61,1,0],[333,337,0,0],[396,309,0,1],[215,327,0,1],[234,239,0,1],[97,191,3,1],[445,449,2,0],[280,496,3,0],[140,354,3,0],[59,251,3,0],[456,141,1,2],[368,320,0,0],[387,54,1,2],[102,297,3,0],[402,335,0,0],[168,486,3,2],[98,271,3,0],[352,292,0,2],[54,221,3,0],[215,469,3,0],[567,309,2,0],[470,269,2,1],[70,410,3,0],[187,544,3,0],[428,82,1,0],[274,363,0,0],[134,432,3,1],[224,135,1,2],[341,300,0,1],[166,492,3,1],[143,468,3,1],[191,130,1,2],[367,315,0,0],[306,337,0,1],[240,548,3,0],[537,255,2,1],[331,297,0,1],[332,279,0,0],[277,352,0,0],[224,380,0,0],[365,545,2,2],[84,151,1,2],[57,367,3,0],[141,207,3,0],[330,335,0,1],[381,537,2,1],[319,469,2,0],[178,70,1,2],[133,504,3,0],[371,496,2,1],[327,300,0,0],[322,254,0,1],[510,348,2,0],[377,351,0,0],[539,248,2,2],[112,390,3,1],[146,448,3,2],[369,99,1,2],[279,568,3,0],[119,193,3,0],[47,271,3,2],[533,240,2,2],[83,249,3,0],[306,512,2,0],[265,268,0,1],[125,286,3,0],[334,333,0,2],[104,393,3,2],[370,236,0,0],[447,396,2,1],[359,388,0,0],[266,248,0,2],[472,255,2,1],[261,130,1,2],[467,175,1,0],[91,360,3,0],[194,246,0,2],[103,118,1,0],[354,340,0,2],[329,351,0,0],[369,50,1,2],[294,85,1,2],[163,85,1,2],[338,364,0,0],[276,548,3,2],[512,143,1,0],[93,214,3,0],[350,490,2,1],[136,433,3,1],[196,315,0,2],[222,536,3,0],[369,267,0,0],[58,273,3,0],[450,82,1,0],[161,423,3,0],[446,505,2,0],[296,56,1,2],[205,276,0,2],[400,160,1,2],[122,488,3,0],[291,136,1,0],[526,357,2,2],[398,317,0,0],[480,103,1,0],[361,321,0,0],[112,338,3,0],[293,514,2,1],[375,257,0,0],[462,218,2,0],[365,537,2,1],[221,79,1,0],[84,431,3,0],[289,535,2,2],[288,256,0,0],[335,385,0,0],[304,266,0,2],[288,280,0,1],[224,537,3,0],[178,63,1,0],[233,315,0,1],[188,503,3,0],[124,230,3,0],[173,534,3,0],[121,306,3,0],[349,325,0,0],[233,93,1,0],[444,452,2,1],[76,226,3,0],[373,352,0,0],[181,306,0,1],[511,357,2,2],[208,263,0,2],[367,348,0,0],[103,409,3,1],[111,120,1,0],[530,250,2,1],[460,223,2,1],[152,403,3,0],[461,111,1,2],[377,550,2,2],[220,483,3,0],[318,470,2,2],[531,186,2,1],[349,306,0,1],[189,344,0,0],[509,365,2,1],[143,198,3,0],[412,85,1,2],[290,295,0,0],[233,250,0,1],[546,404,2,0],[63,289,3,0],[215,46,1,0],[280,263,0,0],[523,412,2,1],[127,456,3,0],[145,474,3,0],[347,278,0,0],[428,248,0,0],[319,471,2,1],[491,280,2,1],[554,367,2,0],[183,294,0,2],[560,274,2,1],[108,163,1,0],[267,341,0,0],[219,85,1,2],[191,247,0,0],[344,67,1,2],[427,69,1,0],[208,65,1,2],[233,313,0,2],[263,337,0,1],[399,81,1,2],[101,406,3,2],[525,435,2,0],[42,246,3,0],[208,287,0,0],[188,272,0,2],[223,324,0,1],[476,230,2,2],[342,68,1,2],[410,450,2,1],[351,268,0,0],[288,255,0,0],[367,553,2,2],[264,239,0,0],[178,333,0,0],[308,261,0,2],[353,559,2,0],[445,81,1,0],[267,370,0,0],[243,249,0,1],[537,273,2,1],[336,333,0,0],[310,126,1,2],[296,384,0,0],[204,280,0,2],[82,449,3,0],[237,105,1,2],[355,462,2,2],[141,463,3,0],[89,227,3,0],[316,569,2,0],[335,107,1,2],[139,468,3,2],[269,321,0,0],[510,226,2,1],[91,204,3,1],[520,341,2,1],[435,524,2,2],[280,505,2,2],[447,218,2,0],[222,478,3,0],[60,331,3,0],[325,319,0,2],[239,66,1,2],[161,77,1,2],[222,265,0,0],[385,238,0,1],[496,359,2,1],[396,484,2,1],[264,261,0,1],[103,216,3,0],[321,105,1,2],[360,256,0,0],[436,86,1,0],[506,223,2,0],[80,300,3,0],[72,437,3,0],[185,290,0,1],[135,396,3,0],[118,487,3,0],[246,340,0,2],[458,127,1,2],[356,329,0,2],[539,406,2,2],[410,260,0,2],[289,489,2,0],[416,133,1,2],[229,281,0,0],[216,151,1,0],[304,264,0,1],[347,320,0,1],[304,544,2,1],[232,340,0,1],[477,119,1,0],[439,168,1,2],[503,206,1,0],[376,293,0,0],[259,84,1,2],[347,293,0,1],[394,523,2,1],[415,174,1,0],[301,297,0,1],[303,276,0,0],[335,322,0,0],[137,214,3,0],[377,338,0,1],[538,291,2,1],[515,369,2,0],[327,383,0,0],[338,381,0,0],[105,206,3,1],[54,271,3,0],[264,247,0,1],[409,70,1,2],[180,307,0,2],[209,314,0,2],[140,98,1,2],[294,253,0,1],[463,442,2,1],[344,110,1,2],[111,146,1,2],[551,285,2,2],[69,306,3,0],[200,99,1,2],[502,302,2,1],[244,380,0,0],[454,101,1,2],[275,253,0,0],[424,530,2,1],[475,437,2,2],[539,405,2,1],[536,205,2,2],[353,237,0,0],[448,384,2,0],[166,84,1,0],[248,259,0,0],[203,327,0,0],[177,413,3,0],[272,552,3,2],[260,71,1,2],[289,384,0,0],[357,266,0,0],[382,355,0,0],[280,486,3,0],[514,392,2,1],[80,267,3,0],[46,316,3,2],[364,63,1,2],[166,464,3,0],[423,414,2,0],[237,300,0,1],[92,268,3,0],[359,481,2,1],[92,304,3,0],[237,527,3,2],[449,514,2,1],[406,505,2,1],[143,236,3,0],[301,342,0,0],[359,462,2,1],[222,489,3,0],[223,250,0,1],[89,187,3,0],[181,162,1,2],[259,531,3,2],[155,490,3,1],[131,310,3,0],[296,352,0,0],[308,297,0,1],[266,109,1,2],[72,393,3,0],[108,151,1,0],[242,297,0,1],[339,502,2,1],[131,494,3,0],[250,298,0,0],[372,296,0,0],[282,287,0,0],[79,280,3,0],[344,538,2,1],[128,300,3,0],[490,192,1,0],[236,90,1,2],[546,246,2,0],[392,55,1,2],[193,124,1,2],[112,199,3,2],[303,95,1,2],[72,355,3,1],[480,177,1,0],[316,43,1,2],[392,545,2,2],[335,129,1,2],[303,469,2,0],[305,325,0,1],[97,163,1,0],[103,205,3,2],[303,270,0,2],[545,218,2,2],[537,426,2,0],[493,390,2,1],[409,548,2,0],[508,405,2,1],[209,156,1,0],[211,385,0,0],[379,151,1,0],[229,545,3,2],[399,544,2,0],[510,188,1,0],[375,455,2,1],[353,536,2,1],[255,386,0,0],[284,268,0,0],[508,261,2,1],[330,255,0,0],[272,273,0,0],[307,76,1,2],[233,335,0,0],[293,551,2,0],[457,89,1,0],[548,222,2,1],[277,502,2,0],[322,321,0,0],[160,460,3,0],[388,308,0,1],[225,320,0,1],[306,559,2,0],[457,474,2,1],[183,525,3,1],[259,340,0,0],[255,354,0,0],[334,288,0,1],[286,262,0,2],[383,331,0,1],[118,434,3,0],[286,544,2,0],[206,468,3,0],[249,381,0,0],[433,514,2,0],[161,495,3,0],[426,264,0,0],[273,504,3,0],[137,470,3,0],[126,107,1,2],[496,403,2,0],[63,207,3,2],[191,338,0,0],[215,317,0,1],[459,85,1,0],[327,235,0,0],[367,74,1,2],[155,517,3,0],[224,48,1,0],[247,278,0,2],[389,155,1,0],[471,311,2,1],[43,254,3,0],[302,81,1,2],[54,230,3,0],[46,282,3,2],[408,88,1,2],[272,551,3,0],[434,70,1,0],[457,462,2,1],[527,245,2,0],[351,139,1,0],[102,434,3,0],[334,519,2,1],[298,319,0,0],[202,56,1,0],[119,110,1,2],[251,476,3,0],[430,201,1,0],[169,517,3,0],[555,359,2,2],[176,192,1,0],[266,272,0,1],[300,519,2,0],[310,301,0,0],[363,327,0,1],[293,311,0,0],[96,362,3,1],[400,167,1,0],[114,490,3,0],[54,241,3,1],[482,307,2,1],[287,259,0,1],[84,349,3,1],[64,357,3,0],[296,542,2,1],[123,444,3,2],[343,280,0,0],[305,514,2,1],[99,193,3,2],[215,294,0,1],[230,250,0,1],[513,464,2,0],[368,240,0,1],[499,213,1,2],[410,72,1,0],[197,311,0,0],[307,318,0,0],[296,81,1,0],[153,385,3,0],[336,510,2,1],[266,565,3,0],[178,501,3,0],[335,549,2,2],[435,181,1,2],[312,38,1,2],[550,332,2,1],[35,266,3,0],[277,326,0,1],[390,481,2,1],[367,491,2,1],[127,138,1,2],[491,224,1,0],[481,234,2,1],[137,263,3,0],[138,379,3,0],[535,313,2,1],[241,238,0,1],[296,323,0,0],[311,87,1,2],[433,465,2,1],[228,550,3,0],[467,299,2,0],[126,418,3,0],[53,289,3,0],[354,127,1,2],[545,234,2,2],[274,483,3,1],[459,218,1,0],[199,84,1,2],[337,51,1,2],[260,333,0,0],[384,267,0,2],[328,319,0,1],[231,76,1,0],[249,258,0,2],[380,245,0,0],[134,98,1,2],[165,427,3,0],[501,427,2,1],[560,328,2,1],[280,335,0,1],[537,420,2,0],[537,408,2,1],[125,344,3,0],[299,307,0,0],[379,263,0,0],[267,526,3,0],[180,438,3,0],[435,512,2,2],[405,248,0,1],[318,79,1,2],[119,149,1,0],[291,275,0,1],[234,337,0,0],[477,240,2,0],[238,233,0,0],[308,40,1,2],[142,365,3,0],[263,561,3,2],[392,334,0,1],[131,217,3,0],[84,361,3,2],[399,77,1,2],[95,173,3,0],[400,303,0,2],[146,461,3,2],[505,393,2,0],[425,412,2,0],[466,269,2,0],[105,157,1,2],[450,488,2,1],[355,84,1,0],[107,380,3,2],[472,442,2,0],[380,450,2,0],[264,280,0,1],[230,63,1,2],[151,465,3,1],[368,238,0,1],[242,242,0,1],[178,355,0,0],[524,308,2,1],[459,200,1,2],[449,79,1,0],[241,77,1,0],[121,418,3,1],[250,242,0,1],[474,141,1,2],[452,447,2,0],[122,472,3,0],[200,271,0,1],[117,444,3,0],[525,343,2,2],[371,153,1,0],[125,321,3,0],[408,327,0,0],[291,491,2,2],[71,168,1,0],[341,58,1,2],[387,103,1,2],[249,255,0,1],[345,302,0,1],[290,381,0,0],[513,283,2,1],[267,478,3,1],[69,440,3,0],[238,546,3,2],[344,284,0,1],[206,336,0,0],[117,423,3,0],[117,231,3,0],[256,536,3,0],[465,490,2,2],[397,450,2,1],[138,448,3,0],[431,261,0,0],[378,337,0,2],[469,338,2,1],[62,212,3,1],[371,329,0,1],[442,499,2,1],[132,415,3,0],[312,117,1,2],[205,499,3,0],[470,133,1,2],[408,167,1,0],[358,337,0,1],[265,330,0,1],[138,132,1,2],[182,182,1,0],[206,272,0,0],[496,177,1,0],[421,101,1,2],[285,273,0,1],[130,270,3,0],[304,472,2,0],[295,100,1,2],[371,341,0,0],[331,239,0,1],[118,358,3,0],[347,135,1,0],[193,329,0,0],[303,238,0,0],[471,285,2,1],[48,282,3,2],[184,278,0,0],[159,487,3,1],[530,351,2,1],[78,368,3,0],[181,112,1,2],[401,65,1,2],[87,345,3,0],[254,510,3,0],[420,232,0,0],[157,473,3,1],[234,506,3,0],[224,68,1,2],[310,94,1,2],[290,123,1,2],[102,156,1,2],[308,275,0,0],[345,380,0,0],[161,135,1,2],[184,463,3,0],[71,354,3,1],[287,288,0,1],[273,329,0,1],[482,497,2,0],[422,525,2,1],[104,329,3,0],[348,38,1,0],[365,353,0,0],[151,493,3,2],[452,208,1,2],[151,174,1,0],[354,326,0,0],[270,43,1,2],[45,273,3,0],[130,155,1,2],[448,192,1,2],[214,327,0,2],[255,294,0,0],[391,64,1,0],[421,442,2,1],[119,177,3,0],[452,453,2,1],[463,348,2,0],[477,405,2,2],[424,234,0,0],[88,253,3,0],[83,404,3,0],[150,494,3,0],[74,252,3,0],[478,346,2,1],[184,289,0,0],[390,264,0,1],[400,265,0,1],[520,440,2,1],[242,458,3,0],[260,518,3,0],[226,256,0,0],[455,227,2,2],[447,451,2,2],[457,361,2,0],[468,267,2,2],[122,504,3,0],[515,158,1,2],[478,189,1,0],[228,511,3,0],[117,145,1,2],[390,349,0,0],[209,338,0,0],[212,528,3,2],[155,76,1,0],[319,297,0,1],[68,378,3,0],[355,60,1,2],[372,127,1,2],[497,127,1,2],[198,146,1,2],[308,381,0,0],[243,527,3,0],[142,520,3,0],[265,490,3,1],[514,217,2,2],[446,170,1,2],[189,65,1,2],[485,355,2,1],[203,305,0,2],[248,515,3,0],[194,116,1,2],[175,331,0,1],[285,284,0,1],[548,246,2,2],[520,272,2,1],[225,296,0,1],[198,453,3,0],[187,340,0,1],[219,549,3,0],[392,529,2,1],[415,238,0,1],[322,465,2,0],[442,512,2,1],[388,341,0,0],[200,143,1,2],[530,227,2,2],[528,183,2,0],[108,188,3,2],[188,259,0,0],[303,555,2,0],[343,568,2,0],[167,347,0,0],[427,248,0,2],[128,133,1,0],[531,307,2,1],[531,436,2,0],[481,285,2,1],[426,248,0,1],[541,261,2,0],[234,285,0,0],[498,126,1,0],[284,552,3,0],[409,100,1,2],[499,231,2,1],[204,161,1,0],[451,454,2,2],[165,100,1,2],[133,360,3,0],[210,253,0,1],[371,476,2,1],[47,278,3,1],[328,337,0,1],[268,265,0,2],[540,242,2,0],[381,77,1,0],[524,327,2,1],[238,47,1,2],[379,288,0,2],[136,332,3,0],[368,241,0,2],[540,281,2,1],[403,53,1,0],[204,124,1,2],[229,527,3,2],[58,351,3,0],[541,343,2,1],[141,496,3,0],[221,528,3,2],[469,216,1,0],[285,324,0,1],[96,288,3,0],[99,452,3,0],[111,291,3,0],[540,311,2,1],[428,469,2,1],[492,469,2,1],[303,271,0,0],[396,499,2,1],[365,109,1,2],[112,426,3,0],[327,280,0,1],[393,349,0,0],[108,208,3,2],[107,230,3,0],[552,393,2,0],[465,185,1,2],[201,283,0,1],[309,236,0,0],[113,414,3,2],[491,384,2,0],[179,461,3,0],[522,172,1,0],[412,261,0,0],[189,534,3,0],[441,133,1,2],[538,394,2,1],[291,570,3,0],[469,224,2,0],[79,174,3,0],[102,316,3,0],[194,353,0,0],[90,378,3,2],[281,345,0,0],[282,280,0,2],[309,239,0,2],[467,211,1,0],[267,548,3,2],[297,467,3,0],[250,366,0,0],[429,197,1,0],[191,527,3,1],[539,243,2,2],[375,294,0,0],[445,198,1,2],[289,561,3,2],[485,248,2,1],[196,62,1,2],[282,81,1,2],[409,166,1,2],[307,308,0,0],[231,302,0,0],[221,136,1,2],[288,535,2,0],[116,200,3,1],[251,271,0,1],[81,331,3,0],[170,87,1,2],[247,291,0,1],[200,252,0,1],[55,411,3,0],[281,36,1,0],[459,407,2,1],[485,392,2,1],[427,513,2,1],[374,284,0,0],[110,470,3,0],[175,521,3,0],[462,457,2,0],[349,288,0,2],[135,144,1,2],[152,174,1,0],[416,457,2,1],[49,210,3,0],[162,182,1,0],[326,469,2,2],[487,434,2,1],[170,536,3,0],[458,183,1,2],[62,411,3,0],[172,428,3,0],[318,494,2,1],[330,569,2,0],[394,554,2,0],[178,300,0,0],[423,251,0,2],[94,340,3,0],[450,402,2,1],[437,195,1,2],[550,250,2,2],[147,458,3,1],[204,63,1,2],[178,80,1,2],[505,453,2,1],[506,443,2,1],[546,342,2,1],[121,116,1,2],[354,516,2,1],[341,233,0,0],[236,97,1,2],[51,368,3,0],[237,320,0,0],[83,416,3,0],[329,337,0,2],[388,476,2,1],[241,286,0,1],[363,127,1,2],[292,90,1,2],[492,184,1,0],[462,236,2,1],[120,366,3,0],[353,295,0,1],[284,69,1,2],[354,94,1,2],[453,428,2,1],[248,330,0,0],[402,517,2,1],[358,245,0,1],[216,385,0,0],[187,142,1,2],[397,256,0,1],[185,285,0,2],[238,541,3,0],[56,321,3,0],[72,240,3,0],[417,430,2,1],[175,302,0,0],[283,135,1,0],[423,540,2,0],[142,240,3,0],[209,331,0,0],[134,467,3,0],[238,552,3,2],[129,331,3,0],[363,253,0,1],[161,447,3,0],[216,296,0,1],[379,380,0,0],[173,337,0,2],[133,177,3,0],[138,342,3,0],[222,383,0,0],[262,280,0,1],[323,343,0,0],[354,334,0,0],[187,306,0,1],[396,246,0,1],[488,424,2,1],[252,119,1,2],[326,114,1,2],[212,146,1,2],[337,246,0,1],[116,395,3,0],[491,223,1,0],[210,163,1,0],[226,336,0,1],[488,118,1,2],[276,540,3,2],[402,278,0,1],[527,215,2,2],[547,394,2,0],[302,109,1,2],[434,164,1,2],[47,379,3,0],[527,248,2,1],[236,302,0,0],[497,379,2,1],[70,252,3,0],[228,488,3,0],[411,131,1,2],[344,561,2,0],[138,189,3,0],[416,264,0,0],[267,539,3,2],[486,163,1,2],[154,146,1,2],[504,217,1,0],[294,554,2,0],[321,504,2,1],[85,175,3,0],[556,295,2,1],[436,73,1,0],[355,307,0,0],[480,344,2,1],[367,142,1,0],[559,345,2,0],[449,447,2,2],[432,536,2,0],[485,128,1,0],[171,355,0,0],[70,163,1,0],[90,321,3,0],[221,536,3,2],[153,98,1,2],[382,79,1,2],[346,248,0,1],[52,354,3,0],[297,48,1,2],[263,482,3,1],[325,498,2,1],[342,132,1,2],[280,98,1,2],[99,196,3,0],[404,295,0,0],[101,415,3,0],[183,175,1,0],[294,297,0,1],[124,161,1,0],[100,379,3,1],[265,324,0,1],[301,100,1,2],[239,325,0,2],[264,324,0,2],[240,98,1,2],[450,107,1,2],[271,73,1,2],[263,352,0,0],[39,363,3,0],[368,107,1,2],[185,269,0,0],[102,138,1,2],[200,319,0,0],[378,539,2,2],[338,288,0,1],[522,293,2,1],[276,39,1,2],[214,279,0,0],[298,248,0,2],[275,507,2,0],[122,218,3,0],[328,323,0,1],[247,140,1,0],[331,367,0,0],[492,379,2,1],[234,134,1,2],[318,80,1,2],[248,336,0,0],[285,95,1,2],[270,486,3,1],[522,281,2,1],[250,520,3,0],[444,83,1,2],[355,110,1,2],[318,89,1,2],[378,53,1,2],[397,316,0,2],[367,333,0,1],[204,52,1,0],[93,285,3,0],[511,388,2,1],[320,255,0,0],[466,258,2,2],[141,485,3,0],[302,261,0,1],[351,351,0,0],[470,421,2,0],[327,305,0,0],[208,474,3,0],[292,352,0,0],[178,98,1,2],[392,341,0,0],[145,447,3,1],[234,258,0,0],[228,541,3,2],[224,310,0,1],[345,324,0,2],[76,448,3,0],[188,521,3,0],[544,206,2,1],[332,320,0,2],[504,285,2,1],[196,519,3,0],[230,305,0,0],[199,245,0,1],[71,257,3,0],[360,386,0,0],[271,339,0,1],[291,265,0,1],[513,352,2,2],[376,341,0,0],[433,92,1,2],[559,338,2,2],[280,75,1,0],[89,202,3,0],[483,408,2,1],[503,405,2,1],[432,236,0,0],[276,370,0,0],[389,337,0,1],[192,157,1,2],[289,288,0,1],[313,370,0,0],[78,338,3,0],[111,118,1,2],[360,564,2,0],[336,255,0,0],[156,204,1,2],[334,312,0,0],[77,273,3,0],[306,472,2,2],[169,72,1,0],[115,128,1,2],[120,130,1,0],[212,271,0,0],[118,402,3,1],[314,365,0,0],[107,314,3,0],[403,328,0,2],[281,129,1,2],[261,369,0,0],[512,188,1,0],[438,401,2,2],[90,295,3,0],[259,568,3,0],[174,342,0,0],[406,280,0,0],[213,528,3,0],[110,341,3,0],[152,225,3,0],[442,470,2,2],[375,323,0,1],[83,375,3,0],[327,318,0,1],[217,335,0,0],[309,108,1,2],[223,332,0,1],[382,90,1,0],[291,331,0,1],[511,144,1,0],[105,388,3,1],[161,89,1,0],[127,343,3,0],[293,318,0,0],[225,234,0,0],[371,382,0,0],[511,412,2,1],[475,389,2,1],[262,490,3,2],[269,249,0,0],[98,256,3,0],[177,323,0,1],[295,303,0,0],[395,336,0,1],[511,215,2,0],[456,229,2,2],[557,355,2,0],[287,264,0,1],[225,126,1,2],[119,103,1,0],[333,471,2,1],[78,150,1,0],[273,490,3,0],[559,369,2,0],[341,467,2,1],[255,567,3,0],[259,124,1,2],[479,193,1,2],[132,136,1,2],[67,275,3,0],[203,461,3,0],[408,334,0,0],[424,245,0,1],[404,542,2,0],[261,337,0,2],[310,239,0,1],[376,274,0,0],[68,314,3,0],[180,66,1,0],[199,345,0,0],[255,304,0,0],[296,115,1,2],[123,120,1,2],[241,90,1,0],[47,285,3,1],[302,525,2,2],[153,471,3,0],[452,236,2,0],[533,320,2,1],[339,540,2,1],[270,117,1,2],[457,433,2,1],[396,460,2,1],[298,332,0,1],[209,323,0,0],[553,264,2,0],[561,267,2,0],[325,238,0,1],[487,111,1,0],[560,270,2,2],[113,273,3,0],[430,183,1,2],[332,311,0,1],[246,547,3,1],[456,175,1,2],[201,272,0,1],[346,508,2,1],[543,300,2,1],[232,311,0,2],[51,205,3,0],[319,560,2,1],[209,72,1,2],[471,293,2,2],[371,546,2,1],[410,431,2,2],[272,67,1,2],[219,145,1,2],[313,257,0,2],[154,473,3,2],[124,374,3,0],[117,166,3,0],[516,340,2,0],[509,294,2,1],[221,239,0,1],[463,459,2,2],[67,187,3,0],[446,518,2,0],[319,257,0,0],[292,253,0,2],[297,247,0,0],[160,92,1,2],[409,274,0,0],[409,446,2,1],[360,88,1,0],[306,342,0,0],[49,340,3,1],[222,554,3,0],[108,411,3,1],[66,180,3,0],[56,338,3,2],[224,345,0,0],[376,301,0,2],[97,358,3,0],[231,332,0,1],[353,253,0,1],[191,336,0,2],[167,189,1,2],[513,400,2,1],[450,379,2,0],[132,272,3,0],[181,445,3,0],[127,379,3,0],[286,318,0,0],[198,434,3,0],[127,449,3,1],[303,246,0,1],[166,355,0,0],[295,486,2,2],[400,283,0,1],[424,540,2,0],[420,186,1,0],[135,248,3,0],[329,79,1,2],[444,201,1,2],[77,422,3,0],[391,246,0,1],[130,378,3,0],[185,122,1,2],[238,75,1,2],[70,426,3,0],[166,106,1,2],[526,296,2,1],[297,519,2,2],[118,320,3,0],[249,62,1,2],[62,257,3,0],[128,169,3,0],[39,244,3,0],[478,135,1,2],[338,41,1,2],[416,425,2,0],[273,262,0,0],[510,303,2,1],[263,548,3,0],[91,409,3,0],[260,239,0,0],[308,469,2,0],[118,414,3,1],[517,344,2,1],[242,515,3,0],[120,233,3,0],[477,235,2,0],[461,436,2,2],[532,171,2,0],[175,318,0,0],[227,334,0,2],[344,363,0,0],[280,370,0,0],[463,384,2,1],[369,489,2,1],[418,248,0,1],[108,216,3,1],[221,353,0,0],[208,257,0,1],[251,38,1,0],[264,463,3,0],[246,309,0,0],[148,502,3,0],[226,487,3,0],[265,248,0,1],[490,274,2,1],[462,357,2,1],[292,469,3,0],[361,306,0,0],[296,569,3,0],[542,259,2,1],[359,257,0,0],[391,302,0,1]];
   let seed = 1956;
   function random() {
@@ -13804,7 +13872,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return seed / 4294967296;
   }
   const sectors = window.MVRingModel.modules;
-  const grains = grainData.map(([x, y, group, tone]) => {
+  const grainsByColor = [[], [], [], [], []];
+  const grains = grainData.map(([x, y, group]) => {
     const depth = random();
     const r = random();
     const station = group ? sectors[(group - 1) * 2] : null;
@@ -13815,19 +13884,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const radius = station ? (casing ? window.MVRingModel.casing.radius : station.radius)
       + (random() - .5) * (casing ? .07 : station.halfWidth * 1.65)
       : inlet ? mix(.875, .15, r) + (random() - .5) * .016 : .14 * Math.sqrt(random());
-    // Exact group-matched hardware tones: 0=Gold core, 1=Yellow Observe, 2=White Change, 3=Charcoal/Silver Experiment, 4=Blue Couplers/Rim
     const colorSlot = casing ? 4 : (group === 1 ? 1 : group === 2 ? 2 : group === 3 ? 3 : 0);
-    return {
-      x: x / 600 - .5, y: y / 600 - .5, colorSlot, depth,
+    const nx = x / 600 - .5, ny = y / 600 - .5;
+    const g = {
+      x: nx, y: ny, colorSlot, depth,
       gx: radius * Math.cos(phase), gy: radius * Math.sin(phase), gz: casing ? .035 : .018,
-      delay: random() * .042, drift: random(), size: 1.05 + 2.35 * random() ** 2,
-      skew: random() * tau, spin: (random() * 8 - 4), energy: .72 + .85 * random()
+      delay: random() * .038, invDur: 1 / (1.26 + .34 * depth),
+      drift: (.155 + random() * .175) * (.72 + .85 * random()),
+      size: 1.05 + 2.35 * random() ** 2,
+      skew: random() * tau, spin: (random() * 8 - 4),
+      r0: 0, a0: Math.atan2(ny * 0.62, nx * 1.18), r1: 0, turn: 0
     };
+    grainsByColor[colorSlot].push(g);
+    return g;
   });
 
-  // 40 Heavy Beveled Structural Hardware Plates that physically fracture & burst sideways under MULTIVAC's crush!
-  const heavyChunks = Array.from({length: 40}, (_, i) => {
-    const bucket = i % 5; // 0:Yellow Observe, 1:White Change, 2:Black Experiment, 3:Blue Coupler/Outer Rail, 4:White/Gold Core
+  // 36 Heavy Beveled Structural Hardware Plates grouped by color for batched Canvas drawing!
+  const heavyChunks = Array.from({length: 36}, (_, i) => {
+    const bucket = i % 5;
     const baseAng = bucket === 0 ? (-Math.PI / 2 + (random() - .5) * 1.35)
       : bucket === 1 ? (Math.PI / 6 + (random() - .5) * 1.35)
       : bucket === 2 ? (5 * Math.PI / 6 + (random() - .5) * 1.35)
@@ -13847,38 +13921,39 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const vr = 0.68 + 0.38 * random();
       return [Math.cos(va) * vr * aspect, Math.sin(va) * vr * 0.72];
     });
+    const radAng = Math.atan2(sy, sx);
     return {
       x: sx, y: sy,
+      radCos: Math.cos(radAng) * 1.48,
+      radSin: Math.sin(radAng) * 0.72 + 0.24,
       gx: dstR * Math.cos(dstAng), gy: -dstR * Math.sin(dstAng), gz: 0.025,
+      tx: 0, ty: 0,
       colorSlot,
-      size: 6.5 + 9.5 * random(),
+      size: 6.5 + 9.0 * random(),
       rot0: baseAng + (random() - .5) * 0.8,
       spin: (random() > 0.5 ? 1 : -1) * (5.5 + 8.5 * random()),
       blast: 0.20 + 0.24 * random(),
-      delay: random() * 0.028,
+      delay: random() * 0.026,
       verts
     };
   });
 
-  // 9 Jagged Radial Fracture Cracks snapping across the crushed ring at impact (0..0.17s)
-  const fractureCracks = Array.from({length: 9}, (_, i) => {
-    const a0 = (i / 9) * tau + (random() - .5) * 0.24;
+  const fractureCracks = Array.from({length: 8}, (_, i) => {
+    const a0 = (i / 8) * tau + (random() - .5) * 0.22;
     const segs = [];
     let curA = a0, curR = 0.06 + 0.04 * random();
     for (let s = 0; s < 5; s++) {
       segs.push([Math.cos(curA) * curR, Math.sin(curA) * curR]);
-      curR += 0.072 + 0.032 * random();
-      curA += (random() - .5) * 0.22;
+      curR += 0.074 + 0.030 * random();
+      curA += (random() - .5) * 0.20;
     }
     return { segs, gold: i % 2 === 0 };
   });
 
-  // Pre-impact live swirling golden core stream (echoes the 3D stage's golden spiral stream!)
-  const orbitSparks = Array.from({length: 110}, (_, i) => ({
-    u: i / 110,
-    jitterR: (random() - .5) * 0.022,
-    size: 0.9 + 1.5 * random(),
-    alpha: 0.35 + 0.55 * random()
+  const orbitSparks = Array.from({length: 72}, (_, i) => ({
+    u: i / 72,
+    jitterR: (random() - .5) * 0.020,
+    size: 1.0 + 1.4 * random()
   }));
 
   const shardColors = [
@@ -13891,9 +13966,58 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   ];
 
   const dot = [0, 0], centre = [0, 0];
-  let view, width, height, originX, originY, side, pixelRatio;
+  let view, width, height, originX, originY, side, pixelRatio, targetsBaked = false;
   let raf = 0, elapsed = 0, last = null, playing = false, returnFocus = null;
   let protectedElements = [];
+  let formTargets = [], inkTargets = [], lastFormOp = -1, lastInkOp = -1;
+  const panelLocked = [false, false, false];
+  let coreLocked = false;
+
+  function cacheRevealTargets() {
+    formTargets = Array.from(document.querySelectorAll('#mvChronoCanvas, .intro-static-ring'));
+    inkTargets = Array.from(document.querySelectorAll('#heroPanel, #stageFixedHud, .hstage-edge-nav, header.top, #mvHudSvg'));
+    lastFormOp = -1;
+    lastInkOp = -1;
+  }
+  function setRevealOpacity(list, val, isForm) {
+    const q = Math.round(val * 250) / 250;
+    if (isForm) { if (q === lastFormOp) return; lastFormOp = q; }
+    else { if (q === lastInkOp) return; lastInkOp = q; }
+    const s = String(q);
+    for (let i = 0; i < list.length; i++) list[i].style.opacity = s;
+  }
+
+  function projector() {
+    const project = window.MVChrono?.projectComicPoint;
+    if (project && project(0, 0, 0, centre)) return project;
+    centre[0] = width * (width < 920 ? .5 : .66);
+    centre[1] = height * (width < 920 ? .34 : .515);
+    const scale = Math.min(width * .31, height * .31);
+    return (x, y, z, out) => {
+      out[0] = centre[0] + scale * x; out[1] = centre[1] - scale * y * .76; return out;
+    };
+  }
+
+  // Precompute all 1,036 3D projections & polar deltas ONCE (0 matrix projections per frame!)
+  function bakeTargets() {
+    const project = projector();
+    for (let i = 0; i < grains.length; i++) {
+      const g = grains[i];
+      project(g.gx, g.gy, g.gz, dot);
+      const dx = dot[0] - centre[0], dy = dot[1] - centre[1];
+      const a1 = Math.atan2(dy, dx);
+      g.r0 = Math.hypot(g.x * side * 1.18, g.y * side * 0.62);
+      g.r1 = Math.hypot(dx, dy);
+      g.turn = ((a1 - g.a0 + 2 * tau) % tau);
+    }
+    for (let i = 0; i < heavyChunks.length; i++) {
+      const ch = heavyChunks[i];
+      project(ch.gx, ch.gy, ch.gz, dot);
+      ch.tx = dot[0];
+      ch.ty = dot[1];
+    }
+    targetsBaked = true;
+  }
 
   function measure() {
     if (opening.hidden) return;
@@ -13904,284 +14028,282 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     side = rect.width;
     originX = rect.left + rect.width / 2;
     originY = rect.top + rect.height / 2;
-    pixelRatio = Math.min(1.75, devicePixelRatio || 1);
+    pixelRatio = Math.min(1.5, devicePixelRatio || 1);
     canvas.width = Math.max(1, Math.round(width * pixelRatio));
     canvas.height = Math.max(1, Math.round(height * pixelRatio));
     if (ctx) ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    targetsBaked = false;
   }
-  function projector() {
-    const project = window.MVChrono?.projectComicPoint;
-    if (project && project(0, 0, 0, centre)) return project;
-    centre[0] = width * (width < 920 ? .5 : .67);
-    centre[1] = height * (width < 920 ? .34 : .515);
-    const scale = Math.min(width * .31, height * .31);
-    return (x, y, z, out) => {
-      out[0] = centre[0] + scale * x; out[1] = centre[1] - scale * y * .76; return out;
-    };
-  }
+
   function paintCanvas(t, strikeAge, shakeX, shakeY) {
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
     const ox = originX + shakeX;
     const oy = originY + shakeY;
 
-    // 1. Live swirling golden core stream around RSI before impact
-    if (strikeAge < 0.08) {
-      const preFade = ease(0.05, 0.42, t) * (1 - ease(-0.02, 0.08, strikeAge));
-      if (preFade > 0.01) {
+    // 1. Batched pre-impact golden core stream (2 draw calls total instead of 110!)
+    if (strikeAge < 0.06) {
+      const preFade = ease(0.05, 0.40, t) * (1 - ease(-0.02, 0.06, strikeAge));
+      if (preFade > 0.02) {
+        ctx.globalAlpha = preFade * 0.68;
+        ctx.fillStyle = '#F2C94C';
+        ctx.beginPath();
         for (let i = 0; i < orbitSparks.length; i++) {
           const s = orbitSparks[i];
           const prog = (s.u + t * 0.28) % 1;
-          const r = side * (mix(0.228, 0.178, prog) + s.jitterR);
+          const r = side * (mix(0.226, 0.178, prog) + s.jitterR);
           const ang = -1.57 + prog * tau * 1.15;
           const px = ox + Math.cos(ang) * r;
           const py = oy + Math.sin(ang) * r;
-          ctx.globalAlpha = preFade * s.alpha * Math.sin(Math.PI * prog);
-          ctx.fillStyle = prog > 0.7 ? '#FFF3C4' : '#F2C94C';
-          ctx.beginPath();
+          ctx.moveTo(px + s.size, py);
           ctx.arc(px, py, s.size, 0, tau);
-          ctx.fill();
         }
+        ctx.fill();
       }
     }
 
     if (strikeAge >= 0) {
-      const project = projector();
-      const detail = Math.min(1.22, Math.max(.72, side / 540));
+      if (!targetsBaked) bakeTargets();
+      const detail = Math.min(1.20, Math.max(.72, side / 540));
 
-      // 2. Anvil Impact Horizontal Shear Flare & Radial Stress Fracture Cracks (0.00s .. 0.18s)
+      // 2. Pre-rendered Anvil Shear Flash Sprite + 2 Batched Fracture Crack Paths (3 draw calls total!)
       if (strikeAge < 0.19) {
         const flashA = 1 - ease(0.01, 0.18, strikeAge);
-        const flareW = side * (0.62 + easeOutCubic(strikeAge / 0.16) * 0.92);
-        const flareH = side * 0.095 * (1 - strikeAge / 0.19);
+        const flareW = side * (0.64 + easeOutCubic(strikeAge / 0.16) * 0.92);
+        const flareH = Math.max(12, side * 0.36 * (1 - strikeAge / 0.19));
         const cyCrush = oy + 18 * ease(0, 0.08, strikeAge);
-        ctx.save();
-        ctx.translate(ox, cyCrush);
-        ctx.scale(1, Math.max(0.08, flareH / Math.max(1, flareW)));
-        const grad = ctx.createRadialGradient(0, 0, 2, 0, 0, flareW);
-        grad.addColorStop(0, 'rgba(255, 255, 255, ' + (0.94 * flashA).toFixed(3) + ')');
-        grad.addColorStop(0.28, 'rgba(255, 214, 92, ' + (0.74 * flashA).toFixed(3) + ')');
-        grad.addColorStop(0.66, 'rgba(91, 181, 232, ' + (0.34 * flashA).toFixed(3) + ')');
-        grad.addColorStop(1, 'rgba(7, 10, 17, 0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(0, 0, flareW, 0, tau);
-        ctx.fill();
-        ctx.restore();
+        ctx.globalAlpha = flashA;
+        ctx.drawImage(flareSprite, ox - flareW, cyCrush - flareH * 0.5, flareW * 2, flareH);
 
-        // Jagged radial fracture lines cracking outward across the flattened ring
         const crackReach = easeOutCubic(strikeAge / 0.10);
-        ctx.save();
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        for (let c = 0; c < fractureCracks.length; c++) {
-          const fc = fractureCracks[c];
-          const maxIdx = Math.min(fc.segs.length, Math.max(2, Math.ceil(crackReach * fc.segs.length)));
-          ctx.strokeStyle = fc.gold ? '#FFF3C4' : '#BAE6FD';
-          ctx.lineWidth = (fc.gold ? 2.4 : 1.8) * flashA;
-          ctx.globalAlpha = 0.88 * flashA;
+        for (let pass = 0; pass < 2; pass++) {
+          const wantGold = pass === 0;
+          ctx.strokeStyle = wantGold ? '#FFF3C4' : '#BAE6FD';
+          ctx.lineWidth = (wantGold ? 2.3 : 1.7) * flashA;
+          ctx.globalAlpha = 0.86 * flashA;
           ctx.beginPath();
-          for (let s = 0; s < maxIdx; s++) {
-            // Anisotropic crush coordinates: wider horizontally (1.32x), flattened vertically (0.52x)
-            const px = ox + fc.segs[s][0] * side * 1.30;
-            const py = cyCrush + fc.segs[s][1] * side * 0.56;
-            if (s === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
+          for (let c = 0; c < fractureCracks.length; c++) {
+            const fc = fractureCracks[c];
+            if (fc.gold !== wantGold) continue;
+            const maxIdx = Math.min(fc.segs.length, Math.max(2, Math.ceil(crackReach * fc.segs.length)));
+            for (let s = 0; s < maxIdx; s++) {
+              const px = ox + fc.segs[s][0] * side * 1.30;
+              const py = cyCrush + fc.segs[s][1] * side * 0.56;
+              if (s === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
           }
           ctx.stroke();
         }
-        ctx.restore();
       }
 
-      // 3. Heavy Beveled Structural Chunks: violent lateral crush burst -> tumble & refine into 3D Ring
-      for (let i = 0; i < heavyChunks.length; i++) {
-        const ch = heavyChunks[i];
-        const dt = strikeAge - ch.delay;
-        if (dt < 0) continue;
-        const p = clamp(dt / 1.18);
-        if (p >= 1) continue;
-        project(ch.gx, ch.gy, ch.gz, dot);
-
-        // Instantaneous high-velocity lateral squirt out from under MULTIVAC's downward press
-        const pop = easeOutCubic(p / 0.30);
-        const pull = ease(0.24, 0.96, p);
-        const blastHold = pop * (1 - pull);
-        const sx0 = ch.x * side * 1.24;
-        const sy0 = ch.y * side * 0.48 + 20;
-        const radAng = Math.atan2(ch.y, ch.x);
-        const burstX = Math.cos(radAng) * side * ch.blast * 1.48 * blastHold;
-        const burstY = (Math.sin(radAng) * 0.72 + 0.24) * side * ch.blast * blastHold;
-
-        const curX = mix(ox + sx0, dot[0], pull) + burstX;
-        const curY = mix(oy + sy0, dot[1], pull) + burstY;
-        const sc = detail * ch.size * (1 - 0.74 * ease(0.32, 0.96, p)) * ease(0, 0.03, dt);
-        const alpha = (1 - ease(0.68, 0.98, p)) * ease(0, 0.025, dt);
-        if (alpha <= 0.01 || sc <= 0.4) continue;
-
-        const rot = ch.rot0 + ch.spin * easeOutCubic(p * 0.85);
-        const cs = Math.cos(rot), sn = Math.sin(rot);
-        ctx.save();
-        ctx.globalAlpha = alpha * 0.96;
-        ctx.beginPath();
-        for (let v = 0; v < ch.verts.length; v++) {
-          const vx = ch.verts[v][0] * sc, vy = ch.verts[v][1] * sc;
-          const px = curX + vx * cs - vy * sn;
-          const py = curY + vx * sn + vy * cs;
-          if (v === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.fillStyle = shardColors[ch.colorSlot];
-        ctx.fill();
-        ctx.lineWidth = Math.max(0.9, sc * 0.14);
-        ctx.strokeStyle = ch.colorSlot === 5 ? '#E2E8F0' : '#090D16';
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // 4. 1,000 High-Velocity Metallic Quanta: explosive lateral pop -> magnetic vortex into 3D WebGL Ring
+      // 3. Batched 1,000 Metallic Quanta — 5 single ctx.fill() calls by colorSlot instead of 1,000!
       const stride = width < 580 ? 2 : 1;
-      for (let i = 0; i < grains.length; i += stride) {
-        const g = grains[i];
-        const dt = strikeAge - g.delay;
-        if (dt < 0) continue;
-        const p = clamp(dt / (1.28 + .36 * g.depth));
-        if (p === 1) continue;
-        project(g.gx, g.gy, g.gz, dot);
-        const sourceX = g.x * side * 1.18, sourceY = g.y * side * 0.62;
-        const a0 = Math.atan2(sourceY, sourceX);
-        const dx = dot[0] - centre[0], dy = dot[1] - centre[1];
-        const a1 = Math.atan2(dy, dx);
-        const turn = ((a1 - a0 + 2 * tau) % tau);
-        const travel = ease(.09, 1, p);
-        const angle = a0 + turn * travel;
-        // Fast explosive ease-out pop on contact instead of gentle sine wave!
-        const pop = easeOutCubic(p / 0.28) * (1 - ease(0.26, 0.94, p));
-        const impulse = pop * side * (.155 + g.drift * .175) * g.energy;
-        const baseR = mix(Math.hypot(sourceX, sourceY), Math.hypot(dx, dy), ease(.12, .96, p));
-        const carry = ease(.11, .94, p);
-        const anisoX = 1 + 0.34 * (1 - carry);
-        const anisoY = 1 - 0.22 * (1 - carry);
-        const x = mix(ox, centre[0], carry) + (baseR + impulse * anisoX) * Math.cos(angle);
-        const y = mix(oy, centre[1], carry) + (baseR + impulse * anisoY) * Math.sin(angle) + pop * side * 0.045;
-        const fade = (1 - ease(.78, 1, p)) * ease(0, .025, dt);
-        const face = g.skew + g.spin * p * 2.1 + angle;
-        const size = detail * g.size * (1 + .34 * pop);
-        const lx = Math.cos(face) * size * 1.45, ly = Math.sin(face) * size * 1.45;
-        const sx = -Math.sin(face) * size * .64, sy = Math.cos(face) * size * .64;
-        ctx.globalAlpha = fade * 0.95;
-        ctx.fillStyle = shardColors[g.colorSlot];
-        ctx.beginPath();
-        ctx.moveTo(x - lx, y - ly); ctx.lineTo(x + sx, y + sy);
-        ctx.lineTo(x + lx, y + ly); ctx.lineTo(x - sx, y - sy);
-        ctx.closePath();
-        ctx.fill();
+      const globalQuantaFade = 1 - ease(1.18, 1.66, strikeAge);
+      if (globalQuantaFade > 0.01) {
+        ctx.globalAlpha = 0.92 * globalQuantaFade;
+        for (let slot = 0; slot < 5; slot++) {
+          const bucket = grainsByColor[slot];
+          ctx.fillStyle = shardColors[slot];
+          ctx.beginPath();
+          let count = 0;
+          for (let i = 0; i < bucket.length; i += stride) {
+            const g = bucket[i];
+            const dt = strikeAge - g.delay;
+            if (dt <= 0) continue;
+            const p = dt * g.invDur;
+            if (p >= 0.97) continue;
+            const travel = ease(0.09, 1, p);
+            const angle = g.a0 + g.turn * travel;
+            const pop = easeOutCubic(p / 0.28) * (1 - ease(0.26, 0.94, p));
+            const impulse = pop * side * g.drift;
+            const baseR = mix(g.r0, g.r1, ease(0.12, 0.96, p));
+            const carry = ease(0.11, 0.94, p);
+            const oneMinusCarry = 1 - carry;
+            const ca = Math.cos(angle), sa = Math.sin(angle);
+            const x = mix(ox, centre[0], carry) + (baseR + impulse * (1 + 0.34 * oneMinusCarry)) * ca;
+            const y = mix(oy, centre[1], carry) + (baseR + impulse * (1 - 0.22 * oneMinusCarry)) * sa + pop * side * 0.045;
+            const fadeScale = (1 - ease(0.76, 0.97, p));
+            const size = detail * g.size * (1 + 0.32 * pop) * fadeScale;
+            if (size < 0.35) continue;
+            const face = g.skew + g.spin * p * 2.1 + angle;
+            const cf = Math.cos(face) * size, sf = Math.sin(face) * size;
+            const lx = cf * 1.45, ly = sf * 1.45;
+            const sx = -sf * 0.64, sy = cf * 0.64;
+            ctx.moveTo(x - lx, y - ly);
+            ctx.lineTo(x + sx, y + sy);
+            ctx.lineTo(x + lx, y + ly);
+            ctx.lineTo(x - sx, y - sy);
+            ctx.closePath();
+            count++;
+          }
+          if (count > 0) ctx.fill();
+        }
+      }
+
+      // 4. Heavy Beveled Structural Chunks (active only during 0..1.16s, zero ctx.save/restore!)
+      if (strikeAge < 1.18) {
+        const chunkAlpha = 1 - ease(0.74, 1.16, strikeAge);
+        ctx.globalAlpha = 0.95 * chunkAlpha;
+        ctx.lineWidth = 1.25;
+        for (let i = 0; i < heavyChunks.length; i++) {
+          const ch = heavyChunks[i];
+          const dt = strikeAge - ch.delay;
+          if (dt <= 0) continue;
+          const p = dt / 1.14;
+          if (p >= 1) continue;
+          const pop = easeOutCubic(p / 0.28);
+          const pull = ease(0.24, 0.96, p);
+          const blastHold = pop * (1 - pull) * side * ch.blast;
+          const curX = mix(ox + ch.x * side * 1.24, ch.tx, pull) + ch.radCos * blastHold;
+          const curY = mix(oy + ch.y * side * 0.48 + 20, ch.ty, pull) + ch.radSin * blastHold;
+          const sc = detail * ch.size * (1 - 0.76 * ease(0.30, 0.96, p));
+          if (sc <= 0.5) continue;
+
+          const rot = ch.rot0 + ch.spin * easeOutCubic(p * 0.85);
+          const cs = Math.cos(rot) * sc, sn = Math.sin(rot) * sc;
+          ctx.beginPath();
+          for (let v = 0; v < ch.verts.length; v++) {
+            const vx = ch.verts[v][0], vy = ch.verts[v][1];
+            const px = curX + vx * cs - vy * sn;
+            const py = curY + vx * sn + vy * cs;
+            if (v === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fillStyle = shardColors[ch.colorSlot];
+          ctx.fill();
+          ctx.strokeStyle = ch.colorSlot === 5 ? '#E2E8F0' : '#090D16';
+          ctx.stroke();
+        }
       }
     }
     ctx.globalAlpha = 1;
   }
+
   function render(t) {
-    const phase = t < .32 ? 'core' : t < .76 ? 'observe' : t < 1.20 ? 'change'
+    const phase = t < .30 ? 'core' : t < .74 ? 'observe' : t < 1.18 ? 'change'
       : t < impactTime ? 'experiment' : t < impactTime + .52 ? 'impact' : 'collect';
     if (opening.dataset.phase !== phase) opening.dataset.phase = phase;
-    if (t > impactTime - .12) root.classList.remove('comic-hold');
 
     const strikeAge = t - impactTime;
-    // Damped drop-forge stage camera jolt on impact
+    // Keep WebGL sleeping under comic-hold until right before it starts fading in (strikeAge >= 0.24)!
+    if (strikeAge >= 0.24 && root.classList.contains('comic-hold')) {
+      root.classList.remove('comic-hold');
+    }
+
     let shakeX = 0, shakeY = 0;
-    if (strikeAge >= 0 && strikeAge < 0.45) {
+    if (strikeAge >= 0 && strikeAge < 0.44) {
       const env = Math.exp(-strikeAge * 15.5);
-      shakeY = env * (19 * Math.cos(strikeAge * 86) + 7);
-      shakeX = env * 9 * Math.sin(strikeAge * 116);
+      shakeY = env * (18 * Math.cos(strikeAge * 86) + 7);
+      shakeX = env * 8.5 * Math.sin(strikeAge * 116);
     }
 
-    // Mechanical buckling & 4-way structural fracture of the SVG ring under MULTIVAC's vertical slam (0.00s..0.24s)
-    const crushP = strikeAge >= 0 ? (1 - Math.pow(1 - clamp(strikeAge / 0.16), 2.7)) : 0;
+    const boardVisible = strikeAge < 0.25;
+    if (boardVisible) {
+      const crushP = strikeAge >= 0 ? (1 - Math.pow(1 - clamp(strikeAge / 0.16), 2.7)) : 0;
 
-    const coreIn = ease(0, .30, t);
-    core.style.opacity = String(coreIn);
-    if (crushP > 0) {
-      core.style.transform = 'translate(0px,' + (22 * crushP).toFixed(1) + 'px) scale('
-        + (1 + 0.26 * crushP).toFixed(3) + ',' + (1 - 0.50 * crushP).toFixed(3) + ')';
-    } else {
-      core.style.transform = 'scale(' + (.92 + .08 * coreIn) + ')';
+      if (crushP > 0) {
+        coreLocked = false;
+        core.style.transform = 'translate3d(0px,' + (22 * crushP).toFixed(1) + 'px,0) scale('
+          + (1 + 0.26 * crushP).toFixed(3) + ',' + (1 - 0.50 * crushP).toFixed(3) + ')';
+      } else if (!coreLocked) {
+        const coreIn = ease(0, .28, t);
+        core.style.opacity = String(coreIn);
+        core.style.transform = 'scale(' + (.92 + .08 * coreIn).toFixed(3) + ')';
+        if (coreIn >= 1) coreLocked = true;
+      }
+
+      const starts = [.30, .74, 1.18];
+      const lockDirs = [[0, -18], [16, 9], [-16, 9]];
+      const fractureVecs = [[-24, 58, -14], [92, 32, 23], [-92, 32, -23]];
+      for (let i = 0; i < 3; i++) {
+        if (crushP === 0 && panelLocked[i]) continue;
+        const u = ease(starts[i], starts[i] + .28, t);
+        const el = panels[i];
+        if (crushP > 0) {
+          panelLocked[i] = false;
+          el.style.transform = 'translate3d(' + (fractureVecs[i][0] * crushP).toFixed(1) + 'px,'
+            + (fractureVecs[i][1] * crushP).toFixed(1) + 'px,0) rotate('
+            + (fractureVecs[i][2] * crushP).toFixed(1) + 'deg)';
+        } else {
+          const tx = lockDirs[i][0] * (1 - u);
+          const ty = lockDirs[i][1] * (1 - u);
+          el.style.opacity = String(u);
+          el.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) scale(' + (.96 + u * .04).toFixed(3) + ')';
+          if (u >= 1) panelLocked[i] = true;
+        }
+      }
+
+      board.style.opacity = String(1 - ease(.10, .24, strikeAge));
+      const preSpin = strikeAge < 0 ? Math.sin(t * 1.5) * 1.0 : 0;
+      const preTremorY = (strikeAge > -0.06 && strikeAge < 0) ? (1 - ease(-0.06, 0, strikeAge) * 0.035) : 1;
+      const boardSx = 1 + 0.38 * crushP;
+      const boardSy = (1 - 0.68 * crushP) * preTremorY;
+      const boardDy = 30 * crushP + shakeY;
+      board.style.transform = 'translate(-50%, -50%) translate3d(' + shakeX.toFixed(1) + 'px,'
+        + boardDy.toFixed(1) + 'px,0) rotate(' + preSpin.toFixed(2) + 'deg) scale('
+        + boardSx.toFixed(3) + ',' + boardSy.toFixed(3) + ')';
+    } else if (board.style.opacity !== '0') {
+      board.style.opacity = '0';
     }
 
-    // Mechanical radial lock-in pre-impact -> violent lateral buckling & tilt fracture on impact!
-    const starts = [.32, .76, 1.20];
-    const lockDirs = [[0, -18], [16, 9], [-16, 9]];
-    const fractureVecs = [
-      [-24, 58, -14], // Top Yellow OBSERVE hammered downward & cracked left
-      [ 92, 32,  23], // Right White CHANGE blown violently outward-right
-      [-92, 32, -23]  // Left Black EXPERIMENT blown violently outward-left
-    ];
-    panels.forEach((el, i) => {
-      const u = ease(starts[i], starts[i] + .28, t);
-      const tx = lockDirs[i][0] * (1 - u) + fractureVecs[i][0] * crushP;
-      const ty = lockDirs[i][1] * (1 - u) + fractureVecs[i][1] * crushP;
-      const rot = fractureVecs[i][2] * crushP;
-      el.style.opacity = String(u);
-      el.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) rotate('
-        + rot.toFixed(1) + 'deg) scale(' + (.96 + u * .04).toFixed(3) + ')';
-    });
-
-    // Keep ring visible THROUGH the pancake flattening & fracture (0..0.10s opaque, dissolving 0.10..0.24s into flying plates!)
-    board.style.opacity = String(1 - ease(.10, .24, strikeAge));
-    const preSpin = strikeAge < 0 ? Math.sin(t * 1.5) * 1.1 : 0;
-    const preTremorY = (strikeAge > -0.06 && strikeAge < 0) ? (1 - ease(-0.06, 0, strikeAge) * 0.035) : 1;
-    const boardSx = 1 + 0.38 * crushP;
-    const boardSy = (1 - 0.68 * crushP) * preTremorY;
-    const boardDy = 30 * crushP + shakeY;
-    board.style.transform = 'translate(calc(-50% + ' + shakeX.toFixed(1) + 'px), calc(-50% + '
-      + boardDy.toFixed(1) + 'px)) rotate(' + preSpin.toFixed(2) + 'deg) scale('
-      + boardSx.toFixed(3) + ',' + boardSy.toFixed(3) + ')';
-
-    // High-velocity gravity-accelerated MULTIVAC drop-forge slam (EASE-IN acceleration into contact + anvil compression!)
-    const dropDur = 0.24;
-    const fall = ramp(impactTime - dropDur, impactTime, t);
-    let stampDy = 0, stampSx = 1, stampSy = 1;
-    if (strikeAge < 0) {
-      const accel = Math.pow(fall, 2.85); // Peak terminal velocity right at strikeAge === 0!
-      stampDy = mix(-height * 0.72, 0, accel);
-      stampSx = mix(0.96, 0.90, accel);
-      stampSy = mix(1.04, 1.20, accel);
-    } else {
-      const punch = strikeAge < 0.075
-        ? Math.sin((strikeAge / 0.075) * (Math.PI * 0.5))
-        : Math.exp(-(strikeAge - 0.075) * 8.5);
-      stampDy = 28 * punch + shakeY * 0.75;
-      const squash = Math.exp(-strikeAge * 14.5) * Math.cos(strikeAge * 24);
-      stampSx = 1 + 0.17 * Math.max(-0.22, squash);
-      stampSy = 1 - 0.23 * Math.max(-0.22, squash);
+    // High-velocity gravity-accelerated MULTIVAC drop-forge slam
+    const fall = ramp(impactTime - 0.24, impactTime, t);
+    if (fall > 0 && strikeAge < 0.85) {
+      let stampDy = 0, stampSx = 1, stampSy = 1;
+      if (strikeAge < 0) {
+        const accel = Math.pow(fall, 2.85);
+        stampDy = mix(-height * 0.72, 0, accel);
+        stampSx = mix(0.96, 0.90, accel);
+        stampSy = mix(1.04, 1.20, accel);
+      } else {
+        const punch = strikeAge < 0.075
+          ? Math.sin((strikeAge / 0.075) * (Math.PI * 0.5))
+          : Math.exp(-(strikeAge - 0.075) * 8.5);
+        stampDy = 28 * punch + shakeY * 0.75;
+        const squash = Math.exp(-strikeAge * 14.5) * Math.cos(strikeAge * 24);
+        stampSx = 1 + 0.17 * Math.max(-0.22, squash);
+        stampSy = 1 - 0.23 * Math.max(-0.22, squash);
+      }
+      stamp.style.opacity = String((1 - ease(.34, .82, strikeAge)) * ease(0, .16, fall));
+      stamp.style.transform = 'translate(-50%, -50%) translate3d(' + (shakeX * 0.7).toFixed(1) + 'px,'
+        + stampDy.toFixed(1) + 'px,0) scale(' + stampSx.toFixed(3) + ',' + stampSy.toFixed(3) + ')';
+    } else if (stamp.style.opacity !== '0') {
+      stamp.style.opacity = '0';
     }
-    stamp.style.opacity = String(fall > 0 ? (1 - ease(.34, .82, strikeAge)) * ease(0, .16, fall) : 0);
-    stamp.style.transform = 'translate(calc(-50% + ' + (shakeX * 0.7).toFixed(1) + 'px), calc(-50% + '
-      + stampDy.toFixed(1) + 'px)) scale(' + stampSx.toFixed(4) + ',' + stampSy.toFixed(4) + ')';
 
     if (shockwave) {
-      const sw = clamp(strikeAge / 0.52);
-      const swFast = easeOutCubic(sw);
-      shockwave.style.opacity = String(strikeAge >= 0 && sw < 1 ? (1 - sw) * 0.90 : 0);
-      // Elliptical lateral shockwave expanding wider horizontally along the crush plane!
-      shockwave.style.transform = 'translate(calc(-50% + ' + shakeX.toFixed(1) + 'px), calc(-50% + '
-        + (shakeY + 14 * (1 - sw)).toFixed(1) + 'px)) scale('
-        + (0.52 + swFast * 1.42).toFixed(3) + ',' + (0.34 + swFast * 0.96).toFixed(3) + ')';
+      if (strikeAge >= 0 && strikeAge < 0.52) {
+        const sw = strikeAge / 0.52;
+        const swFast = easeOutCubic(sw);
+        shockwave.style.opacity = String((1 - sw) * 0.88);
+        shockwave.style.transform = 'translate(-50%, -50%) translate3d(' + shakeX.toFixed(1) + 'px,'
+          + (shakeY + 14 * (1 - sw)).toFixed(1) + 'px,0) scale('
+          + (0.52 + swFast * 1.42).toFixed(3) + ',' + (0.34 + swFast * 0.96).toFixed(3) + ')';
+      } else if (shockwave.style.opacity !== '0') {
+        shockwave.style.opacity = '0';
+      }
     }
 
-    // Smooth dark-on-dark studio dissolve into the 3D ring stage
-    const dissolve = ease(.22, 1.12, strikeAge);
+    const dissolve = ease(.24, 1.12, strikeAge);
     paper.style.opacity = String(1 - dissolve);
     paper.style.visibility = dissolve >= 1 ? 'hidden' : 'visible';
 
-    root.style.setProperty('--comic-form', String(ease(.36, 1.28, strikeAge)));
-    root.style.setProperty('--comic-page-ink', String(ease(.72, 1.58, strikeAge)));
+    // Direct cached opacity updates (zero root.style.setProperty full-DOM CSS invalidation!)
+    setRevealOpacity(formTargets, ease(.32, 1.24, strikeAge), true);
+    setRevealOpacity(inkTargets, ease(.68, 1.54, strikeAge), false);
     paintCanvas(t, strikeAge, shakeX, shakeY);
   }
+
   function finish() {
     const hadFocus = opening.contains(document.activeElement);
     playing = false; last = null; cancelAnimationFrame(raf); raf = 0;
     root.classList.remove('comic-on', 'comic-hold');
-    root.style.removeProperty('--comic-page-ink'); root.style.removeProperty('--comic-form');
+    for (let i = 0; i < formTargets.length; i++) formTargets[i].style.opacity = '';
+    for (let i = 0; i < inkTargets.length; i++) inkTargets[i].style.opacity = '';
     opening.hidden = true; opening.dataset.phase = 'done';
     protectedElements.forEach(el => { el.inert = false; }); protectedElements = [];
     if (ctx) ctx.clearRect(0, 0, width || 0, height || 0);
@@ -14191,7 +14313,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function tick(now) {
     raf = 0;
     if (!playing || document.hidden) { last = null; return; }
-    if (last !== null) elapsed += (now - last) / 1000;
+    // Clamp frame dt to 33ms max so initial GPU/layout warmup never causes choppy frame skipping!
+    if (last !== null) elapsed += Math.min(0.033, Math.max(0, (now - last) / 1000));
     last = now;
     if (elapsed >= endTime) { finish(); return; }
     render(elapsed); raf = requestAnimationFrame(tick);
@@ -14207,8 +14330,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (!returnFocus || returnFocus === document.body) returnFocus = replay;
     protectedElements = Array.from(document.querySelectorAll('body > header, body > main, body > footer, body > nav, #openingReel')).filter(el => !el.inert);
     protectedElements.forEach(el => { el.inert = true; });
+    cacheRevealTargets();
+    coreLocked = false;
+    panelLocked[0] = panelLocked[1] = panelLocked[2] = false;
     root.classList.add('comic-on', 'comic-hold');
     opening.hidden = false; opening.dataset.phase = 'core'; playing = true; elapsed = 0; last = null;
+    board.style.opacity = '1';
     board.style.transform = 'translate(-50%, -50%)';
     measure(); render(0);
     if (!initial || document.activeElement !== document.body) skip.focus({preventScroll:true});
