@@ -4605,7 +4605,7 @@ html.comic-on #mvChronoCanvas, html.comic-on .intro-static-ring { opacity: var(-
       <section class="rm-mod rm-major" id="sec-results">
     <div class="rm-prose">
       <h2 class="rm-h2" data-i18n="m7.h2">Six task groups — task view paired with token-budget step trajectories.</h2>
-      <p class="rm-sub" data-i18n="m7.sub">Each sliding group pairs a representative task diagram with a direct comparative step chart (cumulative tokens vs. task metric): 3 Coding Agents on network routing, 8 optimization schedules on chemical color safety, self-modifying molecular pKa, and 3 interactive domains coming soon.</p>
+      <p class="rm-sub" data-i18n="m7.sub">Each sliding group pairs a representative task diagram with a comparative step chart (cumulative stack tokens vs. task metric) across six real substrates: network routing, chemical color safety, molecular pKa, OSWorld desktop CUA, WildClaw 27B container pools, and SpatialRT RoboCasa 3D robotics.</p>
     </div>
 
     <div class="mv-v12-controls">
@@ -5296,7 +5296,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "m4.kicker": "04 · Six-Slot Algebra", "m4.h2": "Individual algorithms, algorithm libraries, and free Agents on six slots.", "m4.sub": "Run concrete algorithms (GEPA, ACE) and free or hybrid Agents directly on the six ring positions, or mount algorithm libraries — RSIHub (Hill Climb, HyperAgents) and FlashRSI (OPRO) — through the exact same slot contract.",
       "m5.kicker": "05 · Depth & Weights", "m5.h2": "Outer rings rewrite inner rings. Open models evolve their own weights.", "m5.sub": "Outer meta-loops commit rewritten harnesses and schedules atomically between rounds, while open models synthesize trajectories and update weights on on-demand GPUs with zero idle hold.",
       "m6.kicker": "06 · Live Telemetry", "m6.h2": "571 real tool calls & gate checks on the ring.", "m6.sub": "epfl_lut6_synthesis · claude-code · 13 attempts · held-out LUT ratio ×1.926 → ×1.530 (−20.6%).",
-      "m7.kicker": "07 · Validation Demos", "m7.h2": "Six task groups — task view paired with token-budget step trajectories.", "m7.sub": "Each sliding group pairs a representative task diagram with a direct comparative step chart (cumulative tokens vs. task metric): 3 Coding Agents on network routing, 8 optimization schedules on chemical color safety, self-modifying molecular pKa, and 3 interactive domains coming soon.",
+      "m7.kicker": "07 · Validation Demos", "m7.h2": "Six task groups — task view paired with token-budget step trajectories.", "m7.sub": "Each sliding group pairs a representative task diagram with a comparative step chart (cumulative stack tokens vs. task metric) across six real substrates: network routing, chemical color safety, molecular pKa, OSWorld desktop CUA, WildClaw 27B container pools, and SpatialRT RoboCasa 3D robotics.",
       "m7.allCards": "All 9 visual cards ↗",
       "m8.kicker": "09 · Quick Start", "m8.h2": "Delegate from your Coding Agent — or launch from a clean checkout.", 
       "svg.obs": "Observe", "svg.chg": "Change", "svg.exp": "Experiment",
@@ -13291,49 +13291,68 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return s;
     }
     if (id === "cua") {
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 198"><rect width="258" height="198" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
-        <rect x="22" y="20" width="214" height="134" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/>
-        <rect x="22" y="20" width="214" height="20" rx="5" fill="#E2E8F0"/>
-        <circle cx="34" cy="30" r="3.2" fill="#EF4444"/><circle cx="45" cy="30" r="3.2" fill="#F59E0B"/><circle cx="56" cy="30" r="3.2" fill="#10B981"/>
-        <rect x="34" y="50" width="84" height="90" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
-        <rect x="128" y="50" width="96" height="90" rx="4" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.3" stroke-dasharray="4 3"/>
-        <circle cx="176" cy="95" r="14" fill="none" stroke="#B45309" stroke-width="2.2"/>
-        <line x1="176" y1="76" x2="176" y2="114" stroke="#B45309" stroke-width="1.4"/><line x1="157" y1="95" x2="195" y2="95" stroke="#B45309" stroke-width="1.4"/>
-        <text x="129" y="180" fill="#1E293B" font-size="12.5" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">30 KVM DESKTOP VMs</text>
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 198"><rect width="258" height="198" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+        <text x="16" y="22" fill="#1E293B" font-size="12" font-weight="800" font-family="${FONT_MONO}">30 KVM DESKTOP VMs</text>
+        <rect x="18" y="31" width="222" height="122" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+        <rect x="18" y="31" width="222" height="19" rx="5" fill="#E2E8F0"/>
+        <circle cx="30" cy="40.5" r="3.1" fill="#EF4444"/><circle cx="40.5" cy="40.5" r="3.1" fill="#F59E0B"/><circle cx="51" cy="40.5" r="3.1" fill="#10B981"/>
+        <text x="230" y="44" fill="#475569" font-size="10.5" font-weight="700" font-family="${FONT_MONO}" text-anchor="end">1920×1080</text>
+        <rect x="28" y="58" width="84" height="85" rx="4" fill="#0F172A"/>
+        <text x="35" y="74" fill="#38BDF8" font-size="10.5" font-weight="700" font-family="${FONT_MONO}">$ bash</text>
+        <rect x="35" y="82" width="56" height="5" rx="2" fill="#334155"/>
+        <rect x="35" y="93" width="66" height="5" rx="2" fill="#334155"/>
+        <rect x="35" y="104" width="44" height="5" rx="2" fill="#0F766E"/>
+        <rect x="120" y="58" width="110" height="85" rx="4" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.3"/>
+        <rect x="132" y="69" width="86" height="18" rx="3" fill="#FFFFFF" stroke="#93C5FD"/>
+        <rect x="146" y="99" width="58" height="22" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.3"/>
+        <circle cx="175" cy="110" r="12" fill="none" stroke="#0F766E" stroke-width="2.2"/>
+        <line x1="175" y1="93" x2="175" y2="127" stroke="#0F766E" stroke-width="1.4"/><line x1="158" y1="110" x2="192" y2="110" stroke="#0F766E" stroke-width="1.4"/>
+        <rect x="14" y="162" width="230" height="24" rx="5" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2"/>
+        <text x="129" y="178" fill="#0F766E" font-size="11.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">✓ LoRA WEIGHTS: 0% → 20% SR</text>
       </svg>`;
     }
-    if (id === "duplex") {
-      let bars = "";
-      for (let i = 0; i < 22; i++) {
-        const x = 24 + i * 9.8;
-        const h1 = 12 + Math.abs(Math.sin(i * 0.6)) * 34;
-        const h2 = 10 + Math.abs(Math.cos(i * 0.52)) * 30;
-        bars += `<rect x="${x.toFixed(1)}" y="${66 - h1/2}" width="5.2" height="${h1.toFixed(1)}" rx="2" fill="#1D4ED8" opacity="0.88"/>`;
-        bars += `<rect x="${x.toFixed(1)}" y="${126 - h2/2}" width="5.2" height="${h2.toFixed(1)}" rx="2" fill="#D97706" opacity="0.88"/>`;
-      }
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 198"><rect width="258" height="198" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
-        <text x="20" y="25" fill="#1D4ED8" font-size="12" font-weight="800" font-family="${FONT_MONO}">USER AUDIO STREAM</text>
-        <text x="20" y="102" fill="#B45309" font-size="12" font-weight="800" font-family="${FONT_MONO}">OMNI AGENT STREAM</text>
-        ${bars}
-        <text x="129" y="181" fill="#1E293B" font-size="12" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">BARGE-IN &amp; SPOKEN TOOLS</text>
+    if (id === "wcw") {
+      let rows = "";
+      [0.82, 0.68, 0.90, 0.74].forEach((w, i) => {
+        const ry = 63 + i * 20;
+        rows += `<rect x="26" y="${ry}" width="${(78*w).toFixed(0)}" height="8" rx="2.5" fill="#0F766E" opacity="0.88"/>`;
+        rows += `<rect x="150" y="${ry}" width="${(56*w).toFixed(0)}" height="8" rx="2.5" fill="#94A3B8" opacity="0.85"/>`;
+      });
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 198"><rect width="258" height="198" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+        <text x="16" y="22" fill="#1E293B" font-size="12" font-weight="800" font-family="${FONT_MONO}">PAIRED CONTAINER POOL</text>
+        <rect x="16" y="33" width="102" height="118" rx="5" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>
+        <text x="67" y="49" fill="#0F766E" font-size="11" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">27B + LoRA</text>
+        <rect x="140" y="33" width="102" height="118" rx="5" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3" stroke-dasharray="3.5 2.5"/>
+        <text x="191" y="49" fill="#475569" font-size="11" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">PAIRED BASE</text>
+        ${rows}
+        <line x1="118" y1="92" x2="140" y2="92" stroke="#1D4ED8" stroke-width="1.8"/>
+        <circle cx="129" cy="92" r="10.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8"/>
+        <text x="129" y="96" fill="#1D4ED8" font-size="11.5" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">Δ</text>
+        <rect x="14" y="162" width="230" height="24" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+        <text x="129" y="178" fill="#1D4ED8" font-size="11.6" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">✓ 5× PAIRED Δ +0.069 GAIN</text>
       </svg>`;
     }
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 198"><rect width="258" height="198" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
-      <line x1="28" y1="150" x2="230" y2="150" stroke="#475569" stroke-width="2.8"/>
-      <rect x="54" y="134" width="38" height="16" rx="3" fill="#334155"/>
-      <line x1="73" y1="134" x2="112" y2="70" stroke="#1D4ED8" stroke-width="7" stroke-linecap="round"/>
-      <line x1="112" y1="70" x2="174" y2="92" stroke="#0F766E" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="112" cy="70" r="5.6" fill="#D97706"/><circle cx="174" cy="92" r="5" fill="#D97706"/>
-      <path d="M174 92 L190 85 M174 92 L190 100" stroke="#B45309" stroke-width="2.8" stroke-linecap="round"/>
-      <rect x="182" y="126" width="22" height="24" rx="3" fill="#D97706"/>
-      <text x="129" y="180" fill="#1E293B" font-size="12" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">CLOSED-LOOP CONTROL</text>
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 198"><rect width="258" height="198" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <text x="16" y="22" fill="#1E293B" font-size="12" font-weight="800" font-family="${FONT_MONO}">SPATIALRT · ROBOCASA</text>
+      <rect x="146" y="32" width="96" height="20" rx="10" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.2"/>
+      <text x="194" y="45.5" fill="#6D28D9" font-size="10.5" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">VLM FROZEN</text>
+      <line x1="24" y1="146" x2="234" y2="146" stroke="#475569" stroke-width="2.6"/>
+      <rect x="44" y="131" width="38" height="15" rx="3" fill="#334155"/>
+      <line x1="63" y1="131" x2="104" y2="68" stroke="#1D4ED8" stroke-width="6.8" stroke-linecap="round"/>
+      <line x1="104" y1="68" x2="168" y2="92" stroke="#0F766E" stroke-width="5.8" stroke-linecap="round"/>
+      <circle cx="104" cy="68" r="5.5" fill="#D97706"/><circle cx="168" cy="92" r="5" fill="#D97706"/>
+      <path d="M168 92 L184 85 M168 92 L184 99" stroke="#B45309" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M182 95 Q 198 104 198 122" fill="none" stroke="#6D28D9" stroke-width="1.8" stroke-dasharray="3.5 2.5"/>
+      <rect x="187" y="123" width="22" height="23" rx="3" fill="#D97706"/>
+      <rect x="14" y="162" width="230" height="24" rx="5" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/>
+      <text x="129" y="178" fill="#6D28D9" font-size="11.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">✓ SEALED TEST: 0% → 8.3%</text>
     </svg>`;
   }
 
   /* --- 2. True Orthogonal Step-Chart Renderer (1:1 CSS px viewBox 0 0 500 278, >=12.5px crisp text) --- */
   function stepChartSvg(g) {
     const W = 500, H = 278;
-    const x0 = 62, x1 = 482;
+    const x0 = 70, x1 = 484;
     const yTop = 20, yBot = g.legendRows === 2 ? 186 : 214;
 
     const X = t => x0 + (t / g.maxTokens) * (x1 - x0);
@@ -13405,7 +13424,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     // Rotated Y-axis label (13.5px bold!)
     const ym = (yTop + yBot) / 2;
-    s += `<text x="15" y="${ym.toFixed(1)}" fill="#0F172A" font-size="13.5" font-weight="700" font-family="${FONT_SANS}" text-anchor="middle" transform="rotate(-90 15 ${ym.toFixed(1)})">${g.yLabel}</text>`;
+    s += `<text x="13" y="${ym.toFixed(1)}" fill="#0F172A" font-size="13.5" font-weight="700" font-family="${FONT_SANS}" text-anchor="middle" transform="rotate(-90 13 ${ym.toFixed(1)})">${g.yLabel}</text>`;
 
     if (g.legendRows === 2) {
       // Crisp 2-row x 4-col legend for 8 Color Safety algorithms (12px bold!)
@@ -13420,14 +13439,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     } else {
       s += `<text x="${(x0+x1)/2}" y="${yBot+44}" fill="#0F172A" font-size="13.5" font-weight="700" font-family="${FONT_SANS}" text-anchor="middle">Cumulative Tokens</text>`;
       if (!g.soon) {
+        const legW = g.legendWidth || 204;
+        const lx = g.legendPos === "top-left" ? (x0 + 14) : (x1 - legW + 4);
         g.series.forEach((ser, idx) => {
           const ly = yTop + 12 + idx * 21;
-          const lx = x1 - 196;
           const dash = ser.dashed ? ` stroke-dasharray="4 2.5"` : "";
-          s += `<rect x="${lx-6}" y="${ly-9.5}" width="200" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.92" stroke="#E2E8F0" stroke-width="0.9"/>`;
+          s += `<rect x="${lx-6}" y="${ly-9.5}" width="${legW}" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.9"/>`;
           s += `<line x1="${lx}" y1="${ly}" x2="${lx+16}" y2="${ly}" stroke="${ser.color}" stroke-width="2.8"${dash}/>`;
-          s += `<text x="${lx+22}" y="${ly+0.5}" fill="#0F172A" font-size="12.5" font-weight="700" font-family="${FONT_SANS}" dominant-baseline="middle">${ser.short}</text>`;
+          s += `<text x="${lx+22}" y="${ly+0.5}" fill="#0F172A" font-size="12.3" font-weight="700" font-family="${FONT_SANS}" dominant-baseline="middle">${ser.short}</text>`;
         });
+      }
+      if (g.callout) {
+        const cx = X(g.callout.x), cy = Y(g.callout.y);
+        s += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="${g.callout.bg}" stroke="${g.callout.color}" stroke-width="2.2"/>`;
+        const bx = cx - g.callout.w - 10, by = cy - 11;
+        s += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${g.callout.w}" height="22" rx="11" fill="${g.callout.bg}" stroke="${g.callout.color}" stroke-width="1.3"/>`;
+        s += `<text x="${(bx + g.callout.w/2).toFixed(1)}" y="${(cy+0.5).toFixed(1)}" fill="${g.callout.color}" font-size="11.5" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle" dominant-baseline="middle">${g.callout.label}</text>`;
       }
     }
 
@@ -13543,51 +13570,134 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     },
     {
       id: "cua",
-      pill: "04 · CUA Evolving",
-      soon: true,
+      pill: "04 · OSWorld",
+      pillSub: "3 Stacks",
       kicker: "GROUP 04 · COMPUTER USE",
-      title: "CUA Evolving on Live Desktops",
-      badge: "Coming Soon",
-      taskCap: "30 live KVM virtual-desktop workflows evolving GUI harnesses and open VLM weights.",
-      metricNote: "Task Score ↑",
-      yLabel: "Desktop Task Score (↑)",
-      yMin: 0.0, yMax: 1.0,
-      yTicks: [[0.2, "0.2"], [0.5, "0.5"], [0.8, "0.8"]],
-      maxTokens: 100,
-      xTicks: [[0, "0"], [25, "25M"], [50, "50M"], [75, "75M"], [100, "100M"]],
-      summary: "Coming Soon — multi-round harness and 27B VLM weight co-evolution across 30 isolated KVM desktop virtual machines."
+      title: "OSWorld Desktop CUA · Weights vs. Harness",
+      badge: "30 KVM VMs · 27B VLM",
+      taskCap: "30 live KVM virtual-desktop workflows testing 27B VLM weight post-training vs. harness edits.",
+      metricNote: "Paired SR ↑",
+      yLabel: "Paired Desktop SR (% ↑)",
+      yMin: -1.4, yMax: 32.0, refVal: 0.0,
+      yTicks: [[0, "0%"], [10, "10%"], [20, "20%"]],
+      maxTokens: 180,
+      xTicks: [[0, "0"], [45, "45M"], [90, "90M"], [135, "135M"], [180, "180M"]],
+      legendWidth: 212,
+      summary: "Holding the 27B open VLM and 30-VM KVM evaluator fixed while toggling only the target exposes a hard GUI-grounding bottleneck: 28 rounds of harness edits stay at 0.0%, whereas LoRA weight evolution breaks zero to 10.0% (2-layer) and 20.0% (3-layer, active).",
+      series: [
+        {
+          short: "3L Weights (Gemini) · 20%",
+          name: "3L · Weights (Gemini 4)",
+          final: "0.0% → 20.0% (+20%)",
+          detail: "Active · 87.8M stack tokens · hybrid SFT+ORPO · 0% agent error on R3 & R5",
+          color: "#0F766E", width: 2.5,
+          steps: [[0, 0.0], [15.4, 10.0], [36.4, 20.0], [87.8, 20.0]]
+        },
+        {
+          short: "2L Weights (DSH) · 10%",
+          name: "2L · Weights (DSH)",
+          final: "0.0% → 10.0% (+10%)",
+          detail: "139.7M LLM tokens · 5 rounds · broke 0% on R2, replicated on R3 & R5",
+          color: "#1D4ED8", width: 2.2,
+          steps: [[0, 0.0], [27.9, 10.0], [139.7, 10.0]]
+        },
+        {
+          short: "2L Harness (28 rds) · 0%",
+          name: "2L · Harness Only (DSH)",
+          final: "0.0% (28 rounds)",
+          detail: "171.0M LLM tokens · prompt & wrapper edits cannot fix missing pixel grounding",
+          color: "#64748B", dashed: true, width: 2.0,
+          steps: [[0, 0.0], [171.0, 0.0]]
+        }
+      ]
     },
     {
-      id: "duplex",
-      pill: "05 · Full-Duplex",
-      soon: true,
-      kicker: "GROUP 05 · AUDIO",
-      title: "Full-Duplex Speech Improvement",
-      badge: "Coming Soon",
-      taskCap: "Real-time full-duplex turn-taking, barge-in handling, and spoken tool invocation.",
-      metricNote: "Dialog Score ↑",
-      yLabel: "Full-Duplex Score (↑)",
-      yMin: 0.0, yMax: 1.0,
-      yTicks: [[0.2, "0.2"], [0.5, "0.5"], [0.8, "0.8"]],
-      maxTokens: 100,
-      xTicks: [[0, "0"], [25, "25M"], [50, "50M"], [75, "75M"], [100, "100M"]],
-      summary: "Coming Soon — end-to-end TTS ↔ Omni speech model ↔ ASR round-trip evaluation and on-demand GPU weight self-improvement."
+      id: "wcw",
+      pill: "05 · WildClaw",
+      pillSub: "27B LoRA",
+      kicker: "GROUP 05 · MULTIMODAL AGENT",
+      title: "WildClaw 27B · Live Container Pool",
+      badge: "5× Paired Control · 3 Agents",
+      taskCap: "Live container pool across multimodal, code, search, and tool tasks with same-round paired baselines.",
+      metricNote: "Paired Gain Δ ↑",
+      yLabel: "Best Paired Gain (Δ ↑)",
+      yMin: -0.005, yMax: 0.112, refVal: 0.0,
+      yTicks: [[0.0, "0.00"], [0.03, "+0.03"], [0.06, "+0.06"], [0.09, "+0.09"]],
+      maxTokens: 480,
+      xTicks: [[0, "0"], [120, "120M"], [240, "240M"], [360, "360M"], [480, "480M"]],
+      legendPos: "top-left",
+      legendWidth: 204,
+      summary: "Autonomous 27B VLM LoRA self-improvement in a live non-stationary container pool (5 attempts/task). Same-round paired baselines filter out container drift false positives and verify dual-positive gains.",
+      series: [
+        {
+          short: "3L Gemini 4 · +0.069",
+          name: "3L · Gemini 4 (Active)",
+          final: "+0.069 paired (0.191 raw)",
+          detail: "439.9M tokens · 7 rounds · dual-positive on R4 (+0.054) & R7 (+0.069)",
+          color: "#0F766E", width: 2.5,
+          steps: [[0, 0.0], [274.3, 0.0537], [439.9, 0.0687]]
+        },
+        {
+          short: "2L Sonnet 5.5 · +0.029",
+          name: "2L · Sonnet 5.5 (Active)",
+          final: "+0.029 paired (0.178)",
+          detail: "454.6M tokens at R6 verified peak (raw peak 0.181 on R5 filtered for drift)",
+          color: "#1D4ED8", width: 2.3,
+          steps: [[0, 0.0], [166.6, 0.0188], [454.6, 0.0294]]
+        },
+        {
+          short: "2L GPT-6.2 · +0.018",
+          name: "2L · Codex + GPT-6.2",
+          final: "+0.018 paired (R1)",
+          detail: "Active · 102.6M tokens · execution-grounded visual + artifact verification pilot",
+          color: "#D97706", width: 2.1,
+          steps: [[0, 0.0], [95.3, 0.0177], [102.6, 0.0177]]
+        }
+      ]
     },
     {
       id: "embodied",
-      pill: "06 · Embodied",
-      soon: true,
+      pill: "06 · RoboCasa",
+      pillSub: "SRT · VLA",
       kicker: "GROUP 06 · ROBOTICS",
-      title: "Embodied Manipulation Evolution",
-      badge: "Coming Soon",
-      taskCap: "Closed-loop robotic manipulation skills under receding-horizon control harnesses.",
+      title: "RoboCasa365 · SpatialRT SmolVLA Weights",
+      badge: "Sealed Test 0→8.3% · VLA",
+      taskCap: "12 physics-simulated 3D kitchen manipulation tasks evolving SmolVLA weights via SpatialRT rollouts.",
       metricNote: "Success Rate ↑",
-      yLabel: "Episode Success Rate (↑)",
-      yMin: 0.0, yMax: 1.0,
-      yTicks: [[0.2, "0.2"], [0.5, "0.5"], [0.8, "0.8"]],
-      maxTokens: 100,
-      xTicks: [[0, "0"], [25, "25M"], [50, "50M"], [75, "75M"], [100, "100M"]],
-      summary: "Coming Soon — closed-loop policy and control-harness evolution across physics-simulated tabletop and kitchen manipulation suites."
+      yLabel: "Episode Success Rate (% ↑)",
+      yMin: -1.0, yMax: 20.2, refVal: 4.17,
+      yTicks: [[0, "0%"], [4.2, "4.2%"], [8.3, "8.3%"], [12.5, "12.5%"]],
+      maxTokens: 120,
+      xTicks: [[0, "0"], [30, "30M"], [60, "60M"], [90, "90M"], [120, "120M"]],
+      legendWidth: 210,
+      callout: { x: 99.6, y: 8.33, w: 162, label: "★ Sealed Test 0 → 8.3%", color: "#6D28D9", bg: "#F5F3FF" },
+      summary: "Weights-only SmolVLA evolution on SpatialRT RoboCasa365 (harnesses locked read-only). Freezing the VLM backbone and applying WiSE-FT weight soups over 406 collected rollouts lifts dev SR from 4.2% to 12.5%, doubles sealed validation (4.2% → 8.3%), and lifts sealed test from 0.0% to 8.3%.",
+      series: [
+        {
+          short: "2L Gemini 4 · 12.5% dev",
+          name: "2L · Gemini 4 (Claude Code)",
+          final: "Test 0→8.3% · Dev 12.5%",
+          detail: "12 dev rds + fork R14 (100.2M / 149.8M tok) · Val 4.2→8.3% (2×) · 406 SpatialRT demos",
+          color: "#0F766E", width: 2.5,
+          steps: [[0, 4.17], [20.7, 12.5], [113.1, 12.5]]
+        },
+        {
+          short: "3L GPT-6.2 · 4.2% dev",
+          name: "3L · Codex (GPT-6.2)",
+          final: "0.0% → 4.2% dev",
+          detail: "Active · 99.9M stack tokens · Rank-16 SmolVLA PEFT over 29 SpatialRT rollouts",
+          color: "#1D4ED8", width: 2.2,
+          steps: [[0, 0.0], [13.0, 4.17], [99.9, 4.17]]
+        },
+        {
+          short: "2L GPT-6.2 · 0.0% flat",
+          name: "2L · Codex (GPT-6.2)",
+          final: "0.0% dev & test",
+          detail: "10.3M LLM tokens · single-demo flow-matching LoRA stalled at 0.0%",
+          color: "#D97706", dashed: true, width: 2.0,
+          steps: [[0, 0.0], [10.3, 0.0]]
+        }
+      ]
     }
   ];
 
