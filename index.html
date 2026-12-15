@@ -1191,8 +1191,20 @@ body.intro-is-active header.top {
   transform: translateY(-100%); visibility: hidden; pointer-events: none;
 }
 #motionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: transform 0.52s var(--ease), color 0.25s ease, opacity 0.22s;
 }
+.top-utils .u-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#motionBtn .u-icon { display: block; flex-shrink: 0; }
+#motionBtn .u-icon-play { display: none; }
+#motionBtn.is-paused .u-icon-pause { display: none; }
+#motionBtn.is-paused .u-icon-play { display: block; }
 body.intro-is-active #motionBtn {
   visibility: visible; pointer-events: auto; color: #c7c5bd;
   transform: translateY(var(--hdr-h, 70px));
@@ -4105,7 +4117,15 @@ html.comic-on #mvChronoCanvas, html.comic-on .intro-static-ring { opacity: var(-
   </nav>
   <div class="top-utils">
     <button type="button" class="u-link" id="replayIntroBtn" aria-label="Replay intro" title="Replay intro">↻</button>
-    <button type="button" class="u-link" id="motionBtn" aria-label="Pause motion">II</button>
+    <button type="button" class="u-link" id="motionBtn" aria-label="Pause motion" aria-pressed="false">
+      <svg class="u-icon u-icon-pause" width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <rect x="3.5" y="2.5" width="3" height="11" rx="0.9"></rect>
+        <rect x="9.5" y="2.5" width="3" height="11" rx="0.9"></rect>
+      </svg>
+      <svg class="u-icon u-icon-play" width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M4.4 2.7c0-.52.57-.84 1.01-.56l7.9 5.3a.66.66 0 0 1 0 1.12l-7.9 5.3c-.44.28-1.01-.04-1.01-.56V2.7z"></path>
+      </svg>
+    </button>
     <button type="button" class="u-link" id="themeBtn" hidden></button>
     <div class="lang" role="group" aria-label="Language" hidden>
       <button type="button" data-lang="en">EN</button>
@@ -8107,7 +8127,8 @@ window.MV_DATA = {"card-aime-harness":{"run":"rsibench_aime26_harbor/harness","t
   const motionBtn = document.getElementById("motionBtn");
   function syncMotionUI() {
     if (!motionBtn) return;
-    motionBtn.textContent = paused ? "▶" : "II";
+    motionBtn.classList.toggle("is-paused", paused);
+    motionBtn.setAttribute("aria-pressed", paused ? "true" : "false");
     const lbl = T(paused ? "motion.play" : "motion.pause");
     motionBtn.setAttribute("aria-label", lbl);
     motionBtn.title = lbl;
@@ -13693,7 +13714,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   let targetVel = 24;
   let manualTargetPos = null;
   let hovering = false;
+  let globalPaused = false;
   let dragging = false, dragStartX = 0, dragStartPos = 0, dragMoved = false;
+
+  document.addEventListener("mv-motion-change", e => {
+    globalPaused = !!(e.detail && e.detail.paused);
+    targetVel = (globalPaused || hovering || dragging) ? 0 : 24;
+  });
 
   function measureSet() {
     const half = track.scrollWidth / 2;
@@ -13729,7 +13756,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   nextBtn?.addEventListener("click", () => jumpToGroup(activeIdx + 1));
 
   rail?.addEventListener("pointerenter", () => { hovering = true; targetVel = 0; });
-  rail?.addEventListener("pointerleave", () => { hovering = false; if (!dragging) targetVel = 24; });
+  rail?.addEventListener("pointerleave", () => { hovering = false; if (!dragging && !globalPaused) targetVel = 24; });
 
   viewport.addEventListener("pointerdown", e => {
     if (e.button !== 0) return;
@@ -13751,7 +13778,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (!dragging) return;
     dragging = false;
     setTimeout(() => { dragMoved = false; }, 40);
-    if (!hovering) targetVel = 24;
+    if (!hovering && !globalPaused) targetVel = 24;
   }, { passive: true });
 
   viewport.addEventListener("wheel", e => {
