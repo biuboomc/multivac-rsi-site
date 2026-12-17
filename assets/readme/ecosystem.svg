@@ -1,161 +1,212 @@
-<svg class="mv-plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 596" width="1000" height="596" role="img" aria-labelledby="pl-ugate-t pl-ugate-d">
-  <title id="pl-ugate-t">One Unified Gate mediating access to Devices, Evaluators, and Environments</title>
-  <desc id="pl-ugate-d">The Agent Gate sits between the six-position Unified Loop and external Devices (SCP-Lab protocol), Evaluators (Benchmarks, Custom, Multivac as an Evaluator), and Environments (41 adapted integrations across Algorithm, Training, Inference, Evaluation, and Profiling), enforcing controlled execution, multimodal observation routing, and leak-free verification.</desc>
+<svg class="mv-plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 436" width="1000" height="436" role="img" aria-labelledby="pl-ugate-t pl-ugate-d">
+  <title id="pl-ugate-t">One Unified Gate connecting the loop to Devices, Evaluators, and Environments</title>
+  <desc id="pl-ugate-d">Three stages (Observe, Change, Experiment) and three programmable transitions connect through a single Agent Gate to Devices, Evaluators, and Environments.</desc>
 
   <defs>
-    <marker id="ug-arr-down" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 1 2 L 8 5 L 1 8 z" fill="#B45309"/>
+    <marker id="ug-arr" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8.5 5 L 1 8 z" fill="#1E293B"/>
     </marker>
-    <marker id="ug-arr-up" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 1 2 L 8 5 L 1 8 z" fill="#1D4ED8"/>
-    </marker>
-    <marker id="ug-arr-slate" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
-      <path d="M 1 2 L 8 5 L 1 8 z" fill="#475569"/>
-    </marker>
+    <linearGradient id="ug-gate-bg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="50%" stop-color="#BFDBFE"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
   </defs>
 
-  <rect width="1000" height="596" rx="12" fill="#F8FAFC"/>
-  <rect x="0.75" y="0.75" width="998.5" height="594.5" rx="11.5" fill="none" stroke="#CBD5E1" stroke-width="1.4"/>
+  <!-- Clean white card matching FIG. 01 -->
+  <rect width="1000" height="436" rx="12" fill="#FFFFFF"/>
+  <rect x="0.75" y="0.75" width="998.5" height="434.5" rx="11.5" fill="none" stroke="#CBD5E1" stroke-width="1.4"/>
 
-  <!-- Header -->
-  <text x="28" y="32" fill="#92400E" font-size="13.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="1.2" dominant-baseline="middle">FIG. 02 · THE UNIFIED GATE (AGENT GATE &amp; EXTENSIBLE PROTOCOLS)</text>
-  <text x="28" y="61" fill="#0F172A" font-size="20.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">One mediated boundary decoupling improvement loops from devices, observations, and evaluators.</text>
+  <!-- ============================================================
+       TOP ROW: 3 STAGES + 3 PROGRAMMABLE TRANSITIONS + RETURN LOOP
+       ============================================================ -->
+  <!-- Return loop from 3rd diamond back to Observe -->
+  <path d="M 946 65 L 946 26 L 144 26 L 144 48" fill="none" stroke="#334155" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#ug-arr)"/>
 
-  <!-- TOP STRIP: Unified Six-Position Loop -->
-  <rect x="28" y="88" width="944" height="62" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-  <text x="46" y="119" fill="#64748B" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="0.8" dominant-baseline="middle">UNIFIED LOOP</text>
+  <!-- Stage 1: Observe (x=54..234, center=144) -->
+  <rect x="54" y="52" width="180" height="54" rx="10" fill="#FEF9C3" fill-opacity="0.45" stroke="#1E293B" stroke-width="1.6"/>
+  <g transform="translate(86 79)" fill="none" stroke="#0F172A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M -14 0 C -9 -8, 9 -8, 14 0 C 9 8, -9 8, -14 0 Z"/>
+    <circle cx="0" cy="0" r="3.4" fill="#0F172A"/>
+  </g>
+  <text x="114" y="80" fill="#0F172A" font-size="17" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Observe</text>
 
-  <!-- 3 Stages + 3 Diamond Transitions -->
-  <rect x="176" y="101" width="136" height="36" rx="7" fill="#F8FAFC" stroke="#334155" stroke-width="1.4"/>
-  <text x="244" y="119.5" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">Observe</text>
+  <!-- Transition 1 (cx=312) -->
+  <line x1="234" y1="79" x2="298" y2="79" stroke="#334155" stroke-width="1.7"/>
+  <text x="312" y="53" fill="#475569" font-size="12.5" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle">Transition</text>
+  <polygon points="312,65 326,79 312,93 298,79" fill="#E2E8F0" stroke="#1E293B" stroke-width="1.6"/>
+  <line x1="326" y1="79" x2="386" y2="79" stroke="#334155" stroke-width="1.7" marker-end="url(#ug-arr)"/>
 
-  <line x1="312" y1="119" x2="362" y2="119" stroke="#475569" stroke-width="1.4"/>
-  <polygon points="372,109 382,119 372,129 362,119" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
-  <line x1="382" y1="119" x2="430" y2="119" stroke="#475569" stroke-width="1.4" marker-end="url(#ug-arr-slate)"/>
+  <!-- Stage 2: Change (x=390..570, center=480) -->
+  <rect x="390" y="52" width="180" height="54" rx="10" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.6"/>
+  <g transform="translate(424 79)" fill="none" stroke="#0F172A" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 7 -10 L 11 -6 L -2 7 L -7 8 L -6 3 Z"/>
+    <path d="M -3 -8 H -10 C -11.5 -8 -12.5 -7 -12.5 -5.5 V 9.5 C -12.5 11 -11.5 12 -10 12 H 5 C 6.5 12 7.5 11 7.5 9.5 V 2.5"/>
+  </g>
+  <text x="452" y="80" fill="#0F172A" font-size="17" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Change</text>
 
-  <rect x="434" y="101" width="136" height="36" rx="7" fill="#F8FAFC" stroke="#334155" stroke-width="1.4"/>
-  <text x="502" y="119.5" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">Change</text>
+  <!-- Transition 2 (cx=648) -->
+  <line x1="570" y1="79" x2="634" y2="79" stroke="#334155" stroke-width="1.7"/>
+  <polygon points="648,65 662,79 648,93 634,79" fill="#E2E8F0" stroke="#1E293B" stroke-width="1.6"/>
+  <line x1="662" y1="79" x2="722" y2="79" stroke="#334155" stroke-width="1.7" marker-end="url(#ug-arr)"/>
 
-  <line x1="570" y1="119" x2="620" y2="119" stroke="#475569" stroke-width="1.4"/>
-  <polygon points="630,109 640,119 630,129 620,119" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
-  <line x1="640" y1="119" x2="688" y2="119" stroke="#475569" stroke-width="1.4" marker-end="url(#ug-arr-slate)"/>
+  <!-- Stage 3: Experiment (x=726..906, center=816) -->
+  <rect x="726" y="52" width="180" height="54" rx="10" fill="#ECFDF5" fill-opacity="0.55" stroke="#1E293B" stroke-width="1.6"/>
+  <g transform="translate(758 79)" fill="none" stroke="#0F172A" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-11" y="-11" width="22" height="22" rx="4"/>
+    <line x1="-5.5" y1="6" x2="-5.5" y2="0"/>
+    <line x1="0" y1="6" x2="0" y2="-5"/>
+    <line x1="5.5" y1="6" x2="5.5" y2="2"/>
+  </g>
+  <text x="782" y="80" fill="#0F172A" font-size="17" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Experiment</text>
 
-  <rect x="692" y="101" width="144" height="36" rx="7" fill="#F8FAFC" stroke="#334155" stroke-width="1.4"/>
-  <text x="764" y="119.5" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">Experiment</text>
+  <!-- Transition 3 (cx=946) -->
+  <line x1="906" y1="79" x2="932" y2="79" stroke="#334155" stroke-width="1.7"/>
+  <polygon points="946,65 960,79 946,93 932,79" fill="#E2E8F0" stroke="#1E293B" stroke-width="1.6"/>
 
-  <line x1="836" y1="119" x2="884" y2="119" stroke="#475569" stroke-width="1.4"/>
-  <polygon points="894,109 904,119 894,129 884,119" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
-  <text x="936" y="119.5" fill="#78350F" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">6 slots</text>
+  <!-- ============================================================
+       BIDIRECTIONAL ARROWS BETWEEN LOOP AND AGENT GATE
+       ============================================================ -->
+  <line x1="133" y1="106" x2="133" y2="140" stroke="#1E293B" stroke-width="2.0" marker-end="url(#ug-arr)"/>
+  <line x1="155" y1="144" x2="155" y2="110" stroke="#1E293B" stroke-width="2.0" marker-end="url(#ug-arr)"/>
 
-  <!-- Bidirectional Bus Arrows between Loop and Agent Gate -->
-  <line x1="232" y1="184" x2="232" y2="154" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#ug-arr-up)"/>
-  <line x1="256" y1="150" x2="256" y2="180" stroke="#B45309" stroke-width="1.8" marker-end="url(#ug-arr-down)"/>
-  <text x="270" y="168" fill="#1E3A8A" font-size="11.8" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Text · Image · Video · Audio</text>
+  <line x1="469" y1="106" x2="469" y2="140" stroke="#1E293B" stroke-width="2.0" marker-end="url(#ug-arr)"/>
+  <line x1="491" y1="144" x2="491" y2="110" stroke="#1E293B" stroke-width="2.0" marker-end="url(#ug-arr)"/>
 
-  <line x1="490" y1="150" x2="490" y2="180" stroke="#B45309" stroke-width="1.8" marker-end="url(#ug-arr-down)"/>
-  <line x1="514" y1="184" x2="514" y2="154" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#ug-arr-up)"/>
-  <text x="528" y="168" fill="#78350F" font-size="11.8" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Managed actions · Leased runtimes</text>
+  <line x1="816" y1="106" x2="816" y2="140" stroke="#1E293B" stroke-width="2.0" marker-end="url(#ug-arr)"/>
 
-  <line x1="752" y1="150" x2="752" y2="180" stroke="#B45309" stroke-width="1.8" marker-end="url(#ug-arr-down)"/>
-  <line x1="776" y1="184" x2="776" y2="154" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#ug-arr-up)"/>
-  <text x="790" y="168" fill="#0F766E" font-size="11.8" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Candidates &amp; verified scores</text>
+  <!-- ============================================================
+       CENTRAL BAR: AGENT GATE
+       ============================================================ -->
+  <rect x="24" y="146" width="952" height="48" rx="9" fill="url(#ug-gate-bg)" stroke="#3B82F6" stroke-width="1.6"/>
+  <g transform="translate(436 170)" fill="none" stroke="#0F172A" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 0 -10 L 9 -6.5 V 1 C 9 6.5 4.8 10.2 0 11.8 C -4.8 10.2 -9 6.5 -9 1 V -6.5 Z"/>
+    <path d="M -3.5 0.5 L -1 3 L 4 -2.5"/>
+  </g>
+  <text x="456" y="171" fill="#0F172A" font-size="18.5" font-weight="800" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Agent Gate</text>
 
-  <!-- CENTRAL HORIZONTAL BRIDGE: AGENT GATE -->
-  <rect x="28" y="186" width="944" height="106" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
-  <rect x="28" y="186" width="944" height="32" rx="9" fill="#FEF3C7"/>
-  <line x1="29" y1="218" x2="971" y2="218" stroke="#F59E0B" stroke-width="1.2"/>
-  <text x="48" y="203" fill="#92400E" font-size="14.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="1.0" dominant-baseline="middle">AGENT GATE · TRUSTED HOST MEDIATION BOUNDARY</text>
-  <text x="952" y="203" fill="#78350F" font-size="12.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">0 site credentials in agent · append-only Monitor</text>
+  <!-- Upward Arrows from Extensible Ecosystem Boundary into Agent Gate -->
+  <line x1="182" y1="226" x2="182" y2="198" stroke="#1E293B" stroke-width="2.0" marker-end="url(#ug-arr)"/>
+  <line x1="500" y1="226" x2="500" y2="198" stroke="#1E293B" stroke-width="2.0" marker-end="url(#ug-arr)"/>
+  <line x1="818" y1="226" x2="818" y2="198" stroke="#1E293B" stroke-width="2.0" marker-end="url(#ug-arr)"/>
 
-  <!-- 3 Enforced Gate Mechanisms inside Agent Gate -->
-  <rect x="44" y="227" width="292" height="54" rx="7" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
-  <text x="58" y="244" fill="#92400E" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">CONTROLLED EXECUTION</text>
-  <text x="58" y="265" fill="#1E293B" font-size="13.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Managed batch actions &amp; leased runtimes</text>
+  <!-- ============================================================
+       BOTTOM DASHED ECOSYSTEM BOUNDARY: 3 PILLARS
+       ============================================================ -->
+  <rect x="24" y="226" width="952" height="186" rx="11" fill="#F8FAFC" stroke="#475569" stroke-width="1.5" stroke-dasharray="7 5"/>
 
-  <rect x="354" y="227" width="292" height="54" rx="7" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
-  <text x="368" y="244" fill="#92400E" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">OBSERVATION &amp; VERIFICATION</text>
-  <text x="368" y="265" fill="#1E293B" font-size="13.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Scoped multimodal routing &amp; frozen splits</text>
+  <!-- PILLAR 1: DEVICES (x=36..328, w=292) -->
+  <g transform="translate(36 238)">
+    <rect width="292" height="162" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="14" y="0" width="76" height="3.5" rx="1.75" fill="#1D4ED8"/>
+    <text x="16" y="27" fill="#0F172A" font-size="16.5" font-weight="800" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Devices</text>
 
-  <rect x="664" y="227" width="292" height="54" rx="7" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
-  <text x="678" y="244" fill="#92400E" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">PERMISSIONS &amp; BUDGET CAPS</text>
-  <text x="678" y="265" fill="#1E293B" font-size="13.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Caller ACL, token/GPU limits &amp; leak check</text>
+    <!-- Compute -->
+    <g transform="translate(12 44)">
+      <rect width="128" height="48" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <rect x="11" y="13" width="20" height="9" rx="2" fill="none" stroke="#1D4ED8" stroke-width="1.8"/>
+      <rect x="11" y="26" width="20" height="9" rx="2" fill="none" stroke="#1D4ED8" stroke-width="1.8"/>
+      <circle cx="15.5" cy="17.5" r="1.2" fill="#1D4ED8"/>
+      <circle cx="15.5" cy="30.5" r="1.2" fill="#1D4ED8"/>
+      <text x="39" y="25" fill="#0F172A" font-size="14" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Compute</text>
+    </g>
 
-  <!-- Connectors from Agent Gate down to the 3 Extensible Pillars -->
-  <line x1="180" y1="292" x2="180" y2="322" stroke="#475569" stroke-width="1.7" marker-end="url(#ug-arr-slate)"/>
-  <line x1="500" y1="292" x2="500" y2="322" stroke="#475569" stroke-width="1.7" marker-end="url(#ug-arr-slate)"/>
-  <line x1="820" y1="292" x2="820" y2="322" stroke="#475569" stroke-width="1.7" marker-end="url(#ug-arr-slate)"/>
+    <!-- Instruments -->
+    <g transform="translate(152 44)">
+      <rect width="128" height="48" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 18 13 H 24 M 21 13 V 20 L 28 33 C 28.6 34.2 27.8 35.5 26.4 35.5 H 15.6 C 14.2 35.5 13.4 34.2 14 33 L 21 20" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="36" y="25" fill="#0F172A" font-size="13.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Instruments</text>
+    </g>
 
-  <!-- PILLAR 1: DEVICES (SCP-Lab Protocol) -->
-  <rect x="28" y="326" width="302" height="244" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="28" y="326" width="302" height="4" rx="2" fill="#1D4ED8"/>
-  <text x="46" y="352" fill="#1D4ED8" font-size="14.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">DEVICES</text>
-  <rect x="204" y="339" width="110" height="24" rx="12" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.1"/>
-  <text x="259" y="351.5" fill="#1E40AF" font-size="11.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">SCP-Lab proto</text>
-  <line x1="29" y1="373" x2="329" y2="373" stroke="#E2E8F0" stroke-width="1.2"/>
+    <!-- Simulators -->
+    <g transform="translate(12 102)">
+      <rect width="128" height="48" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 13 35 H 27 M 18 35 V 26 L 25 18 M 25 18 L 30 21 M 25 18 L 28 14" fill="none" stroke="#1D4ED8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="18" cy="26" r="2.2" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.7"/>
+      <text x="38" y="25" fill="#0F172A" font-size="13.8" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Simulators</text>
+    </g>
 
-  <rect x="44" y="386" width="130" height="62" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="56" y="408" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Compute</text>
-  <text x="56" y="430" fill="#475569" font-size="12.0" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">CPU · GPU clusters</text>
+    <!-- Desktops -->
+    <g transform="translate(152 102)">
+      <rect width="128" height="48" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <rect x="11" y="13" width="20" height="14" rx="2.2" fill="none" stroke="#1D4ED8" stroke-width="1.8"/>
+      <line x1="21" y1="27" x2="21" y2="34" stroke="#1D4ED8" stroke-width="1.8"/>
+      <line x1="15" y1="34" x2="27" y2="34" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="39" y="25" fill="#0F172A" font-size="14" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Desktops</text>
+    </g>
+  </g>
 
-  <rect x="184" y="386" width="130" height="62" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="196" y="408" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Instruments</text>
-  <text x="196" y="430" fill="#475569" font-size="12.0" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Physical &amp; lab tools</text>
+  <!-- PILLAR 2: EVALUATORS (x=354..646, w=292) -->
+  <g transform="translate(354 238)">
+    <rect width="292" height="162" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="14" y="0" width="76" height="3.5" rx="1.75" fill="#0F766E"/>
+    <text x="16" y="27" fill="#0F172A" font-size="16.5" font-weight="800" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Evaluators</text>
 
-  <rect x="44" y="458" width="130" height="62" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="56" y="480" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Simulators</text>
-  <text x="56" y="502" fill="#475569" font-size="12.0" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">3D embodied worlds</text>
+    <!-- Benchmarks -->
+    <g transform="translate(12 44)">
+      <rect width="128" height="48" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <rect x="12" y="13" width="17" height="22" rx="2.5" fill="none" stroke="#0F766E" stroke-width="1.8"/>
+      <path d="M 16.5 24.5 L 19.5 27.5 L 25 21.5" fill="none" stroke="#0F766E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="36" y="25" fill="#0F172A" font-size="13.4" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Benchmarks</text>
+    </g>
 
-  <rect x="184" y="458" width="130" height="62" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="196" y="480" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Desktops</text>
-  <text x="196" y="502" fill="#475569" font-size="12.0" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">KVM · containers</text>
+    <!-- Custom -->
+    <g transform="translate(152 44)">
+      <rect width="128" height="48" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 21 13 L 30 18 V 28 L 21 33 L 12 28 V 18 Z" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M 12 18 L 21 23 L 30 18 M 21 23 V 33" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+      <text x="39" y="25" fill="#0F172A" font-size="14" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Custom</text>
+    </g>
 
-  <text x="179" y="546" fill="#475569" font-size="11.8" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">observe · act · collect · execute · manage</text>
+    <!-- Multivac as an Evaluator -->
+    <g transform="translate(12 102)">
+      <rect width="268" height="48" rx="8" fill="#F0FDFA" stroke="#2DD4BF" stroke-width="1.5"/>
+      <circle cx="23" cy="24" r="9.5" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="15 4"/>
+      <circle cx="23" cy="24" r="3.6" fill="#0F766E"/>
+      <text x="42" y="25" fill="#115E59" font-size="14.2" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Multivac as an Evaluator</text>
+    </g>
+  </g>
 
-  <!-- PILLAR 2: EVALUATORS -->
-  <rect x="348" y="326" width="304" height="244" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="348" y="326" width="304" height="4" rx="2" fill="#0F766E"/>
-  <text x="366" y="352" fill="#0F766E" font-size="14.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">EVALUATORS</text>
-  <rect x="518" y="339" width="118" height="24" rx="12" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1.1"/>
-  <text x="577" y="351.5" fill="#0F766E" font-size="11.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">frozen protocol</text>
-  <line x1="349" y1="373" x2="651" y2="373" stroke="#E2E8F0" stroke-width="1.2"/>
+  <!-- PILLAR 3: ENVIRONMENTS (x=672..964, w=292) -->
+  <g transform="translate(672 238)">
+    <rect width="292" height="162" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="14" y="0" width="76" height="3.5" rx="1.75" fill="#D97706"/>
+    <text x="16" y="27" fill="#0F172A" font-size="16.5" font-weight="800" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Environments</text>
 
-  <rect x="364" y="386" width="132" height="62" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="376" y="408" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Benchmarks</text>
-  <text x="376" y="430" fill="#475569" font-size="12.0" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Reserved test splits</text>
+    <!-- Training -->
+    <g transform="translate(12 44)">
+      <rect width="128" height="48" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <line x1="12" y1="18" x2="29" y2="18" stroke="#D97706" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="24" cy="18" r="2.6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+      <line x1="12" y1="29" x2="29" y2="29" stroke="#D97706" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="17" cy="29" r="2.6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+      <text x="39" y="25" fill="#0F172A" font-size="14" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Training</text>
+    </g>
 
-  <rect x="504" y="386" width="132" height="62" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="516" y="408" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Custom</text>
-  <text x="516" y="430" fill="#475569" font-size="12.0" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Domain checkers</text>
+    <!-- Inference -->
+    <g transform="translate(152 44)">
+      <rect width="128" height="48" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 23 13 L 14 25 H 21 L 19 35 L 28 23 H 21 Z" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linejoin="round"/>
+      <text x="38" y="25" fill="#0F172A" font-size="14" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Inference</text>
+    </g>
 
-  <rect x="364" y="458" width="272" height="62" rx="7" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.3"/>
-  <text x="378" y="480" fill="#0F766E" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Multivac as an Evaluator</text>
-  <text x="378" y="502" fill="#334155" font-size="12.5" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Co-evolve test banks alongside solvers</text>
+    <!-- Evaluation -->
+    <g transform="translate(12 102)">
+      <rect width="128" height="48" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 13 31 L 18 24 L 22 27 L 29 17" fill="none" stroke="#D97706" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="29" cy="17" r="2" fill="#D97706"/>
+      <text x="38" y="25" fill="#0F172A" font-size="13.8" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Evaluation</text>
+    </g>
 
-  <text x="500" y="546" fill="#475569" font-size="11.8" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">immutable candidate copy · leak-free</text>
-
-  <!-- PILLAR 3: ENVIRONMENTS & ADAPTED EXTENSIONS (41 integrations in Table A1) -->
-  <rect x="670" y="326" width="302" height="244" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="670" y="326" width="302" height="4" rx="2" fill="#6D28D9"/>
-  <text x="688" y="352" fill="#6D28D9" font-size="14.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">ENVIRONMENTS</text>
-  <rect x="836" y="339" width="120" height="24" rx="12" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1.1"/>
-  <text x="896" y="351.5" fill="#6D28D9" font-size="11.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">41 extensions</text>
-  <line x1="671" y1="373" x2="971" y2="373" stroke="#E2E8F0" stroke-width="1.2"/>
-
-  <rect x="686" y="384" width="270" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.15"/>
-  <text x="698" y="400.5" fill="#0F172A" font-size="12.8" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Training (13)</text>
-  <text x="946" y="400.5" fill="#475569" font-size="11.3" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">TRL · verl · Unsloth</text>
-
-  <rect x="686" y="421" width="270" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.15"/>
-  <text x="698" y="437.5" fill="#0F172A" font-size="12.8" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Inference (10)</text>
-  <text x="946" y="437.5" fill="#475569" font-size="11.3" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">vLLM · SGLang · TRT</text>
-
-  <rect x="686" y="458" width="270" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.15"/>
-  <text x="698" y="474.5" fill="#0F172A" font-size="12.8" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Evaluation (14)</text>
-  <text x="946" y="474.5" fill="#475569" font-size="11.3" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">EvalScope · Harbor</text>
-
-  <rect x="686" y="495" width="270" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.15"/>
-  <text x="698" y="511.5" fill="#0F172A" font-size="12.8" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Algo &amp; Prof. (4)</text>
-  <text x="946" y="511.5" fill="#475569" font-size="11.3" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">RSIHub · GuideLLM</text>
-
-  <text x="821" y="546" fill="#475569" font-size="11.8" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">Component &amp; Collection adapters</text>
+    <!-- Algorithms -->
+    <g transform="translate(152 102)">
+      <rect width="128" height="48" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <circle cx="15" cy="24" r="2.6" fill="none" stroke="#D97706" stroke-width="1.8"/>
+      <circle cx="26" cy="17" r="2.6" fill="none" stroke="#D97706" stroke-width="1.8"/>
+      <circle cx="26" cy="31" r="2.6" fill="none" stroke="#D97706" stroke-width="1.8"/>
+      <line x1="17.5" y1="22.5" x2="23.5" y2="18.5" stroke="#D97706" stroke-width="1.6"/>
+      <line x1="17.5" y1="25.5" x2="23.5" y2="29.5" stroke="#D97706" stroke-width="1.6"/>
+      <text x="37" y="25" fill="#0F172A" font-size="13.6" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Algorithms</text>
+    </g>
+  </g>
 </svg>
