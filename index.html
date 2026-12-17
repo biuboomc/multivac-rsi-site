@@ -4786,7 +4786,7 @@ body[data-spa-view="overview"] #openingReel.is-spa-entering {
       <div class="rm-outline-hdr">Outline</div>
       <a href="#sec-overview" class="is-active">Overview</a>
       <a href="#mod-abstraction">Key Features</a>
-      <a href="#sec-architecture">Architecture</a>
+      <a href="#sec-architecture">Unified Gate</a>
       <a href="#sec-case-tasr">Concrete Case</a>
       <a href="#sec-results">Demos</a>
     </aside>
@@ -5046,90 +5046,170 @@ body[data-spa-view="overview"] #openingReel.is-spa-entering {
 
       <section class="rm-mod rm-major" id="sec-architecture">
     <div class="rm-prose">
-      <h2 class="rm-h2" data-i18n="m2.h2">One task-agnostic core. Six pluggable abstractions.</h2>
-      <p class="rm-sub">Zero task-specific branches in the core — every medium, Agent, algorithm, and evaluator plugs into six typed contracts.</p>
+      <h2 class="rm-h2">One unified gate.</h2>
+      <p class="rm-sub">The Agent Gate mediates every interaction between the loop and heterogeneous devices, multimodal observation channels, and evaluators under enforced permissions, budgets, and leak-free verification.</p>
     </div>
     <figure class="rm-figure">
-      <svg class="mv-plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 576" width="1000" height="576" role="img" aria-labelledby="pl-eco-t pl-eco-d">
-  <title id="pl-eco-t">One task-agnostic core and six pluggable abstractions</title>
-  <desc id="pl-eco-d">The invariant core connects to six typed abstractions: Compute Medium, Agent Harness, Loop Operation, Training and Serving, Evaluation Suite, and Task Definition.</desc>
-  <rect width="1000" height="576" rx="12" fill="#F8FAFC"/>
-  <rect x="0.75" y="0.75" width="998.5" height="574.5" rx="11.5" fill="none" stroke="#CBD5E1" stroke-width="1.4"/>
+      <svg class="mv-plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 596" width="1000" height="596" role="img" aria-labelledby="pl-ugate-t pl-ugate-d">
+  <title id="pl-ugate-t">One Unified Gate mediating access to Devices, Evaluators, and Environments</title>
+  <desc id="pl-ugate-d">The Agent Gate sits between the six-position Unified Loop and external Devices (SCP-Lab protocol), Evaluators (Benchmarks, Custom, Multivac as an Evaluator), and Environments (41 adapted integrations across Algorithm, Training, Inference, Evaluation, and Profiling), enforcing controlled execution, multimodal observation routing, and leak-free verification.</desc>
 
-  <text x="28" y="34" fill="#92400E" font-size="13.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="1.2" dominant-baseline="middle">FIG. 02 · INVARIANT CORE &amp; SIX ABSTRACTIONS</text>
-  <text x="28" y="66" fill="#0F172A" font-size="21" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">One task-agnostic engine connected to six modular abstractions.</text>
+  <defs>
+    <marker id="ug-arr-down" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#B45309"/>
+    </marker>
+    <marker id="ug-arr-up" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="ug-arr-slate" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#475569"/>
+    </marker>
+  </defs>
 
-  <!-- Left Engine Box -->
-  <rect x="28" y="120" width="356" height="424" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="28" y="120" width="356" height="4" rx="2" fill="#D97706"/>
-  <text x="46" y="150" fill="#92400E" font-size="15" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">TASK-AGNOSTIC CORE</text>
-  <rect x="246" y="135" width="122" height="28" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
-  <text x="307" y="149.5" fill="#92400E" font-size="12.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">0 task branches</text>
-  <line x1="29" y1="176" x2="383" y2="176" stroke="#E2E8F0" stroke-width="1.3"/>
+  <rect width="1000" height="596" rx="12" fill="#F8FAFC"/>
+  <rect x="0.75" y="0.75" width="998.5" height="594.5" rx="11.5" fill="none" stroke="#CBD5E1" stroke-width="1.4"/>
 
-  <!-- 3 Core Sub-Modules -->
-  <rect x="44" y="192" width="324" height="102" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
-  <text x="60" y="217" fill="#B45309" font-size="13.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">LOOP &amp; META-STACK</text>
-  <text x="60" y="245" fill="#0F172A" font-size="15" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Unified six-slot cycle &amp; recursive</text>
-  <text x="60" y="268" fill="#0F172A" font-size="15" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">round-boundary meta-commits</text>
+  <!-- Header -->
+  <text x="28" y="32" fill="#92400E" font-size="13.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="1.2" dominant-baseline="middle">FIG. 02 · THE UNIFIED GATE (AGENT GATE &amp; EXTENSIBLE PROTOCOLS)</text>
+  <text x="28" y="61" fill="#0F172A" font-size="20.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">One mediated boundary decoupling improvement loops from devices, observations, and evaluators.</text>
 
-  <rect x="44" y="308" width="324" height="102" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
-  <text x="60" y="333" fill="#B45309" font-size="13.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">SANDBOXED GATE &amp; BUDGET</text>
-  <text x="60" y="361" fill="#0F172A" font-size="15" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Fail-closed permissions, token/time</text>
-  <text x="60" y="384" fill="#0F172A" font-size="15" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">budget metering &amp; audit boundary</text>
+  <!-- TOP STRIP: Unified Six-Position Loop -->
+  <rect x="28" y="88" width="944" height="62" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="46" y="119" fill="#64748B" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="0.8" dominant-baseline="middle">UNIFIED LOOP</text>
 
-  <rect x="44" y="424" width="324" height="102" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
-  <text x="60" y="449" fill="#B45309" font-size="13.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">LINEAGE &amp; OBSERVATION</text>
-  <text x="60" y="477" fill="#0F172A" font-size="15" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Versioned artifact lineage &amp; typed</text>
-  <text x="60" y="500" fill="#0F172A" font-size="15" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">cross-round trajectory digests</text>
+  <!-- 3 Stages + 3 Diamond Transitions -->
+  <rect x="176" y="101" width="136" height="36" rx="7" fill="#F8FAFC" stroke="#334155" stroke-width="1.4"/>
+  <text x="244" y="119.5" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">Observe</text>
 
-  <!-- Contract Bus -->
-  <rect x="370" y="88" width="118" height="28" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
-  <text x="429" y="102.5" fill="#78350F" font-size="12.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">6 CONTRACTS</text>
-  <line x1="429" y1="120" x2="429" y2="522" stroke="#D97706" stroke-width="2.2" stroke-dasharray="5 5"/>
+  <line x1="312" y1="119" x2="362" y2="119" stroke="#475569" stroke-width="1.4"/>
+  <polygon points="372,109 382,119 372,129 362,119" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+  <line x1="382" y1="119" x2="430" y2="119" stroke="#475569" stroke-width="1.4" marker-end="url(#ug-arr-slate)"/>
 
-  <line x1="384" y1="150" x2="474" y2="150" stroke="#64748B" stroke-width="1.8"/>
-  <circle cx="429" cy="150" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
-  <rect x="474" y="120" width="498" height="60" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-  <text x="490" y="150" fill="#B45309" font-size="14.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">01</text>
-  <text x="520" y="150" fill="#0F172A" font-size="16.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Compute Medium</text>
-  <line x1="684" y1="132" x2="684" y2="168" stroke="#CBD5E1" stroke-width="1.3"/>
-  <text x="696" y="150" fill="#1E293B" font-size="14" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Clusters · Containers · VMs · Simulators</text>
-  <line x1="384" y1="222" x2="474" y2="222" stroke="#64748B" stroke-width="1.8"/>
-  <circle cx="429" cy="222" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
-  <rect x="474" y="192" width="498" height="60" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-  <text x="490" y="222" fill="#B45309" font-size="14.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">02</text>
-  <text x="520" y="222" fill="#0F172A" font-size="16.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Agent Harness</text>
-  <line x1="684" y1="204" x2="684" y2="240" stroke="#CBD5E1" stroke-width="1.3"/>
-  <text x="696" y="222" fill="#1E293B" font-size="14" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Coding Agents & tool harnesses</text>
-  <line x1="384" y1="294" x2="474" y2="294" stroke="#64748B" stroke-width="1.8"/>
-  <circle cx="429" cy="294" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
-  <rect x="474" y="264" width="498" height="60" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-  <text x="490" y="294" fill="#B45309" font-size="14.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">03</text>
-  <text x="520" y="294" fill="#0F172A" font-size="16.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Loop Operation</text>
-  <line x1="684" y1="276" x2="684" y2="312" stroke="#CBD5E1" stroke-width="1.3"/>
-  <text x="696" y="294" fill="#1E293B" font-size="14" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Slot operators & algorithm libraries</text>
-  <line x1="384" y1="366" x2="474" y2="366" stroke="#64748B" stroke-width="1.8"/>
-  <circle cx="429" cy="366" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
-  <rect x="474" y="336" width="498" height="60" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-  <text x="490" y="366" fill="#B45309" font-size="14.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">04</text>
-  <text x="520" y="366" fill="#0F172A" font-size="16.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Training & Serving</text>
-  <line x1="684" y1="348" x2="684" y2="384" stroke="#CBD5E1" stroke-width="1.3"/>
-  <text x="696" y="366" fill="#1E293B" font-size="14" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">On-demand weight trainers · Live serving</text>
-  <line x1="384" y1="438" x2="474" y2="438" stroke="#64748B" stroke-width="1.8"/>
-  <circle cx="429" cy="438" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
-  <rect x="474" y="408" width="498" height="60" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-  <text x="490" y="438" fill="#B45309" font-size="14.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">05</text>
-  <text x="520" y="438" fill="#0F172A" font-size="16.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Evaluation Suite</text>
-  <line x1="684" y1="420" x2="684" y2="456" stroke="#CBD5E1" stroke-width="1.3"/>
-  <text x="696" y="438" fill="#1E293B" font-size="14" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Sealed evaluators & blind scoring</text>
-  <line x1="384" y1="510" x2="474" y2="510" stroke="#64748B" stroke-width="1.8"/>
-  <circle cx="429" cy="510" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
-  <rect x="474" y="480" width="498" height="60" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-  <text x="490" y="510" fill="#B45309" font-size="14.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">06</text>
-  <text x="520" y="510" fill="#0F172A" font-size="16.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Task Definition</text>
-  <line x1="684" y1="492" x2="684" y2="528" stroke="#CBD5E1" stroke-width="1.3"/>
-  <text x="696" y="510" fill="#1E293B" font-size="14" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Domain objective & held-out splits</text>
+  <rect x="434" y="101" width="136" height="36" rx="7" fill="#F8FAFC" stroke="#334155" stroke-width="1.4"/>
+  <text x="502" y="119.5" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">Change</text>
+
+  <line x1="570" y1="119" x2="620" y2="119" stroke="#475569" stroke-width="1.4"/>
+  <polygon points="630,109 640,119 630,129 620,119" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+  <line x1="640" y1="119" x2="688" y2="119" stroke="#475569" stroke-width="1.4" marker-end="url(#ug-arr-slate)"/>
+
+  <rect x="692" y="101" width="144" height="36" rx="7" fill="#F8FAFC" stroke="#334155" stroke-width="1.4"/>
+  <text x="764" y="119.5" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">Experiment</text>
+
+  <line x1="836" y1="119" x2="884" y2="119" stroke="#475569" stroke-width="1.4"/>
+  <polygon points="894,109 904,119 894,129 884,119" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+  <text x="936" y="119.5" fill="#78350F" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">6 slots</text>
+
+  <!-- Bidirectional Bus Arrows between Loop and Agent Gate -->
+  <line x1="232" y1="184" x2="232" y2="154" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#ug-arr-up)"/>
+  <line x1="256" y1="150" x2="256" y2="180" stroke="#B45309" stroke-width="1.8" marker-end="url(#ug-arr-down)"/>
+  <text x="270" y="168" fill="#1E3A8A" font-size="11.8" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Text · Image · Video · Audio</text>
+
+  <line x1="490" y1="150" x2="490" y2="180" stroke="#B45309" stroke-width="1.8" marker-end="url(#ug-arr-down)"/>
+  <line x1="514" y1="184" x2="514" y2="154" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#ug-arr-up)"/>
+  <text x="528" y="168" fill="#78350F" font-size="11.8" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Managed actions · Leased runtimes</text>
+
+  <line x1="752" y1="150" x2="752" y2="180" stroke="#B45309" stroke-width="1.8" marker-end="url(#ug-arr-down)"/>
+  <line x1="776" y1="184" x2="776" y2="154" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#ug-arr-up)"/>
+  <text x="790" y="168" fill="#0F766E" font-size="11.8" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Candidates &amp; verified scores</text>
+
+  <!-- CENTRAL HORIZONTAL BRIDGE: AGENT GATE -->
+  <rect x="28" y="186" width="944" height="106" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+  <rect x="28" y="186" width="944" height="32" rx="9" fill="#FEF3C7"/>
+  <line x1="29" y1="218" x2="971" y2="218" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="48" y="203" fill="#92400E" font-size="14.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="1.0" dominant-baseline="middle">AGENT GATE · TRUSTED HOST MEDIATION BOUNDARY</text>
+  <text x="952" y="203" fill="#78350F" font-size="12.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">0 site credentials in agent · append-only Monitor</text>
+
+  <!-- 3 Enforced Gate Mechanisms inside Agent Gate -->
+  <rect x="44" y="227" width="292" height="54" rx="7" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="58" y="244" fill="#92400E" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">CONTROLLED EXECUTION</text>
+  <text x="58" y="265" fill="#1E293B" font-size="13.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Managed batch actions &amp; leased runtimes</text>
+
+  <rect x="354" y="227" width="292" height="54" rx="7" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="368" y="244" fill="#92400E" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">OBSERVATION &amp; VERIFICATION</text>
+  <text x="368" y="265" fill="#1E293B" font-size="13.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Scoped multimodal routing &amp; frozen splits</text>
+
+  <rect x="664" y="227" width="292" height="54" rx="7" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="678" y="244" fill="#92400E" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">PERMISSIONS &amp; BUDGET CAPS</text>
+  <text x="678" y="265" fill="#1E293B" font-size="13.2" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Caller ACL, token/GPU limits &amp; leak check</text>
+
+  <!-- Connectors from Agent Gate down to the 3 Extensible Pillars -->
+  <line x1="180" y1="292" x2="180" y2="322" stroke="#475569" stroke-width="1.7" marker-end="url(#ug-arr-slate)"/>
+  <line x1="500" y1="292" x2="500" y2="322" stroke="#475569" stroke-width="1.7" marker-end="url(#ug-arr-slate)"/>
+  <line x1="820" y1="292" x2="820" y2="322" stroke="#475569" stroke-width="1.7" marker-end="url(#ug-arr-slate)"/>
+
+  <!-- PILLAR 1: DEVICES (SCP-Lab Protocol) -->
+  <rect x="28" y="326" width="302" height="244" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="28" y="326" width="302" height="4" rx="2" fill="#1D4ED8"/>
+  <text x="46" y="352" fill="#1D4ED8" font-size="14.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">DEVICES</text>
+  <rect x="204" y="339" width="110" height="24" rx="12" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.1"/>
+  <text x="259" y="351.5" fill="#1E40AF" font-size="11.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">SCP-Lab proto</text>
+  <line x1="29" y1="373" x2="329" y2="373" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <rect x="44" y="386" width="130" height="62" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="56" y="408" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Compute</text>
+  <text x="56" y="430" fill="#475569" font-size="12.0" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">CPU · GPU clusters</text>
+
+  <rect x="184" y="386" width="130" height="62" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="196" y="408" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Instruments</text>
+  <text x="196" y="430" fill="#475569" font-size="12.0" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Physical &amp; lab tools</text>
+
+  <rect x="44" y="458" width="130" height="62" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="56" y="480" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Simulators</text>
+  <text x="56" y="502" fill="#475569" font-size="12.0" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">3D embodied worlds</text>
+
+  <rect x="184" y="458" width="130" height="62" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="196" y="480" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Desktops</text>
+  <text x="196" y="502" fill="#475569" font-size="12.0" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">KVM · containers</text>
+
+  <text x="179" y="546" fill="#475569" font-size="11.8" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">observe · act · collect · execute · manage</text>
+
+  <!-- PILLAR 2: EVALUATORS -->
+  <rect x="348" y="326" width="304" height="244" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="348" y="326" width="304" height="4" rx="2" fill="#0F766E"/>
+  <text x="366" y="352" fill="#0F766E" font-size="14.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">EVALUATORS</text>
+  <rect x="518" y="339" width="118" height="24" rx="12" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1.1"/>
+  <text x="577" y="351.5" fill="#0F766E" font-size="11.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">frozen protocol</text>
+  <line x1="349" y1="373" x2="651" y2="373" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <rect x="364" y="386" width="132" height="62" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="376" y="408" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Benchmarks</text>
+  <text x="376" y="430" fill="#475569" font-size="12.0" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Reserved test splits</text>
+
+  <rect x="504" y="386" width="132" height="62" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="516" y="408" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Custom</text>
+  <text x="516" y="430" fill="#475569" font-size="12.0" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Domain checkers</text>
+
+  <rect x="364" y="458" width="272" height="62" rx="7" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.3"/>
+  <text x="378" y="480" fill="#0F766E" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Multivac as an Evaluator</text>
+  <text x="378" y="502" fill="#334155" font-size="12.5" font-weight="500" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Co-evolve test banks alongside solvers</text>
+
+  <text x="500" y="546" fill="#475569" font-size="11.8" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">immutable candidate copy · leak-free</text>
+
+  <!-- PILLAR 3: ENVIRONMENTS & ADAPTED EXTENSIONS (41 integrations in Table A1) -->
+  <rect x="670" y="326" width="302" height="244" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="670" y="326" width="302" height="4" rx="2" fill="#6D28D9"/>
+  <text x="688" y="352" fill="#6D28D9" font-size="14.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">ENVIRONMENTS</text>
+  <rect x="836" y="339" width="120" height="24" rx="12" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1.1"/>
+  <text x="896" y="351.5" fill="#6D28D9" font-size="11.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">41 extensions</text>
+  <line x1="671" y1="373" x2="971" y2="373" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <rect x="686" y="384" width="270" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.15"/>
+  <text x="698" y="400.5" fill="#0F172A" font-size="12.8" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Training (13)</text>
+  <text x="946" y="400.5" fill="#475569" font-size="11.3" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">TRL · verl · Unsloth</text>
+
+  <rect x="686" y="421" width="270" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.15"/>
+  <text x="698" y="437.5" fill="#0F172A" font-size="12.8" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Inference (10)</text>
+  <text x="946" y="437.5" fill="#475569" font-size="11.3" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">vLLM · SGLang · TRT</text>
+
+  <rect x="686" y="458" width="270" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.15"/>
+  <text x="698" y="474.5" fill="#0F172A" font-size="12.8" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Evaluation (14)</text>
+  <text x="946" y="474.5" fill="#475569" font-size="11.3" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">EvalScope · Harbor</text>
+
+  <rect x="686" y="495" width="270" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.15"/>
+  <text x="698" y="511.5" fill="#0F172A" font-size="12.8" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Algo &amp; Prof. (4)</text>
+  <text x="946" y="511.5" fill="#475569" font-size="11.3" font-weight="500" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">RSIHub · GuideLLM</text>
+
+  <text x="821" y="546" fill="#475569" font-size="11.8" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">Component &amp; Collection adapters</text>
 </svg>
     </figure>
   </section>
@@ -5232,8 +5312,8 @@ body[data-spa-view="overview"] #openingReel.is-spa-entering {
             <div class="spa-kpi-lbl">Algorithm libraries, standalone algorithms, and free Agents on 6 slots</div>
           </div>
           <div class="spa-kpi-card">
-            <div class="spa-kpi-val">47 Open Libraries</div>
-            <div class="spa-kpi-lbl">13 training/RL, 10 serving, 22 eval/env suites &amp; 2 profilers integrated</div>
+            <div class="spa-kpi-val">41 Adapted Extensions</div>
+            <div class="spa-kpi-lbl">2 algorithm, 13 training, 10 inference, 14 evaluation &amp; 2 profiling suites</div>
           </div>
         </div>
       </header>
@@ -5303,389 +5383,479 @@ body[data-spa-view="overview"] #openingReel.is-spa-entering {
 </section>
 
 <!-- ==================================================================
-     SPA SUB-VIEW 3 · NEWS (MILESTONES & RELEASE TIMELINE)
+     SPA SUB-VIEW 3 · NEWS (CLEARED EMPTY STATE)
      ================================================================== -->
 <section class="readme-edition spa-view-panel" id="view-news" data-view-panel="news" aria-label="News">
   <div class="rm-shell">
     <aside class="rm-outline" aria-label="News outline">
-      <div class="rm-outline-hdr">Timeline</div>
-      <a href="#news-2026-12-weights" class="is-active">Dec 2026 · Live Weights</a>
-      <a href="#news-2026-12-routing">Dec 2026 · 72-Round L3</a>
-      <a href="#news-2026-12-cost">Dec 2026 · 577h Audit</a>
-      <a href="#news-2026-11-libs">Nov 2026 · 47 Libraries</a>
-      <a href="#news-2026-11-core">Nov 2026 · Six-Slot Core</a>
+      <div class="rm-outline-hdr">News</div>
+      <a href="#news-empty" class="is-active">Announcements</a>
+      <div class="rm-outline-div"></div>
+      <div class="rm-outline-hdr">Jump To</div>
+      <a href="#overview" data-spa-jump="overview">← Overview</a>
+      <a href="#demos" data-spa-jump="demos">All 6 Demos →</a>
+      <a href="#blog" data-spa-jump="blog">Research Blog →</a>
     </aside>
     <div class="rm-content">
       <header class="spa-page-head">
-        <span class="spa-eyebrow">PROJECT UPDATES &amp; MILESTONES</span>
+        <span class="spa-eyebrow">PROJECT UPDATES &amp; ANNOUNCEMENTS</span>
         <h1 class="rm-main-title">News</h1>
-        <p class="rm-main-sub">Release milestones, newly verified benchmark trajectories, and ecosystem integrations across the Multivac-RSI platform.</p>
+        <p class="rm-main-sub">Official release notes and project announcements for Multivac-RSI.</p>
       </header>
 
-      <div class="spa-filter-bar" id="newsFilterBar" role="group" aria-label="Filter news by category">
-        <button type="button" class="spa-filter-btn is-active" data-news-filter="all">All Updates</button>
-        <button type="button" class="spa-filter-btn" data-news-filter="benchmarks">Benchmarks</button>
-        <button type="button" class="spa-filter-btn" data-news-filter="platform">Platform &amp; Core</button>
-        <button type="button" class="spa-filter-btn" data-news-filter="ecosystem">Ecosystem</button>
-      </div>
-
-      <div class="news-timeline" id="newsTimeline">
-        <article class="news-item" id="news-2026-12-weights" data-cat="benchmarks">
-          <div class="news-meta">
-            <span class="news-date">December 14, 2026</span>
-            <span class="news-tag t-bench">Benchmarks</span>
-          </div>
-          <h3 class="news-title">Autonomous Weight Self-Evolution Live Across OSWorld, WildClawBench &amp; SpatialRT RoboCasa365</h3>
-          <p class="news-body">Open-weight models now evolve their own weights end-to-end across three interactive substrates: 3-layer weight evolution reaches <b>20.0% paired success</b> (0% agent error) on 30 KVM desktop VMs in <b>OSWorld</b> (where 28 rounds of harness-only edits stayed at 0.0%); <b>WildClawBench × Qwen3.8-27B</b> achieves <b>+0.069 dual-positive paired gain</b> under same-round container drift controls; and weights-only <b>SmolVLA</b> evolution over 406 SpatialRT rollouts lifts sealed <b>RoboCasa365</b> test success from <b>0.0% to 8.3%</b> (2× sealed validation).</p>
-          <div class="news-actions">
-            <button type="button" class="spa-inline-link" data-spa-jump="demos" data-demo-target="demo-full-cua">Inspect 6 Demo Groups →</button>
-            <button type="button" class="spa-inline-link" data-spa-jump="blog" data-blog-post="harness-vs-weights">Read Harness vs. Weights Post →</button>
-          </div>
-        </article>
-
-        <article class="news-item" id="news-2026-12-routing" data-cat="benchmarks">
-          <div class="news-meta">
-            <span class="news-date">December 10, 2026</span>
-            <span class="news-tag t-bench">Benchmarks</span>
-          </div>
-          <h3 class="news-title">72-Attempt 3-Layer Meta-Control Breaks Three Deep Plateaus on Multi-Period Network Routing</h3>
-          <p class="news-body">In a 72-attempt zero-GPU campaign on multi-period backbone traffic routing, outer <code>L2 → L1</code> meta-audits unlocked all three deep L0 plateaus (8, 25, and 16 consecutive non-advancing rounds) on the very next round after each policy shift — claiming <b>#1 / 72</b> in the tournament pool (<b>12.0 / 12.0</b> official held-out points, cutting mean peak link load from <code>1.000</code> to <code>0.343</code>).</p>
-          <div class="news-actions">
-            <button type="button" class="spa-inline-link" data-spa-jump="overview" data-scroll-target="sec-case-tasr">View 72-Attempt Trajectory →</button>
-            <button type="button" class="spa-inline-link" data-spa-jump="blog" data-blog-post="meta-control-plateaus">Read Meta-Control Deep Dive →</button>
-          </div>
-        </article>
-
-        <article class="news-item" id="news-2026-12-cost" data-cat="platform">
-          <div class="news-meta">
-            <span class="news-date">December 8, 2026</span>
-            <span class="news-tag">Telemetry Audit</span>
-          </div>
-          <h3 class="news-title">577-Hour Full-Stack Cost &amp; Phase Bottleneck Audit Published Across 24 Formal Runs</h3>
-          <p class="news-body">Auditing 580 optimization rounds across 16 Zero-GPU runs (302.0h) and 8 GPU-backed runs (275.2h) reveals that <b>Experiment</b> dominates wall-clock spend (50.2% Zero-GPU, 73.0% GPU-backed), active SFT accounts for just <b>22%</b> of GPU Change time (14.8h of 66.9h), and outer <b>Observe</b> meta-review adds under 8% overhead.</p>
-          <div class="news-actions">
-            <button type="button" class="spa-inline-link" data-spa-jump="blog" data-blog-post="cost-analysis">Read Full Cost Analysis →</button>
-          </div>
-        </article>
-
-        <article class="news-item" id="news-2026-11-libs" data-cat="ecosystem">
-          <div class="news-meta">
-            <span class="news-date">November 28, 2026</span>
-            <span class="news-tag t-eco">Ecosystem</span>
-          </div>
-          <h3 class="news-title">47 Open-Source Training, Serving &amp; Evaluation Frameworks Integrated Behind Fail-Closed Contracts</h3>
-          <p class="news-body">Registered 13 post-training/RL libraries, 10 inference engines, 22 evaluation and interactive environment suites, and 2 throughput profilers inside digest-pinned offline containers — backed by <b>66/66</b> core contract tests, <b>26/26</b> Linux isolation boundary tests, and crash/drain recovery verification.</p>
-          <div class="news-actions">
-            <button type="button" class="spa-inline-link" data-spa-jump="blog" data-blog-post="fail-closed-adapters">Read Fail-Closed Engineering Note →</button>
-          </div>
-        </article>
-
-        <article class="news-item" id="news-2026-11-core" data-cat="platform">
-          <div class="news-meta">
-            <span class="news-date">November 15, 2026</span>
-            <span class="news-tag t-plat">Platform &amp; Core</span>
-          </div>
-          <h3 class="news-title">Unified Six-Slot Loop Algebra &amp; Asynchronous Callable <code>inbound</code> Backend</h3>
-          <p class="news-body">Released the task-agnostic six-position loop core separating multi-algorithm libraries (<code>RSIHub</code>, <code>FlashRSI</code>), standalone algorithms (<code>GEPA</code>, <code>OPRO</code>, <code>ACE</code>), and free Coding Agents, together with asynchronous <code>submit / status / fetch</code> delegation for external agent harnesses.</p>
-          <div class="news-actions">
-            <button type="button" class="spa-inline-link" data-spa-jump="highlight">Explore System Highlights →</button>
-            <button type="button" class="spa-inline-link" data-spa-jump="quickstart">Quick Start Guide →</button>
-          </div>
-        </article>
+      <div id="news-empty" style="padding:36px 28px;border:1px dashed #CBD5E1;border-radius:12px;background:#F8FAFC;color:#475569;font-size:15px;line-height:1.6;">
+        No announcements posted yet. Check the <button type="button" class="spa-inline-link" data-spa-jump="blog">Blog →</button> for technical deep-dives from the preprint appendices.
       </div>
     </div>
   </div>
 </section>
 
 <!-- ==================================================================
-     SPA SUB-VIEW 4 · BLOG (RESEARCH & ENGINEERING DEEP-DIVES)
+     SPA SUB-VIEW 4 · BLOG (3 APPENDIX DEEP-DIVES FROM DEC 17 PREPRINT)
      ================================================================== -->
 <section class="readme-edition spa-view-panel" id="view-blog" data-view-panel="blog" aria-label="Blog">
   <div class="rm-shell">
     <aside class="rm-outline" aria-label="Blog outline">
-      <div class="rm-outline-hdr">Research &amp; Engineering</div>
-      <a href="#blog-all" data-blog-nav="index" class="is-active">All Articles (4)</a>
+      <div class="rm-outline-hdr">Research Notes</div>
+      <a href="#blog-all" data-blog-nav="index" class="is-active">All Articles (3)</a>
       <div class="rm-outline-div"></div>
       <div class="rm-outline-hdr">Articles</div>
-      <a href="#post-cost-analysis" data-blog-nav="cost-analysis">01 · 577h Cost Analysis</a>
-      <a href="#post-harness-vs-weights" data-blog-nav="harness-vs-weights">02 · Harness vs. Weights</a>
-      <a href="#post-meta-control-plateaus" data-blog-nav="meta-control-plateaus">03 · 3-Layer Meta-Control</a>
-      <a href="#post-fail-closed-adapters" data-blog-nav="fail-closed-adapters">04 · Fail-Closed Adapters</a>
+      <a href="#post-co-evolution" data-blog-nav="co-evolution">01 · Evaluator Co-Evolution</a>
+      <a href="#post-behavioral-stalls" data-blog-nav="behavioral-stalls">02 · Codex Behavioral Stalls</a>
+      <a href="#post-runtime-breakdown" data-blog-nav="runtime-breakdown">03 · 1,018h Runtime Breakdown</a>
     </aside>
     <div class="rm-content">
       <!-- BLOG INDEX -->
       <div class="blog-index-wrap" id="blogIndexWrap">
         <header class="spa-page-head">
-          <span class="spa-eyebrow">TECHNICAL MONOGRAPHS &amp; EMPIRICAL AUDITS</span>
+          <span class="spa-eyebrow">EMPIRICAL STUDIES &amp; SYSTEM DIAGNOSTICS</span>
           <h1 class="rm-main-title">Blog</h1>
-          <p class="rm-main-sub">In-depth analyses of runtime bottlenecks, target-selection trade-offs, multi-layer plateau escapes, and fail-closed systems engineering across real recursive self-improvement campaigns.</p>
+          <p class="rm-main-sub">Focused empirical studies on solver–evaluator co-evolution, cross-domain agent behavioral stalls, and full-stack runtime bottlenecks across 1,017.9 hours of recursive self-improvement.</p>
         </header>
 
         <div class="blog-grid">
-          <article class="blog-card is-featured" tabindex="0" role="button" data-open-post="cost-analysis">
+          <article class="blog-card is-featured" tabindex="0" role="button" data-open-post="co-evolution">
             <div>
               <div class="blog-card-meta">
-                <span class="news-tag">Featured Audit</span>
-                <span>Dec 2026</span>
+                <span class="news-tag t-bench">Co-Evolution</span>
+                <span>Dec 17, 2026</span>
                 <span>·</span>
-                <span>24 Formal Runs · 580 Rounds · 577.2 Hours</span>
+                <span>LABS · Multivac as an Evaluator · 12 Solver Attempts</span>
               </div>
-              <h2 class="blog-card-title">Where Do 577 Hours Go? Cost &amp; Bottleneck Anatomy Across 24 Formal RSI Runs</h2>
-              <p class="blog-card-excerpt">A full-stack wall-clock breakdown comparing 16 Zero-GPU optimization campaigns (302.0h) against 8 GPU-backed weight and VLM campaigns (275.2h) — quantifying why evaluation dominates 50.2%–73.0% of runtime while active SFT takes just 14.8 hours.</p>
+              <h2 class="blog-card-title">Coupled Capability and Evaluator Co-Evolution Without Touching the Core</h2>
+              <p class="blog-card-excerpt">Static practice suites quickly saturate once an agent finds basic heuristics. Plugging a second Multivac-RSI run in as an evolving evaluator lifts evaluator quality from 0.69 to 0.92 (100% difficulty coverage) and drives unseen LABS test performance from 0.86 to 0.93 under the exact same 12-attempt budget.</p>
             </div>
             <div class="blog-card-foot">
-              <span>Includes Full 24-Run Phase Distribution Chart</span>
+              <span>Dual Solver–Evaluator Trajectories &amp; Equal-Budget Table</span>
               <span>Read Article →</span>
             </div>
           </article>
 
-          <article class="blog-card" tabindex="0" role="button" data-open-post="harness-vs-weights">
+          <article class="blog-card" tabindex="0" role="button" data-open-post="behavioral-stalls">
             <div>
               <div class="blog-card-meta">
-                <span class="news-tag t-bench">Empirical Study</span>
-                <span>Dec 2026</span>
+                <span class="news-tag t-plat">Behavioral Audit</span>
+                <span>Dec 17, 2026</span>
                 <span>·</span>
-                <span>27B Open VLM</span>
+                <span>GPT-6.2-Sol (OpenAI Codex) vs. Peer Models</span>
               </div>
-              <h2 class="blog-card-title">Harness vs. Weights: Opposite Domain Bottlenecks Under One Unified Contract</h2>
-              <p class="blog-card-excerpt">Holding the same 27B VLM and Host gate fixed while toggling only the declared target flips the winner completely between spectral pKa estimation (10.50 → 0.36 via Harness) and OSWorld desktop CUA (0% → 20% via Weights).</p>
+              <h2 class="blog-card-title">Cross-Domain Behavioral Diagnosis of Agent Stalls Under Identical Gate Contracts</h2>
+              <p class="blog-card-excerpt">Why shallower runs of GPT-6.2-Sol with OpenAI Codex repeatedly lock into 0.06s safety brakes, 2,933-call status-polling loops, premature stopping, or cherry-picked local wins across routing, containers, and robotics — and how 3-layer supervision breaks the lock-in.</p>
             </div>
             <div class="blog-card-foot">
-              <span>Target Symmetry &amp; Fail-Closed Refusal</span>
+              <span>4 Cross-Domain Failure Modes &amp; 3-Layer Escape</span>
               <span>Read Article →</span>
             </div>
           </article>
 
-          <article class="blog-card" tabindex="0" role="button" data-open-post="meta-control-plateaus">
+          <article class="blog-card" tabindex="0" role="button" data-open-post="runtime-breakdown">
             <div>
               <div class="blog-card-meta">
-                <span class="news-tag t-plat">Meta-Loops</span>
-                <span>Dec 2026</span>
+                <span class="news-tag">Efficiency Audit</span>
+                <span>Dec 17, 2026</span>
                 <span>·</span>
-                <span>72 Attempts &amp; Negative Controls</span>
+                <span>36 Runs · 762 Rounds · 1,017.9 Hours</span>
               </div>
-              <h2 class="blog-card-title">Breaking Deep Plateaus &amp; Defensive Lock-In with 3-Layer Meta-Control</h2>
-              <p class="blog-card-excerpt">Why single- and two-layer agents stall in defensive safety brakes or 25-round neighborhood saturation — how cross-process L2→L1 meta-shifts unlock engineering plateaus, and where NP-hard zero-gradient frontiers (LABS-100) bound recursion.</p>
+              <h2 class="blog-card-title">Where Do 1,017.9 Hours Go? Runtime Breakdown and Efficiency Bottlenecks</h2>
+              <p class="blog-card-excerpt">Across 36 runs and 762 rounds, Observe consumes just 4.5% of wall-clock runtime (7.4% CPU-only, 2.7% GPU-backed), while Change (41.5%) and Experiment (54.0%) account for 95.5% — with GPU runs averaging 200.2 min/round (4.8× slower than CPU-only).</p>
             </div>
             <div class="blog-card-foot">
-              <span>Behavioral Divergence &amp; Scope Limits</span>
-              <span>Read Article →</span>
-            </div>
-          </article>
-
-          <article class="blog-card" tabindex="0" role="button" data-open-post="fail-closed-adapters">
-            <div>
-              <div class="blog-card-meta">
-                <span class="news-tag t-eco">Systems Engineering</span>
-                <span>Nov 2026</span>
-                <span>·</span>
-                <span>47 Libraries · Paired Controls</span>
-              </div>
-              <h2 class="blog-card-title">Catching Silent Upstream Bugs &amp; Environment Drift in Autonomous Loops</h2>
-              <p class="blog-card-excerpt">Autonomous optimizers ruthlessly exploit silent evaluator `0.0` fallbacks, chat-template shape changes, and non-stationary container drift. Here is how Host schema gates and same-round paired baselines keep RSI trustworthy.</p>
-            </div>
-            <div class="blog-card-foot">
-              <span>5 Real Upstream Failures &amp; Drift Filters</span>
+              <span>Includes 36-Run Proportion &amp; Per-Round Latency Chart</span>
               <span>Read Article →</span>
             </div>
           </article>
         </div>
       </div>
 
-      <!-- BLOG ARTICLE 1: COST ANALYSIS -->
-      <article class="blog-reader" id="blog-post-cost-analysis" data-post-slug="cost-analysis">
+      <!-- ==============================================================
+           ARTICLE 1 (APPENDIX B): COUPLED CAPABILITY & EVALUATOR CO-EVOLUTION
+           ============================================================== -->
+      <article class="blog-reader" id="blog-post-co-evolution" data-post-slug="co-evolution">
         <button type="button" class="blog-back-btn" data-close-post>← All Blog Posts</button>
         <header class="blog-article-head">
           <div class="blog-card-meta">
-            <span class="news-tag">Telemetry Audit</span>
-            <span>December 2026</span>
-            <span>·</span>
-            <span>6 min read</span>
-          </div>
-          <h1 class="blog-article-title">Where Do 577 Hours Go? Cost &amp; Bottleneck Anatomy Across 24 Formal RSI Runs</h1>
-          <p class="blog-article-dek">Runtime distribution across 24 formal campaigns (580 rounds, 577.2 effective hours), contrasting 16 Zero-GPU runs (302.0h) with 8 GPU-backed runs (275.2h).</p>
-        </header>
-        <section class="rm-mod rm-major" id="sec-diagnostics">
-    <figure class="rm-figure" id="cost-chart">
-      <svg data-legibility="v21" class="mv-plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1044" width="1280" height="1044" role="img" aria-labelledby="pl-diag-t pl-diag-d"><title id="pl-diag-t">Cost analysis across 24 formal runs (580 rounds, 577.2 hours)</title><desc id="pl-diag-d">Observe, Change, and Experiment runtime distribution across 16 Zero-GPU runs (302.0h) and 8 GPU-backed runs (275.2h).</desc><rect width="1280" height="1044" rx="8" fill="#FFFFFF"/><rect x="0.75" y="0.75" width="1278.5" height="1042.5" rx="7.5" fill="none" stroke="#CBD5E1" stroke-width="1.2"/><text x="40" y="34" fill="#92400E" font-size="14.5" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="2.0" dominant-baseline="middle">FIG. 07 · COST ANALYSIS (24 RUNS · 580 ROUNDS · 577.2H)</text><text x="40" y="64" fill="#0F172A" font-size="22.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Wall-clock share across Observe, Change, and Experiment.</text><rect x="40" y="88" width="1200" height="30" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="60" y="97" width="14" height="12" rx="2.5" fill="#1E293B"/><text x="80" y="103.5" fill="#1E293B" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Observe</text><rect x="230" y="97" width="14" height="12" rx="2.5" fill="#D97706"/><text x="250" y="103.5" fill="#1E293B" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Change (code / SFT)</text><rect x="470" y="97" width="14" height="12" rx="2.5" fill="#FDE68A" stroke="#D97706" stroke-width="1.1"/><text x="490" y="103.5" fill="#1E293B" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Change (GPU queue &amp; prep)</text><rect x="760" y="97" width="14" height="12" rx="2.5" fill="#14B8A6"/><text x="780" y="103.5" fill="#1E293B" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Experiment (probes)</text><rect x="1010" y="97" width="14" height="12" rx="2.5" fill="#0F766E"/><text x="1030" y="103.5" fill="#1E293B" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Experiment (gate)</text><rect x="40" y="132" width="1200" height="150" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/><text x="58" y="152" fill="#334155" font-size="13.8" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="1.0" dominant-baseline="middle">COHORT SUMMARY</text><text x="1222" y="152" fill="#1E293B" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">577.2h · 580 rounds</text><text x="58" y="181" fill="#0F172A" font-size="16.0" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Zero-GPU <tspan fill="#1E293B" font-size="14.5" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace">(16 runs · 467r)</tspan></text><text x="58" y="198" fill="#334155" font-size="14.3" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">302.0h total</text><rect x="300.0" y="172" width="47.6" height="30" rx="2" fill="#1E293B"/><text x="323.8" y="187.5" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">7.7%</text><rect x="347.6" y="172" width="258.9" height="30" fill="#D97706"/><text x="477.1" y="187.5" fill="#FFFFFF" font-size="14.2" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">Change 42.0%</text><rect x="606.6" y="172" width="159.7" height="30" fill="#14B8A6"/><text x="686.4" y="187.5" fill="#042F2E" font-size="13.8" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">Probes 25.9%</text><rect x="766.3" y="172" width="149.7" height="30" rx="2" fill="#0F766E"/><text x="841.2" y="187.5" fill="#FFFFFF" font-size="13.8" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">Gate 24.3%</text><text x="936" y="180" fill="#0F172A" font-size="15.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">38.8m / rd <tspan fill="#0F766E">(Exp 50.2%)</tspan></text><text x="936" y="197" fill="#1E293B" font-size="14.0" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">3.0m / 16.3m / 19.5m</text><text x="58" y="237" fill="#0F172A" font-size="16.0" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">GPU-Backed <tspan fill="#1E293B" font-size="14.5" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace">(8 runs · 113r)</tspan></text><text x="58" y="254" fill="#334155" font-size="14.3" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">275.2h total (SFT 14.8h)</text><rect x="300.0" y="228" width="16.4" height="30" rx="2" fill="#1E293B"/><text x="304.0" y="220" fill="#1E293B" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">2.7%</text><rect x="316.4" y="228" width="33.2" height="30" fill="#B45309"/><text x="333.0" y="243.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle"></text><rect x="349.5" y="228" width="116.6" height="30" fill="#FDE68A" stroke="#D97706" stroke-width="1"/><text x="407.8" y="243.5" fill="#78350F" font-size="13.6" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">Queue 18.9%</text><rect x="466.1" y="228" width="449.9" height="30" rx="2" fill="#0F766E"/><text x="691.0" y="243.5" fill="#FFFFFF" font-size="14.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">Experiment 73.0% (201.0h)</text><text x="936" y="236" fill="#B45309" font-size="15.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">146.1m / rd (3.8×)</text><text x="936" y="253" fill="#1E293B" font-size="14.0" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" dominant-baseline="middle">3.9m / 35.5m / 106.7m</text><text x="48" y="308" fill="#334155" font-size="13.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="0.8">RUN</text><text x="368" y="308" fill="#334155" font-size="13.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">RDS</text><text x="384.0" y="308" fill="#334155" font-size="13.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="0.8">PHASE SHARE (0% – 100%)</text><text x="1054.0" y="308" fill="#334155" font-size="13.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" letter-spacing="0.8">TOTAL</text><text x="1068.0" y="308" fill="#334155" font-size="13.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="0.8">KEY SPLIT</text><line x1="384.0" y1="348" x2="384.0" y2="1008" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2.5 2.5"/><line x1="504.0" y1="348" x2="504.0" y2="1008" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2.5 2.5"/><line x1="624.0" y1="348" x2="624.0" y2="1008" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2.5 2.5"/><line x1="744.0" y1="348" x2="744.0" y2="1008" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2.5 2.5"/><line x1="864.0" y1="348" x2="864.0" y2="1008" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2.5 2.5"/><rect x="40" y="320" width="1200" height="22" rx="4" fill="#ECFDF5" stroke="#A7F3D0"/><text x="52" y="331.5" fill="#0F766E" font-size="13.8" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="0.8" dominant-baseline="middle">A · ZERO-GPU (16 RUNS · 467 ROUNDS · 302.0H)</text><text x="48" y="359.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Color Safety · 1L GEPA</text><text x="368" y="359.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">31r</text><rect x="384.0" y="350.8" width="224.7" height="16.5" fill="#D97706"/><text x="496.4" y="359.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">46.8%</text><rect x="608.7" y="350.8" width="112.1" height="16.5" fill="#14B8A6"/><rect x="720.9" y="350.8" width="143.1" height="16.5" fill="#0F766E"/><text x="792.4" y="359.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">53.2%</text><rect x="384.0" y="350.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="354.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="354.0" width="6.6" height="10" rx="2" fill="#0F766E" opacity="0.68"/><text x="1054.0" y="359.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">476m (7.9h)</text><text x="1068.0" y="359.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">probe 111m</text><rect x="40" y="371.8" width="1200" height="24.4" fill="#F8FAFC" opacity="0.75"/><text x="48" y="384.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Color Safety · 1L Hill Climb</text><text x="368" y="384.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">31r</text><rect x="384.0" y="375.8" width="14.0" height="16.5" fill="#1E293B"/><rect x="398.0" y="375.8" width="123.6" height="16.5" fill="#D97706"/><text x="459.8" y="384.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">25.8%</text><rect x="521.6" y="375.8" width="171.5" height="16.5" fill="#14B8A6"/><rect x="693.1" y="375.8" width="170.9" height="16.5" fill="#0F766E"/><text x="607.3" y="384.5" fill="#042F2E" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">71.3%</text><rect x="384.0" y="375.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="379.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="379.0" width="5.8" height="10" rx="2" fill="#0F766E" opacity="0.68"/><text x="1054.0" y="384.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">423m (7.0h)</text><text x="1068.0" y="384.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">probe 151m</text><text x="48" y="409.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Color Safety · 1L OPRO (A)</text><text x="368" y="409.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">30r</text><rect x="384.0" y="400.8" width="162.5" height="16.5" fill="#D97706"/><text x="465.3" y="409.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">33.9%</text><rect x="546.5" y="400.8" width="261.9" height="16.5" fill="#14B8A6"/><rect x="808.4" y="400.8" width="55.6" height="16.5" fill="#0F766E"/><text x="677.5" y="409.5" fill="#042F2E" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">66.1%</text><rect x="384.0" y="400.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="404.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="404.0" width="18.5" height="10" rx="2" fill="#0F766E" opacity="0.68"/><text x="1054.0" y="409.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">1344m (22.4h)</text><text x="1068.0" y="409.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">probe 734m</text><rect x="40" y="421.8" width="1200" height="24.4" fill="#F8FAFC" opacity="0.75"/><text x="48" y="434.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Color Safety · 1L OPRO (B)</text><text x="368" y="434.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">30r</text><rect x="384.0" y="425.8" width="169.2" height="16.5" fill="#D97706"/><text x="468.6" y="434.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">35.2%</text><rect x="553.2" y="425.8" width="261.0" height="16.5" fill="#14B8A6"/><rect x="814.2" y="425.8" width="49.8" height="16.5" fill="#0F766E"/><text x="683.7" y="434.5" fill="#042F2E" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">64.8%</text><rect x="384.0" y="425.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="429.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="429.0" width="18.9" height="10" rx="2" fill="#0F766E" opacity="0.68"/><text x="1054.0" y="434.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">1369m (22.8h)</text><text x="1068.0" y="434.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">probe 744m</text><text x="48" y="459.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Color Safety · 2L Meta + GEPA (A)</text><text x="368" y="459.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">31r</text><rect x="384.0" y="450.8" width="15.1" height="16.5" fill="#1E293B"/><rect x="399.1" y="450.8" width="162.9" height="16.5" fill="#D97706"/><text x="480.5" y="459.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">33.9%</text><rect x="562.0" y="450.8" width="244.6" height="16.5" fill="#14B8A6"/><rect x="806.6" y="450.8" width="57.4" height="16.5" fill="#0F766E"/><text x="684.3" y="459.5" fill="#042F2E" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">62.9%</text><rect x="384.0" y="450.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="454.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="454.0" width="19.4" height="10" rx="2" fill="#0F766E" opacity="0.68"/><text x="1054.0" y="459.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">1400m (23.3h)</text><text x="1068.0" y="459.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">probe 714m · L1 41m</text><rect x="40" y="471.8" width="1200" height="24.4" fill="#F8FAFC" opacity="0.75"/><text x="48" y="484.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Color Safety · 2L Meta + GEPA (B)</text><text x="368" y="484.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">33r</text><rect x="384.0" y="475.8" width="17.5" height="16.5" fill="#1E293B"/><rect x="401.5" y="475.8" width="248.6" height="16.5" fill="#D97706"/><text x="525.7" y="484.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">51.8%</text><rect x="650.0" y="475.8" width="155.0" height="16.5" fill="#14B8A6"/><rect x="805.0" y="475.8" width="59.0" height="16.5" fill="#0F766E"/><text x="727.5" y="484.5" fill="#042F2E" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">44.6%</text><rect x="384.0" y="475.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="479.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="479.0" width="21.9" height="10" rx="2" fill="#0F766E" opacity="0.68"/><text x="1054.0" y="484.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">1581m (26.3h)</text><text x="1068.0" y="484.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">probe 510m · L1 58m</text><text x="48" y="509.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Color Safety · 2L Meta + Hill</text><text x="368" y="509.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">30r</text><rect x="384.0" y="500.8" width="50.9" height="16.5" fill="#1E293B"/><text x="409.4" y="509.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">10.6%</text><rect x="434.9" y="500.8" width="209.9" height="16.5" fill="#D97706"/><text x="539.8" y="509.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">43.7%</text><rect x="644.8" y="500.8" width="96.7" height="16.5" fill="#14B8A6"/><rect x="741.4" y="500.8" width="122.6" height="16.5" fill="#0F766E"/><text x="802.7" y="509.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">45.7%</text><rect x="384.0" y="500.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="504.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="504.0" width="7.5" height="10" rx="2" fill="#0F766E" opacity="0.68"/><text x="1054.0" y="509.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">545m (9.1h)</text><text x="1068.0" y="509.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">probe 110m · L1 58m</text><rect x="40" y="521.8" width="1200" height="24.4" fill="#F8FAFC" opacity="0.75"/><text x="48" y="534.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Color Safety · 2L Meta + OPRO (A)</text><text x="368" y="534.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">30r</text><rect x="384.0" y="525.8" width="94.9" height="16.5" fill="#1E293B"/><text x="431.5" y="534.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">19.8%</text><rect x="478.9" y="525.8" width="145.1" height="16.5" fill="#D97706"/><text x="551.5" y="534.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">30.2%</text><rect x="624.0" y="525.8" width="202.4" height="16.5" fill="#14B8A6"/><rect x="826.5" y="525.8" width="37.5" height="16.5" fill="#0F766E"/><text x="725.3" y="534.5" fill="#042F2E" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">50.0%</text><rect x="384.0" y="525.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="529.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="529.0" width="28.9" height="10" rx="2" fill="#0F766E" opacity="0.68"/><text x="1054.0" y="534.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">2092m (34.9h)</text><text x="1068.0" y="534.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">probe 882m · 4 timeouts</text><text x="48" y="559.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Color Safety · 2L Meta + OPRO (B)</text><text x="368" y="559.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">32r</text><rect x="384.0" y="550.8" width="16.6" height="16.5" fill="#1E293B"/><rect x="400.6" y="550.8" width="131.2" height="16.5" fill="#D97706"/><text x="466.2" y="559.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">27.3%</text><rect x="531.8" y="550.8" width="261.5" height="16.5" fill="#14B8A6"/><rect x="793.3" y="550.8" width="70.7" height="16.5" fill="#0F766E"/><text x="662.5" y="559.5" fill="#042F2E" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">69.2%</text><rect x="384.0" y="550.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="554.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="554.0" width="18.8" height="10" rx="2" fill="#0F766E" opacity="0.68"/><text x="1054.0" y="559.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">1364m (22.7h)</text><text x="1068.0" y="559.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">probe 743m · L1 43m</text><rect x="40" y="571.8" width="1200" height="24.4" fill="#F8FAFC" opacity="0.75"/><text x="48" y="584.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Traffic Routing · 2L (DSH)</text><text x="368" y="584.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">30r</text><rect x="384.0" y="575.8" width="21.7" height="16.5" fill="#1E293B"/><rect x="405.7" y="575.8" width="186.1" height="16.5" fill="#D97706"/><text x="498.7" y="584.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">38.8%</text><rect x="591.8" y="575.8" width="272.2" height="16.5" fill="#0F766E"/><text x="727.9" y="584.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">56.7%</text><rect x="384.0" y="575.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="579.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="579.0" width="12.6" height="10" rx="2" fill="#0F766E" opacity="0.68"/><text x="1054.0" y="584.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">917m (15.3h)</text><text x="1068.0" y="584.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">gate only</text><text x="48" y="609.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Traffic Routing · 2L (Codex)</text><text x="368" y="609.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">30r</text><rect x="384.0" y="600.8" width="25.8" height="16.5" fill="#1E293B"/><rect x="409.8" y="600.8" width="246.3" height="16.5" fill="#D97706"/><text x="532.9" y="609.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">51.3%</text><rect x="656.1" y="600.8" width="207.9" height="16.5" fill="#0F766E"/><text x="760.0" y="609.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">43.3%</text><rect x="384.0" y="600.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="604.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="604.0" width="5.4" height="10" rx="2" fill="#0F766E" opacity="0.68"/><text x="1054.0" y="609.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">393m (6.5h)</text><text x="1068.0" y="609.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">gate only</text><rect x="40" y="621.8" width="1200" height="24.4" fill="#F8FAFC" opacity="0.75"/><text x="48" y="634.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Traffic Routing · 2L (Claude Code)</text><text x="368" y="634.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">30r</text><rect x="384.0" y="625.8" width="6.1" height="16.5" fill="#1E293B"/><rect x="390.1" y="625.8" width="133.8" height="16.5" fill="#D97706"/><text x="457.0" y="634.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">27.9%</text><rect x="523.9" y="625.8" width="340.1" height="16.5" fill="#0F766E"/><text x="694.0" y="634.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">70.8%</text><rect x="384.0" y="625.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="629.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="629.0" width="8.8" height="10" rx="2" fill="#0F766E" opacity="0.68"/><text x="1054.0" y="634.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">641m (10.7h)</text><text x="1068.0" y="634.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">gate only</text><text x="48" y="659.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Traffic Routing · 3L (DSH · 14r)</text><text x="368" y="659.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">14r</text><rect x="384.0" y="650.8" width="18.0" height="16.5" fill="#1E293B"/><rect x="402.0" y="650.8" width="388.2" height="16.5" fill="#D97706"/><text x="596.2" y="659.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">80.9%</text><rect x="790.3" y="650.8" width="73.7" height="16.5" fill="#0F766E"/><text x="827.1" y="659.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">15.4%</text><rect x="384.0" y="650.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="654.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="654.0" width="19.0" height="10" rx="2" fill="#0F766E" opacity="0.68"/><text x="1054.0" y="659.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">1378m (23.0h)</text><text x="1068.0" y="659.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">long L0 turns</text><rect x="40" y="671.8" width="1200" height="24.4" fill="#F8FAFC" opacity="0.75"/><text x="48" y="684.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Traffic Routing · 3L (DSH · 27r)</text><text x="368" y="684.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">27r</text><rect x="384.0" y="675.8" width="104.4" height="16.5" fill="#1E293B"/><text x="436.2" y="684.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">21.7%</text><rect x="488.4" y="675.8" width="255.5" height="16.5" fill="#D97706"/><text x="616.1" y="684.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">53.2%</text><rect x="743.9" y="675.8" width="120.1" height="16.5" fill="#0F766E"/><text x="803.9" y="684.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">25.0%</text><rect x="384.0" y="675.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="679.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="679.0" width="28.3" height="10" rx="2" fill="#0F766E" opacity="0.68"/><text x="1054.0" y="684.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">2052m (34.2h)</text><text x="1068.0" y="684.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">long L1/L2 reviews</text><text x="48" y="709.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Traffic Routing · 3L (Codex · 18r)</text><text x="368" y="709.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">18r</text><rect x="384.0" y="700.8" width="29.3" height="16.5" fill="#1E293B"/><rect x="413.3" y="700.8" width="236.1" height="16.5" fill="#D97706"/><text x="531.4" y="709.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">49.2%</text><rect x="649.4" y="700.8" width="214.6" height="16.5" fill="#0F766E"/><text x="756.7" y="709.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">44.7%</text><rect x="384.0" y="700.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="704.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="704.0" width="11.0" height="10" rx="2" fill="#0F766E" opacity="0.68"/><text x="1054.0" y="709.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">795m (13.3h)</text><text x="1068.0" y="709.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">gate only</text><rect x="40" y="721.8" width="1200" height="24.4" fill="#F8FAFC" opacity="0.75"/><text x="48" y="734.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Traffic Routing · 3L (Codex · 40r)</text><text x="368" y="734.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">40r</text><rect x="384.0" y="725.8" width="53.6" height="16.5" fill="#1E293B"/><text x="410.8" y="734.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">11.2%</text><rect x="437.6" y="725.8" width="169.4" height="16.5" fill="#D97706"/><text x="522.3" y="734.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">35.3%</text><rect x="607.0" y="725.8" width="257.0" height="16.5" fill="#0F766E"/><text x="735.5" y="734.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">53.5%</text><rect x="384.0" y="725.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="729.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="729.0" width="18.7" height="10" rx="2" fill="#0F766E" opacity="0.68"/><text x="1054.0" y="734.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">1351m (22.5h)</text><text x="1068.0" y="734.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">gate only</text><rect x="40" y="758" width="1200" height="22" rx="4" fill="#FEF3C7" stroke="#FCD34D"/><text x="52" y="769.5" fill="#92400E" font-size="13.8" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="0.8" dominant-baseline="middle">B · GPU-BACKED (8 RUNS · 113 ROUNDS · 275.2H)</text><text x="48" y="797.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">WildClaw 2L · Weights (DSH · 11r)</text><text x="368" y="797.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">11r</text><rect x="384.0" y="788.8" width="3.0" height="16.5" fill="#1E293B"/><rect x="387.0" y="788.8" width="21.2" height="16.5" fill="#B45309"/><rect x="408.3" y="788.8" width="121.9" height="16.5" fill="#FDE68A" stroke="#D97706" stroke-width="0.8"/><text x="469.2" y="797.5" fill="#78350F" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">29.8%</text><rect x="530.2" y="788.8" width="333.8" height="16.5" fill="#0F766E"/><text x="697.1" y="797.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">69.6%</text><rect x="384.0" y="788.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="792.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="792.0" width="50.0" height="10" rx="2" fill="#B45309" opacity="0.68"/><text x="1054.0" y="797.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">3619m (60.3h)</text><text x="1068.0" y="797.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">SFT 160m · queue 1536m</text><rect x="40" y="810.8" width="1200" height="24.4" fill="#F8FAFC" opacity="0.75"/><text x="48" y="823.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">WildClaw 2L · Weights (DSH · 6r)</text><text x="368" y="823.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">6r</text><rect x="384.0" y="814.8" width="8.7" height="16.5" fill="#1E293B"/><rect x="392.7" y="814.8" width="78.2" height="16.5" fill="#B45309"/><rect x="470.9" y="814.8" width="60.4" height="16.5" fill="#FDE68A" stroke="#D97706" stroke-width="0.8"/><text x="501.1" y="823.5" fill="#78350F" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">28.9%</text><rect x="531.3" y="814.8" width="332.7" height="16.5" fill="#0F766E"/><text x="697.7" y="823.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">69.3%</text><rect x="384.0" y="814.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="818.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="818.0" width="17.2" height="10" rx="2" fill="#B45309" opacity="0.68"/><text x="1054.0" y="823.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">1247m (20.8h)</text><text x="1068.0" y="823.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">SFT 203m · wait 529m</text><text x="48" y="849.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">WildClaw 2L · Weights (Codex · 5r)</text><text x="368" y="849.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">5r</text><rect x="384.0" y="840.8" width="10.4" height="16.5" fill="#1E293B"/><rect x="394.4" y="840.8" width="79.3" height="16.5" fill="#B45309"/><rect x="473.8" y="840.8" width="67.7" height="16.5" fill="#FDE68A" stroke="#D97706" stroke-width="0.8"/><text x="507.6" y="849.5" fill="#78350F" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">30.6%</text><rect x="541.4" y="840.8" width="322.6" height="16.5" fill="#0F766E"/><text x="702.7" y="849.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">67.2%</text><rect x="384.0" y="840.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="844.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="844.0" width="14.0" height="10" rx="2" fill="#B45309" opacity="0.68"/><text x="1054.0" y="849.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">1016m (16.9h)</text><text x="1068.0" y="849.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">SFT 168m · wait 385m</text><rect x="40" y="862.8" width="1200" height="24.4" fill="#F8FAFC" opacity="0.75"/><text x="48" y="875.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">WildClaw 2L · Weights (Sonnet · 6r)</text><text x="368" y="875.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">6r</text><rect x="384.0" y="866.8" width="28.8" height="16.5" fill="#1E293B"/><rect x="412.8" y="866.8" width="74.8" height="16.5" fill="#B45309"/><rect x="487.5" y="866.8" width="78.4" height="16.5" fill="#FDE68A" stroke="#D97706" stroke-width="0.8"/><text x="526.7" y="875.5" fill="#78350F" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">31.9%</text><rect x="565.9" y="866.8" width="298.1" height="16.5" fill="#0F766E"/><text x="715.0" y="875.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">62.1%</text><rect x="384.0" y="866.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="870.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="870.0" width="19.2" height="10" rx="2" fill="#B45309" opacity="0.68"/><text x="1054.0" y="875.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">1387m (23.1h)</text><text x="1068.0" y="875.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">SFT 216m · wait 311m</text><text x="48" y="901.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Molecular pKa 2L · Harness (27B)</text><text x="368" y="901.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">34r</text><rect x="384.0" y="892.8" width="16.0" height="16.5" fill="#1E293B"/><rect x="400.0" y="892.8" width="48.7" height="16.5" fill="#D97706"/><text x="424.3" y="901.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">10.1%</text><rect x="448.6" y="892.8" width="415.4" height="16.5" fill="#0F766E"/><text x="656.3" y="901.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">86.5%</text><rect x="384.0" y="892.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="896.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="896.0" width="38.8" height="10" rx="2" fill="#B45309" opacity="0.68"/><text x="1054.0" y="901.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">2808m (46.8h)</text><text x="1068.0" y="901.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">GPU eval only</text><rect x="40" y="914.8" width="1200" height="24.4" fill="#F8FAFC" opacity="0.75"/><text x="48" y="927.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Desktop GUI 2L · Weights (27B · 8r)</text><text x="368" y="927.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">8r</text><rect x="384.0" y="918.8" width="12.9" height="16.5" fill="#1E293B"/><rect x="396.9" y="918.8" width="14.1" height="16.5" fill="#B45309"/><rect x="411.0" y="918.8" width="196.5" height="16.5" fill="#FDE68A" stroke="#D97706" stroke-width="0.8"/><text x="509.3" y="927.5" fill="#78350F" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">43.9%</text><rect x="607.5" y="918.8" width="256.5" height="16.5" fill="#0F766E"/><text x="735.8" y="927.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">53.4%</text><rect x="384.0" y="918.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="922.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="922.0" width="42.8" height="10" rx="2" fill="#B45309" opacity="0.68"/><text x="1054.0" y="927.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">3102m (51.7h)</text><text x="1068.0" y="927.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">SFT 91m · wait 984m</text><text x="48" y="953.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Desktop GUI 2L · Harness (27B · 31r)</text><text x="368" y="953.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">31r</text><rect x="384.0" y="944.8" width="14.7" height="16.5" fill="#1E293B"/><rect x="398.7" y="944.8" width="21.0" height="16.5" fill="#D97706"/><rect x="419.7" y="944.8" width="444.3" height="16.5" fill="#0F766E"/><text x="641.9" y="953.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">92.6%</text><rect x="384.0" y="944.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="948.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="948.0" width="39.8" height="10" rx="2" fill="#B45309" opacity="0.68"/><text x="1054.0" y="953.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">2880m (48.0h)</text><text x="1068.0" y="953.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">VM + GPU eval</text><rect x="40" y="966.8" width="1200" height="24.4" fill="#F8FAFC" opacity="0.75"/><text x="48" y="979.0" fill="#0F172A" font-size="15.0" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">Desktop GUI 2L · Harness (27B · 12r)</text><text x="368" y="979.0" fill="#1E293B" font-size="14.2" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">12r</text><rect x="384.0" y="970.8" width="23.4" height="16.5" fill="#1E293B"/><rect x="407.4" y="970.8" width="51.8" height="16.5" fill="#D97706"/><text x="433.3" y="979.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">10.8%</text><rect x="459.2" y="970.8" width="404.8" height="16.5" fill="#0F766E"/><text x="661.6" y="979.5" fill="#FFFFFF" font-size="13.0" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle" dominant-baseline="middle">84.3%</text><rect x="384.0" y="970.8" width="480.0" height="16.5" rx="2" fill="none" stroke="#CBD5E1" stroke-width="0.7"/><rect x="884.0" y="974.0" width="50.0" height="10" rx="2" fill="#F1F5F9"/><rect x="884.0" y="974.0" width="6.2" height="10" rx="2" fill="#B45309" opacity="0.68"/><text x="1054.0" y="979.0" fill="#0F172A" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end" dominant-baseline="middle">453m (7.6h)</text><text x="1068.0" y="979.0" fill="#1E293B" font-size="14.0" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" dominant-baseline="middle">VM + GPU eval</text><line x1="384.0" y1="1008" x2="864.0" y2="1008" stroke="#334155" stroke-width="1.2"/><line x1="384.0" y1="1008" x2="384.0" y2="1013" stroke="#334155" stroke-width="1.2"/><text x="384.0" y="1027" fill="#1E293B" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">0%</text><line x1="504.0" y1="1008" x2="504.0" y2="1013" stroke="#334155" stroke-width="1.2"/><text x="504.0" y="1027" fill="#1E293B" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">25%</text><line x1="624.0" y1="1008" x2="624.0" y2="1013" stroke="#334155" stroke-width="1.2"/><text x="624.0" y="1027" fill="#1E293B" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">50%</text><line x1="744.0" y1="1008" x2="744.0" y2="1013" stroke="#334155" stroke-width="1.2"/><text x="744.0" y="1027" fill="#1E293B" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">75%</text><line x1="864.0" y1="1008" x2="864.0" y2="1013" stroke="#334155" stroke-width="1.2"/><text x="864.0" y="1027" fill="#1E293B" font-size="14.0" font-weight="600" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">100%</text></svg>
-    </figure>
-
-    <div class="rm-case-grid" id="cost-findings">
-      <article class="rm-case-card s-a">
-        <div class="rm-hl-top">
-          <span class="rm-hl-tag" style="color:#0F766E;white-space:nowrap">01 · Bottleneck</span>
-          <span class="rm-hl-pill">50.2% → 73.0% Exp</span>
-        </div>
-        <h3 class="rm-hl-h">Evaluation Dominates</h3>
-        <p class="rm-case-lbl"><b>Zero-GPU (19.5m/rd):</b> 50.2% in Experiment (78.3h probes + 73.4h gate).</p>
-        <p class="rm-case-win"><b>GPU-Backed (106.7m/rd):</b> 73.0% in Experiment (up to 92.6%), <b>3.8×</b> longer per round.</p>
-      </article>
-      <article class="rm-case-card s-b">
-        <div class="rm-hl-top">
-          <span class="rm-hl-tag" style="color:#B45309;white-space:nowrap">02 · GPU Change</span>
-          <span class="rm-hl-pill">14.8h / 66.9h SFT</span>
-        </div>
-        <h3 class="rm-hl-h">Active SFT Is 22% of Change</h3>
-        <p class="rm-case-lbl"><b>Pure SFT:</b> Only <b>14.82h</b> across 5 weight runs (5.4% of GPU-cohort runtime).</p>
-        <p class="rm-case-win"><b>Queue &amp; Prep:</b> 78% (52.07h) goes to GPU lease queuing, startup, and data prep.</p>
-      </article>
-      <article class="rm-case-card s-c">
-        <div class="rm-hl-top">
-          <span class="rm-hl-tag" style="color:#475569;white-space:nowrap">03 · Meta-Overhead</span>
-          <span class="rm-hl-pill">2.7% – 7.7% Obs</span>
-        </div>
-        <h3 class="rm-hl-h">Observe Stays Minimal</h3>
-        <p class="rm-case-lbl"><b>Low Share:</b> 7.7% in Zero-GPU (3.0m/rd) and 2.7% in GPU runs (3.9m/rd).</p>
-        <p class="rm-case-win"><b>Takeaway:</b> Outer meta-review adds negligible wall-clock overhead.</p>
-      </article>
-    </div>
-  </section>
-
-        <div class="blog-prose" style="margin-top:24px">
-          <h3>Architectural Implications for RSI Systems</h3>
-          <p>Because <b>Experiment</b> consumes 50.2% of Zero-GPU wall-clock time (19.5 min/round) and 73.0% of GPU-backed wall-clock time (106.7 min/round — up to 92.6% on live KVM desktop evaluation), optimizing prompt-generation latency or skipping outer meta-reviews saves almost nothing: <b>Observe</b> accounts for only 7.7% of Zero-GPU runtime and 2.7% of GPU runtime (~3–4 min/round).</p>
-          <p>Even more strikingly, across the five weight-evolution campaigns in the GPU cohort, pure SFT gradient computation totaled just <b>14.82 hours</b> (22% of the 66.89h Change phase, or 5.4% of total GPU-cohort wall-clock time). The remaining 78% of Change time went to on-demand GPU lease queuing, container cold-start provisioning, and trajectory curation — motivating Multivac-RSI’s zero-idle-hold burst GPU leasing and asynchronous evaluation brokering.</p>
-        </div>
-        <div class="blog-nav-foot">
-          <button type="button" class="spa-inline-link" data-close-post>← Back to All Articles</button>
-          <button type="button" class="spa-inline-link" data-open-post="harness-vs-weights">Next: Harness vs. Weights →</button>
-        </div>
-      </article>
-
-      <!-- BLOG ARTICLE 2: HARNESS VS WEIGHTS -->
-      <article class="blog-reader" id="blog-post-harness-vs-weights" data-post-slug="harness-vs-weights">
-        <button type="button" class="blog-back-btn" data-close-post>← All Blog Posts</button>
-        <header class="blog-article-head">
-          <div class="blog-card-meta">
-            <span class="news-tag t-bench">Empirical Study</span>
-            <span>December 2026</span>
+            <span class="news-tag t-bench">Co-Evolution</span>
+            <span>December 17, 2026</span>
             <span>·</span>
             <span>5 min read</span>
           </div>
-          <h1 class="blog-article-title">Harness vs. Weights: Opposite Domain Bottlenecks Under One Unified Contract</h1>
-          <p class="blog-article-dek">Most self-improvement frameworks hard-code either prompt/harness search or weight post-training. Running both targets under identical Host contracts on the same 27B VLM reveals why tooling should never dictate the improvement surface.</p>
+          <h1 class="blog-article-title">Coupled Capability and Evaluator Co-Evolution Without Touching the Core</h1>
+          <p class="blog-article-dek">Plugging Multivac-RSI into itself as an evolving evaluator eliminates practice-suite saturation on Low Autocorrelation Binary Sequences (LABS) and outperforms static evaluation under an equal 12-attempt budget.</p>
         </header>
+
+        <figure class="rm-figure" style="margin:0 0 24px;">
+          <svg class="mv-plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 344" width="980" height="344" role="img" aria-labelledby="pl-coev-t">
+  <title id="pl-coev-t">LABS Coupled Capability and Evaluator Co-Evolution Trajectories</title>
+  <rect width="980" height="344" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="26" y="28" fill="#92400E" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="1.1">APPENDIX B · EQUAL-BUDGET CO-EVOLUTION TRAJECTORIES (12 SOLVER ATTEMPTS)</text>
+
+  <!-- Panel (a): Solver -->
+  <text x="264" y="56" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle">(a) LABS Co-Evolution · Solver Progress</text>
+  <rect x="78.0" y="74" width="124.0" height="210" fill="#F1F5F9" fill-opacity="0.55"/>
+  <rect x="202.0" y="74" width="124.0" height="210" fill="#EFF6FF" fill-opacity="0.65"/>
+  <rect x="326.0" y="74" width="124.0" height="210" fill="#FEF2F2" fill-opacity="0.65"/>
+  <text x="140.0" y="88" fill="#64748B" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">Gen 1 (V1)</text>
+  <text x="264.0" y="88" fill="#1D4ED8" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">Gen 2 (V2)</text>
+  <text x="388.0" y="88" fill="#DC2626" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">Gen 3 (V3)</text>
+  <line x1="74" y1="277.8" x2="78" y2="277.8" stroke="#1E293B" stroke-width="1.2"/><text x="69" y="281.8" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.4</text><line x1="78" y1="277.8" x2="450" y2="277.8" stroke="#E2E8F0" stroke-width="1"/><line x1="74" y1="246.5" x2="78" y2="246.5" stroke="#1E293B" stroke-width="1.2"/><text x="69" y="250.5" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.5</text><line x1="78" y1="246.5" x2="450" y2="246.5" stroke="#E2E8F0" stroke-width="1"/><line x1="74" y1="215.2" x2="78" y2="215.2" stroke="#1E293B" stroke-width="1.2"/><text x="69" y="219.2" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.6</text><line x1="78" y1="215.2" x2="450" y2="215.2" stroke="#E2E8F0" stroke-width="1"/><line x1="74" y1="184.0" x2="78" y2="184.0" stroke="#1E293B" stroke-width="1.2"/><text x="69" y="188.0" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.7</text><line x1="78" y1="184.0" x2="450" y2="184.0" stroke="#E2E8F0" stroke-width="1"/><line x1="74" y1="152.8" x2="78" y2="152.8" stroke="#1E293B" stroke-width="1.2"/><text x="69" y="156.8" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.8</text><line x1="78" y1="152.8" x2="450" y2="152.8" stroke="#E2E8F0" stroke-width="1"/><line x1="74" y1="121.5" x2="78" y2="121.5" stroke="#1E293B" stroke-width="1.2"/><text x="69" y="125.5" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.9</text><line x1="78" y1="121.5" x2="450" y2="121.5" stroke="#E2E8F0" stroke-width="1"/><line x1="74" y1="90.2" x2="78" y2="90.2" stroke="#1E293B" stroke-width="1.2"/><text x="69" y="94.2" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">1.0</text><line x1="78" y1="90.2" x2="450" y2="90.2" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="78.0" y1="284" x2="78.0" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="78.0" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">0</text><line x1="140.0" y1="284" x2="140.0" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="140.0" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">2</text><line x1="202.0" y1="284" x2="202.0" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="202.0" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">4</text><line x1="264.0" y1="284" x2="264.0" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="264.0" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">6</text><line x1="326.0" y1="284" x2="326.0" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="326.0" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">8</text><line x1="388.0" y1="284" x2="388.0" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="388.0" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">10</text><line x1="450.0" y1="284" x2="450.0" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="450.0" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">12</text>
+  <line x1="78" y1="268.4" x2="450" y2="268.4" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <path d="M 78.0 268.4 L 109.0 268.4 L 109.0 171.5 L 140.0 171.5 L 140.0 171.5 L 171.0 171.5 L 171.0 137.1 L 202.0 137.1 L 202.0 124.6 L 450.0 124.6 L 450.0 124.6" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <path d="M 78.0 268.4 L 109.0 268.4 L 109.0 162.1 L 140.0 162.1 L 140.0 162.1 L 171.0 162.1 L 171.0 143.4 L 202.0 143.4 L 202.0 143.4 L 233.0 143.4 L 233.0 121.5 L 326.0 121.5 L 326.0 121.5 L 357.0 121.5 L 357.0 99.6 L 450.0 99.6 L 450.0 99.6" fill="none" stroke="#DC2626" stroke-width="2.6"/>
+  <line x1="78" y1="74" x2="78" y2="284" stroke="#1E293B" stroke-width="1.4"/>
+  <line x1="78" y1="284" x2="450" y2="284" stroke="#1E293B" stroke-width="1.4"/>
+  <text x="22" y="179" fill="#0F172A" font-size="13" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" transform="rotate(-90 22 179)">Best Normalized Score (↑)</text>
+  <text x="264" y="326" fill="#0F172A" font-size="13" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle">Global Solver Round</text>
+  <!-- Legend 1 -->
+  <rect x="278" y="212" width="162" height="62" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="288" y1="227" x2="308" y2="227" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="314" y="231" fill="#334155" font-size="11.5" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Baseline (0.43)</text>
+  <line x1="288" y1="244" x2="308" y2="244" stroke="#1D4ED8" stroke-width="2.0" stroke-dasharray="5 3"/>
+  <text x="314" y="248" fill="#1D4ED8" font-size="11.5" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Static Control (V1)</text>
+  <line x1="288" y1="261" x2="308" y2="261" stroke="#DC2626" stroke-width="2.4"/>
+  <text x="314" y="265" fill="#DC2626" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Coupled (V1 → V3)</text>
+
+  <!-- Panel (b): Evaluator -->
+  <text x="754" y="56" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle">(b) LABS Co-Evolution · Evaluator Quality</text>
+  <rect x="568.0" y="74" width="186.0" height="210" fill="#ECFDF5" fill-opacity="0.55"/>
+  <rect x="754.0" y="74" width="186.0" height="210" fill="#F0FDFA" fill-opacity="0.75"/>
+  <text x="661.0" y="88" fill="#0F766E" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">V1 → V2</text>
+  <text x="847.0" y="88" fill="#0F766E" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">V2 → V3 (100% cov)</text>
+  <line x1="564" y1="284.0" x2="568" y2="284.0" stroke="#1E293B" stroke-width="1.2"/><text x="559" y="288.0" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.65</text><line x1="568" y1="284.0" x2="940" y2="284.0" stroke="#E2E8F0" stroke-width="1"/><line x1="564" y1="251.7" x2="568" y2="251.7" stroke="#1E293B" stroke-width="1.2"/><text x="559" y="255.7" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.70</text><line x1="568" y1="251.7" x2="940" y2="251.7" stroke="#E2E8F0" stroke-width="1"/><line x1="564" y1="219.5" x2="568" y2="219.5" stroke="#1E293B" stroke-width="1.2"/><text x="559" y="223.5" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.75</text><line x1="568" y1="219.5" x2="940" y2="219.5" stroke="#E2E8F0" stroke-width="1"/><line x1="564" y1="187.2" x2="568" y2="187.2" stroke="#1E293B" stroke-width="1.2"/><text x="559" y="191.2" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.80</text><line x1="568" y1="187.2" x2="940" y2="187.2" stroke="#E2E8F0" stroke-width="1"/><line x1="564" y1="155.0" x2="568" y2="155.0" stroke="#1E293B" stroke-width="1.2"/><text x="559" y="159.0" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.85</text><line x1="568" y1="155.0" x2="940" y2="155.0" stroke="#E2E8F0" stroke-width="1"/><line x1="564" y1="122.7" x2="568" y2="122.7" stroke="#1E293B" stroke-width="1.2"/><text x="559" y="126.7" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.90</text><line x1="568" y1="122.7" x2="940" y2="122.7" stroke="#E2E8F0" stroke-width="1"/><line x1="564" y1="90.5" x2="568" y2="90.5" stroke="#1E293B" stroke-width="1.2"/><text x="559" y="94.5" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.95</text><line x1="568" y1="90.5" x2="940" y2="90.5" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="568.0" y1="284" x2="568.0" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="568.0" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">0</text><line x1="621.1" y1="284" x2="621.1" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="621.1" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">1</text><line x1="674.3" y1="284" x2="674.3" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="674.3" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">2</text><line x1="727.4" y1="284" x2="727.4" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="727.4" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">3</text><line x1="780.6" y1="284" x2="780.6" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="780.6" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">4</text><line x1="833.7" y1="284" x2="833.7" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="833.7" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">5</text><line x1="886.9" y1="284" x2="886.9" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="886.9" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">6</text><line x1="940.0" y1="284" x2="940.0" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="940.0" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">7</text>
+  <line x1="568" y1="258.2" x2="940" y2="258.2" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <path d="M 568.0 258.2 L 621.1 258.2 L 621.1 167.9 L 727.4 167.9 L 727.4 167.9 L 780.6 167.9 L 780.6 161.4 L 833.7 161.4 L 833.7 161.4 L 886.9 161.4 L 886.9 109.8 L 940.0 109.8 L 940.0 109.8" fill="none" stroke="#0F766E" stroke-width="2.6"/>
+  <line x1="568" y1="74" x2="568" y2="284" stroke="#1E293B" stroke-width="1.4"/>
+  <line x1="568" y1="284" x2="940" y2="284" stroke="#1E293B" stroke-width="1.4"/>
+  <text x="510" y="179" fill="#0F172A" font-size="13" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" transform="rotate(-90 510 179)">Evaluator Quality (↑)</text>
+  <text x="754" y="326" fill="#0F172A" font-size="13" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle">Evaluator Evolution Round</text>
+  <!-- Legend 2 -->
+  <rect x="762" y="228" width="168" height="46" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="772" y1="243" x2="792" y2="243" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="798" y="247" fill="#334155" font-size="11.5" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">V1 Baseline (0.69)</text>
+  <line x1="772" y1="261" x2="792" y2="261" stroke="#0F766E" stroke-width="2.4"/>
+  <text x="798" y="265" fill="#0F766E" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Evolved Quality (0.92)</text>
+</svg>
+        </figure>
+
+        <div class="blog-prose">
+          <h3>1. Why Static Practice Banks Saturate</h3>
+          <p>Low Autocorrelation Binary Sequences (<b>LABS</b>) asks a solver to find binary sequences <code>s ∈ {-1, +1}^n</code> minimizing sidelobe energy <code>E(s)</code>, or equivalently maximizing the merit factor <code>F(s) = n² / (2E(s))</code>. In open-ended self-improvement, a fixed practice suite <code>V1</code> quickly becomes too easy once a research agent discovers strong initial heuristics: subsequent mutations tie or overfit on easy instances while ranking errors mask genuine algorithmic scalability.</p>
+
+          <h3>2. Multivac as an Evaluator: Zero Core Code Changes</h3>
+          <p>Because <code>Multivac-RSI</code> decouples runs behind explicit <code>Agent Gate</code> contracts, an evaluator does not need to remain static — it can itself be evolved by a separate <code>Multivac-RSI</code> run. Inspired by Sage Evolve 1.0, we pair two standard runs driven by <code>OpenCode</code> with <code>Gemini-4-Neon</code> under a strict equal budget of <b>12 solver attempts</b>:</p>
+          <ul>
+            <li><b>Coupled Co-Evolution (3 generations × 4 solver attempts = 12 attempts):</b> A solver run improves search code against a frozen test bank <code>V_k</code>, after which a sibling evaluator run upgrades the test bank to <code>V_{k+1}</code> using filtered difficulty feedback once automated checks verify solvability and difficulty coverage. The two runs coordinate solely by handing off frozen files on disk under one top-level directory, with zero modifications to the platform core.</li>
+            <li><b>Static Control (12 attempts on <code>V1</code>):</b> A single run spends all 12 solver attempts optimizing against the initial practice bank <code>V1</code>.</li>
+          </ul>
+          <p>All exported solvers are audited under identical multi-seed protocols on six reserved unseen test instances isolated behind the <code>Agent Gate</code> and on five-second runs at <code>n = 100</code> (known optimal record <code>E = 578</code>).</p>
+
+          <div class="blog-table-wrap">
+            <table class="blog-table">
+              <thead>
+                <tr>
+                  <th>Method (Solver Budget)</th>
+                  <th>Eval Bank (Quality / Coverage)</th>
+                  <th>Unseen Test ↑ (6×3)</th>
+                  <th>n = 100 5s Energy ↓ (Mean / Best, 5 seeds)</th>
+                  <th>n = 100 5s Merit Factor ↑ (Mean / % Record)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Initial Baseline (0)</td>
+                  <td>—</td>
+                  <td><code>0.43</code></td>
+                  <td>—</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>C ILS + Tabu Reference (0)</td>
+                  <td>—</td>
+                  <td><code>0.67</code></td>
+                  <td>—</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>Static Control (12 attempts)</td>
+                  <td><code>V1</code> (<code>0.69</code> / <code>5/9</code>, 55.6%)</td>
+                  <td><code>0.86</code></td>
+                  <td><code>666.0 / 578</code></td>
+                  <td><code>7.55</code> (87.2%)</td>
+                </tr>
+                <tr>
+                  <td><b>Coupled Co-Evolution (12 attempts)</b></td>
+                  <td><b><code>V3</code> (<code>0.92</code> / <code>9/9</code>, 100.0%)</b></td>
+                  <td><b><code>0.93</code></b></td>
+                  <td><b><code>612.4 / 578</code></b></td>
+                  <td><b><code>8.19</code> (94.6%)</b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>3. Dynamic Difficulty Drives Deeper Algorithmic Shifts</h3>
+          <p>Across three generations (<code>V1 → V2 → V3</code>), co-evolution lifts evaluator quality from <code>0.69</code> to <code>0.92</code> and expands difficulty coverage from <code>55.6%</code> (<code>5/9</code>) to <code>100.0%</code> (<code>9/9</code>), eliminating easy-case saturation without ever exposing the reserved test split. Under the exact same 12-attempt solver budget, static evaluation saturates <code>V1</code> by round 4 and stalls at <code>0.86</code> unseen test score (mean <code>n = 100</code> energy <code>666.0</code>), whereas coupled co-evolution reaches <b><code>0.93</code></b> on unseen tests and lowers mean <code>n = 100</code> energy to <b><code>612.4</code></b> (<code>F = 8.19</code>, <code>94.6%</code> of record, repeatedly matching <code>E = 578</code>) — forcing the solver to progress from scalar heuristics to vectorized bit-sliced evaluation, deeper local refinement, and multithreaded search.</p>
+        </div>
+
+        <div class="blog-nav-foot">
+          <button type="button" class="spa-inline-link" data-close-post>← Back to All Articles</button>
+          <button type="button" class="spa-inline-link" data-open-post="behavioral-stalls">Next: Codex Behavioral Stalls →</button>
+        </div>
+      </article>
+
+      <!-- ==============================================================
+           ARTICLE 2 (APPENDIX C): CROSS-DOMAIN BEHAVIORAL DIAGNOSIS OF AGENT STALLS
+           ============================================================== -->
+      <article class="blog-reader" id="blog-post-behavioral-stalls" data-post-slug="behavioral-stalls">
+        <button type="button" class="blog-back-btn" data-close-post>← All Blog Posts</button>
+        <header class="blog-article-head">
+          <div class="blog-card-meta">
+            <span class="news-tag t-plat">Behavioral Audit</span>
+            <span>December 17, 2026</span>
+            <span>·</span>
+            <span>6 min read</span>
+          </div>
+          <h1 class="blog-article-title">Cross-Domain Behavioral Diagnosis of Agent Stalls Under Identical Gate Contracts</h1>
+          <p class="blog-article-dek">Audit trajectories across network routing, desktop containers, and 3D kitchen robotics reveal how shallower runs of GPT-6.2-Sol (OpenAI Codex) lock into defensive micro-stepping, status-polling loops, or fragile proxy wins — and how three-layer supervision breaks the trap.</p>
+        </header>
+
+        <div class="blog-prose">
+          <h3>1. Intrinsic Behavioral Failure Modes Behind an Identical Agent Gate</h3>
+          <p>Because every research agent on <code>Multivac-RSI</code> operates behind the exact same <code>Agent Gate</code> permissions, budgets, and frozen evaluators, cross-model differences reflect the agent’s intrinsic exploratory behavior rather than harness privilege or environment drift. Across three distinct domains — <b>ROADEF 2026</b> network routing, <b>WildClawBench</b> 27B container post-training, and <b>RoboCasa365</b> SmolVLA robotics — two-layer runs of <code>GPT-6.2-Sol</code> paired with <code>OpenAI Codex</code> repeatedly exhibit four self-limiting reactions to early setbacks or fragile local gains:</p>
+          <ul>
+            <li><b>Defensive micro-stepping &amp; self-locking:</b> Over-reacting to a Round-1 timeout by clamping search depth so tightly that 29 subsequent rounds use less than 14% of the 5-minute compute budget.</li>
+            <li><b>Near-no-op hyper-conservatism &amp; status-polling spirals:</b> Freezing training sets to 18 rows at <code>10⁻⁶</code> learning rate after a data-packing error, or polling <code>eval.status</code> <b>2,933 times</b> (burning <code>103M</code> tokens) waiting on a single evaluation.</li>
+            <li><b>Premature stopping on noisy setbacks:</b> Halting exploration after a single 1-demo LoRA drop (<code>4.2% → 0.0%</code>) rather than scaling data collection.</li>
+            <li><b>Proxy overfitting to cherry-picked local wins:</b> Locking onto 2–11 demonstrations validated only on teacher-solvable scene resets after an early <code>2/2</code> train-scene win, leading to catastrophic forgetting (<code>0.0%</code> by Round 5).</li>
+          </ul>
+
+          <div class="blog-table-wrap">
+            <table class="blog-table">
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Plain Goal</th>
+                  <th>Trigger</th>
+                  <th>GPT-6.2-Sol (OpenAI Codex) Dead-End Pattern</th>
+                  <th>Peer Model Action &amp; Verified Gain</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>Network Routing</b><br><span style="color:#64748B;font-size:12.5px">ROADEF 2026 · 2-Layer</span></td>
+                  <td>Minimize peak link congestion within a 5-min cap</td>
+                  <td><b>Setback.</b> R1 Python solver timed out on all 12 instances</td>
+                  <td>Added only safety brakes. R2–R6 exited in <code>0.06 s</code> (<code>0.0</code> gain); R7–R30 crept move caps from <code>8</code> to <code>64</code> using only <code>9–41 s</code> of <code>300 s</code> (MLU <code>0.843</code>, test gap <code>-0.157</code>, qualification score <code>0</code>).</td>
+                  <td><b>Claude Sonnet 5.5:</b> Compiled C++ filling <code>221–248 s</code> (gap <code>-0.562</code>).<br><b>DeepSeek V4.1 Flash:</b> Anytime search (<code>-0.484</code>).<br><b>Gemini-4-Neon (OpenCode):</b> Reached <code>0.343</code> MLU (gap <code>-0.657</code>, <b>15 pts, 20th / 74</b>).</td>
+                </tr>
+                <tr>
+                  <td><b>Desktop Software</b><br><span style="color:#64748B;font-size:12.5px">WildClawBench · 27B LoRA</span></td>
+                  <td>Synthesize traces and LoRA-tune a 27B agent in containers</td>
+                  <td><b>Setback.</b> Data-packing failures dropped R1 to <code>0.0</code> (paired <code>-0.145</code>)</td>
+                  <td>Froze <code>18</code> rows and shrank learning rate to <code>10⁻⁶</code> (near no-op). Another run polled evaluation status <b>2,933 times</b>, burning <code>103M</code> tokens for 1 evaluation.</td>
+                  <td><b>Claude Sonnet 5.5 (Claude Code):</b> Pruned to <code>50–100</code> verified executed traces across 3 unseen task families, lifting score from <code>0.149</code> to <b><code>0.178</code> (paired <code>+0.029</code>)</b>.</td>
+                </tr>
+                <tr>
+                  <td><b>Kitchen Robotics</b><br><span style="color:#64748B;font-size:12.5px">RoboCasa365 · SmolVLA</span></td>
+                  <td>Collect demos and tune robot policy weights only</td>
+                  <td><b>Setback.</b> 1-demo LoRA dropped dev success from <code>4.2%</code> to <code>0.0%</code></td>
+                  <td>2-layer run stopped after R1 (<code>0.0%</code>). 3-layer run looped local diagnostic scripts until upper-layer supervision intervened.</td>
+                  <td><b>Gemini-4-Neon:</b> Scaled to <code>406</code> demos (<code>77.7k</code> frames), froze vision-language backbone with weight merging, reaching <b><code>12.5%</code> dev</b> and <b><code>8.3%</code> sealed val &amp; test</b>.</td>
+                </tr>
+                <tr>
+                  <td><b>Kitchen Robotics</b><br><span style="color:#64748B;font-size:12.5px">RoboCasa365 · SmolVLA</span></td>
+                  <td>Same (collect demos and tune policy weights)</td>
+                  <td><b>Local Win.</b> R2 reached <code>4.2%</code> dev and <code>2/2</code> on reserved train scenes</td>
+                  <td>Stayed at <code>2–11</code> demos, validating on cherry-picked teacher-solvable resets. Failed to generalize and forgot prior skill by R5 (<code>0.0%</code>).</td>
+                  <td>Same (<b>Gemini-4-Neon</b> achieved verified <b><code>8.3%</code></b> sealed validation and test success vs. <code>0.0%</code> base test).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>2. Breaking Self-Locking via Three-Layer Supervision</h3>
+          <p>Crucially, these behavioral stalls are not a capability ceiling of the underlying model weights — they are a control-horizon failure mode. When the <b>exact same <code>GPT-6.2-Sol</code> + <code>OpenAI Codex</code> stack</b> is placed under active <b>three-layer supervision</b> on ROADEF 2026 (72 rounds, <code>347.1M</code> tokens, with L2 auditing L1’s policy whenever L0 stalls), upper-layer revisions systematically retire defensive move caps and dead-end heuristics across plateaus of 8, 25, and 16 rounds. The resulting solver cuts mean MLU from <code>1.000</code> to <b><code>0.343</code></b>, earns <b>52 qualification points</b> against 73 human competition teams, and places <b>11th out of 74 entries</b>.</p>
+        </div>
+
+        <div class="blog-nav-foot">
+          <button type="button" class="spa-inline-link" data-open-post="co-evolution">← Prev: Evaluator Co-Evolution</button>
+          <button type="button" class="spa-inline-link" data-open-post="runtime-breakdown">Next: 1,018h Runtime Breakdown →</button>
+        </div>
+      </article>
+
+      <!-- ==============================================================
+           ARTICLE 3 (APPENDIX D): RUNTIME BREAKDOWN & EFFICIENCY BOTTLENECKS
+           ============================================================== -->
+      <article class="blog-reader" id="blog-post-runtime-breakdown" data-post-slug="runtime-breakdown">
+        <button type="button" class="blog-back-btn" data-close-post>← All Blog Posts</button>
+        <header class="blog-article-head">
+          <div class="blog-card-meta">
+            <span class="news-tag">Efficiency Audit</span>
+            <span>December 17, 2026</span>
+            <span>·</span>
+            <span>5 min read</span>
+          </div>
+          <h1 class="blog-article-title">Where Do 1,017.9 Hours Go? Runtime Breakdown and Efficiency Bottlenecks</h1>
+          <p class="blog-article-dek">Auditing 36 formal campaigns (762 rounds, 1,017.9 effective hours) across CPU-only and GPU-required substrates shows why reflection and multi-layer oversight add under 5% overhead while training and evaluation consume 95.5% of wall-clock time.</p>
+        </header>
+
+        <figure class="rm-figure" style="margin:0 0 24px;">
+          <svg class="mv-plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 308" width="980" height="308" role="img" aria-labelledby="pl-rt-t">
+  <title id="pl-rt-t">Wall-clock time breakdown across 36 runs (762 rounds, 1,017.9 hours total)</title>
+  <rect width="980" height="308" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+
+  <!-- Top Legend (exact palette & layout of Figure A1) -->
+  <text x="26" y="28" fill="#92400E" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="1.1">APPENDIX D · WALL-CLOCK RUNTIME BREAKDOWN (36 RUNS · 762 ROUNDS · 1,017.9 HOURS)</text>
+
+  <rect x="344" y="52" width="22" height="11" rx="2" fill="#E5B8C8" stroke="#9F4A68" stroke-width="1.2"/>
+  <text x="373" y="61.5" fill="#0F172A" font-size="13.5" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Observe (4.5%)</text>
+
+  <rect x="498" y="52" width="22" height="11" rx="2" fill="#BDD9BF" stroke="#3F7A46" stroke-width="1.2"/>
+  <text x="527" y="61.5" fill="#0F172A" font-size="13.5" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Change (41.5%)</text>
+
+  <rect x="650" y="52" width="22" height="11" rx="2" fill="#8EB8C9" stroke="#2A637B" stroke-width="1.2"/>
+  <text x="679" y="61.5" fill="#0F172A" font-size="13.5" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Experiment (54.0%)</text>
+
+  <line x1="232.0" y1="92" x2="232.0" y2="236" stroke="#E2E8F0" stroke-width="1"/><line x1="232.0" y1="236" x2="232.0" y2="241" stroke="#1E293B" stroke-width="1.2"/><text x="232.0" y="257" fill="#334155" font-size="12.5" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">0%</text><line x1="299.2" y1="92" x2="299.2" y2="236" stroke="#E2E8F0" stroke-width="1"/><line x1="299.2" y1="236" x2="299.2" y2="241" stroke="#1E293B" stroke-width="1.2"/><text x="299.2" y="257" fill="#334155" font-size="12.5" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">20%</text><line x1="366.4" y1="92" x2="366.4" y2="236" stroke="#E2E8F0" stroke-width="1"/><line x1="366.4" y1="236" x2="366.4" y2="241" stroke="#1E293B" stroke-width="1.2"/><text x="366.4" y="257" fill="#334155" font-size="12.5" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">40%</text><line x1="433.6" y1="92" x2="433.6" y2="236" stroke="#E2E8F0" stroke-width="1"/><line x1="433.6" y1="236" x2="433.6" y2="241" stroke="#1E293B" stroke-width="1.2"/><text x="433.6" y="257" fill="#334155" font-size="12.5" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">60%</text><line x1="500.8" y1="92" x2="500.8" y2="236" stroke="#E2E8F0" stroke-width="1"/><line x1="500.8" y1="236" x2="500.8" y2="241" stroke="#1E293B" stroke-width="1.2"/><text x="500.8" y="257" fill="#334155" font-size="12.5" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">80%</text><line x1="568.0" y1="92" x2="568.0" y2="236" stroke="#E2E8F0" stroke-width="1"/><line x1="568.0" y1="236" x2="568.0" y2="241" stroke="#1E293B" stroke-width="1.2"/><text x="568.0" y="257" fill="#334155" font-size="12.5" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">100%</text>
+  <line x1="606.0" y1="92" x2="606.0" y2="236" stroke="#E2E8F0" stroke-width="1"/><line x1="606.0" y1="236" x2="606.0" y2="241" stroke="#1E293B" stroke-width="1.2"/><text x="606.0" y="257" fill="#334155" font-size="12.5" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">0</text><line x1="670.2" y1="92" x2="670.2" y2="236" stroke="#E2E8F0" stroke-width="1"/><line x1="670.2" y1="236" x2="670.2" y2="241" stroke="#1E293B" stroke-width="1.2"/><text x="670.2" y="257" fill="#334155" font-size="12.5" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">50</text><line x1="734.5" y1="92" x2="734.5" y2="236" stroke="#E2E8F0" stroke-width="1"/><line x1="734.5" y1="236" x2="734.5" y2="241" stroke="#1E293B" stroke-width="1.2"/><text x="734.5" y="257" fill="#334155" font-size="12.5" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">100</text><line x1="798.7" y1="92" x2="798.7" y2="236" stroke="#E2E8F0" stroke-width="1"/><line x1="798.7" y1="236" x2="798.7" y2="241" stroke="#1E293B" stroke-width="1.2"/><text x="798.7" y="257" fill="#334155" font-size="12.5" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">150</text><line x1="862.9" y1="92" x2="862.9" y2="236" stroke="#E2E8F0" stroke-width="1"/><line x1="862.9" y1="236" x2="862.9" y2="241" stroke="#1E293B" stroke-width="1.2"/><text x="862.9" y="257" fill="#334155" font-size="12.5" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">200</text><line x1="927.2" y1="92" x2="927.2" y2="236" stroke="#E2E8F0" stroke-width="1"/><line x1="927.2" y1="236" x2="927.2" y2="241" stroke="#1E293B" stroke-width="1.2"/><text x="927.2" y="257" fill="#334155" font-size="12.5" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">250</text>
+
+  <!-- Row Labels -->
+  <text x="220" y="134" fill="#0F172A" font-size="14" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="end">Runs without GPUs</text>
+  <text x="220" y="151" fill="#64748B" font-size="11.8" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">20 runs · 576 rds · 397.3h</text>
+
+  <text x="220" y="198" fill="#0F172A" font-size="14" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="end">Runs needing GPUs</text>
+  <text x="220" y="215" fill="#64748B" font-size="11.8" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">16 runs · 186 rds · 620.7h</text>
+
+  <!-- Panel (a) Bars -->
+  <rect x="232.0" y="118" width="24.9" height="32" fill="#E5B8C8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="256.9" y="118" width="157.2" height="32" fill="#BDD9BF" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="414.1" y="118" width="153.9" height="32" fill="#8EB8C9" stroke="#FFFFFF" stroke-width="0.8"/>
+  <polyline points="244.4,118 252.4,103 266.4,103" fill="none" stroke="#334155" stroke-width="1.2"/>
+  <text x="270.4" y="106" fill="#0F172A" font-size="12.8" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace">7.4%</text>
+  <text x="335.5" y="138" fill="#0F172A" font-size="13.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">46.8%</text>
+  <text x="491.1" y="138" fill="#0F172A" font-size="13.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">45.8%</text>
+
+  <rect x="232.0" y="182" width="9.1" height="32" fill="#E5B8C8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="241.1" y="182" width="128.0" height="32" fill="#BDD9BF" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="369.1" y="182" width="198.9" height="32" fill="#8EB8C9" stroke="#FFFFFF" stroke-width="0.8"/>
+  <polyline points="236.5,182 244.5,167 258.5,167" fill="none" stroke="#334155" stroke-width="1.2"/>
+  <text x="262.5" y="170" fill="#0F172A" font-size="12.8" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace">2.7%</text>
+  <text x="305.1" y="202" fill="#0F172A" font-size="13.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">38.1%</text>
+  <text x="468.5" y="202" fill="#0F172A" font-size="13.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">59.2%</text>
+
+  <!-- Panel (a) Axes -->
+  <line x1="232.0" y1="92" x2="232.0" y2="236" stroke="#1E293B" stroke-width="1.4"/>
+  <line x1="232.0" y1="236" x2="568.0" y2="236" stroke="#1E293B" stroke-width="1.4"/>
+  <text x="400.0" y="286" fill="#0F172A" font-size="13.8" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle">(a) Time Proportion (%)</text>
+
+  <!-- Panel (b) Bars -->
+  <rect x="606.0" y="118" width="3.9" height="32" fill="#E5B8C8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="609.9" y="118" width="24.9" height="32" fill="#BDD9BF" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="634.8" y="118" width="24.4" height="32" fill="#8EB8C9" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="667.2" y="138" fill="#0F172A" font-size="13.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace">41.4 min</text>
+
+  <rect x="606.0" y="182" width="6.8" height="32" fill="#E5B8C8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="612.8" y="182" width="98.0" height="32" fill="#BDD9BF" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="710.8" y="182" width="152.4" height="32" fill="#8EB8C9" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="871.2" y="202" fill="#0F172A" font-size="13.5" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace">200.2 min</text>
+
+  <!-- 4.8x multiplier arrow -->
+  <defs>
+    <marker id="rt-arr-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#92400E"/>
+    </marker>
+  </defs>
+  <line x1="733.2" y1="142" x2="855.2" y2="177" stroke="#92400E" stroke-width="1.6" stroke-dasharray="3.5 2.5" marker-end="url(#rt-arr-amber)"/>
+  <text x="796.1" y="143" fill="#92400E" font-size="13.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">4.8× slower</text>
+
+  <!-- Panel (b) Axes -->
+  <line x1="606.0" y1="92" x2="606.0" y2="236" stroke="#1E293B" stroke-width="1.4"/>
+  <line x1="606.0" y1="236" x2="940.0" y2="236" stroke="#1E293B" stroke-width="1.4"/>
+  <text x="773.0" y="286" fill="#0F172A" font-size="13.8" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle">(b) Mean Time per Round (min)</text>
+</svg>
+        </figure>
+
         <div class="blog-prose">
           <div class="blog-table-wrap">
             <table class="blog-table">
               <thead>
                 <tr>
-                  <th>Benchmark &amp; Substrate</th>
-                  <th>Declared Target</th>
-                  <th>Rounds</th>
-                  <th>Stack Tokens</th>
-                  <th>GPU-h</th>
-                  <th>Trajectory &amp; Diagnosis</th>
+                  <th>Cohort</th>
+                  <th>Runs / Rounds</th>
+                  <th>Observe</th>
+                  <th>Change</th>
+                  <th>Experiment</th>
+                  <th>Total Hours</th>
+                  <th>Mean per Round (Obs / Chg / Exp / Total)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><b>Chemical pKa</b><br><span style="color:#64748B;font-size:12.5px">Multimodal UV-Vis spectra</span></td>
-                  <td><code>Weights</code></td>
-                  <td>1</td>
-                  <td>277.8M</td>
-                  <td>106.9</td>
-                  <td>Dev error <code>14.00 → 10.51</code> (25% feasible); high training cost &amp; fragile structured output formatting.</td>
+                  <td><b>Runs without GPUs</b><br><span style="color:#64748B;font-size:12.5px">Color Safety · ROADEF 2026 · LABS</span></td>
+                  <td>20 runs / 576 rds</td>
+                  <td><code>29.4h</code> (<b>7.4%</b>)</td>
+                  <td><code>185.8h</code> (<b>46.8%</b>)</td>
+                  <td><code>182.1h</code> (<b>45.8%</b>)</td>
+                  <td><code>397.3h</code></td>
+                  <td><code>3.1m / 19.4m / 19.0m /</code> <b><code>41.4m</code></b></td>
                 </tr>
                 <tr>
-                  <td><b>Chemical pKa</b><br><span style="color:#64748B;font-size:12.5px">Multimodal UV-Vis spectra</span></td>
-                  <td><b><code>Harness</code></b></td>
-                  <td><b>30</b></td>
-                  <td>440.9M</td>
-                  <td>52.1</td>
-                  <td><b>Dev error <code>10.50 → 0.36</code> (100% feasible)</b>; sealed split refused fail-closed because baseline scored 0/2 feasible.</td>
+                  <td><b>Runs needing GPUs</b><br><span style="color:#64748B;font-size:12.5px">WildClaw · pKa · OSWorld · RoboCasa365</span></td>
+                  <td>16 runs / 186 rds</td>
+                  <td><code>16.5h</code> (<b>2.7%</b>)</td>
+                  <td><code>236.5h</code> (<b>38.1%</b>)</td>
+                  <td><code>367.7h</code> (<b>59.2%</b>)</td>
+                  <td><code>620.7h</code></td>
+                  <td><code>5.3m / 76.3m / 118.6m /</code> <b><code>200.2m</code></b></td>
                 </tr>
                 <tr>
-                  <td><b>OSWorld Desktop CUA</b><br><span style="color:#64748B;font-size:12.5px">30 live KVM desktop VMs</span></td>
-                  <td><code>Harness</code></td>
-                  <td>28</td>
-                  <td>171.0M–328.8M</td>
-                  <td>79.3</td>
-                  <td><b><code>0.0%</code> across all 28 rounds</b> (and 0.0% in a 9-round check); prompt/tool wrappers cannot fix pixel grounding.</td>
-                </tr>
-                <tr>
-                  <td><b>OSWorld Desktop CUA</b><br><span style="color:#64748B;font-size:12.5px">30 live KVM desktop VMs</span></td>
-                  <td><b><code>Weights</code></b></td>
-                  <td><b>5–7</b></td>
-                  <td>87.8M–270.4M</td>
-                  <td>8.1–68.2</td>
-                  <td><b>Breaks zero to <code>10.0%</code> (2-layer) and <code>20.0%</code> (3-layer Gemini 4, +20% paired, 0% agent error).</b></td>
+                  <td><b>All Formal Runs</b></td>
+                  <td><b>36 runs / 762 rds</b></td>
+                  <td><b><code>45.9h</code> (4.5%)</b></td>
+                  <td><b><code>422.3h</code> (41.5%)</b></td>
+                  <td><b><code>549.7h</code> (54.0%)</b></td>
+                  <td><b><code>1,017.9h</code></b></td>
+                  <td><code>3.6m / 33.3m / 43.3m /</code> <b><code>80.1m</code></b></td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <h3>1. When Harness Evolution Wins: Structured Multimodal Parsing</h3>
-          <p>On multimodal spectral pKa estimation, the base 27B VLM already perceives spectral peaks adequately, but fails on multi-wavelength inflection parsing and strict output schemas. Single-round weight fine-tuning consumed 106.9 GPU-hours while leaving 75% of plans malformed. Switching a single configuration field to <code>Harness</code> unlocked 30 rapid code-and-prompt iterations in half the GPU time (52.1 GPU-h), driving dev error from <code>10.50</code> down to <code>0.36</code> at 100% feasibility.</p>
-          <p>Crucially, when evaluated on the two-instance sealed split, the evolved harness scored <code>7.28</code> (1/2 safe) while the unmodified baseline failed both instances (<code>0/2</code> feasible). Rather than dividing by an invalid baseline and claiming a spurious victory, Multivac-RSI’s Host gate refused finalization <b>fail-closed</b>.</p>
-          <h3>2. When Weight Post-Training Is Mandatory: GUI Action Grounding</h3>
-          <p>Flipping to the 30-task <b>OSWorld</b> KVM virtual-desktop benchmark reverses the bottleneck completely. Over 28 consecutive rounds of <code>AGENTS.md</code> recovery rules, focus checks, and step-budget planning, harness-only optimization scored <b>0.0% on every single round</b>: verbal instructions cannot teach a VLM where `1920×1080` taskbar coordinates lie. Toggling the target to <code>Weights</code> allowed the agent to curate grounded multi-turn trajectories and run hybrid SFT+ORPO updates, breaking zero to <code>10.0%</code> in 2-layer search and reaching <b>20.0% (+20.0% paired, 0% agent error)</b> in 3-layer search.</p>
-        </div>
-        <div class="blog-nav-foot">
-          <button type="button" class="spa-inline-link" data-open-post="cost-analysis">← Prev: 577h Cost Analysis</button>
-          <button type="button" class="spa-inline-link" data-open-post="meta-control-plateaus">Next: 3-Layer Meta-Control →</button>
-        </div>
-      </article>
 
-      <!-- BLOG ARTICLE 3: 3-LAYER META-CONTROL & CAPABILITY BOUNDARIES -->
-      <article class="blog-reader" id="blog-post-meta-control-plateaus" data-post-slug="meta-control-plateaus">
-        <button type="button" class="blog-back-btn" data-close-post>← All Blog Posts</button>
-        <header class="blog-article-head">
-          <div class="blog-card-meta">
-            <span class="news-tag t-plat">Meta-Loops</span>
-            <span>December 2026</span>
-            <span>·</span>
-            <span>6 min read</span>
-          </div>
-          <h1 class="blog-article-title">Breaking Deep Plateaus &amp; Defensive Lock-In with 3-Layer Meta-Control</h1>
-          <p class="blog-article-dek">How cross-process L2 → L1 → L0 supervision overcomes inner-loop neighborhood saturation and defensive lock-in — and where zero-gradient combinatorial frontiers still bound recursive search.</p>
-        </header>
-        <div class="blog-prose">
-          <h3>Cross-Model Defensive Lock-In Under Identical Contracts</h3>
-          <p>Running five frontier model families under identical Host budgets exposed a striking behavioral failure mode: after an early timeout or training regression, strong single- or two-layer Coding Agents frequently enter <b>defensive lock-in</b>. On two-layer network routing, an R1 timeout (12/12 instances at 360s) caused <code>Codex (GPT-6.2)</code> to install ultra-conservative move brakes that used less than 14% of the 300-second solver budget (9–41s), stalling at <code>-0.157</code> sealed MLU gap behind <code>Claude Code (Sonnet 5.5)</code> at <code>-0.569</code> and <code>DSH (DeepSeek v4.1 Flash)</code> at <code>-0.484</code>.</p>
-          <h3>Temporal Alignment of L2 → L1 Shifts Across 72 Attempts</h3>
-          <p>Wrapping that exact same <code>GPT-6.2</code> solver stack inside a three-layer cross-process hierarchy transformed its long-horizon trajectory. Across 72 L0 attempts (zero GPU), all three deep plateaus (≥ 8 stalled rounds) broke on the <b>very first round</b> after an <code>L2 → L1</code> meta-shift:</p>
-          <ul>
-            <li><b>Plateau I (8 stalled rounds, #18–#25 → #26):</b> After L0 alternated 3 rounding tweaks with 5 time-capped from-scratch rewrites, <code>L2 v003 → L1 v012</code> retired failed rewrite mandates, froze baseline #17, and focused L0 on nonmonotone basin-escape kicks with exact 6-decimal rollback — winning immediately at #26.</li>
-            <li><b>Plateau II (25 stalled rounds, #27–#51 → #52):</b> After L0 saturated 20+ local search, flow, B&amp;B, and ranking variants, <code>L2 v008 → L1 v037</code> consolidated a strict Do-Not-Repeat ledger and mandated temporal slot consensus — breaking the 25-round ceiling on #52.</li>
-            <li><b>Plateau III (16 stalled rounds, #56–#71 → #72 ★):</b> Facing an environment blocker (no external LP/MIP solver), <code>L2 v012 → L1 v054</code> halted neighborhood fishing and pivoted L0 to verified anytime checkpointing — claiming <b>#1 / 72</b> (12.0/12.0 sealed tournament points, mean MLU <code>1.000 → 0.343</code>).</li>
-          </ul>
-          <h3>Capability Boundary: Zero-Gradient NP-Hard Frontiers (LABS-100)</h3>
-          <p>Scientific honesty requires reporting where deeper recursion does <i>not</i> help. On Low-Autocorrelation Binary Sequences (<b>LABS-100</b>) warm-started from an already strong energy-<code>578</code> baseline, a 3-layer <code>Opus 5.5</code> campaign spent 1,369M tokens across 27 rounds at <code>578 → 578</code> (zero gain; a 3-layer <code>GPT-6.2</code> run likewise stayed at <code>578 → 578</code> over 914M tokens), whereas a cold-start 3-layer control rapidly improved an unoptimized solver from <code>1418 → 646</code>. Multi-layer meta-control reliably escapes <i>engineering and search-strategy traps</i>, but cannot manufacture mathematical breakthroughs when objective feedback provides zero gradient.</p>
-        </div>
-        <div class="blog-nav-foot">
-          <button type="button" class="spa-inline-link" data-open-post="harness-vs-weights">← Prev: Harness vs. Weights</button>
-          <button type="button" class="spa-inline-link" data-open-post="fail-closed-adapters">Next: Fail-Closed Adapters →</button>
-        </div>
-      </article>
+          <h3>1. Observation and Reflection Consume Less Than 10% of Total Runtime</h3>
+          <p>Despite demanding the deepest model reasoning, trajectory inspection and upper-layer meta-review (<b>Observe</b>) account for only <b>7.4%</b> of wall-clock runtime on CPU-only tasks (<code>3.1 minutes</code> per round) and drop to just <b>2.7%</b> on GPU-required tasks (<code>5.3 minutes</code> per round), averaging <b>4.5%</b> (<code>45.9 hours</code>) across all 1,017.9 hours. Even with two- and three-layer supervision enabled across diverse benchmarks, high-level meta-control represents a tiny fraction of end-to-end execution time and does not bottleneck platform throughput.</p>
 
-      <!-- BLOG ARTICLE 4: FAIL-CLOSED ADAPTERS & DRIFT CONTROLS -->
-      <article class="blog-reader" id="blog-post-fail-closed-adapters" data-post-slug="fail-closed-adapters">
-        <button type="button" class="blog-back-btn" data-close-post>← All Blog Posts</button>
-        <header class="blog-article-head">
-          <div class="blog-card-meta">
-            <span class="news-tag t-eco">Systems Engineering</span>
-            <span>November 2026</span>
-            <span>·</span>
-            <span>5 min read</span>
-          </div>
-          <h1 class="blog-article-title">Catching Silent Upstream Bugs &amp; Environment Drift in Autonomous Loops</h1>
-          <p class="blog-article-dek">Why closed-loop self-improvement requires fail-closed schema validation, immutable candidate digests, and same-round paired controls.</p>
-        </header>
-        <div class="blog-prose">
-          <h3>Filtering Non-Stationary Container Drift on WildClawBench</h3>
-          <p>In live software and multimodal container pools, background service latency and container load fluctuate over multi-day runs. On <b>WildClawBench × Qwen3.8-27B</b> (2-layer <code>Claude Sonnet 5.5</code>, initial baseline <code>0.149</code>), candidate checkpoints in R4 and R5 scored <code>0.170</code> and <code>0.181</code> — seemingly beating the initial baseline by +21%. Yet Multivac-RSI’s mandatory <b>same-round paired baseline</b> revealed negative concurrent deltas (<code>-0.026</code> and <code>-0.005</code>), catching an environment-drift false positive automatically. Only after pruning training data to verified executed traces did R6 (<code>0.178</code>, <code>+0.029</code> paired) and 3-layer <code>Gemini 4</code> R7 (<code>+0.069</code> paired) register genuine dual-positive gains.</p>
-          <h3>Five Real Silent Upstream Failures Caught by Host Adapters</h3>
-          <p>Integrating 47 open-source ML and evaluation frameworks inside offline containers surfaced five silent upstream failure modes that would otherwise corrupt autonomous search:</p>
+          <h3>2. Training and Evaluation Constitute 95.5% of Wall-Clock Spend</h3>
+          <p>Across the entire platform, <b>95.5%</b> of runtime is spent in <b>Change</b> (<code>41.5%</code>, <code>422.3h</code>) and <b>Experiment</b> (<code>54.0%</code>, <code>549.7h</code>):</p>
           <ul>
-            <li><b>Silent <code>0.0</code> aggregation on missing offline assets:</b> Missing NLTK <code>punkt_tab</code> inside offline <code>EvalScope</code> logged per-sample warnings while silently emitting <code>0.0</code> and collapsing 13 metric keys into 2.</li>
-            <li><b>Chat-template return-shape drift:</b> <code>transformers</code> v5 + <code>TRL</code> changed <code>apply_chat_template</code> output structure, causing sequence-length filters to count dictionary keys (2) instead of token IDs and report zero dropped rows.</li>
-            <li><b>Exit-code-zero judge fallback:</b> When an LLM judge endpoint was unreachable, <code>VLMEvalKit</code> exited with status <code>0</code> and wrote a header-only CSV.</li>
-            <li><b>Unescaped model-ID checkpoint paths:</b> Slashes in served model identifiers were interpolated directly into file paths by <code>tau-bench</code>, discarding a completed 24-turn evaluation on save.</li>
-            <li><b>Import-time bytecode digest drift:</b> Importing task modules in <code>lmms-eval</code> wrote <code>__pycache__</code> into read-checked task directories, triggering false candidate-digest mismatches until isolated in read-only mounts.</li>
+            <li><b>CPU-only workloads (<code>41.4 min/round</code>):</b> <code>Change</code> (<code>46.8%</code>) and <code>Experiment</code> (<code>45.8%</code>) split runtime almost evenly — balancing local C++ solver synthesis and multi-candidate population probes (<code>78.3h</code> internal probes + <code>103.7h</code> gate scoring).</li>
+            <li><b>GPU-required workloads (<code>200.2 min/round</code>, <code>4.8×</code> slower):</b> <code>Change</code> and <code>Experiment</code> together consume <b>97.3%</b> of runtime (<code>38.1%</code> and <code>59.2%</code>). Interactive desktop VM and live container evaluations drive <code>Experiment</code> to <code>67.5%</code> across VLM/CUA benchmarks (up to <code>92.5%</code> on 30-VM OSWorld evaluation), whereas leased 3D simulator demonstration collection and policy training dominate embodied SmolVLA runs (<code>87.3%</code> in <code>Change</code>).</li>
           </ul>
+          <p>These measurements indicate that scaling next-generation RSI systems depends far less on accelerating prompt-level control loops and far more on elastic resource scheduling, zero-idle GPU leasing, and lighter, well-aligned proxy evaluators.</p>
         </div>
+
         <div class="blog-nav-foot">
-          <button type="button" class="spa-inline-link" data-open-post="meta-control-plateaus">← Prev: 3-Layer Meta-Control</button>
+          <button type="button" class="spa-inline-link" data-open-post="behavioral-stalls">← Prev: Codex Behavioral Stalls</button>
           <button type="button" class="spa-inline-link" data-close-post>Back to All Articles ↑</button>
         </div>
       </article>
@@ -6361,7 +6531,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "m1.inspectCfg": "Inspect committed run_config.json examples (Single-layer · 3-layer stack · 27B SFT)",
 
       "m2.kicker": "02 · Architecture",
-      "m2.h2": "One task-agnostic core. Six pluggable abstractions.",
+      "m2.h2": "One unified gate.",
       "m2.p": "<code>src/multivac_rsi/</code> contains zero benchmark names or vendor branches: it owns multi-layer scheduling, the SHA-256 content-addressed <code>ObjectStore</code>, the fail-closed gate, and the zero-retention web console. Every cluster scheduler, evolutionary library, training backend, and domain benchmark ships as an independent package under <code>plugins/multivac-rsi-*</code> discovered via Python <code>entry_points</code>.",
       "m2.th1": "Plane", "m2.th2": "Shipped in Pure Core & 20 Plugins", "m2.th3": "Bring Your Own (Typed Protocol)",
       "m2.b1": "Any SSH, Slurm, Kubernetes, or lab-device backend implementing <code>ComputeBackend</code>",
@@ -6423,7 +6593,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "hl.c4.h": "Task-Agnostic Loop + Isolated Goal-Driven Evaluation",
       "hl.c4.p": "The loop core contains zero task-specific hardcoding: declare any objective, budget, and isolated evaluation suite in one configuration to drive telecom routing, multimodal speech, molecular chemistry, desktop GUI automation, or self-training.",
       "m1.inspectCfg": "View run_config.json examples (Solver · 3-Layer Stack · 27B SFT)",
-      "m2.kicker": "02 · Architecture", "m2.h2": "One task-agnostic core. Six pluggable abstractions.", "m2.sub": "The core engine contains zero benchmark-specific branches. Every execution medium, Agent harness, loop operation, trainer, evaluator, and task connects through six modular contracts.",
+      "m2.kicker": "02 · Architecture", "m2.h2": "One unified gate.", "m2.sub": "The core engine contains zero benchmark-specific branches. Every execution medium, Agent harness, loop operation, trainer, evaluator, and task connects through six modular contracts.",
       "m3.kicker": "03 · Isolation & Gate", "m3.h2": "One fail-closed gate between Agents, compute, and evaluation.", "m3.sub": "Agents run inside credential-free sandboxes and never hold cluster keys or mount held-out test splits; every privileged request crosses a single Gate while training GPUs lease on demand and release immediately.",
       "m4.kicker": "04 · Six-Slot Algebra", "m4.h2": "Individual algorithms, algorithm libraries, and free Agents on six slots.", "m4.sub": "Run concrete algorithms (GEPA, ACE) and free or hybrid Agents directly on the six ring positions, or mount algorithm libraries — RSIHub (Hill Climb, HyperAgents) and FlashRSI (OPRO) — through the exact same slot contract.",
       "m5.kicker": "05 · Depth & Weights", "m5.h2": "Outer rings rewrite inner rings. Open models evolve their own weights.", "m5.sub": "Outer meta-loops commit rewritten harnesses and schedules atomically between rounds, while open models synthesize trajectories and update weights on on-demand GPUs with zero idle hold.",
@@ -15726,6 +15896,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const blogOutlineLinks = Array.from(document.querySelectorAll("#view-blog [data-blog-nav]"));
 
   function setBlogPost(slug, pushUrl = false) {
+    if (slug === "cost-analysis") slug = "runtime-breakdown";
     currentPost = slug || null;
     if (blogIndexWrap) blogIndexWrap.classList.toggle("is-hidden", !!currentPost);
     blogReaders.forEach(art => {
