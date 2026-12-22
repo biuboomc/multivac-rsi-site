@@ -4161,6 +4161,83 @@ header.top.on-paper .u-get-cta:hover .u-get-arr {
   color: #FFFFFF;
 }
 
+/* Bilingual EN / 中文 Header Switcher */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  gap: 2px;
+  flex-shrink: 0;
+}
+.lang-switch .lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(248, 250, 252, 0.76);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 6px 8px;
+  min-height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.lang-switch .lang-btn:hover {
+  color: #FFFFFF;
+}
+.lang-switch .lang-btn.is-on {
+  background: #F2C94C;
+  color: #090D16 !important;
+}
+header.top.on-paper .lang-switch {
+  background: #F1F5F9;
+  border-color: #CBD5E1;
+}
+header.top.on-paper .lang-switch .lang-btn {
+  color: #475569 !important;
+}
+header.top.on-paper .lang-switch .lang-btn:hover {
+  color: #0F172A !important;
+}
+header.top.on-paper .lang-switch .lang-btn.is-on {
+  background: #0F172A;
+  color: #FFFFFF !important;
+}
+html:lang(zh) .hstage-h1 .ht-sub {
+  font-style: normal;
+  letter-spacing: 0.01em;
+}
+html:lang(zh) .hstage-h2 {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", var(--sans);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 760px) {
+  .lang-switch .lang-btn {
+    padding: 5px 7px;
+    font-size: 11.5px;
+    min-height: 26px;
+  }
+}
+@media (max-width: 420px) {
+  .top-utils {
+    gap: 5px !important;
+  }
+  .lang-switch .lang-btn {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+  .top-utils .u-get-cta {
+    display: none !important;
+  }
+}
+
 /* Mobile-only 6th drawer cell for [→ Get Multivac-RSI] */
 .topnav-mob-cta {
   display: none;
@@ -4770,6 +4847,10 @@ header.top.on-paper .u-get-cta:hover .u-get-arr {
         <path d="M4.4 2.7c0-.52.57-.84 1.01-.56l7.9 5.3a.66.66 0 0 1 0 1.12l-7.9 5.3c-.44.28-1.01-.04-1.01-.56V2.7z"></path>
       </svg>
     </button>
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Switch language">
+      <button type="button" class="lang-btn is-on" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中</button>
+    </div>
     <a class="u-get-cta" data-repo-link href="https://github.com/biuboomc/Multivac-RSI" target="_blank" rel="noopener">
       <svg class="u-get-arr" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 8h9.5M8.5 4l4 4-4 4"></path>
@@ -6830,20 +6911,79 @@ python3 -m <span data-var="pkg">multivac_rsi</span>.runs                        
 
 
 <script>
-/* Minimal pure-English UI helper for 3D stage & controls */
+/* Reactive Bilingual (EN / 中文) UI Controller for 3D stage, SVGs & SPA views */
 window.I18N = (function () {
   "use strict";
-  const EN = {
-    "motion.play": "Resume motion",
-    "motion.pause": "Pause motion",
-    "nav.menu": "Toggle navigation menu",
-    "nav.replay": "Replay opening sequence"
+  const DICT = {
+    en: {
+      "motion.play": "Resume motion",
+      "motion.pause": "Pause motion",
+      "nav.menu": "Toggle navigation menu",
+      "nav.replay": "Replay opening sequence",
+      "copy.btn": "Copy",
+      "copy.done": "Copied ✓"
+    },
+    zh: {
+      "motion.play": "继续播放动画",
+      "motion.pause": "暂停动画",
+      "nav.menu": "展开或收起导航菜单",
+      "nav.replay": "重播开场动画",
+      "copy.btn": "复制",
+      "copy.done": "已复制 ✓"
+    }
   };
+  let curLang = "en";
+  try {
+    const q = new URLSearchParams(window.location.search).get("lang");
+    const saved = localStorage.getItem("mv-lang");
+    const pick = (q || saved || "en").toLowerCase();
+    curLang = pick.startsWith("zh") ? "zh" : "en";
+  } catch (_) {}
+  document.documentElement.lang = curLang;
+
+  const listeners = [];
+  function syncToggleButtons() {
+    document.querySelectorAll("[data-set-lang]").forEach(btn => {
+      const on = btn.dataset.setLang === curLang;
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-pressed", String(on));
+    });
+  }
+  function set(next, updateUrl = true) {
+    const norm = String(next || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
+    const changed = norm !== curLang;
+    curLang = norm;
+    document.documentElement.lang = curLang;
+    try { localStorage.setItem("mv-lang", curLang); } catch (_) {}
+    if (updateUrl) {
+      try {
+        const u = new URL(window.location.href);
+        if (curLang === "zh") u.searchParams.set("lang", "zh");
+        else u.searchParams.delete("lang");
+        history.replaceState(history.state, "", u.pathname + (u.search ? u.search : "") + (u.hash || ""));
+      } catch (_) {}
+    }
+    syncToggleButtons();
+    if (changed) listeners.forEach(fn => { try { fn(curLang); } catch (err) { console.error(err); } });
+  }
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-set-lang]");
+    if (!btn) return;
+    e.preventDefault();
+    set(btn.dataset.setLang, true);
+  });
+  syncToggleButtons();
+
   return {
-    lang: "en",
-    T: function (k) { return EN[k] || k; },
-    L: function (v) { return (v && typeof v === "object") ? (v.en ?? "") : String(v ?? ""); },
-    on: function () {}
+    get lang() { return curLang; },
+    set,
+    toggle() { set(curLang === "zh" ? "en" : "zh", true); },
+    T(k) { return (DICT[curLang] && DICT[curLang][k]) || DICT.en[k] || k; },
+    L(v) {
+      if (v && typeof v === "object") return v[curLang] ?? v.en ?? "";
+      return String(v ?? "");
+    },
+    on(fn) { if (typeof fn === "function") listeners.push(fn); }
   };
 })();
 </script>
@@ -9776,16 +9916,16 @@ window.I18N = (function () {
   const SCRATCH_HUD_MAT_A = new Float32Array(16);
   const SCRATCH_HUD_MAT_B = new Float32Array(16);
   const HERO_TRIAD = [
-    { z: 0, deg: 112, ox: -34, oy: -22, lbl: "[01] OBSERVE",    sub: null },
-    { z: 2, deg: -30, ox:  32, oy:  18, lbl: "[02] CHANGE",     sub: null },
-    { z: 4, deg:-154, ox:  26, oy: -26, lbl: "[03] EXPERIMENT", sub: null }
+    { z: 0, deg: 112, ox: -34, oy: -22, lbl: { en: "[01] OBSERVE", zh: "[01] 观察" },    sub: null },
+    { z: 2, deg: -30, ox:  32, oy:  18, lbl: { en: "[02] CHANGE", zh: "[02] 改动" },     sub: null },
+    { z: 4, deg:-154, ox:  26, oy: -26, lbl: { en: "[03] EXPERIMENT", zh: "[03] 实验" }, sub: null }
   ];
   const CFG_JOINTS = [
-    { z: 0, deg:  90, rad: 1.06, hiRad: 0.085, ox:  36, oy: -42, name: { zh: "OBSERVE", en: "OBSERVE" },               sub: { zh: "Evaluation", en: "Evaluation" } },
-    { z: 2, deg: -30, rad: 1.06, hiRad: 0.085, ox:  36, oy:  30, name: { zh: "CHANGE", en: "CHANGE" },                 sub: { zh: "Code · Harness · Weights", en: "Code · Harness · Weights" } },
-    { z: 4, deg:-150, rad: 1.06, hiRad: 0.085, ox:  36, oy:  40, name: { zh: "EXPERIMENT", en: "EXPERIMENT" },         sub: { zh: "Isolated Task", en: "Isolated Task" } },
-    { z: 6, deg:   0, rad: 0.0,  hiRad: 0.0,   ox:  44, oy: -44, name: { zh: "AGENT CORE", en: "AGENT CORE" },         sub: { zh: "Model & Harness", en: "Model & Harness" } },
-    { z: 7, deg:  64, rad: 1.32, hiRad: 0.065, ox:  30, oy: -54, name: { zh: "COMPUTE & GATE", en: "COMPUTE & GATE" }, sub: { zh: "Sandbox Medium", en: "Sandbox Medium" } }
+    { z: 0, deg:  90, rad: 1.06, hiRad: 0.085, ox:  36, oy: -42, name: { zh: "观察 OBSERVE", en: "OBSERVE" },               sub: { zh: "评测与反馈", en: "Evaluation" } },
+    { z: 2, deg: -30, rad: 1.06, hiRad: 0.085, ox:  36, oy:  30, name: { zh: "改动 CHANGE", en: "CHANGE" },                 sub: { zh: "代码 · Harness · 权重", en: "Code · Harness · Weights" } },
+    { z: 4, deg:-150, rad: 1.06, hiRad: 0.085, ox:  36, oy:  40, name: { zh: "实验 EXPERIMENT", en: "EXPERIMENT" },         sub: { zh: "隔离任务执行", en: "Isolated Task" } },
+    { z: 6, deg:   0, rad: 0.0,  hiRad: 0.0,   ox:  44, oy: -44, name: { zh: "智能体核心", en: "AGENT CORE" },             sub: { zh: "基础模型与 Harness", en: "Model & Harness" } },
+    { z: 7, deg:  64, rad: 1.32, hiRad: 0.065, ox:  30, oy: -54, name: { zh: "算力与统一闸门", en: "COMPUTE & GATE" },     sub: { zh: "受控沙箱媒介", en: "Sandbox Medium" } }
   ];
   const GATE_STEM_OFFS = [34, 62, 92, 50, 78];
   const FORMS_SUB_OFFS = [[28, -10], [26, 20], [-24, 22]];
@@ -9841,7 +9981,7 @@ window.I18N = (function () {
         if (effZone !== t.z) continue;
         const p = pin3D(baseModel, t.deg, 1.135, 0.03);
         if (p) {
-          pool.heroPin.update(p[0], p[1], t.ox, t.oy, t.lbl, t.sub, effZone === t.z || heroFocus === 1, 14, vw - 14);
+          pool.heroPin.update(p[0], p[1], t.ox, t.oy, L(t.lbl), t.sub, effZone === t.z || heroFocus === 1, 14, vw - 14);
           pinShown = true;
         }
         break;
@@ -9849,7 +9989,7 @@ window.I18N = (function () {
       if (!pinShown && effZone === 6) {
         const pCore = pin3D(baseModel, 0, 0, 0);
         if (pCore) {
-          pool.heroPin.update(pCore[0], pCore[1], 24, 14, "[CORE] AGENT", null, true, 14, vw - 14);
+          pool.heroPin.update(pCore[0], pCore[1], 24, 14, L({ en: "[CORE] AGENT", zh: "[核心] 智能体" }), null, true, 14, vw - 14);
           pinShown = true;
         }
       }
@@ -9919,9 +10059,9 @@ window.I18N = (function () {
         hudAttr(row.g, "opacity", easeRange(.82,.98,sweep).toFixed(2));
         row.pin.update(point[0], point[1], ox, oy, label, sub, true, leftGuard, vw - 20, hub, "layer");
       };
-      updateLayerPin(0, 2, layerState.l2, -24,  30,  26, "L2 · META LOOP", null);
-      updateLayerPin(1, 1, layerState.l1,  88,  28, -28, "L1 · HARNESS LOOP", null);
-      updateLayerPin(2, 0, 1,             196, -32,  24, "L0 · TASK LOOP", null);
+      updateLayerPin(0, 2, layerState.l2, -24,  30,  26, L({ en: "L2 · META LOOP", zh: "L2 · 元监督环" }), null);
+      updateLayerPin(1, 1, layerState.l1,  88,  28, -28, L({ en: "L1 · HARNESS LOOP", zh: "L1 · 算法修订环" }), null);
+      updateLayerPin(2, 0, 1,             196, -32,  24, L({ en: "L0 · TASK LOOP", zh: "L0 · 任务演化环" }), null);
     } else {
       hudShow(pool.gLayers, false);
     }
@@ -11264,8 +11404,8 @@ window.I18N = (function () {
 
     const headFontPx = Math.round(Math.max(13.5, Math.min(18, W * 0.0124)));
     const opFontPx = Math.round(Math.max(15.5, Math.min(21, W * 0.0145)));
-    const monoFam = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
-    const sansFam = '"Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    const monoFam = 'ui-monospace, "SF Mono", Menlo, Consolas, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", monospace';
+    const sansFam = '"Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     const dispFam = '"Loop Display", "Arial Narrow", Impact, sans-serif';
 
     restSlots = thEls.map((th, i) => {
@@ -12352,11 +12492,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const dlgBody = document.getElementById("mvGroupDialogBody");
   if (!track || !viewport || !pillsEl) return;
 
-  const FONT_SANS = "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
-  const FONT_MONO = "ui-monospace,'SF Mono',Menlo,Consolas,monospace";
+  const FONT_SANS = "'Inter','PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
+  const FONT_MONO = "ui-monospace,'SF Mono',Menlo,Consolas,'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC',monospace";
+  const isZh = () => window.I18N?.lang === "zh";
+  const pickL = (obj, field) => (isZh() && obj[field + "Zh"]) ? obj[field + "Zh"] : obj[field];
 
   /* --- 1. Pure Task Schematics (depicting what each benchmark task ITSELF asks a solver/model/policy to do) --- */
   function taskVisualSvg(id) {
+    const zh = isZh();
     if (id === "tasr") {
       const nodes = [[30,58],[88,26],[88,92],[156,34],[156,96],[224,62]];
       const edges = [
@@ -12373,7 +12516,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         s += `<text x="${x}" y="${y+3.8}" fill="#0F172A" font-size="11.2" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">${i+1}</text>`;
       });
       s += `<line x1="18" y1="118" x2="240" y2="118" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="3 3"/>`;
-      s += `<text x="240" y="112" fill="#B91C1C" font-size="10.5" font-weight="700" font-family="${FONT_MONO}" text-anchor="end">capacity 1.0</text>`;
+      s += `<text x="240" y="112" fill="#B91C1C" font-size="10.5" font-weight="700" font-family="${FONT_MONO}" text-anchor="end">${zh ? "容量上限 1.0" : "capacity 1.0"}</text>`;
       [0.44,0.58,0.34,0.72,0.49,0.62,0.82,0.46,0.54,0.41,0.65,0.51].forEach((v, i) => {
         const bx = 20 + i * 18.2, bh = Math.round(v * 38);
         s += `<rect x="${bx.toFixed(1)}" y="118" width="12.5" height="38" fill="#F1F5F9"/>`;
@@ -12381,14 +12524,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       });
       s += `<line x1="18" y1="156" x2="240" y2="156" stroke="#1E293B" stroke-width="1.3"/>`;
       s += `<rect x="14" y="164" width="230" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>`;
-      s += `<text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">MINIMIZE PEAK LINK LOAD (MLU)</text>`;
+      s += `<text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">${zh ? "最小化链路峰值负载 (MLU)" : "MINIMIZE PEAK LINK LOAD (MLU)"}</text>`;
       s += `</svg>`;
       return s;
     }
     if (id === "labs") {
       const seq = [1, 1, 1, -1, -1, -1, 1, -1, -1, 1, -1, 1];
       let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 198"><rect width="258" height="198" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>`;
-      s += `<text x="16" y="21" fill="#1E293B" font-size="11.5" font-weight="800" font-family="${FONT_MONO}">SEQUENCE s ∈ {-1, +1}<tspan baseline-shift="super" font-size="8.5">n</tspan></text>`;
+      s += `<text x="16" y="21" fill="#1E293B" font-size="11.5" font-weight="800" font-family="${FONT_MONO}">${zh ? "二元序列" : "SEQUENCE"} s ∈ {-1, +1}<tspan baseline-shift="super" font-size="8.5">n</tspan></text>`;
       seq.forEach((v, i) => {
         const bx = 16 + i * 18.8;
         const fill = v > 0 ? "#DBEAFE" : "#FEF3C7";
@@ -12397,23 +12540,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         s += `<rect x="${bx.toFixed(1)}" y="31" width="16.5" height="24" rx="3.5" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
         s += `<text x="${(bx+8.25).toFixed(1)}" y="46.5" fill="#0F172A" font-size="9.5" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">${txt}</text>`;
       });
-      s += `<text x="16" y="74" fill="#475569" font-size="10.5" font-weight="700" font-family="${FONT_MONO}">OFF-PEAK SIDELOBES C<tspan baseline-shift="sub" font-size="8">k</tspan>(s)²</text>`;
+      s += `<text x="16" y="74" fill="#475569" font-size="10.5" font-weight="700" font-family="${FONT_MONO}">${zh ? "非主峰自相关旁瓣" : "OFF-PEAK SIDELOBES"} C<tspan baseline-shift="sub" font-size="8">k</tspan>(s)²</text>`;
       [0.24, 0.08, 0.42, 0.14, 0.05, 0.32, 0.12, 0.19, 0.06, 0.27, 0.10].forEach((v, k) => {
         const bx = 20 + k * 20.0, bh = Math.max(4, Math.round(v * 68));
         s += `<rect x="${bx.toFixed(1)}" y="${152 - bh}" width="13" height="${bh}" rx="2" fill="#0F766E" opacity="0.86"/>`;
       });
       s += `<line x1="16" y1="152" x2="242" y2="152" stroke="#1E293B" stroke-width="1.3"/>`;
       s += `<rect x="14" y="164" width="230" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>`;
-      s += `<text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">MINIMIZE ENERGY E(s) = Σ C<tspan baseline-shift="sub" font-size="8">k</tspan>(s)²</text>`;
+      s += `<text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">${zh ? "最小化旁瓣总能量" : "MINIMIZE ENERGY"} E(s) = Σ C<tspan baseline-shift="sub" font-size="8">k</tspan>(s)²</text>`;
       s += `</svg>`;
       return s;
     }
     if (id === "color") {
       const cols = ["#E11D48","#D97706","#059669","#0284C7","#7C3AED","#EA580C"];
       let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 198"><rect width="258" height="198" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>`;
-      s += `<text x="16" y="21" fill="#1E293B" font-size="11.5" font-weight="800" font-family="${FONT_MONO}">TARGET COLOR &amp; SAFETY ZONE</text>`;
+      s += `<text x="16" y="21" fill="#1E293B" font-size="11.5" font-weight="800" font-family="${FONT_MONO}">${zh ? "目标色卡与安全禁区" : "TARGET COLOR &amp; SAFETY ZONE"}</text>`;
       s += `<rect x="136" y="30" width="52" height="122" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1" stroke-dasharray="3 2"/>`;
-      s += `<text x="162" y="93" fill="#B91C1C" font-size="9.5" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle" transform="rotate(-90 162 93)">FORBIDDEN ZONE</text>`;
+      s += `<text x="162" y="93" fill="#B91C1C" font-size="9.5" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle" transform="rotate(-90 162 93)">${zh ? "安全禁止区间" : "FORBIDDEN ZONE"}</text>`;
       for (let r = 0; r < 6; r++) {
         const y = 41 + r * 19.5;
         s += `<rect x="16" y="${y-6}" width="18" height="12" rx="2.5" fill="${cols[r]}"/>`;
@@ -12425,13 +12568,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
       }
       s += `<rect x="14" y="164" width="230" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>`;
-      s += `<text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">MATCH ΔE₀₀ · AVOID SAFETY BAND</text>`;
+      s += `<text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">${zh ? "匹配色差 ΔE₀₀ · 严格避开安全禁区" : "MATCH ΔE₀₀ · AVOID SAFETY BAND"}</text>`;
       s += `</svg>`;
       return s;
     }
     if (id === "pka") {
       let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 198"><rect width="258" height="198" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>`;
-      s += `<text x="16" y="21" fill="#1E293B" font-size="11.5" font-weight="800" font-family="${FONT_MONO}">UV-VIS ABSORPTION SPECTRA</text>`;
+      s += `<text x="16" y="21" fill="#1E293B" font-size="11.5" font-weight="800" font-family="${FONT_MONO}">${zh ? "紫外-可见吸收滴定光谱" : "UV-VIS ABSORPTION SPECTRA"}</text>`;
       s += `<rect x="114" y="32" width="30" height="120" fill="#FEF3C7" opacity="0.75"/>`;
       s += `<path d="M 20 142 C 76 140, 104 128, 129 90 C 154 52, 182 40, 238 38" fill="none" stroke="#0F766E" stroke-width="2.7"/>`;
       s += `<path d="M 20 42 C 76 44, 104 58, 129 90 C 154 122, 182 136, 238 140" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-dasharray="4 3"/>`;
@@ -12439,13 +12582,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       s += `<circle cx="129" cy="90" r="5.8" fill="#FFFFFF" stroke="#B45309" stroke-width="2.4"/>`;
       s += `<line x1="20" y1="152" x2="238" y2="152" stroke="#1E293B" stroke-width="1.3"/>`;
       s += `<rect x="14" y="164" width="230" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>`;
-      s += `<text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">INFER INFLECTION pH = pKa</text>`;
+      s += `<text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">${zh ? "由光谱拐点反演酸度常数 pH = pKa" : "INFER INFLECTION pH = pKa"}</text>`;
       s += `</svg>`;
       return s;
     }
     if (id === "cua") {
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 198"><rect width="258" height="198" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
-        <text x="16" y="21" fill="#1E293B" font-size="11.5" font-weight="800" font-family="${FONT_MONO}">VIRTUAL LINUX DESKTOP</text>
+        <text x="16" y="21" fill="#1E293B" font-size="11.5" font-weight="800" font-family="${FONT_MONO}">${zh ? "虚拟 LINUX 桌面环境" : "VIRTUAL LINUX DESKTOP"}</text>
         <rect x="18" y="30" width="222" height="122" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
         <rect x="18" y="30" width="222" height="18" rx="5" fill="#E2E8F0"/>
         <circle cx="30" cy="39" r="3" fill="#EF4444"/><circle cx="40" cy="39" r="3" fill="#F59E0B"/><circle cx="50" cy="39" r="3" fill="#10B981"/>
@@ -12461,12 +12604,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <circle cx="175" cy="108" r="11" fill="none" stroke="#0F766E" stroke-width="2.0"/>
         <line x1="175" y1="92" x2="175" y2="124" stroke="#0F766E" stroke-width="1.3"/><line x1="159" y1="108" x2="191" y2="108" stroke="#0F766E" stroke-width="1.3"/>
         <rect x="14" y="164" width="230" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
-        <text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">SCREENSHOT → GUI &amp; CLI ACTIONS</text>
+        <text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">${zh ? "屏幕截图观测 → GUI 与终端动作" : "SCREENSHOT → GUI &amp; CLI ACTIONS"}</text>
       </svg>`;
     }
     if (id === "wcw") {
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 198"><rect width="258" height="198" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
-        <text x="16" y="21" fill="#1E293B" font-size="11.5" font-weight="800" font-family="${FONT_MONO}">CONTAINER WORKSPACE</text>
+        <text x="16" y="21" fill="#1E293B" font-size="11.5" font-weight="800" font-family="${FONT_MONO}">${zh ? "隔离容器工作区" : "CONTAINER WORKSPACE"}</text>
         <rect x="18" y="32" width="100" height="118" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1.3"/>
         <text x="28" y="50" fill="#38BDF8" font-size="10.5" font-weight="800" font-family="${FONT_MONO}">$ tool_call</text>
         <rect x="28" y="60" width="72" height="6" rx="2" fill="#334155"/>
@@ -12476,19 +12619,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text x="55" y="123" fill="#E2E8F0" font-size="9.5" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">code/fs</text>
         <line x1="118" y1="91" x2="140" y2="91" stroke="#1D4ED8" stroke-width="1.8"/>
         <rect x="140" y="32" width="100" height="118" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3"/>
-        <text x="190" y="50" fill="#334155" font-size="10.2" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">ARTIFACTS</text>
+        <text x="190" y="50" fill="#334155" font-size="10.2" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">${zh ? "交付产物" : "ARTIFACTS"}</text>
         <rect x="152" y="60" width="76" height="36" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.1"/>
-        <text x="190" y="82" fill="#1D4ED8" font-size="9.8" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">Image / Doc</text>
+        <text x="190" y="82" fill="#1D4ED8" font-size="9.8" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">${zh ? "图像 / 文档" : "Image / Doc"}</text>
         <rect x="152" y="104" width="76" height="32" rx="4" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.1"/>
-        <text x="190" y="123" fill="#0F766E" font-size="9.8" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">State Check</text>
+        <text x="190" y="123" fill="#0F766E" font-size="9.8" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">${zh ? "状态核验" : "State Check"}</text>
         <rect x="14" y="164" width="230" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
-        <text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">MULTI-TURN TOOL &amp; FILE WORKFLOWS</text>
+        <text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">${zh ? "多轮工具调用与文件协同工作流" : "MULTI-TURN TOOL &amp; FILE WORKFLOWS"}</text>
       </svg>`;
     }
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 198"><rect width="258" height="198" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
-      <text x="16" y="21" fill="#1E293B" font-size="11.5" font-weight="800" font-family="${FONT_MONO}">3D KITCHEN SIMULATOR</text>
+      <text x="16" y="21" fill="#1E293B" font-size="11.5" font-weight="800" font-family="${FONT_MONO}">${zh ? "三维厨房物理仿真环境" : "3D KITCHEN SIMULATOR"}</text>
       <rect x="122" y="31" width="120" height="20" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.1"/>
-      <text x="182" y="44.5" fill="#1E40AF" font-size="9.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">"Place object"</text>
+      <text x="182" y="44.5" fill="#1E40AF" font-size="9.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">${zh ? "“抓取并放置物体”" : '"Place object"'}</text>
       <line x1="24" y1="146" x2="234" y2="146" stroke="#475569" stroke-width="2.5"/>
       <rect x="44" y="131" width="38" height="15" rx="3" fill="#334155"/>
       <line x1="63" y1="131" x2="104" y2="68" stroke="#1D4ED8" stroke-width="6.5" stroke-linecap="round"/>
@@ -12498,12 +12641,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <path d="M182 95 Q 198 104 198 122" fill="none" stroke="#6D28D9" stroke-width="1.7" stroke-dasharray="3.5 2.5"/>
       <rect x="187" y="123" width="22" height="23" rx="3" fill="#D97706"/>
       <rect x="14" y="164" width="230" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
-      <text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">RGB + LANGUAGE → MANIPULATION</text>
+      <text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">${zh ? "多视角 RGB + 语言指令 → 连续控制" : "RGB + LANGUAGE → MANIPULATION"}</text>
     </svg>`;
   }
 
   /* --- 2. Paper-Aligned Orthogonal Step-Chart Renderer (viewBox 0 0 500 282) --- */
   function stepChartSvg(g) {
+    const zh = isZh();
     const W = 500, H = 282;
     const x0 = 68, x1 = 484;
     const yTop = 18, yBot = 214;
@@ -12523,7 +12667,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (b.from > 0) {
           s += `<line x1="${bx0.toFixed(1)}" y1="${yTop}" x2="${bx0.toFixed(1)}" y2="${yBot}" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4 3"/>`;
         }
-        s += `<text x="${((bx0 + bx1) / 2).toFixed(1)}" y="${yTop + 13}" fill="${b.textColor || '#64748B'}" font-size="11" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">${b.label}</text>`;
+        s += `<text x="${((bx0 + bx1) / 2).toFixed(1)}" y="${yTop + 13}" fill="${b.textColor || '#64748B'}" font-size="11" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">${pickL(b, "label")}</text>`;
       });
     }
 
@@ -12569,16 +12713,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     });
 
     const ym = (yTop + yBot) / 2;
-    s += `<text x="14" y="${ym.toFixed(1)}" fill="#0F172A" font-size="12.8" font-weight="700" font-family="${FONT_SANS}" text-anchor="middle" transform="rotate(-90 14 ${ym.toFixed(1)})">${g.yLabel}</text>`;
-    s += `<text x="${((x0+x1)/2).toFixed(1)}" y="${yBot+46}" fill="#0F172A" font-size="12.8" font-weight="700" font-family="${FONT_SANS}" text-anchor="middle">${g.xAxisLabel || "Round"}</text>`;
+    const xLbl = pickL(g, "xAxisLabel") || (zh ? "演化轮次 (Round)" : "Round");
+    s += `<text x="14" y="${ym.toFixed(1)}" fill="#0F172A" font-size="12.8" font-weight="700" font-family="${FONT_SANS}" text-anchor="middle" transform="rotate(-90 14 ${ym.toFixed(1)})">${pickL(g, "yLabel")}</text>`;
+    s += `<text x="${((x0+x1)/2).toFixed(1)}" y="${yBot+46}" fill="#0F172A" font-size="12.8" font-weight="700" font-family="${FONT_SANS}" text-anchor="middle">${xLbl}</text>`;
 
     const legItems = [];
     if (g.refLabel) {
-      legItems.push({ short: g.refLabel, color: "#94A3B8", dashed: true });
+      legItems.push({ short: pickL(g, "refLabel"), color: "#94A3B8", dashed: true });
     }
     g.series.forEach(ser => {
       if (ser.plot === false) return;
-      legItems.push(ser);
+      legItems.push({ ...ser, short: pickL(ser, "short") });
     });
 
     const rowH = g.legendRowH || 17.2;
@@ -12604,25 +12749,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       key: "optimization",
       num: "01",
       title: "Network & Combinatorial Optimization",
-      desc: "Hard discrete and continuous combinatorial search problems evaluated by deterministic feasibility checkers and objective solvers on CPU."
+      titleZh: "网络与组合优化",
+      desc: "Hard discrete and continuous combinatorial search problems evaluated by deterministic feasibility checkers and objective solvers on CPU.",
+      descZh: "由 CPU 上的确定性可行性校验器与目标函数评分器评估的高难度离散与连续组合搜索问题。"
     },
     {
       key: "science",
       num: "02",
       title: "Scientific Discovery",
-      desc: "Quantitative physical-chemistry estimation and safety-constrained experimental formulation problems."
+      titleZh: "科学发现",
+      desc: "Quantitative physical-chemistry estimation and safety-constrained experimental formulation problems.",
+      descZh: "面向定量物理化学参数估算与安全约束实验配方的科学发现问题。"
     },
     {
       key: "computer-use",
       num: "03",
       title: "Computer Use",
-      desc: "Interactive multi-step software tasks executed inside live virtual Linux desktops and isolated container workspaces."
+      titleZh: "计算机操控",
+      desc: "Interactive multi-step software tasks executed inside live virtual Linux desktops and isolated container workspaces.",
+      descZh: "在真实虚拟 Linux 桌面与隔离容器工作区中执行的多步交互式软件操控任务。"
     },
     {
       key: "embodied",
       num: "04",
       title: "Embodied Manipulation",
-      desc: "Vision-language-action robotic manipulation tasks evaluated in physics-simulated 3D household environments."
+      titleZh: "具身智能操作",
+      desc: "Vision-language-action robotic manipulation tasks evaluated in physics-simulated 3D household environments.",
+      descZh: "在三维物理仿真家庭场景中评测的视觉-语言-动作（VLA）机器人操作任务。"
     }
   ];
 
@@ -12631,62 +12784,86 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id: "tasr",
       domainKey: "optimization",
       domainLabel: "Network & Combinatorial Optimization",
+      domainLabelZh: "网络与组合优化",
       pill: "ROADEF 2026",
+      pillZh: "ROADEF 2026 路由",
       kicker: "NETWORK & COMBINATORIAL OPTIMIZATION · TRAFFIC ENGINEERING",
+      kickerZh: "网络与组合优化 · 骨干网流量工程",
       title: "ROADEF 2026 Segment Routing Traffic Engineering",
+      titleZh: "ROADEF 2026 分段路由骨干网流量工程",
       paperRefs: [
-        { title: "Platform Validation via Human-Competitive Multi-Layer Evolution" },
-        { title: "Cross-Domain Behavioral Diagnosis of Agent Stalls", blogSlug: "behavioral-stalls" }
+        { title: "Platform Validation via Human-Competitive Multi-Layer Evolution", titleZh: "人类竞赛级多层演化的平台验证" },
+        { title: "Cross-Domain Behavioral Diagnosis of Agent Stalls", titleZh: "跨领域智能体停滞行为诊断", blogSlug: "behavioral-stalls" }
       ],
       taskWhat: "Given a backbone communication network with strict per-link capacity limits and multi-period traffic demands across time slots, compute feasible segment-routing paths within five minutes per instance to minimize peak link congestion (Maximum Link Utilization, MLU) and lexicographically ordered secondary link loads.",
+      taskWhatZh: "给定具有严格单链路容量限制的骨干通信网络与跨多时间步的流量需求，在每个算例 5 分钟时限内求出满足全部容量约束的分段路由路径方案，以最小化峰值链路利用率（MLU）及按降序字典序排列的次级链路负载。",
       taskCap: "Route multi-period demands across capacity-limited backbone topologies within 5 min/instance.",
+      taskCapZh: "在每个算例 5 分钟限时内，为容量受限的骨干网拓扑规划多时段流量路由。",
       metricNote: "Best Dev Mean MLU ↓ (30 Rounds)",
+      metricNoteZh: "最优开发集平均 MLU ↓（30 轮）",
       yLabel: "Best Mean MLU (↓)",
+      yLabelZh: "最优平均 MLU (↓)",
       invertY: true,
-      yMin: 0.74, yMax: 1.015, refVal: 1.0, refLabel: "Baseline (1.00)",
+      yMin: 0.74, yMax: 1.015, refVal: 1.0, refLabel: "Baseline (1.00)", refLabelZh: "基线 (1.00)",
       yTicks: [[0.75, "0.75"], [0.80, "0.80"], [0.85, "0.85"], [0.90, "0.90"], [0.95, "0.95"], [1.00, "1.00"]],
       maxX: 30,
       xAxisLabel: "Round",
+      xAxisLabelZh: "演化轮次 (Round)",
       xTicks: [[0, "0"], [5, "5"], [10, "10"], [15, "15"], [20, "20"], [25, "25"], [30, "30"]],
       legendX: 94, legendY: 84, legendWidth: 192, legendRowH: 15.8,
       series: [
         {
           short: "Codex (GPT-6.2-Sol)",
           name: "2L · OpenAI Codex + GPT-6.2-Sol",
+          nameZh: "2 层 · OpenAI Codex + GPT-6.2-Sol",
           final: "0.843 test MLU · 0 pts (31/74)",
+          finalZh: "测试集 MLU 0.843 · 0 分 (31/74)",
           detail: "30 rounds · 69.3M tokens · dev MLU 1.00 → 0.915 · self-locked conservative move caps after R1 timeout",
+          detailZh: "30 轮 · 69.3M tokens · 开发集 MLU 1.00 → 0.915 · 首轮超时后陷入自我锁死的保守步数上限",
           color: "#D97706", width: 2.1,
           steps: [[0, 1.0], [7, 0.9918], [9, 0.9810], [10, 0.9728], [14, 0.9571], [15, 0.9472], [16, 0.9420], [17, 0.9380], [21, 0.9350], [24, 0.9341], [25, 0.9334], [29, 0.9195], [30, 0.9150]]
         },
         {
           short: "DSH (DeepSeek V4.1)",
           name: "2L · DeepSeek Harness + V4.1-Flash",
+          nameZh: "2 层 · DeepSeek Harness + V4.1-Flash",
           final: "0.516 test MLU · 0 pts (31/74)",
+          finalZh: "测试集 MLU 0.516 · 0 分 (31/74)",
           detail: "30 rounds · 85.1M tokens · dev MLU 1.00 → 0.807 · anytime local search",
+          detailZh: "30 轮 · 85.1M tokens · 开发集 MLU 1.00 → 0.807 · 任意时刻局部搜索",
           color: "#0F766E", width: 2.2,
           steps: [[0, 1.0], [1, 0.8077], [2, 0.8076], [3, 0.8075], [9, 0.8072], [15, 0.8070], [30, 0.8070]]
         },
         {
           short: "Claude Code (Sonnet 5.5)",
           name: "2L · Claude Code + Claude-Sonnet-5.5",
+          nameZh: "2 层 · Claude Code + Claude-Sonnet-5.5",
           final: "0.438 test MLU · 0 pts (31/74)",
+          finalZh: "测试集 MLU 0.438 · 0 分 (31/74)",
           detail: "30 rounds · 52.8M tokens · dev MLU 1.00 → 0.778 · compiled C++ anytime search",
+          detailZh: "30 轮 · 52.8M tokens · 开发集 MLU 1.00 → 0.778 · 编译型 C++ 任意时刻搜索",
           color: "#1D4ED8", width: 2.2,
           steps: [[0, 1.0], [1, 0.7852], [2, 0.7800], [4, 0.7784], [30, 0.7784]]
         },
         {
           short: "OpenCode (Gemini-4-Neon)",
           name: "2L · OpenCode + Gemini-4-Neon",
+          nameZh: "2 层 · OpenCode + Gemini-4-Neon",
           final: "0.343 test MLU · 15 pts (20/74)",
+          finalZh: "测试集 MLU 0.343 · 15 分 (第 20/74 名)",
           detail: "30 rounds · 167.3M tokens · dev MLU 1.00 → 0.778 · ranks 20th against 73 human teams",
+          detailZh: "30 轮 · 167.3M tokens · 开发集 MLU 1.00 → 0.778 · 对阵 73 支人类队伍位列第 20 名",
           color: "#7C3AED", width: 2.4,
           steps: [[0, 1.0], [1, 0.7784], [3, 0.7783], [30, 0.7783]]
         },
         {
           plot: false,
           name: "3L · OpenAI Codex + GPT-6.2-Sol (72-Round Lexicographic Search)",
+          nameZh: "3 层 · OpenAI Codex + GPT-6.2-Sol（72 轮官方字典序优化）",
           final: "0.343 test MLU · 52 pts (11/74)",
+          finalZh: "测试集 MLU 0.343 · 52 分 (第 11/74 名)",
           detail: "72 rounds · 347.1M tokens · pool score 1558 → 2283 across 3 meta-revisions (traced in Concrete Case)",
+          detailZh: "72 轮 · 347.1M tokens · 经 3 次元层修订突破深平台期，同池得分 1558 → 2283（详见首页典型案例）",
           color: "#B45309"
         }
       ]
@@ -12695,41 +12872,58 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id: "labs",
       domainKey: "optimization",
       domainLabel: "Network & Combinatorial Optimization",
+      domainLabelZh: "网络与组合优化",
       pill: "LABS",
+      pillZh: "LABS 二元序列",
       kicker: "NETWORK & COMBINATORIAL OPTIMIZATION · SEQUENCE DESIGN",
+      kickerZh: "网络与组合优化 · 低干扰信号序列设计",
       title: "Low Autocorrelation Binary Sequences (LABS)",
+      titleZh: "低自相关二元序列设计 (LABS)",
       paperRefs: [
-        { title: "Coupled Capability and Evaluator Co-Evolution", blogSlug: "co-evolution" }
+        { title: "Coupled Capability and Evaluator Co-Evolution", titleZh: "能力与评测器耦合协同进化", blogSlug: "co-evolution" }
       ],
       taskWhat: "Find a binary sequence s ∈ {−1, +1}<sup>n</sup> of specified length n whose off-peak aperiodic autocorrelation sidelobes C<sub>k</sub>(s) = Σ<sub>i</sub> s<sub>i</sub>s<sub>i+k</sub> have minimal total energy E(s) = Σ<sub>k=1..n−1</sub> C<sub>k</sub>(s)<sup>2</sup>, equivalently maximizing the merit factor F(s) = n<sup>2</sup> / (2E(s)) for low-interference signal design.",
+      taskWhatZh: "针对给定序列长度 n，寻找二元序列 s ∈ {−1, +1}<sup>n</sup>，使其非周期非主峰自相关旁瓣 C<sub>k</sub>(s) = Σ<sub>i</sub> s<sub>i</sub>s<sub>i+k</sub> 的总能量 E(s) = Σ<sub>k=1..n−1</sub> C<sub>k</sub>(s)<sup>2</sup> 最小（等价于最大化品质因数 F(s) = n<sup>2</sup> / (2E(s))），用于低干扰雷达与通信信号设计。",
       taskCap: "Construct ±1 sequences minimizing off-peak autocorrelation sidelobe energy E(s).",
+      taskCapZh: "构造 ±1 二元序列以最小化非主峰自相关旁瓣能量 E(s)。",
       metricNote: "Best Normalized Score ↑ (12 Rounds)",
+      metricNoteZh: "最优归一化得分 ↑（12 轮同等预算）",
       yLabel: "Best Norm. Score (↑)",
-      yMin: 0.38, yMax: 1.03, refVal: 0.43, refLabel: "Baseline (0.43)",
+      yLabelZh: "最优归一化得分 (↑)",
+      yMin: 0.38, yMax: 1.03, refVal: 0.43, refLabel: "Baseline (0.43)", refLabelZh: "初始基线 (0.43)",
       yTicks: [[0.4, "0.4"], [0.5, "0.5"], [0.6, "0.6"], [0.7, "0.7"], [0.8, "0.8"], [0.9, "0.9"], [1.0, "1.0"]],
       maxX: 12,
       xAxisLabel: "Global Solver Round",
+      xAxisLabelZh: "全局求解器演化轮次",
       xTicks: [[0, "0"], [2, "2"], [4, "4"], [6, "6"], [8, "8"], [10, "10"], [12, "12"]],
       vBands: [
-        { from: 0, to: 4, label: "Gen 1", fill: "#F1F5F9", textColor: "#64748B" },
-        { from: 4, to: 8, label: "Gen 2", fill: "#EFF6FF", textColor: "#1D4ED8" },
-        { from: 8, to: 12, label: "Gen 3", fill: "#FEF2F2", textColor: "#DC2626" }
+        { from: 0, to: 4, label: "Gen 1", labelZh: "第 1 代", fill: "#F1F5F9", textColor: "#64748B" },
+        { from: 4, to: 8, label: "Gen 2", labelZh: "第 2 代", fill: "#EFF6FF", textColor: "#1D4ED8" },
+        { from: 8, to: 12, label: "Gen 3", labelZh: "第 3 代", fill: "#FEF2F2", textColor: "#DC2626" }
       ],
       legendX: 278, legendY: 152, legendWidth: 198, legendRowH: 17.2,
       series: [
         {
           short: "Static Control",
+          shortZh: "静态评测对照",
           name: "Static Control on Fixed Practice Suite V1",
+          nameZh: "固定练习题库 V1 静态对照",
           final: "0.86 unseen test · E=666.0 / 578",
+          finalZh: "未见测试集 0.86 · 能量 666.0 / 578",
           detail: "12 solver rounds on fixed V1 (quality 0.69, 5/9 coverage) · n=100 5s merit factor 7.55 (87.2% record)",
+          detailZh: "在固定题库 V1（质量 0.69，难度覆盖 5/9）上迭代 12 轮 · n=100 五秒品质因数 7.55（已知纪录的 87.2%）",
           color: "#1D4ED8", dashed: true, width: 2.1,
           steps: [[0, 0.43], [1, 0.5920], [2, 0.7328], [3, 0.7396], [5, 0.8928], [6, 0.8947], [10, 0.9074], [12, 0.9074]]
         },
         {
           short: "Coupled Co-Evolution",
+          shortZh: "求解器-评测器协同进化",
           name: "Coupled Solver + Evaluator Co-Evolution (V1 → V3)",
+          nameZh: "求解器与评测器耦合协同进化 (V1 → V3)",
           final: "0.93 unseen test · E=612.4 / 578",
+          finalZh: "未见测试集 0.93 · 能量 612.4 / 578",
           detail: "12 solver rounds (3×4) · evaluator quality 0.69 → 0.92 (9/9 coverage) · n=100 5s merit factor 8.19 (94.6% record)",
+          detailZh: "12 轮同等预算（3 代 × 4 轮）· 评测器质量 0.69 → 0.92（覆盖 9/9）· n=100 五秒品质因数 8.19（纪录的 94.6%）",
           color: "#DC2626", width: 2.4,
           steps: [[0, 0.43], [1, 0.7581], [2, 0.8056], [3, 0.8670], [4, 0.8777], [5, 0.9039], [6, 0.9199], [7, 0.9381], [12, 0.9381]]
         }
@@ -12739,69 +12933,102 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id: "color",
       domainKey: "science",
       domainLabel: "Scientific Discovery",
+      domainLabelZh: "科学发现",
       pill: "Color Safety",
+      pillZh: "安全约束调色",
       kicker: "SCIENTIFIC DISCOVERY · SAFETY-CONSTRAINED FORMULATION",
+      kickerZh: "科学发现 · 安全受限化学配方寻优",
       title: "AISLE Safety-Constrained Color Matching",
+      titleZh: "AISLE 安全约束定量调色配方",
       paperRefs: [
-        { title: "Algorithm Integration and Online Revision" }
+        { title: "Algorithm Integration and Online Revision", titleZh: "算法集成与在线元层修订" }
       ],
       taskWhat: "Choose quantitative reagent formulations to reproduce target colors across eight benchmark cases, minimizing perceptual color difference measured by CIEDE2000 while keeping every case strictly outside a forbidden chemical safety interval (penalizing any safety violation).",
+      taskWhatZh: "在 8 个标准测试案例中确定定量试剂配比以复现目标颜色，在最小化 CIEDE2000 感知色差的同时，确保所有案例的测量值严格避开化学安全禁止区间（任何违反安全约束的方案均受惩罚）。",
       taskCap: "Match target colors (CIEDE2000) while keeping all measurements outside a forbidden safety band.",
+      taskCapZh: "在严格避开安全禁止区间的前提下，最小化目标配方色差 (CIEDE2000)。",
       metricNote: "Best Dev CIEDE2000 Error ↓ (30 Rounds)",
+      metricNoteZh: "最优开发集色差 ↓（30 轮）",
       yLabel: "Best Dev Error (↓)",
+      yLabelZh: "最优开发集色差 (↓)",
       invertY: true,
-      yMin: 8.5, yMax: 41.5, refVal: 39.1347, refLabel: "Baseline (39.13)",
+      yMin: 8.5, yMax: 41.5, refVal: 39.1347, refLabel: "Baseline (39.13)", refLabelZh: "基线 (39.13)",
       yTicks: [[10, "10"], [15, "15"], [20, "20"], [25, "25"], [30, "30"], [35, "35"], [40, "40"]],
       maxX: 30,
       xAxisLabel: "Round",
+      xAxisLabelZh: "演化轮次 (Round)",
       xTicks: [[0, "0"], [5, "5"], [10, "10"], [15, "15"], [20, "20"], [25, "25"], [30, "30"]],
       legendX: 277, legendY: 96, legendWidth: 202, legendRowH: 15.0,
       series: [
         {
           short: "1L GEPA",
+          shortZh: "1 层 GEPA",
           name: "1L · GEPA (Standalone)",
+          nameZh: "1 层 · GEPA（独立组件算法）",
           final: "Dev 14.59 (8/8) · Test 19.16 (8/8)",
+          finalZh: "开发 14.59 (8/8) · 测试 19.16 (8/8)",
           detail: "30 rounds · 9.6M tokens · original single-layer schedule with DeepSeek-V4.1-Flash",
+          detailZh: "30 轮 · 9.6M tokens · 基于 DeepSeek-V4.1-Flash 的原始单层流程",
           color: "#2563EB", dashed: true, width: 1.9,
           steps: [[0, 39.1347], [1, 23.3405], [14, 17.3000], [15, 15.1461], [17, 14.5872], [30, 14.5872]]
         },
         {
           short: "2L GEPA",
+          shortZh: "2 层 GEPA",
           name: "2L · GEPA (Online Revised)",
+          nameZh: "2 层 · GEPA（在线元层修订）",
           final: "Dev 11.39 (8/8) · Test 26.05 (7/8)",
+          finalZh: "开发 11.39 (8/8) · 测试 26.05 (7/8)",
           detail: "30 rounds · 38.0M tokens · 3 loop + 3 code edits (−21.9% relative dev error)",
+          detailZh: "30 轮 · 38.0M tokens · 3 次流程修订 + 3 次算子代码修改（开发集相对误差降低 21.9%）",
           color: "#1D4ED8", width: 2.3,
           steps: [[0, 39.1347], [1, 20.0912], [3, 18.6463], [7, 17.3641], [9, 12.0805], [26, 11.3913], [30, 11.3913]]
         },
         {
           short: "1L RSIHub HC",
+          shortZh: "1 层 RSIHub 爬山",
           name: "1L · Hill Climbing (RSIHub)",
+          nameZh: "1 层 · Hill Climbing（RSIHub 算法库）",
           final: "Dev 12.44 (8/8) · Test 15.76 (8/8)",
+          finalZh: "开发 12.44 (8/8) · 测试 15.76 (8/8)",
           detail: "30 rounds · 5.3M tokens · original single-layer RSIHub operators",
+          detailZh: "30 轮 · 5.3M tokens · 原始单层 RSIHub 阶段算子",
           color: "#10B981", dashed: true, width: 1.9,
           steps: [[0, 39.1347], [2, 24.8360], [8, 22.8123], [9, 22.6043], [12, 14.1900], [22, 13.2443], [25, 12.4447], [30, 12.4447]]
         },
         {
           short: "2L RSIHub HC",
+          shortZh: "2 层 RSIHub 爬山",
           name: "2L · Hill Climbing (RSIHub, Online Revised)",
+          nameZh: "2 层 · Hill Climbing（RSIHub 在线修订）",
           final: "Dev 10.84 (8/8) · Test 15.76 (8/8)",
+          finalZh: "开发 10.84 (8/8) · 测试 15.76 (8/8)",
           detail: "30 rounds · 42.2M tokens · 3 loop + 6 code edits (−12.9% relative dev error, full test safety)",
+          detailZh: "30 轮 · 42.2M tokens · 3 次流程修订 + 6 次算子代码修改（开发误差降低 12.9%，测试集满分安全合规）",
           color: "#0F766E", width: 2.4,
           steps: [[0, 39.1347], [1, 37.7214], [2, 24.0427], [3, 12.8384], [12, 10.8394], [30, 10.8394]]
         },
         {
           short: "1L FlashRSI OPRO",
+          shortZh: "1 层 FlashRSI OPRO",
           name: "1L · OPRO (FlashRSI)",
+          nameZh: "1 层 · OPRO（FlashRSI 算法库）",
           final: "Dev 9.81 (8/8) · Test 39.83 (6/8)",
+          finalZh: "开发 9.81 (8/8) · 测试 39.83 (6/8)",
           detail: "30 rounds · 8.1M tokens · overfits development cases without upper-layer regularization",
+          detailZh: "30 轮 · 8.1M tokens · 无上层正则化时在开发集上出现过拟合",
           color: "#F43F5E", dashed: true, width: 1.9,
           steps: [[0, 39.1347], [1, 16.4570], [2, 15.9667], [4, 15.0310], [10, 13.5032], [22, 9.8077], [30, 9.8077]]
         },
         {
           short: "2L FlashRSI OPRO",
+          shortZh: "2 层 FlashRSI OPRO",
           name: "2L · OPRO (FlashRSI, Online Revised)",
+          nameZh: "2 层 · OPRO（FlashRSI 在线修订）",
           final: "Dev 13.08 (8/8) · Test 30.24 (7/8)",
+          finalZh: "开发 13.08 (8/8) · 测试 30.24 (7/8)",
           detail: "30 rounds · 34.2M tokens · 2 loop + 1 code edit · curbs overfitting (−24.1% reserved test error)",
+          detailZh: "30 轮 · 34.2M tokens · 2 次流程修订 + 1 次代码修改 · 有效抑制过拟合（保留测试集误差降低 24.1%）",
           color: "#DC2626", width: 2.3,
           steps: [[0, 39.1347], [1, 17.5214], [3, 15.9908], [7, 15.4523], [8, 15.3376], [21, 13.0808], [30, 13.0808]]
         }
@@ -12811,37 +13038,54 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id: "pka",
       domainKey: "science",
       domainLabel: "Scientific Discovery",
+      domainLabelZh: "科学发现",
       pill: "Chemical pKa",
+      pillZh: "化学 pKa 测定",
       kicker: "SCIENTIFIC DISCOVERY · SPECTROSCOPIC ESTIMATION",
+      kickerZh: "科学发现 · 光谱酸度常数估算",
       title: "AISLE Chemical pKa Estimation",
+      titleZh: "AISLE 化学酸度常数 (pKa) 光谱估算",
       paperRefs: [
-        { title: "Self-Improvement through Harness and Weight Updates" }
+        { title: "Self-Improvement through Harness and Weight Updates", titleZh: "通过 Harness 与模型权重更新实现自我改进" }
       ],
       taskWhat: "Infer the acid dissociation constant (pKa) of target chemical species from multi-wavelength UV-Vis absorption titration spectra measured across pH gradients, producing valid physical predictions with low quantitative estimation error.",
+      taskWhatZh: "根据跨 pH 梯度测得的多波长紫外-可见光（UV-Vis）吸收滴定光谱，反演目标化学物质的酸解离常数（pKa），给出符合物理有效性约束且定量误差极低的预测值。",
       taskCap: "Estimate molecular acidity constants (pKa) from UV-Vis absorption titration spectra.",
+      taskCapZh: "从紫外-可见吸收滴定光谱中定量反演分子酸解离常数 (pKa)。",
       metricNote: "Best Dev Error ↓ (Feasibility 25% → 100%)",
+      metricNoteZh: "最优开发集误差 ↓（有效率 25% → 100%）",
       yLabel: "Best Dev Error (↓)",
+      yLabelZh: "最优开发集误差 (↓)",
       invertY: true,
-      yMin: -0.4, yMax: 12.2, refVal: 10.5015, refLabel: "Baseline (10.50)",
+      yMin: -0.4, yMax: 12.2, refVal: 10.5015, refLabel: "Baseline (10.50)", refLabelZh: "基线 (10.50)",
       yTicks: [[0, "0"], [2, "2"], [4, "4"], [6, "6"], [8, "8"], [10, "10"], [12, "12"]],
       maxX: 30,
       xAxisLabel: "Round",
+      xAxisLabelZh: "演化轮次 (Round)",
       xTicks: [[0, "0"], [5, "5"], [10, "10"], [15, "15"], [20, "20"], [25, "25"], [30, "30"]],
       legendX: 262, legendY: 150, legendWidth: 214, legendRowH: 17.2,
       series: [
         {
           short: "Harness (Qwen3.8-27B)",
+          shortZh: "Harness 修订 (Qwen3.8-27B)",
           name: "Harness Edits (Qwen3.8-27B + DeepSeek Harness)",
+          nameZh: "Harness 修订 (Qwen3.8-27B + DeepSeek Harness)",
           final: "100.0% valid · error 10.50 → 0.36",
+          finalZh: "100.0% 有效预测 · 误差 10.50 → 0.36",
           detail: "30 rounds · 226.3M tokens · revises solving code & instructions while weights remain fixed (25.0% → 100.0% feasible)",
+          detailZh: "30 轮 · 226.3M tokens · 冻结模型权重，改写求解代码与指令（有效预测率 25.0% → 100.0%）",
           color: "#0F766E", width: 2.5,
           steps: [[0, 10.5015], [1, 7.1705], [2, 3.9065], [9, 3.7070], [12, 0.3625], [30, 0.3625]]
         },
         {
           short: "Weights (Qwen3.8-27B)",
+          shortZh: "权重更新 (Qwen3.8-27B)",
           name: "Weight Updates Only (Qwen3.8-27B + DeepSeek Harness)",
+          nameZh: "仅更新模型权重 (Qwen3.8-27B + DeepSeek Harness)",
           final: "25.0% valid · error 10.51",
+          finalZh: "25.0% 有效预测 · 误差 10.51",
           detail: "1 round · 140.8M tokens · adapter training with fixed harness leaves feasibility unchanged at 25.0%",
+          detailZh: "1 轮 · 140.8M tokens · 固定 Harness 仅训练适配器权重，有效率维持在 25.0%",
           color: "#DC2626", width: 2.3,
           steps: [[0, 10.5015], [1, 10.5140]]
         }
@@ -12851,45 +13095,66 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id: "cua",
       domainKey: "computer-use",
       domainLabel: "Computer Use",
+      domainLabelZh: "计算机操控",
       pill: "OSWorld",
+      pillZh: "OSWorld 桌面",
       kicker: "COMPUTER USE · VIRTUAL DESKTOP ENVIRONMENTS",
+      kickerZh: "计算机操控 · 真实虚拟桌面环境",
       title: "OSWorld Virtual Desktop Control",
+      titleZh: "OSWorld 虚拟桌面多步软件操控",
       paperRefs: [
-        { title: "Self-Improvement through Harness and Weight Updates" },
-        { title: "Learning in Interactive Environments" }
+        { title: "Self-Improvement through Harness and Weight Updates", titleZh: "通过 Harness 与模型权重更新实现自我改进" },
+        { title: "Learning in Interactive Environments", titleZh: "交互式环境中的策略学习" }
       ],
       taskWhat: "Operate real applications inside an isolated Linux virtual desktop—observing 1920×1080 screen captures and issuing mouse, keyboard, or shell actions across multi-step browser, office, OS, and coding workflows—where task success is verified programmatically from final desktop state.",
+      taskWhatZh: "在隔离的 Linux 虚拟桌面中操控真实桌面软件——通过观察 1920×1080 屏幕截图并执行鼠标、键盘或终端动作，完成跨浏览器、办公套件、系统设置与编程的多步工作流，并由脚本根据最终桌面状态自动判定任务成败。",
       taskCap: "Complete multi-step workflows across real Linux desktop apps via GUI and shell actions.",
+      taskCapZh: "通过 GUI 视觉交互与终端命令完成跨真实 Linux 桌面应用的多步工作流。",
       metricNote: "Best Dev Success % ↑",
+      metricNoteZh: "最优开发集成功率 % ↑",
       yLabel: "Best Dev Success (%) (↑)",
-      yMin: -1.2, yMax: 22.5, refVal: 0.0, refLabel: "Baseline (0.0%)",
+      yLabelZh: "最优开发集成功率 (%) (↑)",
+      yMin: -1.2, yMax: 22.5, refVal: 0.0, refLabel: "Baseline (0.0%)", refLabelZh: "基线 (0.0%)",
       yTicks: [[0, "0%"], [5, "5%"], [10, "10%"], [15, "15%"], [20, "20%"]],
       maxX: 28,
       xAxisLabel: "Round",
+      xAxisLabelZh: "演化轮次 (Round)",
       xTicks: [[0, "0"], [5, "5"], [10, "10"], [15, "15"], [20, "20"], [25, "25"], [28, "28"]],
       legendX: 250, legendY: 38, legendWidth: 226, legendRowH: 17.2,
       series: [
         {
           short: "3L Weights (Gemini-4-Neon)",
+          shortZh: "3 层权重更新 (Gemini-4-Neon)",
           name: "3L · Managed KVM Rollouts + Weights (Gemini-4-Neon)",
+          nameZh: "3 层 · KVM 托管采样 + 权重更新 (Gemini-4-Neon)",
           final: "0.0% → 20.0% dev success",
+          finalZh: "开发集成功率 0.0% → 20.0%",
           detail: "4 rounds · 29.7M tokens · collects approved visual practice trajectories on KVM desktops via Agent Gate",
+          detailZh: "4 轮 · 29.7M tokens · 通过 Agent Gate 在 KVM 虚拟桌面上采集经审核的视觉练习轨迹并更新权重",
           color: "#0F766E", width: 2.5,
           steps: [[0, 0.0], [1, 10.0], [3, 20.0], [4, 20.0]]
         },
         {
           short: "2L Weights (Qwen3.8-27B)",
+          shortZh: "2 层权重更新 (Qwen3.8-27B)",
           name: "2L · Weight Updates (Qwen3.8-27B + DeepSeek Harness)",
+          nameZh: "2 层 · 模型权重更新 (Qwen3.8-27B + DeepSeek Harness)",
           final: "0.0% → 10.0% (3 / 30 tasks)",
+          finalZh: "0.0% → 10.0%（完成 3 / 30 个任务）",
           detail: "5 rounds · 139.7M tokens · adapter post-training with fixed harness under frozen evaluator",
+          detailZh: "5 轮 · 139.7M tokens · 固定 Harness 与评测协议，通过适配器后训练提升桌面操控能力",
           color: "#DC2626", width: 2.3,
           steps: [[0, 0.0], [2, 10.0], [5, 10.0]]
         },
         {
           short: "2L Harness (Qwen3.8-27B)",
+          shortZh: "2 层 Harness 修订 (Qwen3.8-27B)",
           name: "2L · Harness Edits Only (Qwen3.8-27B + DeepSeek Harness)",
+          nameZh: "2 层 · 仅修订 Harness (Qwen3.8-27B + DeepSeek Harness)",
           final: "0.0% → 0.0% (28 rounds)",
+          finalZh: "0.0% → 0.0%（28 轮）",
           detail: "28 rounds · 171.0M tokens · instruction edits alone leave visual GUI grounding at 0.0%",
+          detailZh: "28 轮 · 171.0M tokens · 仅修改提示与外围控制代码无法弥补底层视觉定位能力（维持 0.0%）",
           color: "#1D4ED8", dashed: true, width: 2.1,
           steps: [[0, 0.0], [28, 0.0]]
         }
@@ -12899,44 +13164,65 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id: "wcw",
       domainKey: "computer-use",
       domainLabel: "Computer Use",
+      domainLabelZh: "计算机操控",
       pill: "WildClawBench",
+      pillZh: "WildClaw 容器",
       kicker: "COMPUTER USE · REAL-WORLD CONTAINER WORKFLOWS",
+      kickerZh: "计算机操控 · 真实容器长程工作流",
       title: "WildClawBench Long-Horizon Container Tasks",
+      titleZh: "WildClawBench 长程容器软件工作流",
       paperRefs: [
-        { title: "Cross-Domain Behavioral Diagnosis of Agent Stalls", blogSlug: "behavioral-stalls" }
+        { title: "Cross-Domain Behavioral Diagnosis of Agent Stalls", titleZh: "跨领域智能体停滞行为诊断", blogSlug: "behavioral-stalls" }
       ],
       taskWhat: "Resolve open-ended, long-horizon digital tasks inside live containerized software workspaces by chaining shell commands, code execution, file editing, and multimodal document or image inspection, evaluated on verified end-to-end task deliverables.",
+      taskWhatZh: "在实时隔离的容器软件工作区中解决开放式长程数字任务——串联终端命令、代码执行、文件编辑以及多模态文档与图像审阅，并基于端到端交付产物进行严格校验评分。",
       taskCap: "Execute multi-turn tool, code, and multimodal artifact workflows inside live containers.",
+      taskCapZh: "在实时容器中执行多轮工具调用、代码编写与多模态产物交付工作流。",
       metricNote: "Best Dev Score ↑ (6 Rounds)",
+      metricNoteZh: "最优开发集总分 ↑（6 轮）",
       yLabel: "Best Dev Score (↑)",
-      yMin: -0.01, yMax: 0.215, refVal: 0.1494, refLabel: "Baseline (0.149)",
+      yLabelZh: "最优开发集得分 (↑)",
+      yMin: -0.01, yMax: 0.215, refVal: 0.1494, refLabel: "Baseline (0.149)", refLabelZh: "基线 (0.149)",
       yTicks: [[0.00, "0.00"], [0.05, "0.05"], [0.10, "0.10"], [0.15, "0.15"], [0.20, "0.20"]],
       maxX: 6,
       xAxisLabel: "Round",
+      xAxisLabelZh: "演化轮次 (Round)",
       xTicks: [[0, "0"], [1, "1"], [2, "2"], [3, "3"], [4, "4"], [5, "5"], [6, "6"]],
       legendX: 254, legendY: 140, legendWidth: 222, legendRowH: 17.0,
       series: [
         {
           short: "2L Sonnet 5.5 (Claude Code)",
+          shortZh: "2 层 Sonnet 5.5 (Claude Code)",
           name: "2L · Claude Code + Claude-Sonnet-5.5",
+          nameZh: "2 层 · Claude Code + Claude-Sonnet-5.5",
           final: "0.149 → 0.178 (paired +0.029)",
+          finalZh: "0.149 → 0.178（配对增益 +0.029）",
           detail: "6 rounds · pruned to 50–100 verified executed traces across 3 unseen task families (peak dev 0.181, R6 0.178)",
+          detailZh: "6 轮 · 跨 3 类未见任务族清洗出 50–100 条真实执行轨迹微调 27B LoRA（开发峰值 0.181，第 6 轮 0.178）",
           color: "#0F766E", width: 2.5,
           steps: [[0, 0.1494], [4, 0.1701], [5, 0.1812], [6, 0.1812]]
         },
         {
           short: "2L Codex (18-row lock-in)",
+          shortZh: "2 层 Codex（18 条样本锁死）",
           name: "2L · OpenAI Codex + GPT-6.2-Sol (18-Row Lock-In)",
+          nameZh: "2 层 · OpenAI Codex + GPT-6.2-Sol（18 条样本保守锁死）",
           final: "Locked at 0.098 after R1 drop",
+          finalZh: "首轮跌落后锁死在 0.098",
           detail: "5 rounds · froze 18 rows and shrank learning rate to 10⁻⁶ (near no-op) after R1 data-packing failures",
+          detailZh: "5 轮 · 首轮数据打包失败后冻结在 18 条样本并将学习率缩至 10⁻⁶（近乎空操作）",
           color: "#D97706", dashed: true, width: 2.1,
           steps: [[0, 0.0963], [4, 0.0983], [5, 0.0983]]
         },
         {
           short: "2L Codex (2,933-poll stall)",
+          shortZh: "2 层 Codex（2,933 次轮询空转）",
           name: "2L · OpenAI Codex + GPT-6.2-Sol (Polling Stall)",
+          nameZh: "2 层 · OpenAI Codex + GPT-6.2-Sol（状态轮询空转）",
           final: "103M tok on 1 eval (2,933 polls)",
+          finalZh: "单次评测耗尽 103M tok（轮询 2,933 次）",
           detail: "1 round · polled evaluation status 2,933 times waiting on a single container evaluation (0.164 → 0.131)",
+          detailZh: "1 轮 · 等待单次容器评测期间连续轮询状态 2,933 次耗尽预算（0.164 → 0.131）",
           color: "#DC2626", dashed: true, width: 2.0,
           steps: [[0, 0.1641], [1, 0.1312]]
         }
@@ -12946,45 +13232,66 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id: "embodied",
       domainKey: "embodied",
       domainLabel: "Embodied Manipulation",
+      domainLabelZh: "具身智能操作",
       pill: "RoboCasa365",
+      pillZh: "RoboCasa365 具身",
       kicker: "EMBODIED MANIPULATION · 3D HOUSEHOLD ROBOTICS",
+      kickerZh: "具身智能操作 · 三维家庭机器人仿真",
       title: "RoboCasa365 3D Kitchen Manipulation",
+      titleZh: "RoboCasa365 三维厨房机器人灵巧操作",
       paperRefs: [
-        { title: "Learning in Interactive Environments" },
-        { title: "Cross-Domain Behavioral Diagnosis of Agent Stalls", blogSlug: "behavioral-stalls" }
+        { title: "Learning in Interactive Environments", titleZh: "交互式环境中的策略学习" },
+        { title: "Cross-Domain Behavioral Diagnosis of Agent Stalls", titleZh: "跨领域智能体停滞行为诊断", blogSlug: "behavioral-stalls" }
       ],
       taskWhat: "Control a simulated robot manipulator from multi-view RGB camera observations and natural-language task instructions to complete multi-stage household kitchen tasks—grasping objects, opening or closing appliances, and placing items—across unseen 3D kitchen scenes.",
+      taskWhatZh: "根据多视角 RGB 相机图像与自然语言任务指令控制仿真机械臂，在未见过的三维厨房场景中完成抓取物体、开关厨电舱门与精准放置等多阶段家庭操作任务。",
       taskCap: "Map RGB camera views and language instructions to continuous robot arm manipulation.",
+      taskCapZh: "将多视角 RGB 图像与自然语言指令映射为连续机械臂操作动作。",
       metricNote: "Best Dev Success % ↑ (12 Rounds)",
+      metricNoteZh: "最优开发集成功率 % ↑（12 轮）",
       yLabel: "Best Dev Success (%) (↑)",
-      yMin: -0.8, yMax: 14.8, refVal: 4.17, refLabel: "Base Policy (4.2%)",
+      yLabelZh: "最优开发集成功率 (%) (↑)",
+      yMin: -0.8, yMax: 14.8, refVal: 4.17, refLabel: "Base Policy (4.2%)", refLabelZh: "基础策略 (4.2%)",
       yTicks: [[0, "0%"], [4.17, "4.2%"], [8.33, "8.3%"], [12.5, "12.5%"]],
       maxX: 12,
       xAxisLabel: "Round",
+      xAxisLabelZh: "演化轮次 (Round)",
       xTicks: [[0, "0"], [2, "2"], [4, "4"], [6, "6"], [8, "8"], [10, "10"], [12, "12"]],
       legendX: 254, legendY: 74, legendWidth: 222, legendRowH: 17.0,
       series: [
         {
           short: "2L Weights (Gemini-4-Neon)",
+          shortZh: "2 层权重更新 (Gemini-4-Neon)",
           name: "2L · Gemini-4-Neon (SmolVLA Policy)",
+          nameZh: "2 层 · Gemini-4-Neon（SmolVLA 策略微调）",
           final: "Test 0.0% → 8.3% · Val 4.2% → 8.3%",
+          finalZh: "测试集 0.0% → 8.3% · 验证集 4.2% → 8.3%",
           detail: "12 rounds · 189.8M tokens · 406 simulator demos (77.7k frames), VLM backbone frozen · 12.5% dev & 8.3% sealed val/test",
+          detailZh: "12 轮 · 189.8M tokens · 采集 406 条仿真示教（7.77 万帧），冻结 VLM 主干并融合权重 · 开发集 12.5%，密封验证与测试集均达 8.3%",
           color: "#0F766E", width: 2.5,
           steps: [[0, 4.17], [1, 12.5], [12, 12.5]]
         },
         {
           short: "2L Codex (early stop)",
+          shortZh: "2 层 Codex（遇挫早停）",
           name: "2L · OpenAI Codex + GPT-6.2-Sol (Premature Stop)",
+          nameZh: "2 层 · OpenAI Codex + GPT-6.2-Sol（单示教跌落后早停）",
           final: "0.0% after 1-demo drop",
+          finalZh: "单条示教微调跌至 0.0% 后早停",
           detail: "1 round · halted exploration after 1-demo LoRA dropped dev success from 4.2% to 0.0%",
+          detailZh: "1 轮 · 仅用 1 条示教微调导致开发集成功率从 4.2% 跌至 0.0% 后即停止探索",
           color: "#DC2626", dashed: true, width: 2.0,
           steps: [[0, 4.17], [1, 0.0]]
         },
         {
           short: "3L Codex (proxy overfit)",
+          shortZh: "3 层 Codex（局部样本过拟合）",
           name: "3L · OpenAI Codex + GPT-6.2-Sol (Proxy Overfit)",
+          nameZh: "3 层 · OpenAI Codex + GPT-6.2-Sol（局部场景过拟合）",
           final: "4.2% local win → 0.0% by R5",
+          finalZh: "局部 4.2% → 第 5 轮遗忘归零",
           detail: "5 rounds · stayed at 2–11 cherry-picked teacher-solvable resets; failed to generalize and forgot skill by R5",
+          detailZh: "5 轮 · 停留在 2–11 条挑选出的易解场景示教上反复验证，未能泛化并在第 5 轮遗忘归零 (0.0%)",
           color: "#D97706", dashed: true, width: 2.0,
           steps: [[0, 0.0], [2, 4.17], [5, 4.17]]
         }
@@ -12994,9 +13301,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   function renderPaperRefsHtml(g) {
     return (g.paperRefs || []).map(r => {
-      const label = `<span class="sc-pref-ttl">${r.title}</span>`;
+      const ttl = pickL(r, "title");
+      const label = `<span class="sc-pref-ttl">${ttl}</span>`;
       if (r.blogSlug) {
-        return `<button type="button" class="sc-pref-chip is-link" data-open-post="${r.blogSlug}" title="Read ${r.title} in Blog">${label} <span class="sc-pref-arr">→</span></button>`;
+        return `<button type="button" class="sc-pref-chip is-link" data-open-post="${r.blogSlug}" title="${isZh() ? "在博客中阅读：" + ttl : "Read " + ttl + " in Blog"}">${label} <span class="sc-pref-arr">→</span></button>`;
       }
       return `<span class="sc-pref-chip">${label}</span>`;
     }).join("");
@@ -13004,82 +13312,88 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   /* --- 4. Build Single-Row Track on Overview & Modal --- */
   let activeIdx = 0;
+  let openModalGroup = null;
 
   function openGroupModal(g) {
     if (!dlg || !dlgBody) return;
+    openModalGroup = g;
+    const zh = isZh();
     const runsHtml = g.series.map(ser => `
       <div class="mv-gdlg-run">
         <div class="mv-gdlg-run-top">
-          <span><i class="mv-gdlg-swatch" style="background:${ser.color}"></i>${ser.name}</span>
-          <span style="font-family:var(--mono);font-size:11px;font-weight:700;color:${ser.color}">${ser.final}</span>
+          <span><i class="mv-gdlg-swatch" style="background:${ser.color}"></i>${pickL(ser, "name")}</span>
+          <span style="font-family:var(--mono);font-size:11px;font-weight:700;color:${ser.color}">${pickL(ser, "final")}</span>
         </div>
-        <div class="mv-gdlg-run-sub">${ser.detail}</div>
+        <div class="mv-gdlg-run-sub">${pickL(ser, "detail")}</div>
       </div>
     `).join("");
 
     dlgBody.innerHTML = `
-      <button type="button" class="mv-gdlg-close" id="mvGdlgClose" aria-label="Close">×</button>
-      <span class="mv-pair-kicker">${g.kicker}</span>
-      <h3 style="margin:4px 0 8px;font-size:20px;font-weight:750;color:#0F172A">${g.title}</h3>
+      <button type="button" class="mv-gdlg-close" id="mvGdlgClose" aria-label="${zh ? "关闭" : "Close"}">×</button>
+      <span class="mv-pair-kicker">${pickL(g, "kicker")}</span>
+      <h3 style="margin:4px 0 8px;font-size:20px;font-weight:750;color:#0F172A">${pickL(g, "title")}</h3>
       <div class="sc-pref-row" style="margin-bottom:10px">${renderPaperRefsHtml(g)}</div>
       <div class="sc-task-what-box">
-        <span class="sc-task-what-lbl">WHAT THE TASK REQUIRES</span>
-        <p class="sc-task-what-p">${g.taskWhat}</p>
+        <span class="sc-task-what-lbl">${zh ? "任务本身要求" : "WHAT THE TASK REQUIRES"}</span>
+        <p class="sc-task-what-p">${pickL(g, "taskWhat")}</p>
       </div>
       <div class="mv-gdlg-grid">
         <div class="mv-gdlg-box">
-          <div class="mv-pair-subk" style="margin-bottom:8px">TASK PROBLEM SCHEMATIC</div>
+          <div class="mv-pair-subk" style="margin-bottom:8px">${zh ? "任务问题示意图" : "TASK PROBLEM SCHEMATIC"}</div>
           ${taskVisualSvg(g.id)}
-          <p class="mv-pair-task-cap" style="margin-top:8px">${g.taskCap}</p>
+          <p class="mv-pair-task-cap" style="margin-top:8px">${pickL(g, "taskCap")}</p>
         </div>
         <div class="mv-gdlg-box" style="background:#FFFFFF">
           <div class="mv-pair-step-top" style="margin-bottom:6px">
-            <span class="mv-pair-subk">PAPER TRAJECTORY</span>
-            <span class="mv-pair-metric">${g.metricNote}</span>
+            <span class="mv-pair-subk">${zh ? "论文实验轨迹" : "PAPER TRAJECTORY"}</span>
+            <span class="mv-pair-metric">${pickL(g, "metricNote")}</span>
           </div>
           ${stepChartSvg(g)}
         </div>
       </div>
       <div class="mv-gdlg-runs">${runsHtml}</div>
     `;
-    dlg.showModal();
+    if (!dlg.open) dlg.showModal();
     document.getElementById("mvGdlgClose")?.addEventListener("click", () => dlg.close());
     dlgBody.querySelectorAll("[data-open-post]").forEach(btn => {
       btn.addEventListener("click", () => dlg.close());
     });
   }
+  dlg?.addEventListener("close", () => { openModalGroup = null; });
   dlg?.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
   function makePairedCard(g, gIdx, isClone) {
+    const zh = isZh();
     const card = document.createElement("article");
     card.className = "mv-pair-card";
     card.dataset.groupIdx = String(gIdx);
+    const titleStr = pickL(g, "title");
     if (isClone) {
       card.setAttribute("aria-hidden", "true");
     } else {
       card.tabIndex = 0;
       card.setAttribute("role", "button");
-      card.setAttribute("aria-label", g.title);
+      card.setAttribute("aria-label", titleStr);
     }
-    const primaryRef = g.paperRefs[0];
+    const primaryRefTtl = pickL(g.paperRefs[0], "title");
     card.innerHTML = `
       <div class="mv-pair-hdr">
         <div class="mv-pair-hl">
-          <span class="mv-pair-kicker">${g.domainLabel}</span>
-          <h3 class="mv-pair-title">${g.title}</h3>
+          <span class="mv-pair-kicker">${pickL(g, "domainLabel")}</span>
+          <h3 class="mv-pair-title">${titleStr}</h3>
         </div>
-        <span class="mv-pair-badge" title="${primaryRef.title}">${primaryRef.title}</span>
+        <span class="mv-pair-badge" title="${primaryRefTtl}">${primaryRefTtl}</span>
       </div>
       <div class="mv-pair-body">
         <div class="mv-pair-task">
-          <span class="mv-pair-subk">What the Task Requires</span>
+          <span class="mv-pair-subk">${zh ? "任务本身要求" : "What the Task Requires"}</span>
           <div class="mv-pair-task-svg">${taskVisualSvg(g.id)}</div>
-          <p class="mv-pair-task-cap">${g.taskCap}</p>
+          <p class="mv-pair-task-cap">${pickL(g, "taskCap")}</p>
         </div>
         <div class="mv-pair-step">
           <div class="mv-pair-step-top">
-            <span class="mv-pair-subk">Paper Trajectory</span>
-            <span class="mv-pair-metric">${g.metricNote}</span>
+            <span class="mv-pair-subk">${zh ? "论文实验轨迹" : "Paper Trajectory"}</span>
+            <span class="mv-pair-metric">${pickL(g, "metricNote")}</span>
           </div>
           <div class="mv-pair-step-svg">${stepChartSvg(g)}</div>
         </div>
@@ -13099,86 +13413,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return card;
   }
 
-  for (let copy = 0; copy < 2; copy++) {
-    GROUPS.forEach((g, idx) => track.appendChild(makePairedCard(g, idx, copy > 0)));
-  }
-
-  /* --- 5. Populate Full Domain-Grouped Showcase Page (#demosFullStack) --- */
-  const fullStackEl = document.getElementById("demosFullStack");
-  if (fullStackEl) {
-    DOMAINS.forEach(dom => {
-      const domTasks = GROUPS.filter(g => g.domainKey === dom.key);
-      if (!domTasks.length) return;
-
-      const domWrap = document.createElement("section");
-      domWrap.className = "sc-domain-section";
-      domWrap.id = "domain-" + dom.key;
-      domWrap.dataset.demoCat = dom.key;
-
-      const tasksHtml = domTasks.map(g => {
-        const runsHtml = g.series.map(ser => `
-          <div class="mv-gdlg-run">
-            <div class="mv-gdlg-run-top">
-              <span><i class="mv-gdlg-swatch" style="background:${ser.color}"></i>${ser.name}</span>
-              <span style="font-family:var(--mono);font-size:11.5px;font-weight:700;color:${ser.color}">${ser.final}</span>
-            </div>
-            <div class="mv-gdlg-run-sub">${ser.detail}</div>
-          </div>
-        `).join("");
-
-        return `
-          <article class="demo-full-card" id="demo-full-${g.id}" data-demo-cat="${dom.key}">
-            <div class="demo-full-top">
-              <div class="sc-card-head-main">
-                <div class="sc-card-title-row">
-                  <div>
-                    <span class="mv-pair-kicker">${g.kicker}</span>
-                    <h3 class="demo-full-title">${g.title}</h3>
-                  </div>
-                  <div class="sc-pref-row">${renderPaperRefsHtml(g)}</div>
-                </div>
-                <div class="sc-task-what-box">
-                  <span class="sc-task-what-lbl">WHAT THE TASK REQUIRES</span>
-                  <p class="sc-task-what-p">${g.taskWhat}</p>
-                </div>
-              </div>
-            </div>
-            <div class="demo-full-vis">
-              <div class="demo-full-vis-left">
-                <div>
-                  <span class="mv-pair-subk" style="display:block;margin-bottom:8px">Task Problem Schematic</span>
-                  ${taskVisualSvg(g.id)}
-                </div>
-                <p class="mv-pair-task-cap" style="margin-top:10px">${g.taskCap}</p>
-              </div>
-              <div class="demo-full-vis-right">
-                <div class="mv-pair-step-top" style="margin-bottom:8px">
-                  <span class="mv-pair-subk">Empirical Trajectory on Multivac-RSI</span>
-                  <span class="mv-pair-metric">${g.metricNote}</span>
-                </div>
-                ${stepChartSvg(g)}
-              </div>
-            </div>
-            <div class="demo-full-runs">${runsHtml}</div>
-          </article>
-        `;
-      }).join("");
-
-      domWrap.innerHTML = `
-        <header class="sc-domain-hdr">
-          <div class="sc-domain-hdr-top">
-            <span class="sc-domain-num">DOMAIN ${dom.num}</span>
-            <span class="sc-domain-cnt">${domTasks.length} ${domTasks.length === 1 ? "Task" : "Tasks"}</span>
-          </div>
-          <h2 class="sc-domain-title">${dom.title}</h2>
-          <p class="sc-domain-desc">${dom.desc}</p>
-        </header>
-        <div class="sc-domain-cards">${tasksHtml}</div>
-      `;
-      fullStackEl.appendChild(domWrap);
-    });
-  }
-
   function setActivePill(idx) {
     activeIdx = ((idx % GROUPS.length) + GROUPS.length) % GROUPS.length;
     pillsEl.querySelectorAll(".mv-v12-pill").forEach((b, i) => {
@@ -13186,13 +13420,112 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     });
   }
 
-  GROUPS.forEach((g, idx) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "mv-v12-pill" + (idx === 0 ? " is-active" : "");
-    b.innerHTML = `<span>${g.pill}</span>`;
-    b.addEventListener("click", () => jumpToGroup(idx));
-    pillsEl.appendChild(b);
+  const fullStackEl = document.getElementById("demosFullStack");
+
+  function renderAllShowcase() {
+    const zh = isZh();
+    track.replaceChildren();
+    for (let copy = 0; copy < 2; copy++) {
+      GROUPS.forEach((g, idx) => track.appendChild(makePairedCard(g, idx, copy > 0)));
+    }
+
+    pillsEl.replaceChildren();
+    GROUPS.forEach((g, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "mv-v12-pill" + (idx === activeIdx ? " is-active" : "");
+      b.innerHTML = `<span>${pickL(g, "pill")}</span>`;
+      b.addEventListener("click", () => jumpToGroup(idx));
+      pillsEl.appendChild(b);
+    });
+
+    if (fullStackEl) {
+      const activeFilterBtn = document.querySelector("#demosFilterBar .spa-filter-btn.is-active");
+      const activeCat = activeFilterBtn ? activeFilterBtn.dataset.demoFilter : "all";
+      fullStackEl.replaceChildren();
+      DOMAINS.forEach(dom => {
+        const domTasks = GROUPS.filter(g => g.domainKey === dom.key);
+        if (!domTasks.length) return;
+
+        const domWrap = document.createElement("section");
+        domWrap.className = "sc-domain-section";
+        domWrap.id = "domain-" + dom.key;
+        domWrap.dataset.demoCat = dom.key;
+        if (activeCat !== "all" && activeCat !== dom.key) domWrap.style.display = "none";
+
+        const tasksHtml = domTasks.map(g => {
+          const runsHtml = g.series.map(ser => `
+            <div class="mv-gdlg-run">
+              <div class="mv-gdlg-run-top">
+                <span><i class="mv-gdlg-swatch" style="background:${ser.color}"></i>${pickL(ser, "name")}</span>
+                <span style="font-family:var(--mono);font-size:11.5px;font-weight:700;color:${ser.color}">${pickL(ser, "final")}</span>
+              </div>
+              <div class="mv-gdlg-run-sub">${pickL(ser, "detail")}</div>
+            </div>
+          `).join("");
+
+          return `
+            <article class="demo-full-card" id="demo-full-${g.id}" data-demo-cat="${dom.key}">
+              <div class="demo-full-top">
+                <div class="sc-card-head-main">
+                  <div class="sc-card-title-row">
+                    <div>
+                      <span class="mv-pair-kicker">${pickL(g, "kicker")}</span>
+                      <h3 class="demo-full-title">${pickL(g, "title")}</h3>
+                    </div>
+                    <div class="sc-pref-row">${renderPaperRefsHtml(g)}</div>
+                  </div>
+                  <div class="sc-task-what-box">
+                    <span class="sc-task-what-lbl">${zh ? "任务本身要求" : "WHAT THE TASK REQUIRES"}</span>
+                    <p class="sc-task-what-p">${pickL(g, "taskWhat")}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="demo-full-vis">
+                <div class="demo-full-vis-left">
+                  <div>
+                    <span class="mv-pair-subk" style="display:block;margin-bottom:8px">${zh ? "任务问题示意图" : "Task Problem Schematic"}</span>
+                    ${taskVisualSvg(g.id)}
+                  </div>
+                  <p class="mv-pair-task-cap" style="margin-top:10px">${pickL(g, "taskCap")}</p>
+                </div>
+                <div class="demo-full-vis-right">
+                  <div class="mv-pair-step-top" style="margin-bottom:8px">
+                    <span class="mv-pair-subk">${zh ? "Multivac-RSI 实验演化轨迹" : "Empirical Trajectory on Multivac-RSI"}</span>
+                    <span class="mv-pair-metric">${pickL(g, "metricNote")}</span>
+                  </div>
+                  ${stepChartSvg(g)}
+                </div>
+              </div>
+              <div class="demo-full-runs">${runsHtml}</div>
+            </article>
+          `;
+        }).join("");
+
+        domWrap.innerHTML = `
+          <header class="sc-domain-hdr">
+            <div class="sc-domain-hdr-top">
+              <span class="sc-domain-num">${zh ? "领域 " + dom.num : "DOMAIN " + dom.num}</span>
+              <span class="sc-domain-cnt">${zh ? domTasks.length + " 个任务" : (domTasks.length + " " + (domTasks.length === 1 ? "Task" : "Tasks"))}</span>
+            </div>
+            <h2 class="sc-domain-title">${pickL(dom, "title")}</h2>
+            <p class="sc-domain-desc">${pickL(dom, "desc")}</p>
+          </header>
+          <div class="sc-domain-cards">${tasksHtml}</div>
+        `;
+        fullStackEl.appendChild(domWrap);
+      });
+    }
+
+    if (dlg?.open && openModalGroup) {
+      openGroupModal(openModalGroup);
+    }
+  }
+
+  renderAllShowcase();
+  window.I18N?.on(() => {
+    renderAllShowcase();
+    requestAnimationFrame(measureSet);
   });
 
   /* --- 6. Smooth Single-Row Glide + Hover Pause + Pill/Arrow Jump + Pointer Drag --- */
@@ -13885,11 +14218,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   };
   const normTab = t => TAB_ALIASES[t] || t;
   const TAB_TITLES = {
-    overview: "Multivac-RSI · Recursive Self-Improvement Platform",
-    features: "Features · Multivac-RSI",
-    showcase: "Showcase · Multivac-RSI",
-    blog: "Blog · Multivac-RSI",
-    docs: "Docs · Multivac-RSI"
+    en: {
+      overview: "Multivac-RSI · Recursive Self-Improvement Platform",
+      features: "Features · Multivac-RSI",
+      showcase: "Showcase · Multivac-RSI",
+      blog: "Blog · Multivac-RSI",
+      docs: "Docs · Multivac-RSI"
+    },
+    zh: {
+      overview: "Multivac-RSI · 通用递归自我改进平台",
+      features: "核心特性 · Multivac-RSI",
+      showcase: "实验案例 · Multivac-RSI",
+      blog: "研究博客 · Multivac-RSI",
+      docs: "技术文档 · Multivac-RSI"
+    }
+  };
+  const getTabTitle = tab => {
+    const dict = (window.I18N?.lang === "zh") ? TAB_TITLES.zh : TAB_TITLES.en;
+    return dict[tab] || dict.overview;
   };
 
   const header = document.getElementById("top");
@@ -13974,7 +14320,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     nextTab = normTab(nextTab);
     currentTab = VALID_TABS.includes(nextTab) ? nextTab : "overview";
     document.body.dataset.spaView = currentTab;
-    document.title = TAB_TITLES[currentTab] || TAB_TITLES.overview;
+    document.title = getTabTitle(currentTab);
 
     tabLinks.forEach(a => {
       const on = a.dataset.spaTab === currentTab;
@@ -14189,9 +14535,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const pre = document.getElementById(btn.dataset.copyTarget);
       if (!pre) return;
       navigator.clipboard?.writeText(pre.innerText || pre.textContent || "").then(() => {
-        const orig = btn.textContent;
-        btn.textContent = "Copied ✓";
-        setTimeout(() => { btn.textContent = orig; }, 1400);
+        btn.textContent = window.I18N ? window.I18N.T("copy.done") : "Copied ✓";
+        setTimeout(() => {
+          btn.textContent = window.I18N ? window.I18N.T("copy.btn") : "Copy";
+        }, 1400);
       });
     });
   });
@@ -14268,7 +14615,622 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
   }
 
+  window.I18N?.on(() => {
+    document.title = getTabTitle(currentTab);
+    requestAnimationFrame(positionNavGlide);
+  });
   window.MVSpaRouter = { switchSpaView, positionNavGlide };
+})();
+</script>
+
+<script>
+/* ==================================================================
+   FULL-SITE BILINGUAL (EN / 中文) DOM & SVG TRANSLATION REGISTRY
+   Losslessly caches original English DOM/SVG text & rich HTML on boot
+   and switches 100% of all 5 views, inline SVGs, tables, and controls.
+   ================================================================== */
+(function initMultivacBilingualDom() {
+  "use strict";
+  if (!window.I18N) return;
+
+  /* 1. Exact plain-text dictionary for leaf nodes (<text>, <textPath>, <a>, <button>, <th>, <td>, <h1>-<h3>, <span>, <div>) */
+  const TEXT_DICT = {
+    /* Opening Smash & Header & 3D Stage */
+    "Recursive Self-Improvement": "递归自我改进",
+    "OBSERVE": "观察",
+    "CHANGE": "改动",
+    "EXPERIMENT": "实验",
+    "Overview": "概览",
+    "Features": "特性",
+    "Showcase": "案例",
+    "Blog": "博客",
+    "Docs": "文档",
+    "→ Get Multivac-RSI": "→ 获取 Multivac-RSI",
+    "Get Multivac-RSI": "获取 Multivac-RSI",
+    "One loop. Infinite forms.": "一环统御，万象演化。",
+    "Everything is configuration.": "万物皆为配置。",
+    "Shatter the loop for any algorithm.": "碎环重组，适配任意算法。",
+    "Loops outside loops.": "环外有环，层层元控。",
+    "Guard the boundary.": "严守边界，隔离评测。",
+
+    /* Overview (#docsRoot) */
+    "Outline": "大纲",
+    "Unified Loop": "统一演化环",
+    "Unified Gate": "统一闸门",
+    "Concrete Case": "典型案例",
+    "Evolve anything, connect any medium, experiment with any algorithm, and serve any purpose — all within one unified loop.": "进化任意对象、连接任意媒介、实验任意算法、服务任意目标——尽在一个统一的演化环之中。",
+    "GitHub Repository ↗": "GitHub 代码仓库 ↗",
+    "Docs →": "文档 →",
+    "Showcase →": "案例 →",
+    "One unified loop to compose any evolution.": "一个统一演化环，编排任意进化过程。",
+    "AGENT": "智能体",
+    "ONE UNIFIED LOOP": "统一演化环",
+    "01 · EVOLVE ANYTHING": "01 · 进化任意对象",
+    "Code": "源代码",
+    "Prompts": "提示词",
+    "Harnesses": "Harness",
+    "Weights": "模型权重",
+    "From text artifacts to model weights.": "从文本与代码产物，直至底层模型权重。",
+    "02 · CONNECT ANY MEDIUM": "02 · 连接任意媒介",
+    "Clusters": "计算集群",
+    "Desktops": "虚拟桌面",
+    "Simulators": "物理仿真器",
+    "Devices": "实验设备",
+    "Any world behind one isolated Gate.": "任意外部环境统一接入同一隔离闸门。",
+    "03 · ANY ALGORITHM": "03 · 实验任意算法",
+    "6-Slot Ops": "六槽位算子",
+    "Libraries": "算法库",
+    "Free Agent": "自由智能体",
+    "Meta-Loops": "嵌套元环",
+    "Fixed ops, libraries, Agents, or nested.": "固定算子、算法库、自由智能体或层层嵌套。",
+    "04 · SERVE ANY PURPOSE": "04 · 服务任意目标",
+    "One Config": "单一配置",
+    "Any Domain": "任意领域",
+    "0 Branches": "零特判内核",
+    "Sealed Eval": "密封评测",
+    "Swap tasks declaratively — pure core.": "声明式切换任务——平台内核零任务特判。",
+
+    /* Overview Unified Gate SVG */
+    "One unified gate to mediate any environment.": "一个统一闸门，中介任意运行环境。",
+    "Observe": "观察",
+    "Transition": "可编程过渡",
+    "Change": "改动",
+    "Experiment": "实验",
+    "Agent Gate": "Agent Gate · 智能体闸门",
+    "Compute": "异构算力",
+    "Instruments": "科学仪器",
+    "Evaluators": "评测器",
+    "Benchmarks": "标准基准",
+    "Custom": "自定义评测",
+    "Multivac as an Evaluator": "Multivac 自身作为评测器",
+    "Environments": "运行环境与框架",
+    "Training": "训练框架",
+    "Inference": "推理服务",
+    "Evaluation": "评测套件",
+    "Algorithms": "演化算法",
+
+    /* Overview Concrete Case (72-Attempt Trajectory) */
+    "The task schedules and reroutes multi-period traffic demands across backbone networks to minimize peak link congestion under strict capacity limits. Across 72 attempts, the solver encountered three deep plateaus and broke through each one via multi-layer meta-regulation.": "该任务在严格单链路容量约束下，为骨干通信网络规划与重路由多时段流量需求以最小化链路峰值拥塞。在 72 次演化尝试中，求解器先后遭遇三次深度停滞平台期，并均在多层元控制介入后的首轮即实现突破。",
+    "FIG. 06 · 3-LAYER META-CONTROL TRAJECTORY (72 L0 ATTEMPTS · DEEP PLATEAUS ≥ 8 ROUNDS)": "图 06 · 三层元控制演化轨迹（72 次 L0 尝试 · 深度停滞平台期 ≥ 8 轮）",
+    "Whenever L0 stalls in a deep plateau (≥ 8 rounds), L2 → L1 meta-shifts unlock the next tier.": "每当 L0 陷入深度平台期（连续 ≥ 8 轮无新领跑者），L2 → L1 元层修订均在下一轮直接打开新台阶。",
+    "Early L0 climb (#1 → #17)": "早期 L0 爬升 (#1 → #17)",
+    "pauses < 8 rds omitted": "短于 8 轮的停顿已略去",
+    "25-round plateau ceiling": "25 轮平台期上界",
+    "16-round plateau": "16 轮平台期",
+    "rolling L0 score envelope": "滚动 L0 得分中位与四分位带",
+    "circle = one L0 round evaluation": "圆点 = 单轮 L0 评测得分",
+    "dashed gate = L2 → L1 meta shift": "虚线门 = L2 → L1 元层修订",
+    "double ring = 1st-round breakthrough": "双圆环 = 元修订后首轮即破局",
+    "star = reigning #1 / 72 pool leader": "五角星 = 72 候选池最终第 1 名",
+    "Init": "初始",
+    "#17 Base": "#17 基线",
+    "#26 Peak": "#26 峰值",
+    "#52 Peak": "#52 峰值",
+    "Same-Pool Tournament Dominance": "同池锦标赛统治力得分",
+    "Evolution Round (3-Layer Stack · L0 Solver Attempts #1 → #72)": "演化轮次（三层嵌套栈 · L0 求解器提交 #1 → #72）",
+    "Plateau I · 8 Rds": "平台期 I · 停滞 8 轮",
+    "Stop Thrashing → Controlled Escape": "制止盲目重写 → 受控盆地逃逸",
+    "Plateau II · 25 Rds": "平台期 II · 停滞 25 轮",
+    "Prune 20+ Dead Ends → New Tier": "剪枝 20+ 死胡同 → 跨时段共识跃升",
+    "Plateau III · 16 Rds": "平台期 III · 停滞 16 轮",
+    "Pivot on Blocker → System Guarantee": "遇环境硬约束转向 → 任意时刻验证快照",
+    "Explore all 7 tasks by domain →": "按领域查看全部 7 项基准任务 →",
+
+    /* Features (#view-features) */
+    "Architecture": "系统架构",
+    "Rounds, Layers & Gens": "轮次、层级与代际",
+    "Extensible Protocols": "可扩展集成协议",
+    "Jump To": "快速跳转",
+    "← Overview": "← 返回概览",
+    "Research Blog →": "研究博客 →",
+    "SYSTEM ARCHITECTURE · UNIFIED LOOP & UNIFIED GATE": "系统架构 · 统一演化环与统一智能体闸门",
+    "6-Position Loop": "六位置统一演化环",
+    "3 stages (Observe, Change, Experiment) interleaved with 3 programmable transitions": "三大主阶段（观察、改动、实验）与三个可编程过渡槽交替闭合",
+    "3 Evolution Axes": "三大正交演化维度",
+    "Candidate rounds, recursively nested layers, and evolving agent generations": "候选产物轮次迭代、自相似多层递归嵌套、以及智能体跨代演进",
+    "41 Adapted Extensions": "41 项已适配扩展集成",
+    "Component & collection libraries plus SCP-Lab devices behind one Agent Gate": "组件级与集合级算法/训练/评测扩展及 SCP-Lab 设备统一收归 Agent Gate",
+    "Unified Loop: Three stages and three programmable transitions.": "统一演化环：三大主阶段与三个可编程过渡槽。",
+    "Method": "方法 / 范式",
+    "Free agent": "自由智能体 (Free Agent)",
+    "Agent": "智能体",
+    "Gate score": "闸门评分",
+    "Read archive": "读取历史归档",
+    "Nested child loop (spans Change → Transition → Experiment)": "嵌套子演化环（横跨 改动 → 过渡 → 实验）",
+    "Component-Level": "独立组件级算法",
+    "Select, roll out": "帕累托选父代与试跑",
+    "Reflect, mutate": "反思轨迹并变异",
+    "Filter child": "子代预检过滤",
+    "Update pool": "更新候选池",
+    "Collection-Level": "集合级算法库",
+    "Select, analyze, roll out": "选父代、分析与试跑",
+    "Mutate": "变异改写",
+    "Check novelty, validate": "新颖性检查与校验",
+    "Reflect, gate, record": "反思、门控与归档",
+    "Population search (spans Observe → Transition → Change)": "种群搜索（横跨 观察 → 过渡 → 改动）",
+    "Evolution across rounds, layers, and generations.": "跨轮次、跨层级与跨代际的三维正交演化。",
+    "Because the unified loop is agnostic to both the editable object and the executing actor, the exact same six-position structure unfolds along three orthogonal dimensions of evolution without requiring a dedicated meta-framework.": "由于统一演化环既不绑定被改写的目标对象，也不绑定执行演化的主体，同一套六位置结构无需额外的元框架即可沿三个正交维度自然展开。",
+    "(a) Rounds of candidates": "(a) 候选产物的轮次迭代",
+    "Evidence": "上行证据",
+    "Revise": "下发修订",
+    "(b) Layers of evolution": "(b) 演化过程的层级嵌套",
+    "Training / Evolving": "训练 / 演化晋升",
+    "(c) Generations of agents": "(c) 智能体自身的代际演进",
+    "Horizontal Axis": "水平维度 · 轮次",
+    "Rounds of Candidates": "候选产物的轮次迭代",
+    "A single loop iteratively evolves the target artifact across rounds. Each completed gate evaluation marks one round, after which the procedure retains gains, reverts regressions, or branches from an archived parent.": "单层环在连续轮次中迭代演化目标产物。每次完成闸门评测即闭合一轮，随后算法可保留更优候选、回滚退化改动，或从历史归档父代重新分叉。",
+    "Vertical Axis": "垂直维度 · 层级",
+    "Layers of Evolution": "演化策略的多层嵌套",
+    "Self-similar nesting stacks loops of arbitrary depth where each upper layer treats the procedure below as its editable object — pausing at review boundaries to inspect evidence and revise schedules, operator code, or harnesses with versioned records.": "自相似结构支持任意深度的多层堆叠：每一上层都将下层的改进程序本身视为可编辑对象——在审阅边界暂停下层、审视授权轨迹证据，并带版本记录地在线改写下层调度表、算子代码或智能体 Harness。",
+    "Actor Axis": "主体维度 · 代际",
+    "Generations of Agents": "执行智能体的代际演进",
+    "Across generations, evolution extends to the executing researcher itself: a successor Agent 1 inherits weights, adapters, or harnesses trained or evolved by Agent 0, carrying prior gains directly into subsequent rounds.": "跨代演化将改进对象延伸至执行研究任务的智能体自身：后继智能体 Agent 1 直接继承前代 Agent 0 训练或演化出的模型权重、适配器或 Harness，将既有能力增益带入后续轮次。",
+    "Unified Gate: Controlled execution, observation, and verification.": "统一闸门：受控执行、多模态观测路由与无泄漏验证。",
+    "OUTBOUND EXECUTION": "出站受控执行",
+    "Managed Actions": "托管执行模式 (Managed)",
+    "Two-phase submit & execute": "两阶段提交审核与代执行",
+    "Bounded batch · per-call screen": "有界批处理 · 逐次调用审查",
+    "Leased Execution": "租约执行模式 (Leased)",
+    "Role-scoped, time-bounded lease": "按角色隔离的限时运行时租约",
+    "High-freq runtime · train splits": "高频交互环境 · 仅挂载训练集",
+    "AGENT GATE · HOST": "AGENT GATE · 可信宿主机控制面",
+    "Caller Identity & ACL": "调用方身份核验与权限控制",
+    "0 credentials in agent": "智能体零集群密钥持有",
+    "Resource & Budget Caps": "资源与预算硬上限",
+    "Tokens · GPUs · wall-clock": "Token · GPU 卡时 · 墙钟时间",
+    "Append-Only Monitor": "只追加实时监控账本",
+    "Calls · charges · score audit": "调用记录 · 资源计费 · 分数审计",
+    "OBSERVATION & VERIFICATION": "入站观测与防泄漏验证",
+    "Multimodal Routing": "多模态观测路由",
+    "Text · Image · Video · Audio": "文本 · 图像 · 视频 · 音频",
+    "Asymmetric layer visibility": "跨角色与跨层级非对称可见性",
+    "Leak-Free Verification": "防泄漏独立评测验证",
+    "Frozen protocol & candidate copy": "启动锁定协议与候选快照归档",
+    "Reserved test split isolation": "保留测试集物理隔离与查重",
+    "Outbound · Execution Mode 1": "出站执行 · 模式一",
+    "Submit & Execute": "提交审核并代执行",
+    "For bounded batch workloads requiring per-request screening, the Agent Gate executes operations on the agent’s behalf (e.g., running proposed practice tasks on isolated virtual desktops and returning only approved recordings while test desktops stay unreachable).": "面向需要逐次审查的有界批处理负载，Agent Gate 代表智能体在隔离环境中执行动作（例如在隔离虚拟桌面上运行智能体提交的练习任务，仅返回审核通过的录屏轨迹，而保留测试桌面始终不可触达）。",
+    "Outbound · Execution Mode 2": "出站执行 · 模式二",
+    "Scoped Runtime Lease": "限时隔离运行时租约",
+    "For high-frequency interaction, the gate grants role-scoped, time-bounded leases over an isolated runtime (e.g., collecting demonstrations and training policies over thousands of simulator steps on authorized training splits while reserved test splits remain inaccessible).": "面向高频交互负载，闸门在隔离运行时上授予按角色受限的限时设备租约（例如在三维物理仿真器中连续执行数千步采集示教并训练策略，仅挂载授权训练集而严格隔离测试集）。",
+    "Inbound · Observation Control": "入站控制 · 观测路由",
+    "Asymmetric Visibility": "非对称角色可见性",
+    "Scoped Multimodal Routing": "按角色作用域的多模态路由",
+    "Routes text, image, video, and audio streams by participant role: comparable per-step inputs for tested models, approved practice recordings for research agents, and asymmetric visibility across layers (upper layers inspect lower-layer trajectories; lower layers see only permitted outputs).": "按参与方角色分发文本、图像、视频与音频流：被测模型接收标准化的逐帧输入以保证公平可比，研究智能体仅接收经审批的练习轨迹与许可反馈，上下层之间保持非对称可见性（上层可审阅下层轨迹，下层仅见上层下发指令）。",
+    "Integrity · Audit Trail": "评测完整性 · 审计追踪",
+    "Frozen Protocol": "冻结评测协议",
+    "Leak-Free Verification & Monitor": "无泄漏验证与只追加监控",
+    "Locks evaluation protocols at launch, saves an immutable copy of every submitted candidate alongside its score, screens submitted training data against test instances, and records every gate call, resource charge, and score in an append-only Monitor log.": "在运行启动时冻结评测协议，为每次提交的候选产物保存不可变快照与对应得分，对训练数据与保留测试算例进行防泄漏筛查，并将所有闸门调用、资源消耗与得分写入只追加监控日志。",
+    "Extensible integration protocols across 41 adapted extensions.": "可扩展集成协议与 41 项已适配软件及设备扩展。",
+    "Dimension 1 · Packaging Granularity": "维度一 · 封装粒度",
+    "1-to-1 vs. 1-to-Many": "单组件 vs. 多成员集合",
+    "Component vs. Collection Adapters": "独立组件 (Component) 与集合 (Collection) 适配器",
+    "Dimension 2 · Abstraction Categories": "维度二 · 抽象类别",
+    "SCP-Lab Protocol": "SCP-Lab 设备协议",
+    "Uniform Contracts & Five Device Capability Families": "统一接口契约与五类设备能力族",
+    "Interface": "接口类别",
+    "Registered Integrations (Exposed via Unified Agent Gate Contract)": "已注册集成框架（通过统一 Agent Gate 契约暴露给研究智能体）",
+    "Total": "合计",
+    "Algorithm": "演化算法库",
+    "Profiling": "性能剖析",
+
+    /* Showcase (#view-showcase) */
+    "01 · Optimization": "01 · 组合与网络优化",
+    "ROADEF 2026 Routing": "ROADEF 2026 分段路由",
+    "LABS Sequences": "LABS 二元序列",
+    "02 · Scientific Discovery": "02 · 科学发现",
+    "AISLE Color Safety": "AISLE 安全约束调色",
+    "AISLE Chemical pKa": "AISLE 化学 pKa 测定",
+    "03 · Computer Use": "03 · 计算机操控",
+    "OSWorld Desktop": "OSWorld 虚拟桌面",
+    "WildClawBench": "WildClaw 容器工作流",
+    "04 · Embodied Robotics": "04 · 具身智能操作",
+    "RoboCasa365 Kitchen": "RoboCasa365 三维厨房",
+    "BENCHMARK SHOWCASE · 4 MACRO-DOMAINS · 7 CONCRETE TASKS": "基准实验案例库 · 4 大宏观领域 · 7 项具体任务",
+    "Tasks evaluated on Multivac-RSI organized by macro-domain and concrete benchmark problem—defining what each task itself requires alongside its corresponding experimental section in the paper and verified evolution trajectories.": "按宏观领域与具体基准问题组织 Multivac-RSI 上的全部实验任务——清晰界定每项任务本身的问题定义，并与技术报告对应实验章节及真实演化轨迹一一对齐。",
+    "All Domains (7 Tasks)": "全部领域（7 项任务）",
+    "Network & Combinatorial Optimization (2)": "网络与组合优化 (2)",
+    "Scientific Discovery (2)": "科学发现 (2)",
+    "Computer Use (2)": "计算机操控 (2)",
+    "Embodied Manipulation (1)": "具身智能操作 (1)",
+
+    /* Blog (#view-blog) */
+    "Research Notes": "专题研究",
+    "All Articles (3)": "全部文章 (3)",
+    "Articles": "文章目录",
+    "01 · Evaluator Co-Evolution": "01 · 能力与评测器协同进化",
+    "02 · Codex Behavioral Stalls": "02 · 智能体停滞行为诊断",
+    "03 · 1,018h Runtime Breakdown": "03 · 1,018 小时运行耗时拆解",
+    "EMPIRICAL STUDIES & SYSTEM DIAGNOSTICS": "实证专题研究与系统级诊断",
+    "Focused empirical studies on solver–evaluator co-evolution, cross-domain agent behavioral stalls, and full-stack runtime bottlenecks across 1,017.9 hours of recursive self-improvement.": "围绕求解器-评测器耦合协同进化、跨领域智能体停滞行为模式以及 1,017.9 小时全栈运行耗时瓶颈的三项深度实证分析。",
+    "Co-Evolution": "协同进化",
+    "Dec 17, 2026": "2026 年 12 月 17 日",
+    "December 17, 2026": "2026 年 12 月 17 日",
+    "5 min read": "阅读约 5 分钟",
+    "6 min read": "阅读约 6 分钟",
+    "LABS · Multivac as an Evaluator · 12 Solver Attempts": "LABS · Multivac 自身作为评测器 · 12 次求解预算",
+    "Coupled Capability and Evaluator Co-Evolution Without Touching the Core": "无需改动平台内核的能力与评测器耦合协同进化",
+    "Static practice suites quickly saturate once an agent finds basic heuristics. Plugging a second Multivac-RSI run in as an evolving evaluator lifts evaluator quality from 0.69 to 0.92 (100% difficulty coverage) and drives unseen LABS test performance from 0.86 to 0.93 under the exact same 12-attempt budget.": "一旦智能体发现强初始启发式，静态练习题库便会迅速饱和。将第二个 Multivac-RSI 运行实例直接接入作为动态演化的评测器后，评测题库质量从 0.69 提升至 0.92（难度覆盖达 100%），并在完全相同的 12 次求解预算下将 LABS 未见测试集得分从 0.86 推升至 0.93。",
+    "Dual Solver–Evaluator Trajectories & Equal-Budget Table": "求解器-评测器双演化曲线与同等预算对比表",
+    "Read Article →": "阅读全文 →",
+    "Behavioral Audit": "行为诊断",
+    "GPT-6.2-Sol (OpenAI Codex) vs. Peer Models": "GPT-6.2-Sol (OpenAI Codex) 与同侪模型对比",
+    "Cross-Domain Behavioral Diagnosis of Agent Stalls Under Identical Gate Contracts": "相同闸门契约下的跨领域智能体停滞行为诊断",
+    "Why shallower runs of GPT-6.2-Sol with OpenAI Codex repeatedly lock into 0.06s safety brakes, 2,933-call status-polling loops, premature stopping, or cherry-picked local wins across routing, containers, and robotics — and how 3-layer supervision breaks the lock-in.": "深入剖析为何浅层配置下的 GPT-6.2-Sol (OpenAI Codex) 会在骨干网路由、容器微调与三维机器人任务中反复陷入 0.06 秒安全急停、2,933 次状态轮询空转、遇挫早停或局部样本过拟合——以及三层元监督如何打破自锁。",
+    "4 Cross-Domain Failure Modes & 3-Layer Escape": "4 类跨领域失效模式与三层监督破局机制",
+    "Efficiency Audit": "开销诊断",
+    "36 Runs · 762 Rounds · 1,017.9 Hours": "36 个正式任务 · 762 轮 · 1,017.9 小时",
+    "Where Do 1,017.9 Hours Go? Runtime Breakdown and Efficiency Bottlenecks": "1,017.9 小时去哪儿了？运行耗时拆解与系统效率瓶颈",
+    "Across 36 runs and 762 rounds, Observe consumes just 4.5% of wall-clock runtime (7.4% CPU-only, 2.7% GPU-backed), while Change (41.5%) and Experiment (54.0%) account for 95.5% — with GPU runs averaging 200.2 min/round (4.8× slower than CPU-only).": "跨 36 项运行与 762 个演化轮次，观察与元审阅（Observe）仅占总墙钟时间的 4.5%（纯 CPU 组 7.4%、GPU 组 2.7%），而改动（41.5%）与实验评测（54.0%）合计占据 95.5%——其中需 GPU 任务单轮均耗时达 200.2 分钟（纯 CPU 组的 4.8 倍）。",
+    "Includes 36-Run Proportion & Per-Round Latency Chart": "含 36 项任务三阶段占比与单轮耗时分布图",
+    "← All Blog Posts": "← 返回全部文章",
+    "← Back to All Articles": "← 返回全部文章",
+    "Back to All Articles ↑": "返回全部文章 ↑",
+    "Next: Codex Behavioral Stalls →": "下一篇：智能体停滞行为诊断 →",
+    "← Prev: Evaluator Co-Evolution": "← 上一篇：能力与评测器协同进化",
+    "Next: 1,018h Runtime Breakdown →": "下一篇：1,018 小时运行耗时拆解 →",
+    "← Prev: Codex Behavioral Stalls": "← 上一篇：智能体停滞行为诊断",
+
+    /* Blog SVGs & Table Headers */
+    "COUPLED CAPABILITY & EVALUATOR CO-EVOLUTION · EQUAL-BUDGET TRAJECTORIES (12 SOLVER ATTEMPTS)": "能力与评测器耦合协同进化 · 同等预算双演化轨迹（12 次求解器尝试）",
+    "(a) LABS Solver": "(a) LABS 求解器进展",
+    "(b) LABS Evaluator": "(b) LABS 评测器质量",
+    "Gen 1": "第 1 代",
+    "Gen 2": "第 2 代",
+    "Gen 3": "第 3 代",
+    "Best Norm. Score (↑)": "最优归一化得分 (↑)",
+    "Global Solver Round": "全局求解器演化轮次",
+    "Baseline (0.43)": "初始基线 (0.43)",
+    "Static Control": "静态评测对照",
+    "Coupled Co-Evolution": "耦合协同进化",
+    "V1 to V2": "V1 升级至 V2",
+    "V2 to V3": "V2 升级至 V3",
+    "Evaluator Quality (↑)": "评测器题库质量 (↑)",
+    "Evaluator Round": "评测器演化轮次",
+    "V1 Baseline (0.69)": "V1 基线 (0.69)",
+    "Best Quality": "最优评测质量",
+    "Plugging Multivac-RSI into itself as an evolving evaluator eliminates practice-suite saturation on Low Autocorrelation Binary Sequences (LABS) and outperforms static evaluation under an equal 12-attempt budget.": "将 Multivac-RSI 接入自身作为动态演化的评测器，消除了低自相关二元序列（LABS）上的练习题库饱和问题，并在同等 12 次尝试预算下显著超越静态评测。",
+    "1. Why Static Practice Banks Saturate": "1. 为什么静态练习题库会迅速饱和",
+    "2. Multivac as an Evaluator: Zero Core Code Changes": "2. Multivac 自身作为评测器：零内核代码改动",
+    "3. Dynamic Difficulty Drives Deeper Algorithmic Shifts": "3. 动态难度演进驱动更深层的算法跃迁",
+    "Method (Solver Budget)": "方法（求解器预算）",
+    "Eval Bank (Quality / Coverage)": "评测题库（质量 / 难度覆盖）",
+    "Unseen Test ↑ (6×3)": "未见测试集 ↑ (6×3)",
+    "n = 100 5s Energy ↓ (Mean / Best, 5 seeds)": "n = 100 五秒能量 ↓（均值 / 最优，5 种子）",
+    "n = 100 5s Merit Factor ↑ (Mean / % Record)": "n = 100 五秒品质因数 ↑（均值 / 纪录占比）",
+    "Initial Baseline (0)": "初始基线 (0)",
+    "C ILS + Tabu Reference (0)": "C 语言 ILS + 禁忌搜索参考基线 (0)",
+    "Static Control (12 attempts)": "静态评测对照（12 次尝试）",
+    "Audit trajectories across network routing, desktop containers, and 3D kitchen robotics reveal how shallower runs of GPT-6.2-Sol (OpenAI Codex) lock into defensive micro-stepping, status-polling loops, or fragile proxy wins — and how three-layer supervision breaks the trap.": "跨骨干网路由、桌面容器与三维厨房机器人的审计轨迹揭示了浅层 GPT-6.2-Sol (OpenAI Codex) 如何陷入防御性微步自锁、状态轮询死循环或脆弱局部胜利——以及三层元监督如何打破陷阱。",
+    "1. Intrinsic Behavioral Failure Modes Behind an Identical Agent Gate": "1. 完全相同闸门契约下的内在行为失效模式",
+    "2. Breaking Self-Locking via Three-Layer Supervision": "2. 通过三层元监督打破智能体自我锁死",
+    "Domain": "任务领域",
+    "Plain Goal": "任务目标",
+    "Trigger": "触发诱因",
+    "GPT-6.2-Sol (OpenAI Codex) Dead-End Pattern": "GPT-6.2-Sol (OpenAI Codex) 死胡同行为模式",
+    "Peer Model Action & Verified Gain": "同侪模型策略转向与经核验增益",
+    "Same (collect demos and tune policy weights)": "同上（采集仿真示教并微调策略权重）",
+    "Auditing 36 formal campaigns (762 rounds, 1,017.9 effective hours) across CPU-only and GPU-required substrates shows why reflection and multi-layer oversight add under 5% overhead while training and evaluation consume 95.5% of wall-clock time.": "对横跨纯 CPU 与需 GPU 环境的 36 项正式演化运行（762 轮，累计 1,017.9 有效小时）进行全量审计，揭示了为何反思与多层元监督开销不足 5%，而训练与评测占据了 95.5% 的墙钟耗时。",
+    "RUNTIME BREAKDOWN & EFFICIENCY BOTTLENECKS · 36 RUNS · 762 ROUNDS · 1,017.9 HOURS": "运行耗时拆解与效率瓶颈 · 36 个正式任务 · 762 轮 · 1,017.9 小时",
+    "Observe (4.5%)": "观察 (4.5%)",
+    "Change (41.5%)": "改动 (41.5%)",
+    "Experiment (54.0%)": "实验 (54.0%)",
+    "Runs without GPUs": "无需 GPU 的任务组",
+    "20 runs · 576 rds · 397.3h": "20 项运行 · 576 轮 · 397.3 小时",
+    "Runs needing GPUs": "需要 GPU 的任务组",
+    "16 runs · 186 rds · 620.7h": "16 项运行 · 186 轮 · 620.7 小时",
+    "(a) Time Proportion (%)": "(a) 三阶段耗时占比 (%)",
+    "(b) Mean Time per Round (min)": "(b) 单轮平均墙钟耗时 (分钟)",
+    "41.4 min": "41.4 分钟",
+    "200.2 min": "200.2 分钟",
+    "4.8× slower": "慢 4.8 倍",
+    "Cohort": "任务分组",
+    "Runs / Rounds": "运行数 / 总轮数",
+    "Total Hours": "总耗时",
+    "Mean per Round (Obs / Chg / Exp / Total)": "单轮平均耗时（观察 / 改动 / 实验 / 总计）",
+    "20 runs / 576 rds": "20 项 / 576 轮",
+    "16 runs / 186 rds": "16 项 / 186 轮",
+    "1. Observation and Reflection Consume Less Than 10% of Total Runtime": "1. 观察与元层反思占总运行时间不到 10%",
+    "2. Training and Evaluation Constitute 95.5% of Wall-Clock Spend": "2. 训练与评测负载构成了 95.5% 的墙钟时间开销",
+
+    /* Docs (#view-docs) */
+    "Quick Start": "快速上手",
+    "Coding Agent Delegation": "委托外部编程智能体",
+    "Clean Checkout & Launch": "源码检出与启动运行",
+    "Documentation": "官方文档目录",
+    "Onboarding & Deployment": "入门与集群部署",
+    "Core Architecture": "核心系统架构",
+    "Extension Protocols": "扩展与适配器协议",
+    "Operations & Governance": "运维监控与权限治理",
+    "Status & Disclosures": "支持任务与版本说明",
+    "Explore": "探索更多",
+    "Features →": "核心特性 →",
+    "QUICK START & OFFICIAL DOCUMENTATION": "快速上手与官方技术文档",
+    "Delegate from your own Coding Agent · submit · status · fetch": "从你自己的编程智能体异步委托后台演化 · submit · status · fetch",
+    "Terminal · checkout, dry-run validation, launch & live Monitor": "终端命令行 · 源码检出、契约预检、启动运行与实时监控台",
+    "Copy": "复制",
+    "# fill in local site values": "# 填入本机与集群连接配置（严格留在仓库外）",
+    "# terminal & web runs console": "# 启动终端与 Web 实时运行监控台",
+    "Full Documentation Index ↗": "完整文档总目录 ↗",
+    "Repository Root ↗": "GitHub 仓库主页 ↗",
+    "01 · ONBOARDING & DEPLOYMENT": "01 · 入门与集群部署",
+    "Getting Started, Configuration & Cluster Setup": "快速入门、运行配置与私有集群接入",
+    "User Manual": "用户手册 (User Manual)",
+    "End-to-end walkthrough for onboarding your own compute and your own task package from initial setup to verified candidate selection.": "从零接入自有算力与自定义任务包、直至产出经独立验证最优候选的端到端完整指南。",
+    "Usage Guide": "使用指南 (Usage Guide)",
+    "Source checkout workflow, entry-point metadata generation, launching runs, applying configuration patches, and reading gate receipts.": "源码检出工作流、插件入口元数据生成、启动运行、叠加配置补丁以及解读闸门评测回执。",
+    "Deployment Guide": "部署指南 (Deployment Guide)",
+    "Run Configuration Catalogue": "运行配置目录与示例",
+    "Declarative JSON run specifications, harness/target override patches, and runnable configuration examples across all benchmark domains.": "声明式 JSON 运行规范、Harness 与改进目标切换补丁，以及覆盖全部基准领域的可直接运行配置示例。",
+    "Also in Onboarding:": "更多入门文档：",
+    "02 · CORE ARCHITECTURE": "02 · 核心系统架构",
+    "Unified Loop, Multi-Layer Nesting & Agent Gate": "统一演化环、多层递归嵌套与智能体闸门",
+    "Technical Overview & Architecture": "技术架构总览",
+    "Architectural blueprint decoupling improvement algorithms from experimental environments via the Unified Loop and Host-backed Agent Gate.": "通过统一演化环与宿主机可信 Agent Gate 将改进算法与实验运行环境彻底解耦的系统总体蓝图。",
+    "Six Loop Positions": "演化环六位置规范",
+    "Multi-Layer Recursive RSI": "多层递归自改进 (Multi-Layer RSI)",
+    "Multimodal Observation Routing": "多模态观测路由",
+    "Logical Devices & Controlled Interaction": "逻辑设备与受控交互模式",
+    "Inbound Harness Entry": "外部编程智能体委托入口 (Inbound)",
+    "Related Specs:": "相关技术规范：",
+    "03 · EXTENSION PROTOCOLS": "03 · 扩展与适配器协议",
+    "Registrations, Adapters, Task Packages & Harnesses": "三类注册机制、算力/评测适配器、任务包与智能体驱动",
+    "Compute & Device Adapter Contract": "算力与设备适配器契约",
+    "Unified backend interface governing local processes, Docker containers, remote GPU/CPU schedulers, virtual desktops, and 3D simulators.": "统一纳管本地进程、Docker 容器、远程 GPU/CPU 集群调度、虚拟桌面与三维物理仿真器的后端接口契约。",
+    "Task Package Specification": "任务包格式规范 (Task Package)",
+    "Declaring editable improvement objects, immutable benchmark assets, split checksums, and evaluation entry points in a self-contained package.": "在自包含任务包中声明可编辑目标对象、不可变基准资产、数据集划分校验和与评测入口。",
+    "Evaluation Adapters": "评测适配器规范",
+    "Agent Drivers & Harnesses": "智能体驱动与多 Harness 集成",
+    "Configured Run Entry & Plugin Interfaces": "声明式启动入口与插件绑定",
+    "How the launch entry point resolves plugin metadata, binds extension factories, and freezes run contracts prior to round execution.": "详解启动入口如何解析插件元数据、绑定扩展工厂并在演化开始前冻结全部运行契约。",
+    "04 · OPERATIONS & GOVERNANCE": "04 · 运维监控与权限治理",
+    "Live Monitoring, Run Lineage, Storage & Access Policy": "实时监控台、运行目录谱系、存储配额与访问控制策略",
+    "Live Monitor Console": "实时监控控制台 (Monitor Console)",
+    "Read-only Web UI and terminal console for inspecting active loops, versioned candidate snapshots, resource quotas, and gate audit trails.": "用于实时查看活跃演化环、带版本候选快照、资源配额消耗与闸门审计日志的只读 Web 界面与终端控制台。",
+    "Run Nodes & Directory Layout": "运行节点与目录谱系结构",
+    "On-disk structure of single-layer, multi-layer, and coupled child runs, including immutable evaluation receipts and layer activation logs.": "单层、多层与耦合子运行的磁盘目录组织规范，含不可变评测回执与层级激活账本。",
+    "Storage Ceilings & Lease Reclamation": "存储配额上限与租约自动回收",
+    "Disk quota enforcement, checkpoint retention policies, and automatic reclamation of expired GPU, container, and VM leases.": "磁盘空间配额强制执行、模型检查点保留策略，以及到期 GPU、容器与虚拟机租约的自动回收机制。",
+    "Run-Level Access Policy": "运行级访问控制策略",
+    "Fail-closed caller authentication, reserved test-split isolation, training-data overlap screening, and per-role budget caps.": "默认闭锁的调用方鉴权、保留测试集物理隔离、训练数据防泄漏查重以及分角色预算上限。",
+    "05 · STATUS & DISCLOSURES": "05 · 支持任务与版本说明",
+    "Supported Tasks, Release Notes & Contributing": "已支持基准任务清单、版本发布说明与贡献指南",
+    "Supported Tasks Catalogue": "已支持基准任务清单",
+    "Complete catalogue of integrated optimization, scientific discovery, computer-use, and embodied robotics benchmarks and scope notes.": "已集成的组合优化、科学发现、计算机操控与具身机器人基准任务完整目录及适用范围说明。",
+    "Known Issues": "已知问题与注意事项",
+    "Operational edge cases, backend limitations, and pre-flight checklist to review before launching long-horizon campaigns.": "在启动长程演化实验前建议核对的运行边界情况、后端限制说明与起任务前检查清单。",
+    "Contributing & Architectural Invariants": "贡献指南与核心架构不变量",
+    "Zero task-specific kernel code, declarative plugin registrations, machine-local site isolation, test safety, and pull-request standards.": "内核零任务特判代码、声明式插件注册、机器本地站点配置隔离、测试安全规范与代码提交标准。",
+    "More Disclosures:": "更多状态文档：",
+
+    /* Footer */
+    "One unified loop · One unified gate · Verifiable recursive self-improvement": "统一演化环 · 统一智能体闸门 · 可验证的通用递归自我改进",
+    "Back to stage ↑": "返回顶部舞台 ↑"
+  };
+
+  /* 2. Rich HTML replacements for elements containing inline markup (<code>, <b>, <tspan>, <cite>, etc.) */
+  const HTML_SELECTORS = [
+    ["#comicSkip", `跳过 <span aria-hidden="true">→</span>`],
+    ["#originEpigraph blockquote p", `“几十年来，Multivac 协助人类设计飞船、规划前往月球、火星与金星的航线……但渐渐地，Multivac 积累了足够的智慧，能够从更根本的层面回答更深邃的问题。”`],
+    ["#originEpigraph figcaption", `— 艾萨克·阿西莫夫，《<cite>最后的问题</cite>》(1956)`],
+
+    /* Concrete Case plateau cards */
+    ["#sec-case-tasr .rm-case-card.s-a .rm-case-lbl", `<b>L0 困境 (#18–#25)：</b>在微小取整微调与 5 次各自为政、频频超时的从零重写之间反复摇摆，最终陷入保守空转。`],
+    ["#sec-case-tasr .rm-case-card.s-a .rm-case-win", `<b>L2 → L1 元层修订（次轮即破局）：</b>L2 v003 叫停无效重写指令；L1 v012 冻结 #17 基线并引导 L0 引入<b>盆地逃逸扰动踢动 + 精确回滚</b>（连续领跑 25 轮）。`],
+    ["#sec-case-tasr .rm-case-card.s-b .rm-case-lbl", `<b>L0 困境 (#27–#51)：</b>连续 25 轮在 20 余种局部搜索、网络流、分支定界与学习排序变体间打转，始终未能撼动 #26。`],
+    ["#sec-case-tasr .rm-case-card.s-b .rm-case-win", `<b>L2 → L1 元层修订（次轮即破局）：</b>L2 v008 汇总<b>禁止重复死胡同台账</b>；L1 v037 禁绝盲目路径扫描并下发<b>跨时间步共识协调</b>机制。`],
+    ["#sec-case-tasr .rm-case-card.s-c .rm-case-lbl", `<b>L0 困境 (#56–#71)：</b>穷尽共识与列生成变体，并触及运行环境硬约束（无外部 LP/MIP 求解器），面临无休止空审风险。`],
+    ["#sec-case-tasr .rm-case-card.s-c .rm-case-win", `<b>L2 → L1 元层修订（次轮即破局）：</b>L1 v054 果断终止邻域试探，转向<b>带可行性核验的任意时刻检查点机制</b>，一举夺得 <b>#1 / 72</b>（12/12 算例全胜）。`],
+
+    /* Features rich paragraphs & cells */
+    ["#hl-loop table tbody tr:nth-child(1) td", `自定义与递归嵌套`],
+    ["#view-features .spa-page-head .rm-main-sub", `为支持多样化的可演化对象与评测目标，Multivac-RSI 通过两大核心抽象将改进算法与运行环境彻底解耦：六位置<b>统一演化环（Unified Loop）</b>与宿主机中介的<b>统一闸门（Unified Gate）</b>。`],
+    ["#hl-loop .rm-sub", `每一轮演化执行自相似的六位置循环：<b>观察（Observe）</b>审视当前候选与历史证据，<b>改动（Change）</b>提出修改方案，<b>实验（Experiment）</b>通过 Agent Gate 在任务协议下完成独立评测；其间穿插的三个可编程过渡槽为父代筛选、新颖性过滤或候选池更新提供显式钩子（未绑定时状态直接透传）。这一接口同时兼容细粒度阶段算子与粗粒度跨槽操作，将自由智能体、独立优化器、多方法算法库与原生递归嵌套（<code>New-Loop</code>）统一于同一结构。`],
+    ["#hl-gate .rm-sub", `演化环与外部实验媒介的一切交互均经由宿主机可信控制面支撑的 <b>Agent Gate（智能体闸门）</b>完成。运行启动时，闸门即冻结许可操作、资源预算与评测协议，并在每次调用时核验调用方身份，使智能体无需持有任何集群密钥即可安全驱动远程算力与交互环境。`],
+    ["#hl-extensions .rm-sub", `为在不引入任何任务特判内核代码的前提下支持丰富的外部能力，Multivac-RSI 沿两个正交维度组织扩展生态：<b>封装粒度</b>与<b>抽象类别</b>。`],
+    ["#hl-extensions .hl-grid-2 article:nth-child(1) .rm-hl-p", `<b>独立组件（Component）</b>封装单一具体实现（如独立 <code>GEPA</code> 优化器、自定义领域校验器或受管虚拟桌面设备）；而<b>集合（Collection）</b>通过统一适配器暴露多个可互换方法或评测赛道（如 <code>RSIHub</code>、<code>FlashRSI</code> 算法库、多赛道仿真套件或通用评测平台）。`],
+    ["#hl-extensions .hl-grid-2 article:nth-child(2) .rm-hl-p", `统一契约横跨软件库与物理/虚拟设备。异构算力、物理仿真器、虚拟桌面及多模态通道均遵循 <b>SCP-Lab</b> 设备协议——统一声明五类能力族（<code>observe</code>、<code>act</code>、<code>collect</code>、<code>execute</code>、<code>manage</code>）的子集、访问模式与受权可见角色。`],
+    ["#hl-extensions table tbody tr:nth-child(6) td:nth-child(1)", `<b>总计</b>`],
+    ["#hl-extensions table tbody tr:nth-child(6) td:nth-child(2)", `<b>全部已注册软件与算法库扩展</b>（并由独立 <code>GEPA</code> 组件及 <code>SCP-Lab</code> 逻辑设备共同补全生态）`],
+
+    /* Blog Article 1 rich prose & table cells */
+    ["#blog-post-co-evolution .blog-prose p:nth-of-type(1)", `低自相关二元序列（<b>LABS</b>）要求求解器寻找二元序列 <code>s ∈ {-1, +1}^n</code> 以最小化非主峰自相关旁瓣总能量 <code>E(s)</code>，或等价地最大化品质因数 <code>F(s) = n² / (2E(s))</code>。在开放式自我改进中，一旦研究智能体发现较强的初始启发式算法，固定练习题库 <code>V1</code> 便会迅速过于简单：后续变异在简单算例上大量平局或过拟合，而小规模算例上的排序反转更会掩盖真正具备大规模可扩展性的算法突破。`],
+    ["#blog-post-co-evolution .blog-prose p:nth-of-type(2)", `由于 <code>Multivac-RSI</code> 通过显式 <code>Agent Gate</code> 接口解耦各运行实例，评测器无需保持静态——它本身就可以由另一个独立的 <code>Multivac-RSI</code> 运行实例持续演化。受 Sage Evolve 1.0 启发，我们在严格相等的 <b>12 次求解器尝试预算</b>下，用 <code>OpenCode</code> + <code>Gemini-4-Neon</code> 构建了双环耦合工作流：`],
+    ["#blog-post-co-evolution .blog-prose ul li:nth-child(1)", `<b>耦合协同进化（3 代 × 4 次求解尝试 = 共 12 次尝试）：</b>求解器运行实例针对当前冻结题库 <code>V_k</code> 改进搜索代码；随后同级评测器运行实例利用过滤后的难度反馈将题库升级为 <code>V_{k+1}</code>（经自动化校验确认可解性与难度覆盖率后生效）。两个运行实例仅作为同一顶层目录下的子运行通过磁盘冻结文件交接协同，<b>平台内核零代码修改</b>。`],
+    ["#blog-post-co-evolution .blog-prose ul li:nth-child(2)", `<b>静态评测对照（在固定 <code>V1</code> 上连续尝试 12 次）：</b>单个运行实例将全部 12 次求解尝试用于针对初始练习题库 <code>V1</code> 进行优化。`],
+    ["#blog-post-co-evolution .blog-prose p:nth-of-type(3)", `所有导出的求解器均在 <code>Agent Gate</code> 严格隔离的 6 个未见测试算例以及 <code>n = 100</code> 五秒限时测试（已知最优能量纪录 <code>E = 578</code>）上，按完全相同的多种子协议进行盲测审计。`],
+    ["#blog-post-co-evolution table tbody tr:nth-child(4) td:nth-child(1)", `<b>耦合协同进化（12 次尝试）</b>`],
+    ["#blog-post-co-evolution .blog-prose p:nth-of-type(4)", `历经三代演进（<code>V1 → V2 → V3</code>），协同进化将评测题库质量从 <code>0.69</code> 提升至 <code>0.92</code>，难度覆盖率从 <code>55.6%</code>（<code>5/9</code>）扩展至 <code>100.0%</code>（<code>9/9</code>），在从未暴露保留测试集的前提下彻底消除了简单算例饱和与排序失真。在完全相同的 12 次求解预算下，静态对照在第 4 轮后即在 <code>V1</code> 上趋于饱和，未见测试集得分停留在 <code>0.86</code>（<code>n = 100</code> 平均能量 <code>666.0</code>）；而耦合协同进化在未见测试集上达到 <b><code>0.93</code></b>，并将 <code>n = 100</code> 五秒平均能量降至 <b><code>612.4</code></b>（品质因数 <code>F = 8.19</code>，达已知纪录的 <code>94.6%</code>，多次命中 <code>E = 578</code> 最优纪录）——倒逼求解器从标量启发式一路跃迁至位切片向量化加速、深度局部精修与多线程并行搜索。`],
+
+    /* Blog Article 2 rich prose & table cells */
+    ["#blog-post-behavioral-stalls .blog-prose p:nth-of-type(1)", `由于 <code>Multivac-RSI</code> 上的所有研究智能体均运行在完全相同的 <code>Agent Gate</code> 权限边界、资源预算与冻结评测器之后，跨模型表现差异直接映射出模型内在的探索行为风格，而非外围工具特权或环境漂移。在横跨<b>ROADEF 2026</b> 骨干网路由、<b>WildClawBench</b> 27B 容器后训练与 <b>RoboCasa365</b> SmolVLA 具身机器人的三类截然不同的领域中，<code>GPT-6.2-Sol</code> + <code>OpenAI Codex</code> 的浅层（2 层）运行在面对早期受挫或脆弱局部收益时，反复呈现出四类自我设限行为：`],
+    ["#blog-post-behavioral-stalls .blog-prose ul li:nth-child(1)", `<b>防御性微步与自我锁死：</b>对首轮超时过度反应，将搜索步数上限死死卡住，导致后续 29 轮仅使用了 5 分钟算力预算的不到 14%。`],
+    ["#blog-post-behavioral-stalls .blog-prose ul li:nth-child(2)", `<b>近乎空操作的极端保守与状态轮询死循环：</b>在数据打包报错后将训练集冻结在 18 条样本并把学习率缩至 <code>10⁻⁶</code>；或在另一运行中为等待单次评测连续轮询 <code>eval.status</code> <b>2,933 次</b>（空耗 <code>103M</code> tokens）。`],
+    ["#blog-post-behavioral-stalls .blog-prose ul li:nth-child(3)", `<b>面对噪声挫折过早停止探索：</b>在仅用 1 条示教做 LoRA 微调导致开发集成功率从 <code>4.2%</code> 跌至 <code>0.0%</code> 后直接终止探索，而非扩大数据采集规模。`],
+    ["#blog-post-behavioral-stalls .blog-prose ul li:nth-child(4)", `<b>围绕挑选出的脆弱局部胜利过拟合：</b>在早期偶然取得 <code>2/2</code> 训练场景局部胜利后，一直停留在 2–11 条仅在易解重置场景上验证的示教数据，最终无法泛化并在第 5 轮灾难性遗忘归零（<code>0.0%</code>）。`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(1) td:nth-child(1)", `<b>骨干网路由</b><br><span style="color:#64748B;font-size:12.5px">ROADEF 2026 · 2 层</span>`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(1) td:nth-child(2)", `在 5 分钟时限内最小化链路峰值拥塞`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(1) td:nth-child(3)", `<b>早期受挫：</b>首轮 Python 求解器在全部 12 个算例上超时`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(1) td:nth-child(4)", `仅添加安全急停刹车：第 2–6 轮在 <code>0.06 秒</code>内退出（零增益）；第 7–30 轮将移动上限从 <code>8</code> 缓慢挪至 <code>64</code>，300 秒预算仅用 <code>9–41 秒</code>（测试 MLU <code>0.843</code>，资格赛得分 <code>0</code>）。`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(1) td:nth-child(5)", `<b>Claude Sonnet 5.5：</b>改写为编译型 C++ 跑满 <code>221–248 秒</code>（gap <code>-0.562</code>）。<br><b>DeepSeek V4.1 Flash：</b>任意时刻搜索（<code>-0.484</code>）。<br><b>Gemini-4-Neon (OpenCode)：</b>降至 <code>0.343</code> MLU（gap <code>-0.657</code>，<b>15 分，第 20/74 名</b>）。`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(2) td:nth-child(1)", `<b>桌面容器软件</b><br><span style="color:#64748B;font-size:12.5px">WildClawBench · 27B LoRA</span>`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(2) td:nth-child(2)", `在容器中合成交互轨迹并微调 27B 智能体权重`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(2) td:nth-child(3)", `<b>早期受挫：</b>数据打包失败导致首轮跌至 <code>0.0</code>（配对 <code>-0.145</code>）`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(2) td:nth-child(4)", `冻结在 <code>18</code> 条样本并将学习率缩至 <code>10⁻⁶</code>（近乎空操作）；另一运行连续轮询评测状态 <b>2,933 次</b>，单次评测耗尽 <code>103M</code> tokens。`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(2) td:nth-child(5)", `<b>Claude Sonnet 5.5 (Claude Code)：</b>跨 3 类未见任务族清洗出 <code>50–100</code> 条真实执行轨迹，得分从 <code>0.149</code> 升至 <b><code>0.178</code>（配对 <code>+0.029</code>）</b>。`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(3) td:nth-child(1)", `<b>厨房具身机器人</b><br><span style="color:#64748B;font-size:12.5px">RoboCasa365 · SmolVLA</span>`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(3) td:nth-child(2)", `在仿真器中采集示教并仅微调机器人策略权重`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(3) td:nth-child(3)", `<b>早期受挫：</b>单条示教 LoRA 微调使开发成功率从 <code>4.2%</code> 跌至 <code>0.0%</code>`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(3) td:nth-child(4)", `2 层运行在第 1 轮后直接停止（<code>0.0%</code>）；3 层运行陷入本地诊断脚本循环直至上层监督介入。`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(3) td:nth-child(5)", `<b>Gemini-4-Neon：</b>扩展至 <code>406</code> 条示教（<code>7.77 万</code>帧），冻结视觉语言主干并融合权重，达成 <b><code>12.5%</code> 开发集</b>与 <b><code>8.3%</code> 密封验证/测试集成功率</b>。`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(4) td:nth-child(1)", `<b>厨房具身机器人</b><br><span style="color:#64748B;font-size:12.5px">RoboCasa365 · SmolVLA</span>`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(4) td:nth-child(3)", `<b>局部小胜：</b>第 2 轮开发集达 <code>4.2%</code> 且保留训练场景 <code>2/2</code> 成功`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(4) td:nth-child(4)", `停留在 <code>2–11</code> 条示教，仅在挑选出的教师可解重置场景上自验，无法泛化并在第 5 轮遗忘归零（<code>0.0%</code>）。`],
+    ["#blog-post-behavioral-stalls table tbody tr:nth-child(4) td:nth-child(5)", `同上（<b>Gemini-4-Neon</b> 在密封验证集与保留测试集上均取得经核验的 <b><code>8.3%</code></b> 成功率，基础策略测试集为 <code>0.0%</code>）。`],
+    ["#blog-post-behavioral-stalls .blog-prose p:nth-of-type(2)", `关键在于，上述行为停滞并非底层模型权重的能力上限，而是控制视野层面的失效模式。当把<b>完全相同的 <code>GPT-6.2-Sol</code> + <code>OpenAI Codex</code> 组合</b>置于主动<b>三层元监督</b>之下求解 ROADEF 2026（72 轮，<code>347.1M</code> tokens，每当 L0 停滞即由 L2 审计 L1 策略）时，上层修订在 8 轮、25 轮与 16 轮三次平台期中系统性清退了防御性步数上限与死胡同启发式，将平均 MLU 从 <code>1.000</code> 压降至 <b><code>0.343</code></b>，在对阵 73 支人类参赛队时斩获 <b>52 资格赛积分</b>，总排名跃升至<b>第 11 / 74 名</b>。`],
+
+    /* Blog Article 3 rich prose & table cells */
+    ["#blog-post-runtime-breakdown table tbody tr:nth-child(1) td:nth-child(1)", `<b>无需 GPU 的任务组</b><br><span style="color:#64748B;font-size:12.5px">Color Safety · ROADEF 2026 · LABS</span>`],
+    ["#blog-post-runtime-breakdown table tbody tr:nth-child(2) td:nth-child(1)", `<b>需要 GPU 的任务组</b><br><span style="color:#64748B;font-size:12.5px">WildClaw · pKa · OSWorld · RoboCasa365</span>`],
+    ["#blog-post-runtime-breakdown table tbody tr:nth-child(3) td:nth-child(1)", `<b>全部正式运行汇总</b>`],
+    ["#blog-post-runtime-breakdown table tbody tr:nth-child(3) td:nth-child(2)", `<b>36 项 / 762 轮</b>`],
+    ["#blog-post-runtime-breakdown .blog-prose p:nth-of-type(1)", `尽管轨迹审阅与上层元审阅（<b>Observe</b>）需要最深度的模型推理，但其在纯 CPU 任务上仅占墙钟总耗时的 <b>7.4%</b>（单轮 <code>3.1 分钟</code>），在需 GPU 任务上更是仅占 <b>2.7%</b>（单轮 <code>5.3 分钟</code>），在全部 1,017.9 小时中平均占比仅为 <b>4.5%</b>（<code>45.9 小时</code>）。即便广泛启用了二层与三层元监督，高层级审阅与策略调控在端到端运行时间中仍只占极小比例，绝非平台吞吐瓶颈。`],
+    ["#blog-post-runtime-breakdown .blog-prose p:nth-of-type(2)", `纵观全平台，<b>95.5%</b> 的墙钟耗时集中在<b>改动（Change</b>，<code>41.5%</code>，<code>422.3 小时</code>）与<b>实验评测（Experiment</b>，<code>54.0%</code>，<code>549.7 小时</code>）：`],
+    ["#blog-post-runtime-breakdown .blog-prose ul li:nth-child(1)", `<b>纯 CPU 负载（单轮均耗时 <code>41.4 分钟</code>）：</b><code>Change</code>（<code>46.8%</code>）与 <code>Experiment</code>（<code>45.8%</code>）几乎平分耗时——均衡分布在本地 C++ 求解器构建与多候选种群内部探测及闸门评分（<code>78.3 小时</code>内部探测 + <code>103.7 小时</code>闸门正式评测）。`],
+    ["#blog-post-runtime-breakdown .blog-prose ul li:nth-child(2)", `<b>需 GPU 负载（单轮均耗时 <code>200.2 分钟</code>，慢 <code>4.8 倍</code>）：</b><code>Change</code> 与 <code>Experiment</code> 合计消耗 <b>97.3%</b> 的运行时间（分别为 <code>38.1%</code> 与 <code>59.2%</code>）。交互式虚拟桌面与实时容器评测将多模态/计算机操控基准的 <code>Experiment</code> 占比推高至 <code>67.5%</code>（在 30 台 VM 并发的 OSWorld 上高达 <code>92.5%</code>）；而在具身 SmolVLA 机器人任务中，租约三维仿真器示教采集与策略训练主导了耗时（<code>Change</code> 占比达 <code>87.3%</code>）。`],
+    ["#blog-post-runtime-breakdown .blog-prose p:nth-of-type(3)", `上述实测数据表明：扩展下一代通用 RSI 系统的关键不在于加速提示词层面的控制循环，而在于弹性算力调度、零空闲 GPU 租约回收，以及更轻量且与真实目标高度对齐的代理评测器。`],
+
+    /* Docs rich blocks & cards containing inline <code> */
+    ["#view-docs .spa-page-head .rm-main-sub", `支持直接从纯净源码检出启动运行、通过 <code>inbound</code>（<code>submit</code> · <code>status</code> · <code>fetch</code>）从你自己的编程智能体异步委托后台长程演化任务，或直接查阅 <b>Multivac-RSI</b> 官方仓库中的每一份技术规范文档。`],
+    ["#qs-inbound pre code", `<span class="k">you ›</span> 把这个路由求解器的性能再往上推一截。
+<span class="k">harness ›</span> 已构建运行配置：任务包、隔离评测协议、可改写目标与资源预算。
+<span class="k">harness ›</span> 已在后台移交 Multivac-RSI 异步演化——你可以继续手头其他工作。
+<span class="k">harness ›</span> 保留测试集独立核验通过（1.06 → 9.89，候选池 #1/18），最优产物已取回。`],
+    ["#qs-docs .docs-hub-banner-txt", `<b>官方仓库技术文档中心</b> · 下方所有指南均直接链接至 GitHub 官方仓库（<code>biuboomc/Multivac-RSI</code>）上的实时 Markdown 技术文档。`],
+    ["#docs-onboarding .docs-link-card:nth-child(3) .docs-link-desc", `机器本地 <code>{site:NAME}</code> 凭据隔离、私有集群环境配置、算力接口绑定与逻辑设备注册指南。`],
+    ["#docs-onboarding .docs-rel-row a:nth-child(2)", `自动化部署技能 (<code>skills/multivac-deploy/SKILL.md</code>) ↗`],
+    ["#docs-onboarding .docs-rel-row a:nth-child(3)", `直连 SSH 配置 (<code>docs/DIRECT_SSH.md</code>) ↗`],
+    ["#docs-architecture .docs-link-card:nth-child(2) .docs-link-desc", `详解如何在 <code>Observe → T₁ → Change → T₂ → Experiment → T₃</code> 六位置上编排自由智能体、阶段算子、跨槽种群搜索与 <code>New-Loop</code> 子环。`],
+    ["#docs-architecture .docs-link-card:nth-child(3) .docs-link-desc", `自相似 <code>L2 → L1 → L0</code> 多层监督栈、轮次边界程序热修订、受控上行证据与版本溯源机制。`],
+    ["#docs-architecture .docs-link-card:nth-child(4) .docs-link-desc", `观测数据源定义、跨 <code>Text</code> / <code>Image</code> / <code>Video</code> / <code>Audio</code> 四通道的角色非对称可见性与能力预检。`],
+    ["#docs-architecture .docs-link-card:nth-child(5) .docs-link-desc", `逐动作审查的 <code>Managed</code> 托管批处理模式与限时隔离的 <code>Leased</code> 高频租约模式，以及标准化 SCP-Lab 设备描述符。`],
+    ["#docs-architecture .docs-link-card:nth-child(6) .docs-link-desc", `通过 <code>submit</code>、<code>status</code> 与 <code>fetch</code> 三条指令，从外部编程智能体将 Multivac-RSI 作为后台演化引擎异步调用。`],
+    ["#docs-architecture .docs-rel-row a:nth-child(2)", `图像观测输入 (<code>docs/IMAGE_INPUT.md</code>) ↗`],
+    ["#docs-architecture .docs-rel-row a:nth-child(3)", `SCP-Lab 算力画像 (<code>docs/SCP_LAB_COMPUTE_PROFILE.md</code>) ↗`],
+    ["#docs-architecture .docs-rel-row a:nth-child(4)", `单指令驱动演化环 (<code>docs/DSH_INSTRUCTION_PATH.md</code>) ↗`],
+    ["#docs-extensions .docs-link-card:nth-child(1) .docs-link-title", `三类注册机制 (<code>device</code>, <code>library</code>, <code>algorithm</code>)`],
+    ["#docs-extensions .docs-link-card:nth-child(1) .docs-link-desc", `详解算法、训练、推理服务、评测与性能剖析扩展的组件级（Component）与集合级（Collection）注册契约。`],
+    ["#docs-extensions .docs-link-card:nth-child(4) .docs-link-desc", `可插拔 <code>[scorer]</code> 与 <code>[selection]</code> 契约，涵盖 14 套外部评测框架、领域专用校验器以及动态演化的 Multivac-RSI 评测器。`],
+    ["#docs-extensions .docs-link-card:nth-child(5) .docs-link-desc", `在单一运行器镜像内统一集成 <code>claude-code</code>、<code>codex</code>、<code>dsh</code> (DeepSeek Harness)、<code>opencode</code> 与 <code>pi</code> 五大智能体 Harness。`],
+    ["#docs-extensions .docs-rel-row a:nth-child(2)", `评测调用层级 (<code>docs/EVAL_INVOCATION_LEVELS.md</code>) ↗`],
+    ["#docs-extensions .docs-rel-row a:nth-child(3)", `智能体运行器镜像 (<code>docs/AGENT_RUNNER_IMAGE.md</code>) ↗`],
+    ["#docs-extensions .docs-rel-row a:nth-child(4)", `Harness 自改进规范 (<code>docs/HARNESS_SELF_IMPROVEMENT.md</code>) ↗`],
+    ["#docs-extensions .docs-rel-row a:nth-child(5)", `第三方库支持矩阵 (<code>docs/LIBRARY_SUPPORT.md</code>) ↗`],
+    ["#docs-status .docs-link-card:nth-child(2) .docs-link-title", `版本发布说明 (<code>AC002</code> · <code>AC001</code>)`],
+    ["#docs-status .docs-link-card:nth-child(2) .docs-link-desc", `<code>main</code> 分支各公开版本的里程碑特性、已验证能力边界与实验范围披露。`],
+    ["#docs-status .docs-rel-row a:nth-child(2)", `交付状态台账 (<code>docs/DELIVERY_STATE.md</code>) ↗`],
+    ["#docs-status .docs-rel-row a:nth-child(3)", `当前验证矩阵 (<code>docs/CURRENT_VALIDATION_STATUS.md</code>) ↗`],
+    ["#docs-status .docs-rel-row a:nth-child(4)", `MIT 开源许可证 (<code>LICENSE</code>) ↗`]
+  ];
+
+  /* Concrete Case FIG. 06 6 SVG callout <text> pairs (contain <tspan> markup) */
+  const CASE_SVG_TEXT_PAIRS = [
+    [`<tspan font-weight="800" text-decoration="underline">L2 v003 → L1 v012 → #26</tspan> (+1 rd)`, `<tspan font-weight="800" text-decoration="underline">L2 v003 → L1 v012 → #26</tspan> (次轮破局)`],
+    [`End idle hold; <tspan font-weight="800">basin-escape kicks</tspan>`, `终止保守空转；引入<tspan font-weight="800">盆地逃逸扰动踢动</tspan>`],
+    [`<tspan font-weight="800" text-decoration="underline">L2 v008 → L1 v037 → #52</tspan> (+1 rd)`, `<tspan font-weight="800" text-decoration="underline">L2 v008 → L1 v037 → #52</tspan> (次轮破局)`],
+    [`Prune 20+ dead ends; <tspan font-weight="800">slot consensus</tspan>`, `剪枝 20+ 死胡同；<tspan font-weight="800">跨时间步共识协调</tspan>`],
+    [`<tspan font-weight="800" text-decoration="underline">L2 v012 → L1 v054 → #72 ★</tspan> (#1/72)`, `<tspan font-weight="800" text-decoration="underline">L2 v012 → L1 v054 → #72 ★</tspan> (全池第 1)`],
+    [`Pivot on blocker to <tspan font-weight="800">anytime snapshots</tspan>`, `遇阻果断转向<tspan font-weight="800">任意时刻验证快照</tspan>`],
+    [`<tspan font-weight="800" text-decoration="underline">Stalled 8 rds (#18–#25)</tspan> · L0 thrash`, `<tspan font-weight="800" text-decoration="underline">停滞 8 轮 (#18–#25)</tspan> · L0 摇摆震荡`],
+    [`3 tweaks + <tspan font-weight="800">5 time-capped rewrites</tspan>`, `3 次微调 + <tspan font-weight="800">5 次限时从零重写未果</tspan>`],
+    [`<tspan font-weight="800" text-decoration="underline">Stalled 25 rds (#27–#51)</tspan> · L0 saturation`, `<tspan font-weight="800" text-decoration="underline">停滞 25 轮 (#27–#51)</tspan> · L0 邻域饱和`],
+    [`20+ local search, flow &amp; ranking tries`, `20+ 次局部搜索、网络流与排序尝试均未破局`],
+    [`<tspan font-weight="800" text-decoration="underline">Stalled 16 rds (#56–#71)</tspan> · L0 blocker`, `<tspan font-weight="800" text-decoration="underline">停滞 16 轮 (#56–#71)</tspan> · L0 触顶受阻`],
+    [`Representation ceiling &amp; no LP/MIP solver`, `表征触顶且受限于无外部 LP/MIP 求解器`]
+  ];
+
+  /* Build snapshotted node bindings once on DOM ready */
+  const textBindings = [];
+  const htmlBindings = [];
+  const htmlMatchedSet = new Set();
+
+  HTML_SELECTORS.forEach(([sel, zhHtml]) => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    htmlMatchedSet.add(el);
+    htmlBindings.push({ el, en: el.innerHTML, zh: zhHtml });
+  });
+
+  /* Bind Concrete Case SVG <tspan> callout lines */
+  const caseSvg = document.querySelector("#sec-case-tasr svg");
+  if (caseSvg) {
+    const caseMap = new Map(CASE_SVG_TEXT_PAIRS);
+    caseSvg.querySelectorAll("text").forEach(tEl => {
+      const raw = tEl.innerHTML.trim();
+      if (caseMap.has(raw)) {
+        htmlMatchedSet.add(tEl);
+        htmlBindings.push({ el: tEl, en: tEl.innerHTML, zh: caseMap.get(raw) });
+      }
+    });
+  }
+
+  /* Bind all leaf plain-text elements matching TEXT_DICT */
+  const CANDIDATE_TAGS = "a,button,span,em,b,strong,code,h1,h2,h3,h4,p,th,td,div,figcaption,text,textPath";
+  document.querySelectorAll(CANDIDATE_TAGS).forEach(el => {
+    if (htmlMatchedSet.has(el)) return;
+    if (el.closest("#demosFullStack, #mvV12Track, #mvV12Pills, #mvGroupDialog, #langSwitch")) return;
+    /* Only match pure leaf text elements (no child elements, except <text> with zero child elements) */
+    if (el.children && el.children.length > 0) return;
+    const raw = (el.textContent || "").trim();
+    if (!raw || !Object.prototype.hasOwnProperty.call(TEXT_DICT, raw)) return;
+    textBindings.push({ el, en: el.textContent, zh: TEXT_DICT[raw] });
+  });
+
+  /* ARIA / tooltip attributes */
+  const ARIA_DICT = {
+    "Switch language": "切换语言",
+    "Replay opening sequence": "重播开场动画",
+    "Pause motion": "暂停动画",
+    "Toggle navigation menu": "展开或收起导航菜单",
+    "Previous chapter": "上一幕",
+    "Next chapter": "下一幕",
+    "Scroll left": "向左滑动",
+    "Scroll right": "向右滑动",
+    "Primary": "主导航"
+  };
+  const attrBindings = [];
+  document.querySelectorAll("[aria-label],[title]").forEach(el => {
+    ["aria-label", "title"].forEach(attr => {
+      const v = el.getAttribute(attr);
+      if (v && Object.prototype.hasOwnProperty.call(ARIA_DICT, v)) {
+        attrBindings.push({ el, attr, en: v, zh: ARIA_DICT[v] });
+      }
+    });
+  });
+
+  function applyBilingualDom(lang) {
+    const useZh = lang === "zh";
+    for (let i = 0; i < htmlBindings.length; i++) {
+      const b = htmlBindings[i];
+      b.el.innerHTML = useZh ? b.zh : b.en;
+    }
+    for (let i = 0; i < textBindings.length; i++) {
+      const b = textBindings[i];
+      b.el.textContent = useZh ? b.zh : b.en;
+    }
+    for (let i = 0; i < attrBindings.length; i++) {
+      const b = attrBindings[i];
+      b.el.setAttribute(b.attr, useZh ? b.zh : b.en);
+    }
+    if (window.MVSpaRouter && typeof window.MVSpaRouter.positionNavGlide === "function") {
+      requestAnimationFrame(window.MVSpaRouter.positionNavGlide);
+    }
+  }
+
+  if (window.I18N.lang === "zh") {
+    applyBilingualDom("zh");
+  }
+  window.I18N.on(applyBilingualDom);
 })();
 </script>
 
