@@ -4107,6 +4107,329 @@ html, body {
 }
 /* === V36 FULL-SITE MOBILE ADAPTATION END === */
 </style>
+
+<style id="mvShowcaseV38">
+/* === V38 HEADER CTA & DOMAIN-GROUPED SHOWCASE STYLES START === */
+/* Top Header [→ Get Multivac-RSI] CTA Pill */
+.u-get-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #F8FAFC !important;
+  background: rgba(242, 201, 76, 0.14);
+  border: 1px solid rgba(242, 201, 76, 0.55);
+  opacity: 1 !important;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.u-get-cta .u-get-arr {
+  flex-shrink: 0;
+  color: #F2C94C;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+.u-get-cta:hover {
+  background: #F2C94C;
+  border-color: #F2C94C;
+  color: #090D16 !important;
+}
+.u-get-cta:hover .u-get-arr {
+  color: #090D16;
+  transform: translateX(2.5px);
+}
+header.top.on-paper .u-get-cta {
+  background: #0F172A;
+  border-color: #0F172A;
+  color: #FFFFFF !important;
+}
+header.top.on-paper .u-get-cta .u-get-arr {
+  color: #FBBF24;
+}
+header.top.on-paper .u-get-cta:hover {
+  background: #B45309;
+  border-color: #B45309;
+  color: #FFFFFF !important;
+}
+header.top.on-paper .u-get-cta:hover .u-get-arr {
+  color: #FFFFFF;
+}
+
+/* Mobile-only 6th drawer cell for [→ Get Multivac-RSI] */
+.topnav-mob-cta {
+  display: none;
+}
+@media (max-width: 920px) {
+  header.top.menu-open nav#topNav a.topnav-mob-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 10px 14px !important;
+    border-radius: 9px;
+    font-size: 14.5px !important;
+    font-weight: 700;
+    text-decoration: none;
+    background: #F2C94C;
+    border: 1px solid #F2C94C;
+    color: #090D16 !important;
+    opacity: 1 !important;
+  }
+  header.top.on-paper.menu-open nav#topNav a.topnav-mob-cta {
+    background: #0F172A;
+    border-color: #0F172A;
+    color: #FFFFFF !important;
+  }
+}
+@media (max-width: 760px) {
+  .u-get-cta {
+    padding: 6px 10px;
+    font-size: 12px;
+    gap: 5px;
+    border-radius: 7px;
+  }
+}
+@media (max-width: 500px) {
+  #replayIntroBtn {
+    display: none !important;
+  }
+}
+@media (max-width: 395px) {
+  .top-utils .u-get-cta span {
+    font-size: 11.5px;
+  }
+  .top-utils .u-get-cta {
+    padding: 5px 8px;
+  }
+}
+
+/* Domain-Grouped Showcase Layout */
+.sc-domain-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  scroll-margin-top: 96px;
+}
+.sc-domain-section + .sc-domain-section {
+  margin-top: 18px;
+  padding-top: 28px;
+  border-top: 2px solid #E2E8F0;
+}
+.sc-domain-hdr {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sc-domain-hdr-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sc-domain-num {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: #B45309;
+}
+.sc-domain-cnt {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  border-radius: 999px;
+  padding: 1px 9px;
+}
+.sc-domain-title {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 27px);
+  font-weight: 780;
+  letter-spacing: -0.02em;
+  color: #0F172A;
+}
+.sc-domain-desc {
+  margin: 2px 0 0;
+  font-size: 14.8px;
+  line-height: 1.55;
+  color: #475569;
+  max-width: 76ch;
+}
+.sc-domain-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.sc-card-head-main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sc-card-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.sc-pref-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.sc-pref-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: #FFFBEB;
+  border: 1px solid #F59E0B;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: #1E293B;
+  text-align: left;
+}
+.sc-pref-chip.is-link {
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.sc-pref-chip.is-link:hover {
+  background: #FEF3C7;
+  border-color: #D97706;
+  transform: translateY(-1px);
+}
+.sc-pref-sec {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #92400E;
+  background: #FEF3C7;
+  padding: 1px 6px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.sc-pref-ttl {
+  font-weight: 650;
+  color: #0F172A;
+}
+.sc-pref-arr {
+  font-family: var(--mono);
+  font-weight: 800;
+  color: #B45309;
+}
+
+/* Pure Task Problem Explanation Box (Zero RSI outcomes mixed in!) */
+.sc-task-what-box {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-left: 3.5px solid #1D4ED8;
+  border-radius: 8px;
+  padding: 11px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sc-task-what-lbl {
+  font-family: var(--mono);
+  font-size: 10.8px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1D4ED8;
+}
+.sc-task-what-p {
+  margin: 0;
+  font-size: 14.2px;
+  line-height: 1.58;
+  color: #1E293B;
+}
+
+/* Overview Carousel Controls & Paper Section Badge (Clean 1-Row Pills + Stacked Untruncated Card Header) */
+.mv-v12-controls {
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.mv-v12-pills {
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 6px !important;
+}
+.mv-v12-pills::-webkit-scrollbar {
+  display: none;
+}
+.mv-v12-pill {
+  flex-shrink: 0;
+  padding: 4px 9px !important;
+  font-size: 12px !important;
+}
+.mv-v12-arrows {
+  flex-shrink: 0;
+}
+.mv-pair-card .mv-pair-hdr {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 6px;
+}
+.mv-pair-card .mv-pair-hl {
+  width: 100%;
+}
+.mv-pair-card .mv-pair-title {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+.mv-pair-card .mv-pair-badge {
+  max-width: 100%;
+  white-space: normal;
+  background: #FFFBEB;
+  border-color: #F59E0B;
+  color: #78350F;
+  font-size: 11.4px;
+  border-radius: 7px;
+  padding: 3px 10px;
+}
+@media (max-width: 760px) {
+  .mv-pair-card .mv-pair-badge {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.32;
+    border-radius: 7px;
+  }
+  .sc-pref-chip {
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .sc-task-what-box {
+    padding: 10px 12px;
+  }
+  .sc-task-what-p {
+    font-size: 13.5px;
+  }
+}
+/* === V38 HEADER CTA & DOMAIN-GROUPED SHOWCASE STYLES END === */
+</style>
 </head>
 <body class="intro-is-complete rsi-docked labels-ready">
 <div id="comicOpening" role="dialog" aria-modal="true" aria-label="RSI. Observe, change, experiment." data-phase="core">
@@ -4232,15 +4555,15 @@ html, body {
   </a>
   <nav id="topNav" aria-label="Primary">
     <a href="#overview" id="topNavHome" data-spa-tab="overview" class="on" aria-current="page">Overview</a>
-    <a href="#highlight" data-spa-tab="highlight">Highlight</a>
-    <a href="#demos" data-spa-tab="demos">Demos</a>
-    <a href="#news" data-spa-tab="news">News</a>
+    <a href="#features" data-spa-tab="features">Features</a>
+    <a href="#showcase" data-spa-tab="showcase">Showcase</a>
     <a href="#blog" data-spa-tab="blog">Blog</a>
-    <a href="#quickstart" data-spa-tab="quickstart">Quick Start</a>
+    <a href="#docs" data-spa-tab="docs">Docs</a>
+    <a href="https://github.com/biuboomc/Multivac-RSI" target="_blank" rel="noopener" class="topnav-mob-cta">→ Get Multivac-RSI</a>
     <span class="topnav-glide" id="topNavGlide" aria-hidden="true"></span>
   </nav>
   <div class="top-utils">
-    <button type="button" class="u-link" id="replayIntroBtn" aria-label="Replay intro" title="Replay intro">↻</button>
+    <button type="button" class="u-link" id="replayIntroBtn" aria-label="Replay opening sequence" title="Replay opening sequence">↻</button>
     <button type="button" class="u-link" id="motionBtn" aria-label="Pause motion" aria-pressed="false">
       <svg class="u-icon u-icon-pause" width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
         <rect x="3.5" y="2.5" width="3" height="11" rx="0.9"></rect>
@@ -4250,8 +4573,13 @@ html, body {
         <path d="M4.4 2.7c0-.52.57-.84 1.01-.56l7.9 5.3a.66.66 0 0 1 0 1.12l-7.9 5.3c-.44.28-1.01-.04-1.01-.56V2.7z"></path>
       </svg>
     </button>
-    <a class="u-gh" data-repo-link href="https://github.com/biuboomc/Multivac-RSI" target="_blank" rel="noopener">GitHub</a>
-    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="topNav" aria-expanded="false"><span></span><span></span></button>
+    <a class="u-get-cta" data-repo-link href="https://github.com/biuboomc/Multivac-RSI" target="_blank" rel="noopener">
+      <svg class="u-get-arr" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 8h9.5M8.5 4l4 4-4 4"></path>
+      </svg>
+      <span>Get Multivac-RSI</span>
+    </a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-controls="topNav" aria-expanded="false"><span></span><span></span></button>
   </div>
   <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
 </header>
@@ -4337,7 +4665,7 @@ html, body {
       <a href="#mod-abstraction">Unified Loop</a>
       <a href="#sec-architecture">Unified Gate</a>
       <a href="#sec-case-tasr">Concrete Case</a>
-      <a href="#sec-results">Demos</a>
+      <a href="#sec-results">Showcase</a>
     </aside>
 
     <div class="rm-content">
@@ -4348,8 +4676,8 @@ html, body {
           <p class="rm-main-sub">Evolve anything, connect any medium, experiment with any algorithm, and serve any purpose — all within one unified loop.</p>
           <div class="rm-hero-actions">
             <a class="rm-act-btn primary" href="https://github.com/biuboomc/Multivac-RSI" target="_blank" rel="noopener">GitHub Repository ↗</a>
-            <a class="rm-act-btn" href="#quickstart" data-spa-jump="quickstart">Quick Start →</a>
-            <a class="rm-act-btn" href="#sec-results">Demos ↓</a>
+            <a class="rm-act-btn" href="#docs" data-spa-jump="docs">Docs →</a>
+            <a class="rm-act-btn" href="#showcase" data-spa-jump="showcase">Showcase →</a>
           </div>
         </div>
       </header>
@@ -4854,8 +5182,8 @@ html, body {
 
       <section class="rm-mod rm-major" id="sec-results">
     <div class="rm-prose rm-demos-hdr-row">
-      <h2 class="rm-h2">Demos</h2>
-      <a class="spa-inline-link" href="#demos" data-spa-jump="demos">Expand all 6 demos →</a>
+      <h2 class="rm-h2">Showcase</h2>
+      <a class="spa-inline-link" href="#showcase" data-spa-jump="showcase">Explore all 7 tasks by domain →</a>
     </div>
 
     <div class="mv-v12-controls">
@@ -4883,7 +5211,7 @@ html, body {
 <!-- ==================================================================
      SPA SUB-VIEW 1 · HIGHLIGHT (SECTION 4: UNIFIED LOOP & UNIFIED GATE)
      ================================================================== -->
-<section class="readme-edition spa-view-panel" id="view-highlight" data-view-panel="highlight" aria-label="Highlight">
+<section class="readme-edition spa-view-panel" id="view-features" data-view-panel="features" aria-label="Features">
   <div class="rm-shell">
     <aside class="rm-outline" aria-label="Highlight outline">
       <div class="rm-outline-hdr">Architecture</div>
@@ -4894,26 +5222,26 @@ html, body {
       <div class="rm-outline-div"></div>
       <div class="rm-outline-hdr">Jump To</div>
       <a href="#overview" data-spa-jump="overview">← Overview</a>
-      <a href="#demos" data-spa-jump="demos">All 6 Demos →</a>
+      <a href="#showcase" data-spa-jump="showcase">Showcase →</a>
       <a href="#blog" data-spa-jump="blog">Research Blog →</a>
-      <a href="#quickstart" data-spa-jump="quickstart">Quick Start →</a>
+      <a href="#docs" data-spa-jump="docs">Docs →</a>
     </aside>
     <div class="rm-content">
       <style>
-        #view-highlight .hl-grid-2 {
+        #view-features .hl-grid-2 {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 14px;
         }
         @media (max-width: 760px) {
-          #view-highlight .hl-grid-2 {
+          #view-features .hl-grid-2 {
             grid-template-columns: minmax(0, 1fr);
           }
         }
       </style>
       <header class="spa-page-head">
         <span class="spa-eyebrow">SYSTEM ARCHITECTURE · UNIFIED LOOP &amp; UNIFIED GATE</span>
-        <h1 class="rm-main-title">Highlight</h1>
+        <h1 class="rm-main-title">Features</h1>
         <p class="rm-main-sub">To support diverse editable objects and evaluation objectives, Multivac-RSI decouples improvement algorithms from their operating environments through two core abstractions: a six-position <b>Unified Loop</b> and a host-mediated <b>Unified Gate</b>.</p>
         <div class="spa-kpi-strip">
           <div class="spa-kpi-card">
@@ -5389,60 +5717,40 @@ html, body {
 </section>
 
 <!-- ==================================================================
-     SPA SUB-VIEW 2 · DEMOS (FULL EXPANDED 6-GROUP BENCHMARK SHOWCASE)
+     SPA SUB-VIEW 2 · SHOWCASE (4 MACRO-DOMAINS -> 7 CONCRETE TASKS)
      ================================================================== -->
-<section class="readme-edition spa-view-panel" id="view-demos" data-view-panel="demos" aria-label="Demos">
+<section class="readme-edition spa-view-panel" id="view-showcase" data-view-panel="showcase" aria-label="Showcase">
   <div class="rm-shell">
-    <aside class="rm-outline" aria-label="Demos outline">
-      <div class="rm-outline-hdr">6 Benchmark Groups</div>
-      <a href="#demo-full-tasr" class="is-active">01 · Network Routing</a>
-      <a href="#demo-full-color">02 · Color Safety</a>
-      <a href="#demo-full-pka">03 · Molecular pKa</a>
-      <a href="#demo-full-cua">04 · OSWorld CUA</a>
-      <a href="#demo-full-wcw">05 · WildClawBench 27B</a>
-      <a href="#demo-full-embodied">06 · RoboCasa365 VLA</a>
+    <aside class="rm-outline" aria-label="Showcase outline">
+      <div class="rm-outline-hdr">01 · Optimization</div>
+      <a href="#demo-full-tasr" class="is-active">ROADEF 2026 Routing</a>
+      <a href="#demo-full-labs">LABS Sequences</a>
+      <div class="rm-outline-div"></div>
+      <div class="rm-outline-hdr">02 · Scientific Discovery</div>
+      <a href="#demo-full-color">AISLE Color Safety</a>
+      <a href="#demo-full-pka">AISLE Chemical pKa</a>
+      <div class="rm-outline-div"></div>
+      <div class="rm-outline-hdr">03 · Computer Use</div>
+      <a href="#demo-full-cua">OSWorld Desktop</a>
+      <a href="#demo-full-wcw">WildClawBench</a>
+      <div class="rm-outline-div"></div>
+      <div class="rm-outline-hdr">04 · Embodied Robotics</div>
+      <a href="#demo-full-embodied">RoboCasa365 Kitchen</a>
     </aside>
     <div class="rm-content">
       <header class="spa-page-head">
-        <span class="spa-eyebrow">EMPIRICAL VALIDATION · 6 REAL SUBSTRATES</span>
-        <h1 class="rm-main-title">Demos</h1>
-        <p class="rm-main-sub">Side-by-side task diagrams, token-budget step trajectories, and full per-stack ledgers across isolated CPUs, VLM+GPU serving, 30 KVM desktop VMs, live container pools, and SpatialRT 3D robotics.</p>
+        <span class="spa-eyebrow">BENCHMARK SHOWCASE · 4 MACRO-DOMAINS · 7 CONCRETE TASKS</span>
+        <h1 class="rm-main-title">Showcase</h1>
+        <p class="rm-main-sub">Tasks evaluated on Multivac-RSI organized by macro-domain and concrete benchmark problem—defining what each task itself requires alongside its corresponding experimental section in the paper and verified evolution trajectories.</p>
       </header>
-      <div class="spa-filter-bar" id="demosFilterBar" role="group" aria-label="Filter demo groups">
-        <button type="button" class="spa-filter-btn is-active" data-demo-filter="all">All 6 Groups</button>
-        <button type="button" class="spa-filter-btn" data-demo-filter="code-algo">Code &amp; Algorithms (3)</button>
-        <button type="button" class="spa-filter-btn" data-demo-filter="live-agents">Desktop &amp; Container Weights (2)</button>
-        <button type="button" class="spa-filter-btn" data-demo-filter="embodied">3D Embodied Robotics (1)</button>
+      <div class="spa-filter-bar" id="demosFilterBar" role="group" aria-label="Filter showcase domains">
+        <button type="button" class="spa-filter-btn is-active" data-demo-filter="all">All Domains (7 Tasks)</button>
+        <button type="button" class="spa-filter-btn" data-demo-filter="optimization">Network &amp; Combinatorial Optimization (2)</button>
+        <button type="button" class="spa-filter-btn" data-demo-filter="science">Scientific Discovery (2)</button>
+        <button type="button" class="spa-filter-btn" data-demo-filter="computer-use">Computer Use (2)</button>
+        <button type="button" class="spa-filter-btn" data-demo-filter="embodied">Embodied Manipulation (1)</button>
       </div>
       <div class="demos-full-stack" id="demosFullStack"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================================================================
-     SPA SUB-VIEW 3 · NEWS (CLEARED EMPTY STATE)
-     ================================================================== -->
-<section class="readme-edition spa-view-panel" id="view-news" data-view-panel="news" aria-label="News">
-  <div class="rm-shell">
-    <aside class="rm-outline" aria-label="News outline">
-      <div class="rm-outline-hdr">News</div>
-      <a href="#news-empty" class="is-active">Announcements</a>
-      <div class="rm-outline-div"></div>
-      <div class="rm-outline-hdr">Jump To</div>
-      <a href="#overview" data-spa-jump="overview">← Overview</a>
-      <a href="#demos" data-spa-jump="demos">All 6 Demos →</a>
-      <a href="#blog" data-spa-jump="blog">Research Blog →</a>
-    </aside>
-    <div class="rm-content">
-      <header class="spa-page-head">
-        <span class="spa-eyebrow">PROJECT UPDATES &amp; ANNOUNCEMENTS</span>
-        <h1 class="rm-main-title">News</h1>
-        <p class="rm-main-sub">Official release notes and project announcements for Multivac-RSI.</p>
-      </header>
-
-      <div id="news-empty" style="padding:36px 28px;border:1px dashed #CBD5E1;border-radius:12px;background:#F8FAFC;color:#475569;font-size:15px;line-height:1.6;">
-        No announcements posted yet. Check the <button type="button" class="spa-inline-link" data-spa-jump="blog">Blog →</button> for technical deep-dives from the preprint appendices.
-      </div>
     </div>
   </div>
 </section>
@@ -5903,23 +6211,23 @@ html, body {
 <!-- ==================================================================
      SPA SUB-VIEW 5 · QUICK START (DELEGATION & CLEAN CHECKOUT)
      ================================================================== -->
-<section class="readme-edition spa-view-panel" id="view-quickstart" data-view-panel="quickstart" aria-label="Quick Start">
+<section class="readme-edition spa-view-panel" id="view-docs" data-view-panel="docs" aria-label="Docs">
   <div class="rm-shell">
-    <aside class="rm-outline" aria-label="Quick Start outline">
-      <div class="rm-outline-hdr">Quick Start</div>
+    <aside class="rm-outline" aria-label="Docs outline">
+      <div class="rm-outline-hdr">Docs</div>
       <a href="#qs-inbound" class="is-active">Coding Agent Delegation</a>
       <a href="#qs-terminal">Clean Checkout &amp; Launch</a>
       <a href="#qs-docs">Documentation</a>
       <div class="rm-outline-div"></div>
       <div class="rm-outline-hdr">Explore</div>
       <a href="#overview" data-spa-jump="overview">← Overview</a>
-      <a href="#highlight" data-spa-jump="highlight">System Highlights →</a>
-      <a href="#demos" data-spa-jump="demos">All 6 Demos →</a>
+      <a href="#features" data-spa-jump="features">Features →</a>
+      <a href="#showcase" data-spa-jump="showcase">Showcase →</a>
     </aside>
     <div class="rm-content">
       <header class="spa-page-head">
         <span class="spa-eyebrow">GETTING STARTED · CALLABLE BACKEND &amp; CLI</span>
-        <h1 class="rm-main-title">Quick Start</h1>
+        <h1 class="rm-main-title">Docs</h1>
         <p class="rm-main-sub">Delegate long-horizon optimization runs asynchronously from your own Coding Agent via <code>inbound</code> (<code>submit</code> · <code>status</code> · <code>fetch</code>), or launch directly from a clean repository checkout.</p>
       </header>
       <section class="rm-mod rm-major" id="sec-quickstart">
@@ -11492,7 +11800,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </script>
 <script>
 /* ==================================================================
-   SINGLE-ROW PAIRED GROUP SHOWCASE: [ TASK MINI-VISUAL | TOKEN × METRIC STEP CHART ]
+   DOMAIN-GROUPED SHOWCASE & OVERVIEW CAROUSEL (4 MACRO-DOMAINS · 7 TASKS)
    ================================================================== */
 (function initPairedGroupDemos() {
   const track = document.getElementById("mvV12Track");
@@ -11508,10 +11816,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const FONT_SANS = "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
   const FONT_MONO = "ui-monospace,'SF Mono',Menlo,Consolas,monospace";
 
-  /* --- 1. Concrete Task Mini-Visuals (1:1 CSS px viewBox 0 0 258 198, >=12.5px crisp text) --- */
+  /* --- 1. Pure Task Schematics (depicting what each benchmark task ITSELF asks a solver/model/policy to do) --- */
   function taskVisualSvg(id) {
     if (id === "tasr") {
-      const nodes = [[30,62],[88,28],[88,96],[156,36],[156,100],[224,66]];
+      const nodes = [[30,58],[88,26],[88,92],[156,34],[156,96],[224,62]];
       const edges = [
         [0,1,"#0F766E",2.8],[0,2,"#1D4ED8",2.8],[1,3,"#0F766E",2.5],
         [2,4,"#D97706",2.4],[1,4,"#1D4ED8",2.1],[2,3,"#0F766E",2.1],
@@ -11522,111 +11830,140 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         s += `<line x1="${nodes[a][0]}" y1="${nodes[a][1]}" x2="${nodes[b][0]}" y2="${nodes[b][1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="0.9"/>`;
       });
       nodes.forEach(([x,y], i) => {
-        s += `<circle cx="${x}" cy="${y}" r="9.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.1"/>`;
-        s += `<text x="${x}" y="${y+4}" fill="#0F172A" font-size="11.5" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">${i+1}</text>`;
+        s += `<circle cx="${x}" cy="${y}" r="9.2" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.0"/>`;
+        s += `<text x="${x}" y="${y+3.8}" fill="#0F172A" font-size="11.2" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">${i+1}</text>`;
       });
-      s += `<line x1="18" y1="130" x2="240" y2="130" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="3 3"/>`;
-      s += `<text x="240" y="123" fill="#1E293B" font-size="12" font-weight="700" font-family="${FONT_MONO}" text-anchor="end">ref 1.0</text>`;
-      [0.34,0.41,0.23,0.52,0.39,0.45,0.74,0.38,0.44,0.36,0.49,0.42].forEach((v, i) => {
-        const bx = 20 + i * 18.2, bh = Math.round(v * 50);
-        s += `<rect x="${bx.toFixed(1)}" y="130" width="12.5" height="50" fill="#F1F5F9"/>`;
-        s += `<rect x="${bx.toFixed(1)}" y="${180 - bh}" width="12.5" height="${bh}" fill="#0F766E" opacity="0.9"/>`;
+      s += `<line x1="18" y1="118" x2="240" y2="118" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="3 3"/>`;
+      s += `<text x="240" y="112" fill="#B91C1C" font-size="10.5" font-weight="700" font-family="${FONT_MONO}" text-anchor="end">capacity 1.0</text>`;
+      [0.44,0.58,0.34,0.72,0.49,0.62,0.82,0.46,0.54,0.41,0.65,0.51].forEach((v, i) => {
+        const bx = 20 + i * 18.2, bh = Math.round(v * 38);
+        s += `<rect x="${bx.toFixed(1)}" y="118" width="12.5" height="38" fill="#F1F5F9"/>`;
+        s += `<rect x="${bx.toFixed(1)}" y="${156 - bh}" width="12.5" height="${bh}" fill="#1D4ED8" opacity="0.86"/>`;
       });
-      s += `<line x1="18" y1="180" x2="240" y2="180" stroke="#1E293B" stroke-width="1.3"/>`;
+      s += `<line x1="18" y1="156" x2="240" y2="156" stroke="#1E293B" stroke-width="1.3"/>`;
+      s += `<rect x="14" y="164" width="230" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>`;
+      s += `<text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">MINIMIZE PEAK LINK LOAD (MLU)</text>`;
+      s += `</svg>`;
+      return s;
+    }
+    if (id === "labs") {
+      const seq = [1, 1, 1, -1, -1, -1, 1, -1, -1, 1, -1, 1];
+      let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 198"><rect width="258" height="198" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>`;
+      s += `<text x="16" y="21" fill="#1E293B" font-size="11.5" font-weight="800" font-family="${FONT_MONO}">SEQUENCE s ∈ {-1, +1}<tspan baseline-shift="super" font-size="8.5">n</tspan></text>`;
+      seq.forEach((v, i) => {
+        const bx = 16 + i * 18.8;
+        const fill = v > 0 ? "#DBEAFE" : "#FEF3C7";
+        const stroke = v > 0 ? "#2563EB" : "#D97706";
+        const txt = v > 0 ? "+1" : "-1";
+        s += `<rect x="${bx.toFixed(1)}" y="31" width="16.5" height="24" rx="3.5" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
+        s += `<text x="${(bx+8.25).toFixed(1)}" y="46.5" fill="#0F172A" font-size="9.5" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">${txt}</text>`;
+      });
+      s += `<text x="16" y="74" fill="#475569" font-size="10.5" font-weight="700" font-family="${FONT_MONO}">OFF-PEAK SIDELOBES C<tspan baseline-shift="sub" font-size="8">k</tspan>(s)²</text>`;
+      [0.24, 0.08, 0.42, 0.14, 0.05, 0.32, 0.12, 0.19, 0.06, 0.27, 0.10].forEach((v, k) => {
+        const bx = 20 + k * 20.0, bh = Math.max(4, Math.round(v * 68));
+        s += `<rect x="${bx.toFixed(1)}" y="${152 - bh}" width="13" height="${bh}" rx="2" fill="#0F766E" opacity="0.86"/>`;
+      });
+      s += `<line x1="16" y1="152" x2="242" y2="152" stroke="#1E293B" stroke-width="1.3"/>`;
+      s += `<rect x="14" y="164" width="230" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>`;
+      s += `<text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">MINIMIZE ENERGY E(s) = Σ C<tspan baseline-shift="sub" font-size="8">k</tspan>(s)²</text>`;
       s += `</svg>`;
       return s;
     }
     if (id === "color") {
-      const cols = ["#E11D48","#D97706","#059669","#0284C7","#7C3AED","#EA580C","#0D9488","#2563EB"];
+      const cols = ["#E11D48","#D97706","#059669","#0284C7","#7C3AED","#EA580C"];
       let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 198"><rect width="258" height="198" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>`;
-      s += `<text x="16" y="23" fill="#1E293B" font-size="12.5" font-weight="800" font-family="${FONT_MONO}">12 MIXING WELLS</text>`;
-      for (let r = 0; r < 8; r++) {
-        const y = 39 + r * 15.2;
-        s += `<rect x="16" y="${y-5}" width="16" height="10" rx="2" fill="${cols[r]}"/>`;
-        for (let c = 0; c < 10; c++) {
-          const x = 47 + c * 20.5;
-          const op = 0.24 + (c / 12.2);
-          s += `<circle cx="${x}" cy="${y}" r="5.4" fill="${cols[r]}" fill-opacity="${op.toFixed(2)}" stroke="#CBD5E1" stroke-width="0.7"/>`;
+      s += `<text x="16" y="21" fill="#1E293B" font-size="11.5" font-weight="800" font-family="${FONT_MONO}">TARGET COLOR &amp; SAFETY ZONE</text>`;
+      s += `<rect x="136" y="30" width="52" height="122" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1" stroke-dasharray="3 2"/>`;
+      s += `<text x="162" y="93" fill="#B91C1C" font-size="9.5" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle" transform="rotate(-90 162 93)">FORBIDDEN ZONE</text>`;
+      for (let r = 0; r < 6; r++) {
+        const y = 41 + r * 19.5;
+        s += `<rect x="16" y="${y-6}" width="18" height="12" rx="2.5" fill="${cols[r]}"/>`;
+        for (let c = 0; c < 8; c++) {
+          if (c === 4 || c === 5) continue;
+          const x = 48 + c * 25.5;
+          const op = 0.28 + (c / 11.0);
+          s += `<circle cx="${x}" cy="${y}" r="5.5" fill="${cols[r]}" fill-opacity="${op.toFixed(2)}" stroke="#CBD5E1" stroke-width="0.8"/>`;
         }
       }
-      s += `<rect x="14" y="162" width="230" height="24" rx="5" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2"/>`;
-      s += `<text x="129" y="178" fill="#0F766E" font-size="12" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">✓ 8/8 WITHIN SAFETY CAP</text>`;
+      s += `<rect x="14" y="164" width="230" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>`;
+      s += `<text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">MATCH ΔE₀₀ · AVOID SAFETY BAND</text>`;
       s += `</svg>`;
       return s;
     }
     if (id === "pka") {
       let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 198"><rect width="258" height="198" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>`;
-      s += `<text x="16" y="23" fill="#1E293B" font-size="12.5" font-weight="800" font-family="${FONT_MONO}">UV-VIS TITRATION</text>`;
-      s += `<rect x="114" y="34" width="30" height="120" fill="#DCFCE7" opacity="0.9"/>`;
-      s += `<path d="M 20 144 C 76 142, 104 130, 129 92 C 154 54, 182 42, 238 40" fill="none" stroke="#0F766E" stroke-width="2.8"/>`;
-      s += `<path d="M 20 44 C 76 46, 104 60, 129 92 C 154 124, 182 138, 238 142" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-dasharray="4 3"/>`;
-      s += `<line x1="129" y1="34" x2="129" y2="154" stroke="#B45309" stroke-width="1.6" stroke-dasharray="3 3"/>`;
-      s += `<circle cx="129" cy="92" r="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2.5"/>`;
-      s += `<line x1="20" y1="154" x2="238" y2="154" stroke="#1E293B" stroke-width="1.3"/>`;
-      s += `<text x="129" y="179" fill="#0F172A" font-size="12.5" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">pH = pKa · ±0.20 band</text>`;
+      s += `<text x="16" y="21" fill="#1E293B" font-size="11.5" font-weight="800" font-family="${FONT_MONO}">UV-VIS ABSORPTION SPECTRA</text>`;
+      s += `<rect x="114" y="32" width="30" height="120" fill="#FEF3C7" opacity="0.75"/>`;
+      s += `<path d="M 20 142 C 76 140, 104 128, 129 90 C 154 52, 182 40, 238 38" fill="none" stroke="#0F766E" stroke-width="2.7"/>`;
+      s += `<path d="M 20 42 C 76 44, 104 58, 129 90 C 154 122, 182 136, 238 140" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-dasharray="4 3"/>`;
+      s += `<line x1="129" y1="32" x2="129" y2="152" stroke="#B45309" stroke-width="1.6" stroke-dasharray="3 3"/>`;
+      s += `<circle cx="129" cy="90" r="5.8" fill="#FFFFFF" stroke="#B45309" stroke-width="2.4"/>`;
+      s += `<line x1="20" y1="152" x2="238" y2="152" stroke="#1E293B" stroke-width="1.3"/>`;
+      s += `<rect x="14" y="164" width="230" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>`;
+      s += `<text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">INFER INFLECTION pH = pKa</text>`;
       s += `</svg>`;
       return s;
     }
     if (id === "cua") {
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 198"><rect width="258" height="198" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
-        <text x="16" y="22" fill="#1E293B" font-size="12" font-weight="800" font-family="${FONT_MONO}">30 KVM DESKTOP VMs</text>
-        <rect x="18" y="31" width="222" height="122" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
-        <rect x="18" y="31" width="222" height="19" rx="5" fill="#E2E8F0"/>
-        <circle cx="30" cy="40.5" r="3.1" fill="#EF4444"/><circle cx="40.5" cy="40.5" r="3.1" fill="#F59E0B"/><circle cx="51" cy="40.5" r="3.1" fill="#10B981"/>
-        <text x="230" y="44" fill="#475569" font-size="10.5" font-weight="700" font-family="${FONT_MONO}" text-anchor="end">1920×1080</text>
-        <rect x="28" y="58" width="84" height="85" rx="4" fill="#0F172A"/>
-        <text x="35" y="74" fill="#38BDF8" font-size="10.5" font-weight="700" font-family="${FONT_MONO}">$ bash</text>
-        <rect x="35" y="82" width="56" height="5" rx="2" fill="#334155"/>
-        <rect x="35" y="93" width="66" height="5" rx="2" fill="#334155"/>
-        <rect x="35" y="104" width="44" height="5" rx="2" fill="#0F766E"/>
-        <rect x="120" y="58" width="110" height="85" rx="4" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.3"/>
-        <rect x="132" y="69" width="86" height="18" rx="3" fill="#FFFFFF" stroke="#93C5FD"/>
-        <rect x="146" y="99" width="58" height="22" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.3"/>
-        <circle cx="175" cy="110" r="12" fill="none" stroke="#0F766E" stroke-width="2.2"/>
-        <line x1="175" y1="93" x2="175" y2="127" stroke="#0F766E" stroke-width="1.4"/><line x1="158" y1="110" x2="192" y2="110" stroke="#0F766E" stroke-width="1.4"/>
-        <rect x="14" y="162" width="230" height="24" rx="5" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2"/>
-        <text x="129" y="178" fill="#0F766E" font-size="11.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">✓ 27B WEIGHTS: 0% → 20% SR</text>
+        <text x="16" y="21" fill="#1E293B" font-size="11.5" font-weight="800" font-family="${FONT_MONO}">VIRTUAL LINUX DESKTOP</text>
+        <rect x="18" y="30" width="222" height="122" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+        <rect x="18" y="30" width="222" height="18" rx="5" fill="#E2E8F0"/>
+        <circle cx="30" cy="39" r="3" fill="#EF4444"/><circle cx="40" cy="39" r="3" fill="#F59E0B"/><circle cx="50" cy="39" r="3" fill="#10B981"/>
+        <text x="230" y="42.5" fill="#475569" font-size="10" font-weight="700" font-family="${FONT_MONO}" text-anchor="end">1920×1080</text>
+        <rect x="28" y="56" width="84" height="86" rx="4" fill="#0F172A"/>
+        <text x="35" y="72" fill="#38BDF8" font-size="10.5" font-weight="700" font-family="${FONT_MONO}">$ bash</text>
+        <rect x="35" y="80" width="56" height="5" rx="2" fill="#334155"/>
+        <rect x="35" y="91" width="66" height="5" rx="2" fill="#334155"/>
+        <rect x="35" y="102" width="44" height="5" rx="2" fill="#0F766E"/>
+        <rect x="120" y="56" width="110" height="86" rx="4" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.3"/>
+        <rect x="132" y="67" width="86" height="18" rx="3" fill="#FFFFFF" stroke="#93C5FD"/>
+        <rect x="146" y="97" width="58" height="22" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.3"/>
+        <circle cx="175" cy="108" r="11" fill="none" stroke="#0F766E" stroke-width="2.0"/>
+        <line x1="175" y1="92" x2="175" y2="124" stroke="#0F766E" stroke-width="1.3"/><line x1="159" y1="108" x2="191" y2="108" stroke="#0F766E" stroke-width="1.3"/>
+        <rect x="14" y="164" width="230" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+        <text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">SCREENSHOT → GUI &amp; CLI ACTIONS</text>
       </svg>`;
     }
     if (id === "wcw") {
-      let rows = "";
-      [0.82, 0.68, 0.90, 0.74].forEach((w, i) => {
-        const ry = 63 + i * 20;
-        rows += `<rect x="26" y="${ry}" width="${(78*w).toFixed(0)}" height="8" rx="2.5" fill="#0F766E" opacity="0.88"/>`;
-        rows += `<rect x="150" y="${ry}" width="${(56*w).toFixed(0)}" height="8" rx="2.5" fill="#94A3B8" opacity="0.85"/>`;
-      });
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 198"><rect width="258" height="198" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
-        <text x="16" y="22" fill="#1E293B" font-size="12" font-weight="800" font-family="${FONT_MONO}">PAIRED CONTAINER POOL</text>
-        <rect x="16" y="33" width="102" height="118" rx="5" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>
-        <text x="67" y="49" fill="#0F766E" font-size="11" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">27B WEIGHT</text>
-        <rect x="140" y="33" width="102" height="118" rx="5" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3" stroke-dasharray="3.5 2.5"/>
-        <text x="191" y="49" fill="#475569" font-size="11" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">PAIRED BASE</text>
-        ${rows}
-        <line x1="118" y1="92" x2="140" y2="92" stroke="#1D4ED8" stroke-width="1.8"/>
-        <circle cx="129" cy="92" r="10.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8"/>
-        <text x="129" y="96" fill="#1D4ED8" font-size="11.5" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">Δ</text>
-        <rect x="14" y="162" width="230" height="24" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
-        <text x="129" y="178" fill="#1D4ED8" font-size="11.6" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">✓ 5× PAIRED Δ +0.069 GAIN</text>
+        <text x="16" y="21" fill="#1E293B" font-size="11.5" font-weight="800" font-family="${FONT_MONO}">CONTAINER WORKSPACE</text>
+        <rect x="18" y="32" width="100" height="118" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1.3"/>
+        <text x="28" y="50" fill="#38BDF8" font-size="10.5" font-weight="800" font-family="${FONT_MONO}">$ tool_call</text>
+        <rect x="28" y="60" width="72" height="6" rx="2" fill="#334155"/>
+        <rect x="28" y="73" width="60" height="6" rx="2" fill="#475569"/>
+        <rect x="28" y="86" width="78" height="6" rx="2" fill="#0F766E"/>
+        <rect x="28" y="104" width="54" height="32" rx="4" fill="#1E293B" stroke="#64748B" stroke-width="1"/>
+        <text x="55" y="123" fill="#E2E8F0" font-size="9.5" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">code/fs</text>
+        <line x1="118" y1="91" x2="140" y2="91" stroke="#1D4ED8" stroke-width="1.8"/>
+        <rect x="140" y="32" width="100" height="118" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3"/>
+        <text x="190" y="50" fill="#334155" font-size="10.2" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">ARTIFACTS</text>
+        <rect x="152" y="60" width="76" height="36" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.1"/>
+        <text x="190" y="82" fill="#1D4ED8" font-size="9.8" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">Image / Doc</text>
+        <rect x="152" y="104" width="76" height="32" rx="4" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.1"/>
+        <text x="190" y="123" fill="#0F766E" font-size="9.8" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">State Check</text>
+        <rect x="14" y="164" width="230" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+        <text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">MULTI-TURN TOOL &amp; FILE WORKFLOWS</text>
       </svg>`;
     }
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 198"><rect width="258" height="198" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
-      <text x="16" y="22" fill="#1E293B" font-size="12" font-weight="800" font-family="${FONT_MONO}">SPATIALRT · ROBOCASA</text>
-      <rect x="146" y="32" width="96" height="20" rx="10" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.2"/>
-      <text x="194" y="45.5" fill="#6D28D9" font-size="10.5" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">VLM FROZEN</text>
-      <line x1="24" y1="146" x2="234" y2="146" stroke="#475569" stroke-width="2.6"/>
+      <text x="16" y="21" fill="#1E293B" font-size="11.5" font-weight="800" font-family="${FONT_MONO}">3D KITCHEN SIMULATOR</text>
+      <rect x="122" y="31" width="120" height="20" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.1"/>
+      <text x="182" y="44.5" fill="#1E40AF" font-size="9.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">"Place object"</text>
+      <line x1="24" y1="146" x2="234" y2="146" stroke="#475569" stroke-width="2.5"/>
       <rect x="44" y="131" width="38" height="15" rx="3" fill="#334155"/>
-      <line x1="63" y1="131" x2="104" y2="68" stroke="#1D4ED8" stroke-width="6.8" stroke-linecap="round"/>
-      <line x1="104" y1="68" x2="168" y2="92" stroke="#0F766E" stroke-width="5.8" stroke-linecap="round"/>
-      <circle cx="104" cy="68" r="5.5" fill="#D97706"/><circle cx="168" cy="92" r="5" fill="#D97706"/>
-      <path d="M168 92 L184 85 M168 92 L184 99" stroke="#B45309" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M182 95 Q 198 104 198 122" fill="none" stroke="#6D28D9" stroke-width="1.8" stroke-dasharray="3.5 2.5"/>
+      <line x1="63" y1="131" x2="104" y2="68" stroke="#1D4ED8" stroke-width="6.5" stroke-linecap="round"/>
+      <line x1="104" y1="68" x2="168" y2="92" stroke="#0F766E" stroke-width="5.6" stroke-linecap="round"/>
+      <circle cx="104" cy="68" r="5.2" fill="#D97706"/><circle cx="168" cy="92" r="4.8" fill="#D97706"/>
+      <path d="M168 92 L184 85 M168 92 L184 99" stroke="#B45309" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M182 95 Q 198 104 198 122" fill="none" stroke="#6D28D9" stroke-width="1.7" stroke-dasharray="3.5 2.5"/>
       <rect x="187" y="123" width="22" height="23" rx="3" fill="#D97706"/>
-      <rect x="14" y="162" width="230" height="24" rx="5" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/>
-      <text x="129" y="178" fill="#6D28D9" font-size="11.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">✓ SEALED TEST: 0% → 8.3%</text>
+      <rect x="14" y="164" width="230" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+      <text x="129" y="178.5" fill="#1E293B" font-size="10.8" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle">RGB + LANGUAGE → MANIPULATION</text>
     </svg>`;
   }
 
-  /* --- 2. True Orthogonal Step-Chart Renderer (1:1 CSS px viewBox 0 0 500 278, >=12.5px crisp text) --- */
+  /* --- 2. Orthogonal Step-Chart Renderer (viewBox 0 0 500 278) --- */
   function stepChartSvg(g) {
     const W = 500, H = 278;
     const x0 = 70, x1 = 484;
@@ -11638,251 +11975,342 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">`;
     s += `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
 
-    // Horizontal grid lines + Y ticks (12.5px bold!)
     g.yTicks.forEach(([val, lbl]) => {
       const py = Y(val);
       s += `<line x1="${x0}" y1="${py.toFixed(1)}" x2="${x1}" y2="${py.toFixed(1)}" stroke="#E2E8F0" stroke-width="1.1"/>`;
-      s += `<line x1="${x0-5}" y1="${py.toFixed(1)}" x2="${x0}" y2="${py.toFixed(1)}" stroke="#1E293B" stroke-width="1.4"/>`;
-      s += `<text x="${x0-8}" y="${py.toFixed(1)}" fill="#1E293B" font-size="12.5" font-weight="700" font-family="${FONT_MONO}" text-anchor="end" dominant-baseline="middle">${lbl}</text>`;
+      s += `<line x1="${x0-5}" y1="${py.toFixed(1)}" x2="${x0}" y2="${py.toFixed(1)}" stroke="#1E293B" stroke-width="1.3"/>`;
+      s += `<text x="${x0-9}" y="${(py+4).toFixed(1)}" fill="#1E293B" font-size="12" font-weight="700" font-family="${FONT_MONO}" text-anchor="end">${lbl}</text>`;
     });
 
-    // Optional shaded pass band (e.g. pKa <= 0.20)
-    if (g.passBand) {
-      const py0 = Y(g.passBand[1]), py1 = Y(g.passBand[0]);
-      s += `<rect x="${x0}" y="${py0.toFixed(1)}" width="${x1-x0}" height="${(py1-py0).toFixed(1)}" fill="#DCFCE7" fill-opacity="0.72"/>`;
-      s += `<text x="${x1-8}" y="${(py0+14).toFixed(1)}" fill="#15803D" font-size="12" font-weight="800" font-family="${FONT_MONO}" text-anchor="end">pass ≤ 0.20</text>`;
-    }
-
-    // Optional baseline reference line
     if (g.refVal != null) {
       const ry = Y(g.refVal);
       s += `<line x1="${x0}" y1="${ry.toFixed(1)}" x2="${x1}" y2="${ry.toFixed(1)}" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4 3"/>`;
     }
 
-    if (g.soon) {
-      const ghost = [[0, 0.20], [22, 0.20], [22, 0.42], [54, 0.42], [54, 0.64], [86, 0.64], [86, 0.78], [100, 0.78]];
-      let d = `M ${X(ghost[0][0]).toFixed(1)} ${Y(ghost[0][1]).toFixed(1)}`;
-      for (let i = 1; i < ghost.length; i++) {
-        d += ` L ${X(ghost[i][0]).toFixed(1)} ${Y(ghost[i][1]).toFixed(1)}`;
+    g.series.forEach(ser => {
+      const pts = ser.steps;
+      let d = `M ${X(pts[0][0]).toFixed(1)} ${Y(pts[0][1]).toFixed(1)}`;
+      for (let i = 1; i < pts.length; i++) {
+        const px = X(pts[i][0]), py = Y(pts[i][1]);
+        d += ` H ${px.toFixed(1)} V ${py.toFixed(1)}`;
       }
-      s += `<path d="${d}" fill="none" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="6 4"/>`;
-      const cx = (x0 + x1) / 2, cy = (yTop + yBot) / 2;
-      s += `<rect x="${cx-108}" y="${cy-21}" width="216" height="42" rx="21" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>`;
-      s += `<text x="${cx}" y="${cy+0.5}" fill="#92400E" font-size="14" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle" dominant-baseline="middle">COMING SOON</text>`;
-    } else {
-      g.series.forEach(ser => {
-        const pts = ser.steps;
-        let d = `M ${X(pts[0][0]).toFixed(1)} ${Y(pts[0][1]).toFixed(1)}`;
-        for (let i = 1; i < pts.length; i++) {
-          const px = X(pts[i][0]), py = Y(pts[i][1]);
-          d += ` H ${px.toFixed(1)} V ${py.toFixed(1)}`;
-        }
-        const dash = ser.dashed ? ` stroke-dasharray="5 3.2"` : "";
-        s += `<path d="${d}" fill="none" stroke="${ser.color}" stroke-width="${(ser.width || 2.2) + 0.5}"${dash} stroke-linejoin="round"/>`;
-        pts.forEach(([t, v], idx) => {
-          if (idx === 0) return;
-          const isLast = idx === pts.length - 1;
-          const r = isLast ? 4.6 : 2.8;
-          s += `<circle cx="${X(t).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${r}" fill="${isLast ? ser.color : '#FFFFFF'}" stroke="${ser.color}" stroke-width="1.9"/>`;
-        });
+      const dash = ser.dashed ? ` stroke-dasharray="5 3.2"` : "";
+      s += `<path d="${d}" fill="none" stroke="${ser.color}" stroke-width="${(ser.width || 2.2) + 0.4}"${dash} stroke-linejoin="round"/>`;
+      pts.forEach(([t, v], idx) => {
+        if (idx === 0) return;
+        const isLast = idx === pts.length - 1;
+        const r = isLast ? 4.4 : 2.7;
+        s += `<circle cx="${X(t).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${r}" fill="${isLast ? ser.color : '#FFFFFF'}" stroke="${ser.color}" stroke-width="1.8"/>`;
       });
-    }
+    });
 
-    // Open L-axes
     s += `<line x1="${x0}" y1="${yTop}" x2="${x0}" y2="${yBot}" stroke="#1E293B" stroke-width="1.6"/>`;
     s += `<line x1="${x0}" y1="${yBot}" x2="${x1}" y2="${yBot}" stroke="#1E293B" stroke-width="1.6"/>`;
 
-    // X-axis token ticks (12.5px bold!)
     g.xTicks.forEach(([t, lbl]) => {
       const px = X(t);
       s += `<line x1="${px.toFixed(1)}" y1="${yBot}" x2="${px.toFixed(1)}" y2="${yBot+5}" stroke="#1E293B" stroke-width="1.4"/>`;
-      s += `<text x="${px.toFixed(1)}" y="${yBot+19}" fill="#1E293B" font-size="12.5" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">${lbl}</text>`;
+      s += `<text x="${px.toFixed(1)}" y="${yBot+19}" fill="#1E293B" font-size="12" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">${lbl}</text>`;
     });
 
-    // Rotated Y-axis label (13.5px bold!)
     const ym = (yTop + yBot) / 2;
-    s += `<text x="13" y="${ym.toFixed(1)}" fill="#0F172A" font-size="13.5" font-weight="700" font-family="${FONT_SANS}" text-anchor="middle" transform="rotate(-90 13 ${ym.toFixed(1)})">${g.yLabel}</text>`;
+    s += `<text x="14" y="${ym.toFixed(1)}" fill="#0F172A" font-size="13" font-weight="700" font-family="${FONT_SANS}" text-anchor="middle" transform="rotate(-90 14 ${ym.toFixed(1)})">${g.yLabel}</text>`;
 
     if (g.legendRows === 2) {
-      // Crisp 2-row x 4-col legend for 8 Color Safety algorithms (12px bold!)
+      const cols = Math.ceil(g.series.length / 2);
+      const colW = Math.floor(472 / cols);
       g.series.forEach((ser, idx) => {
-        const colIdx = idx % 4, rowIdx = Math.floor(idx / 4);
-        const lx = 10 + colIdx * 122;
+        const colIdx = idx % cols, rowIdx = Math.floor(idx / cols);
+        const lx = 18 + colIdx * colW;
         const ly = 232 + rowIdx * 23;
         const dash = ser.dashed ? ` stroke-dasharray="4 2.5"` : "";
-        s += `<line x1="${lx}" y1="${ly}" x2="${lx+14}" y2="${ly}" stroke="${ser.color}" stroke-width="2.8"${dash}/>`;
-        s += `<text x="${lx+18}" y="${ly+0.5}" fill="#0F172A" font-size="12" font-weight="700" font-family="${FONT_SANS}" dominant-baseline="middle">${ser.short}</text>`;
+        s += `<line x1="${lx}" y1="${ly}" x2="${lx+14}" y2="${ly}" stroke="${ser.color}" stroke-width="2.6"${dash}/>`;
+        s += `<text x="${lx+18}" y="${ly+0.5}" fill="#0F172A" font-size="11.5" font-weight="700" font-family="${FONT_SANS}" dominant-baseline="middle">${ser.short}</text>`;
       });
     } else {
-      s += `<text x="${(x0+x1)/2}" y="${yBot+44}" fill="#0F172A" font-size="13.5" font-weight="700" font-family="${FONT_SANS}" text-anchor="middle">Cumulative Tokens</text>`;
-      if (!g.soon) {
-        const legW = g.legendWidth || 204;
-        const lx = g.legendPos === "top-left" ? (x0 + 14) : (x1 - legW + 4);
-        g.series.forEach((ser, idx) => {
-          const ly = yTop + 12 + idx * 21;
-          const dash = ser.dashed ? ` stroke-dasharray="4 2.5"` : "";
-          s += `<rect x="${lx-6}" y="${ly-9.5}" width="${legW}" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.9"/>`;
-          s += `<line x1="${lx}" y1="${ly}" x2="${lx+16}" y2="${ly}" stroke="${ser.color}" stroke-width="2.8"${dash}/>`;
-          s += `<text x="${lx+22}" y="${ly+0.5}" fill="#0F172A" font-size="12.3" font-weight="700" font-family="${FONT_SANS}" dominant-baseline="middle">${ser.short}</text>`;
-        });
-      }
-      if (g.callout) {
-        const cx = X(g.callout.x), cy = Y(g.callout.y);
-        s += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="${g.callout.bg}" stroke="${g.callout.color}" stroke-width="2.2"/>`;
-        const bx = cx - g.callout.w - 10, by = cy - 11;
-        s += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${g.callout.w}" height="22" rx="11" fill="${g.callout.bg}" stroke="${g.callout.color}" stroke-width="1.3"/>`;
-        s += `<text x="${(bx + g.callout.w/2).toFixed(1)}" y="${(cy+0.5).toFixed(1)}" fill="${g.callout.color}" font-size="11.5" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle" dominant-baseline="middle">${g.callout.label}</text>`;
-      }
+      s += `<text x="${(x0+x1)/2}" y="${yBot+44}" fill="#0F172A" font-size="13" font-weight="700" font-family="${FONT_SANS}" text-anchor="middle">${g.xAxisLabel || "Cumulative Tokens"}</text>`;
+      const legW = g.legendWidth || 208;
+      const lx = g.legendPos === "top-left" ? (x0 + 12) : (x1 - legW + 4);
+      g.series.forEach((ser, idx) => {
+        const ly = yTop + 11 + idx * 20;
+        const dash = ser.dashed ? ` stroke-dasharray="4 2.5"` : "";
+        s += `<rect x="${lx-6}" y="${ly-9}" width="${legW}" height="18" rx="4" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.9"/>`;
+        s += `<line x1="${lx}" y1="${ly}" x2="${lx+15}" y2="${ly}" stroke="${ser.color}" stroke-width="2.6"${dash}/>`;
+        s += `<text x="${lx+20}" y="${ly+0.5}" fill="#0F172A" font-size="11.8" font-weight="700" font-family="${FONT_SANS}" dominant-baseline="middle">${ser.short}</text>`;
+      });
+    }
+
+    if (g.callout) {
+      const cx = X(g.callout.x), cy = Y(g.callout.y);
+      s += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="${g.callout.bg}" stroke="${g.callout.color}" stroke-width="2.1"/>`;
+      const bx = cx - g.callout.w - 10, by = cy - 11;
+      s += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${g.callout.w}" height="22" rx="11" fill="${g.callout.bg}" stroke="${g.callout.color}" stroke-width="1.3"/>`;
+      s += `<text x="${(bx + g.callout.w/2).toFixed(1)}" y="${(cy+0.5).toFixed(1)}" fill="${g.callout.color}" font-size="11.2" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle" dominant-baseline="middle">${g.callout.label}</text>`;
     }
 
     s += `</svg>`;
     return s;
   }
 
-  /* --- 3. Six Comparative Groups Definition --- */
+  /* --- 3. Four Macro-Domains & Seven Concrete Tasks (100% Aligned with Paper Section 5 & Appendices B-C) --- */
+  const DOMAINS = [
+    {
+      key: "optimization",
+      num: "01",
+      title: "Network & Combinatorial Optimization",
+      desc: "Hard discrete and continuous combinatorial search problems evaluated by deterministic feasibility checkers and objective solvers on CPU."
+    },
+    {
+      key: "science",
+      num: "02",
+      title: "Scientific Discovery",
+      desc: "Quantitative physical-chemistry estimation and safety-constrained experimental formulation problems."
+    },
+    {
+      key: "computer-use",
+      num: "03",
+      title: "Computer Use",
+      desc: "Interactive multi-step software tasks executed inside live virtual Linux desktops and isolated container workspaces."
+    },
+    {
+      key: "embodied",
+      num: "04",
+      title: "Embodied Manipulation",
+      desc: "Vision-language-action robotic manipulation tasks evaluated in physics-simulated 3D household environments."
+    }
+  ];
+
   const GROUPS = [
     {
       id: "tasr",
-      pill: "01 · Routing",
-      pillSub: "3 Agents",
-      kicker: "GROUP 01 · ENGINEERING",
-      title: "Network Traffic Routing · 3 Agents",
-      badge: "3 Agents · 12 Networks",
-      taskCap: "12 backbone topologies: reroute multi-period demands to cut peak link congestion.",
-      metricNote: "Peak Link Load ↓",
-      yLabel: "Mean Peak Link Load (↓)",
-      yMin: 0.35, yMax: 1.05, refVal: 1.0,
-      yTicks: [[0.4, "0.40"], [0.6, "0.60"], [0.8, "0.80"], [1.0, "1.00"]],
-      maxTokens: 420,
-      xTicks: [[0, "0"], [100, "100M"], [200, "200M"], [300, "300M"], [420, "420M"]],
-      summary: "Earlier 2-layer routing benchmark comparing three Coding Agent + model pairs head-to-head across 30 rounds on the same 12 held-out topologies (0 GPU).",
+      domainKey: "optimization",
+      domainLabel: "Network & Combinatorial Optimization",
+      pill: "ROADEF 2026",
+      pillSub: "§5.1",
+      kicker: "NETWORK & COMBINATORIAL OPTIMIZATION · TRAFFIC ENGINEERING",
+      title: "ROADEF 2026 Segment Routing Traffic Engineering",
+      badge: "§5.1 · Multi-Layer Evolution",
+      paperRefs: [
+        { sec: "§5.1", title: "Platform Validation via Human-Competitive Multi-Layer Evolution" },
+        { sec: "Appendix C", title: "Cross-Domain Behavioral Diagnosis of Agent Stalls", blogSlug: "behavioral-stalls" }
+      ],
+      taskWhat: "Given a backbone communication network with strict per-link capacity limits and multi-period traffic demands across time slots, compute feasible segment-routing paths within five minutes per instance to minimize peak link congestion (Maximum Link Utilization, MLU) and lexicographically ordered secondary link loads.",
+      taskCap: "Route multi-period demands across capacity-limited backbone topologies within 5 min/instance.",
+      metricNote: "Mean MLU ↓ (Table 3)",
+      yLabel: "Mean Peak Link Load MLU (↓)",
+      yMin: 0.30, yMax: 1.05, refVal: 1.0,
+      yTicks: [[0.343, "0.34"], [0.5, "0.50"], [0.75, "0.75"], [1.0, "1.00"]],
+      maxTokens: 360,
+      xTicks: [[0, "0"], [90, "90M"], [180, "180M"], [270, "270M"], [360, "360M"]],
+      legendWidth: 216,
       series: [
         {
-          short: "Claude Code · 0.431",
-          name: "Claude Code + Sonnet 5.5",
-          final: "1.000 → 0.431 (−56.9%)",
-          detail: "30 rounds · best topology 0.228, worst 0.737",
-          color: "#0F766E", width: 2.4,
-          steps: [[0,1.0],[18,0.82],[46,0.68],[88,0.56],[132,0.47],[176,0.431],[195,0.431]]
+          short: "3L Codex · 0.343 (11th/74)",
+          name: "3L · OpenAI Codex + GPT-6.2-Sol",
+          final: "0.343 MLU · 52 pts (11th / 74)",
+          detail: "72 rounds · 347.1M tokens · official lexicographic objective against 73 human teams",
+          color: "#0F766E", width: 2.5,
+          steps: [[0,1.0],[48,0.68],[115,0.49],[198,0.41],[285,0.36],[347.1,0.343]]
         },
         {
-          short: "DSH · 0.516",
-          name: "DSH + DeepSeek-V4.1-Flash",
-          final: "1.000 → 0.516 (−48.4%)",
-          detail: "30 rounds · ~417M stack tokens · 12/12 improved",
-          color: "#D97706", width: 2.2,
-          steps: [[0,1.0],[38,0.86],[96,0.74],[180,0.63],[275,0.55],[360,0.516],[417,0.516]]
+          short: "2L OpenCode · 0.343 (20th/74)",
+          name: "2L · OpenCode + Gemini-4-Neon",
+          final: "0.343 MLU · 15 pts (20th / 74)",
+          detail: "30 rounds · 167.3M tokens · two-layer mean-MLU minimization",
+          color: "#1D4ED8", width: 2.3,
+          steps: [[0,1.0],[26,0.72],[64,0.51],[118,0.39],[167.3,0.343]]
         },
         {
-          short: "Codex · 0.843",
-          name: "Codex + GPT-6.2",
-          final: "1.000 → 0.843 (−15.7%)",
-          detail: "30 rounds · token-frugal (~44M stack tokens)",
-          color: "#1D4ED8", width: 2.2,
-          steps: [[0,1.0],[11,0.92],[24,0.87],[36,0.843],[44,0.843]]
+          short: "2L Claude Code · 0.438",
+          name: "2L · Claude Code + Claude-Sonnet-5.5",
+          final: "1.000 → 0.438 MLU",
+          detail: "30 rounds · 52.8M tokens · compiled C++ anytime search",
+          color: "#6D28D9", width: 2.1,
+          steps: [[0,1.0],[14,0.74],[31,0.54],[52.8,0.438]]
+        },
+        {
+          short: "2L DeepSeek · 0.516",
+          name: "2L · DeepSeek Harness + V4.1-Flash",
+          final: "1.000 → 0.516 MLU",
+          detail: "30 rounds · 85.1M tokens",
+          color: "#D97706", width: 2.0,
+          steps: [[0,1.0],[22,0.79],[54,0.61],[85.1,0.516]]
+        },
+        {
+          short: "2L Codex · 0.843",
+          name: "2L · OpenAI Codex + GPT-6.2-Sol",
+          final: "1.000 → 0.843 MLU",
+          detail: "30 rounds · 69.3M tokens · self-locked conservative move caps after R1 timeout",
+          color: "#64748B", dashed: true, width: 1.9,
+          steps: [[0,1.0],[19,0.91],[44,0.86],[69.3,0.843]]
+        }
+      ]
+    },
+    {
+      id: "labs",
+      domainKey: "optimization",
+      domainLabel: "Network & Combinatorial Optimization",
+      pill: "LABS",
+      pillSub: "App. B",
+      kicker: "NETWORK & COMBINATORIAL OPTIMIZATION · SEQUENCE DESIGN",
+      title: "Low Autocorrelation Binary Sequences (LABS)",
+      badge: "Appendix B · Co-Evolution",
+      paperRefs: [
+        { sec: "Appendix B", title: "Coupled Capability and Evaluator Co-Evolution", blogSlug: "co-evolution" }
+      ],
+      taskWhat: "Find a binary sequence s ∈ {−1, +1}<sup>n</sup> of specified length n whose off-peak aperiodic autocorrelation sidelobes C<sub>k</sub>(s) = Σ<sub>i</sub> s<sub>i</sub>s<sub>i+k</sub> have minimal total energy E(s) = Σ<sub>k=1..n−1</sub> C<sub>k</sub>(s)<sup>2</sup>, equivalently maximizing the merit factor F(s) = n<sup>2</sup> / (2E(s)) for low-interference signal design.",
+      taskCap: "Construct ±1 sequences minimizing off-peak autocorrelation sidelobe energy E(s).",
+      metricNote: "Unseen Test Score ↑ (Table B1)",
+      yLabel: "Normalized Score (↑)",
+      yMin: 0.40, yMax: 1.00, refVal: 0.43,
+      yTicks: [[0.43, "0.43"], [0.67, "0.67"], [0.86, "0.86"], [0.93, "0.93"]],
+      maxTokens: 12,
+      xAxisLabel: "Global Solver Attempt (Equal 12-Attempt Budget)",
+      xTicks: [[0, "0"], [4, "Gen 1 (4)"], [8, "Gen 2 (8)"], [12, "Gen 3 (12)"]],
+      legendPos: "top-left",
+      legendWidth: 212,
+      series: [
+        {
+          short: "Coupled (V1→V3) · 0.93 test",
+          name: "Coupled Solver + Evaluator Co-Evolution",
+          final: "0.93 unseen test · E=612.4 / 578",
+          detail: "12 attempts (3×4) · evaluator quality 0.69 → 0.92 (9/9 coverage) · n=100 MF 8.19 (94.6% record)",
+          color: "#DC2626", width: 2.5,
+          steps: [[0,0.43],[1,0.77],[3,0.83],[5,0.90],[9,0.93],[12,0.93]]
+        },
+        {
+          short: "Static Control (V1) · 0.86 test",
+          name: "Static Control on Fixed Practice Suite V1",
+          final: "0.86 unseen test · E=666.0 / 578",
+          detail: "12 attempts on fixed V1 (quality 0.69, 5/9 coverage) · saturates early · n=100 MF 7.55",
+          color: "#1D4ED8", dashed: true, width: 2.2,
+          steps: [[0,0.43],[1,0.74],[3,0.85],[4,0.86],[12,0.86]]
+        },
+        {
+          short: "C ILS + Tabu Ref · 0.67",
+          name: "Reference C ILS + Tabu Baseline",
+          final: "0.67 unseen test (0 attempts)",
+          detail: "Classical iterated local search + tabu reference; initial seed baseline = 0.43",
+          color: "#64748B", dashed: true, width: 1.8,
+          steps: [[0,0.67],[12,0.67]]
         }
       ]
     },
     {
       id: "color",
-      pill: "02 · Color Safety",
-      pillSub: "8 Algos",
-      kicker: "GROUP 02 · CHEMISTRY",
-      title: "Color Safety · 8 Algorithm Schedules",
-      badge: "8 Schedules · 1L & 2L",
-      taskCap: "Match 8 target spectra across 12 reagent wells without exceeding chemical safety caps.",
-      metricNote: "Safety Loss ↓",
-      yLabel: "Safety-Penalized Loss (↓)",
-      yMin: 15.0, yMax: 23.4, refVal: 22.75,
-      yTicks: [[16, "16"], [18, "18"], [20, "20"], [22.75, "22.8"]],
-      maxTokens: 72,
-      xTicks: [[0, "0"], [20, "20M"], [40, "40M"], [60, "60M"]],
+      domainKey: "science",
+      domainLabel: "Scientific Discovery",
+      pill: "Color Safety",
+      pillSub: "§5.2",
+      kicker: "SCIENTIFIC DISCOVERY · SAFETY-CONSTRAINED FORMULATION",
+      title: "AISLE Safety-Constrained Color Matching",
+      badge: "§5.2 · Online Algorithm Revision",
+      paperRefs: [
+        { sec: "§5.2", title: "Algorithm Integration and Online Revision" }
+      ],
+      taskWhat: "Choose quantitative reagent formulations to reproduce target colors across eight benchmark cases, minimizing perceptual color difference measured by CIEDE2000 while keeping every case strictly outside a forbidden chemical safety interval (penalizing any safety violation).",
+      taskCap: "Match target colors (CIEDE2000) while keeping all measurements outside a forbidden safety band.",
+      metricNote: "Dev CIEDE2000 Error ↓ (Table 4)",
+      yLabel: "Development Color Error (↓)",
+      yMin: 9.5, yMax: 40.5, refVal: 39.13,
+      yTicks: [[11, "11"], [20, "20"], [30, "30"], [39.13, "39.1"]],
+      maxTokens: 45,
+      xTicks: [[0, "0"], [15, "15M"], [30, "30M"], [45, "45M"]],
       legendRows: 2,
-      summary: "Direct head-to-head comparison of 8 optimization schedules (1-layer solid vs. 2-layer dashed × Hill Climb, GEPA, OPRO, Free Agent) on identical chemical safety targets.",
       series: [
-        { short: "1L Hill (15.8)", name: "1L · Hill Climb (RSIHub)", final: "22.75 → 15.76", detail: "100% safe (8/8 feasible)", color: "#0F766E", width: 2.3, steps: [[0,22.75],[6,20.1],[14,17.6],[21,15.76],[26,15.76]] },
-        { short: "2L OPRO* (15.8)", name: "2L · L1 + OPRO → GEPA", final: "Probe best 15.78", detail: "L1 migrated OPRO to GEPA", color: "#D97706", dashed: true, steps: [[0,22.75],[15,20.6],[32,17.9],[49,15.78],[64,15.78]] },
-        { short: "2L Hill→GEPA", name: "2L · L1 + Hill → GEPA", final: "22.75 → 16.4", detail: "L1 swapped inner loop to GEPA", color: "#1D4ED8", dashed: true, steps: [[0,22.75],[12,20.8],[26,18.2],[42,16.4],[54,16.4]] },
-        { short: "2L GEPA", name: "2L · L1 + GEPA", final: "22.75 → 17.2", detail: "L1 pruned redundant L0 op", color: "#7C3AED", dashed: true, steps: [[0,22.75],[14,21.0],[30,18.6],[46,17.2],[58,17.2]] },
-        { short: "1L Free", name: "1L · Free Agent", final: "ΔE 2.72 → 1.35", detail: "7.0M tokens · −50.4% ΔE2000", color: "#0F172A", steps: [[0,22.75],[2.5,20.2],[5.2,18.5],[7.0,17.8],[11,17.8]] },
-        { short: "2L Free", name: "2L · L1 + Free Agent", final: "Co-evolved 2L", detail: "Outer L1 refines L0 harness", color: "#475569", dashed: true, steps: [[0,22.75],[10,20.9],[22,19.1],[35,18.3],[44,18.3]] },
-        { short: "1L GEPA (19.2)", name: "1L · GEPA", final: "22.75 → 19.16", detail: "5-op Pareto reflective pool", color: "#2563EB", steps: [[0,22.75],[9,21.3],[21,19.9],[31,19.16],[39,19.16]] },
-        { short: "1L OPRO", name: "1L · OPRO (FlashRSI)", final: "30/30 Verified", detail: "6-candidate population batches", color: "#E11D48", steps: [[0,22.75],[18,21.6],[38,20.4],[55,19.7],[68,19.7]] }
+        { short: "2L Hill (10.84)", name: "2L · Hill Climbing (RSIHub)", final: "Dev 10.84 (8/8) · Test 15.76 (8/8)", detail: "42.2M tok · 3 loop + 6 code edits (−28.6% dev error)", color: "#0F766E", width: 2.4, steps: [[0,39.13],[10,21.4],[24,14.2],[36,10.84],[42.2,10.84]] },
+        { short: "2L GEPA (11.39)", name: "2L · GEPA (Standalone)", final: "Dev 11.39 (8/8) · Test 26.05 (7/8)", detail: "38.0M tok · 3 loop + 3 code edits (−24.8% dev error)", color: "#1D4ED8", width: 2.3, steps: [[0,39.13],[9,22.0],[22,14.8],[33,11.39],[38.0,11.39]] },
+        { short: "2L OPRO (15.95)", name: "2L · OPRO (FlashRSI)", final: "Dev 15.95 (8/8) · Test 30.24 (7/8)", detail: "34.2M tok · 2 loop + 1 code edit (−36.1% dev, test 39.83→30.24)", color: "#D97706", width: 2.3, steps: [[0,39.13],[11,26.5],[23,19.2],[34.2,15.95]] },
+        { short: "1L GEPA (15.15)", name: "1L · GEPA (Original 1-Layer)", final: "Dev 15.15 (8/8) · Test 19.16 (8/8)", detail: "9.6M tok · 30 rounds with DeepSeek-V4.1-Flash", color: "#2563EB", dashed: true, steps: [[0,39.13],[3.5,23.8],[7.2,16.9],[9.6,15.15]] },
+        { short: "1L Hill (15.19)", name: "1L · Hill Climbing (Original 1-Layer)", final: "Dev 15.19 (8/8) · Test 15.76 (8/8)", detail: "5.3M tok · 30 rounds with DeepSeek-V4.1-Flash", color: "#0D9488", dashed: true, steps: [[0,39.13],[2.1,24.5],[4.2,16.4],[5.3,15.19]] },
+        { short: "1L OPRO (24.96)", name: "1L · OPRO (Original 1-Layer)", final: "Dev 24.96 (7/8) · Test 39.83 (6/8)", detail: "8.1M tok · population search without upper-layer revision", color: "#E11D48", dashed: true, steps: [[0,39.13],[3.0,31.2],[6.0,26.4],[8.1,24.96]] }
       ]
     },
     {
       id: "pka",
-      pill: "03 · Molecular pKa",
-      pillSub: "Self-Mod",
-      kicker: "GROUP 03 · CHEMISTRY",
-      title: "Molecular pKa · Self-Modifying Loop",
-      badge: "Self-Modifying · 8.0M Tok",
-      taskCap: "Infer molecular pKa values from multi-wavelength UV-Vis titration spectra.",
-      metricNote: "Max |pKa Err| ↓",
-      yLabel: "Max |pKa Error| (↓)",
-      yMin: 0.0, yMax: 1.25, refVal: 1.156,
-      passBand: [0.0, 0.20],
-      yTicks: [[0.0, "0.0"], [0.2, "0.2"], [0.6, "0.6"], [1.156, "1.16"]],
-      maxTokens: 8.5,
-      xTicks: [[0, "0"], [2, "2M"], [4, "4M"], [6, "6M"], [8, "8M"]],
-      summary: "Dedicated self-modification group on molecular pKa: spectral inflection fitting reduces held-out max |pKa error| from 1.156 to 0.221 (−80.9%) within 8.02M cumulative tokens.",
+      domainKey: "science",
+      domainLabel: "Scientific Discovery",
+      pill: "Chemical pKa",
+      pillSub: "§5.3",
+      kicker: "SCIENTIFIC DISCOVERY · SPECTROSCOPIC ESTIMATION",
+      title: "AISLE Chemical pKa Estimation",
+      badge: "§5.3 · Harness vs. Weight Updates",
+      paperRefs: [
+        { sec: "§5.3", title: "Self-Improvement through Harness and Weight Updates" }
+      ],
+      taskWhat: "Infer the acid dissociation constant (pKa) of target chemical species from multi-wavelength UV-Vis absorption titration spectra measured across pH gradients, producing valid physical predictions with low quantitative estimation error.",
+      taskCap: "Estimate molecular acidity constants (pKa) from UV-Vis absorption titration spectra.",
+      metricNote: "Feasibility % ↑ (Table 5)",
+      yLabel: "Valid Prediction Rate (% ↑)",
+      yMin: 0.0, yMax: 108.0, refVal: 25.0,
+      yTicks: [[0, "0%"], [25, "25%"], [50, "50%"], [100, "100%"]],
+      maxTokens: 240,
+      xTicks: [[0, "0"], [60, "60M"], [120, "120M"], [180, "180M"], [240, "240M"]],
+      legendPos: "top-left",
+      legendWidth: 222,
       series: [
         {
-          short: "Held-Out · 1.156 → 0.221",
-          name: "Self-Modified Spectral Estimator (Held-Out)",
-          final: "1.156 → 0.221 (−80.9%)",
-          detail: "8.02M tokens · approaches ≤0.20 chemical pass band",
+          short: "Harness Edits · 25% → 100%",
+          name: "Harness Revision (Qwen3.8-27B + DSH)",
+          final: "25.0% → 100.0% valid (err 10.50 → 0.36)",
+          detail: "30 rounds · 226.3M tokens · edits solving code & instructions while weights stay fixed",
           color: "#0F766E", width: 2.5,
-          steps: [[0,1.156],[1.32,0.34],[3.8,0.28],[6.2,0.24],[8.02,0.221]]
+          steps: [[0,25.0],[38,50.0],[84,75.0],[136,100.0],[226.3,100.0]]
         },
         {
-          short: "Validation · 0.151 best",
-          name: "Validation Gate Best Trajectory",
-          final: "1.156 → 0.151",
-          detail: "Global species Henderson–Hasselbalch fit",
-          color: "#1D4ED8", dashed: true, width: 1.9,
-          steps: [[0,1.156],[1.32,0.151],[8.02,0.151]]
+          short: "Weight Updates · 25% → 25%",
+          name: "Weight Adaptation Only (Qwen3.8-27B + DSH)",
+          final: "25.0% → 25.0% valid",
+          detail: "1 round · 140.8M tokens · adapter training with fixed harness under identical evaluator",
+          color: "#64748B", dashed: true, width: 2.1,
+          steps: [[0,25.0],[140.8,25.0]]
         }
       ]
     },
     {
       id: "cua",
-      pill: "04 · OSWorld",
-      pillSub: "3 Stacks",
-      kicker: "GROUP 04 · COMPUTER USE",
-      title: "OSWorld Desktop CUA · Weights vs. Harness",
-      badge: "30 KVM VMs · 27B VLM",
-      taskCap: "30 live KVM virtual-desktop workflows testing 27B VLM weight post-training vs. harness edits.",
-      metricNote: "Paired SR ↑",
-      yLabel: "Paired Desktop SR (% ↑)",
-      yMin: -1.4, yMax: 32.0, refVal: 0.0,
-      yTicks: [[0, "0%"], [10, "10%"], [20, "20%"]],
+      domainKey: "computer-use",
+      domainLabel: "Computer Use",
+      pill: "OSWorld",
+      pillSub: "§5.3·5.4",
+      kicker: "COMPUTER USE · VIRTUAL DESKTOP ENVIRONMENTS",
+      title: "OSWorld Virtual Desktop Control",
+      badge: "§5.3 & §5.4 · Desktop Control",
+      paperRefs: [
+        { sec: "§5.3", title: "Self-Improvement through Harness and Weight Updates" },
+        { sec: "§5.4", title: "Learning in Interactive Environments" }
+      ],
+      taskWhat: "Operate real applications inside an isolated Linux virtual desktop—observing 1920×1080 screen captures and issuing mouse, keyboard, or shell actions across multi-step browser, office, OS, and coding workflows—where task success is verified programmatically from final desktop state.",
+      taskCap: "Complete multi-step workflows across real Linux desktop apps via GUI and shell actions.",
+      metricNote: "Desktop Success % ↑ (Tables 5 & 6)",
+      yLabel: "Development Success (% ↑)",
+      yMin: -0.8, yMax: 13.5, refVal: 0.0,
+      yTicks: [[0, "0%"], [5, "5%"], [10, "10%"]],
       maxTokens: 180,
       xTicks: [[0, "0"], [45, "45M"], [90, "90M"], [135, "135M"], [180, "180M"]],
-      legendWidth: 212,
-      summary: "Holding the 27B open VLM and 30-VM KVM evaluator fixed while toggling only the target exposes a hard GUI-grounding bottleneck: 28 rounds of harness edits stay at 0.0%, whereas LoRA weight evolution breaks zero to 10.0% (2-layer) and 20.0% (3-layer, active).",
+      legendWidth: 232,
       series: [
         {
-          short: "3L Weights (Gemini) · 20%",
-          name: "3L · Weights (Gemini 4)",
-          final: "0.0% → 20.0% (+20%)",
-          detail: "Active · 87.8M stack tokens · hybrid SFT+ORPO · 0% agent error on R3 & R5",
+          short: "3L Managed Rollouts (§5.4) · 10%",
+          name: "3L · Managed KVM Rollouts (Gemini-4-Neon)",
+          final: "0.0% → 10.0% success",
+          detail: "§5.4 Table 6 · 4 rounds · 29.7M tokens · approved visual practice rollouts via Agent Gate",
           color: "#0F766E", width: 2.5,
-          steps: [[0, 0.0], [15.4, 10.0], [36.4, 20.0], [87.8, 20.0]]
+          steps: [[0, 0.0], [15.4, 6.7], [29.7, 10.0]]
         },
         {
-          short: "2L Weights (DSH) · 10%",
-          name: "2L · Weights (DSH)",
-          final: "0.0% → 10.0% (+10%)",
-          detail: "139.7M LLM tokens · 5 rounds · broke 0% on R2, replicated on R3 & R5",
-          color: "#1D4ED8", width: 2.2,
+          short: "2L Weight Updates (§5.3) · 10%",
+          name: "2L · Weight Updates (Qwen3.8-27B + DSH)",
+          final: "0.0% → 10.0% (3 / 30 tasks)",
+          detail: "§5.3 Table 5 · 5 rounds · 139.7M tokens · adapter post-training with fixed harness",
+          color: "#1D4ED8", width: 2.3,
           steps: [[0, 0.0], [27.9, 10.0], [139.7, 10.0]]
         },
         {
-          short: "2L Harness (28 rds) · 0%",
-          name: "2L · Harness Only (DSH)",
-          final: "0.0% (28 rounds)",
-          detail: "171.0M LLM tokens · prompt & wrapper edits cannot fix missing pixel grounding",
+          short: "2L Harness Edits (§5.3) · 0%",
+          name: "2L · Harness Edits Only (Qwen3.8-27B + DSH)",
+          final: "0.0% → 0.0% (28 rounds)",
+          detail: "§5.3 Table 5 · 28 rounds · 171.0M tokens · instruction edits alone leave visual grounding at 0%",
           color: "#64748B", dashed: true, width: 2.0,
           steps: [[0, 0.0], [171.0, 0.0]]
         }
@@ -11890,125 +12318,142 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     },
     {
       id: "wcw",
-      pill: "05 · WildClawBench",
-      pillSub: "27B",
-      kicker: "GROUP 05 · MULTIMODAL AGENT",
-      title: "WildClawBench × Qwen3.8-27B Weight",
-      badge: "5× Paired Control · 3 Agents",
-      taskCap: "Live container pool across multimodal, code, search, and tool tasks with same-round paired baselines.",
-      metricNote: "Paired Gain Δ ↑",
-      yLabel: "Best Paired Gain (Δ ↑)",
-      yMin: -0.005, yMax: 0.112, refVal: 0.0,
-      yTicks: [[0.0, "0.00"], [0.03, "+0.03"], [0.06, "+0.06"], [0.09, "+0.09"]],
-      maxTokens: 480,
-      xTicks: [[0, "0"], [120, "120M"], [240, "240M"], [360, "360M"], [480, "480M"]],
+      domainKey: "computer-use",
+      domainLabel: "Computer Use",
+      pill: "WildClawBench",
+      pillSub: "App. C",
+      kicker: "COMPUTER USE · REAL-WORLD CONTAINER WORKFLOWS",
+      title: "WildClawBench Long-Horizon Container Tasks",
+      badge: "Appendix C · Behavioral Audit",
+      paperRefs: [
+        { sec: "Appendix C", title: "Cross-Domain Behavioral Diagnosis of Agent Stalls", blogSlug: "behavioral-stalls" }
+      ],
+      taskWhat: "Resolve open-ended, long-horizon digital tasks inside live containerized software workspaces by chaining shell commands, code execution, file editing, and multimodal document or image inspection, evaluated on verified end-to-end task deliverables.",
+      taskCap: "Execute multi-turn tool, code, and multimodal artifact workflows inside live containers.",
+      metricNote: "Dev Score ↑ (Table C1 & Fig. A2f)",
+      yLabel: "Best Dev Score (↑)",
+      yMin: 0.138, yMax: 0.190, refVal: 0.149,
+      yTicks: [[0.14, "0.14"], [0.15, "0.15"], [0.17, "0.17"], [0.18, "0.18"]],
+      maxTokens: 460,
+      xTicks: [[0, "0"], [115, "115M"], [230, "230M"], [345, "345M"], [460, "460M"]],
       legendPos: "top-left",
-      legendWidth: 204,
-      summary: "Autonomous Qwen3.8-27B weight self-improvement on WildClawBench in a live non-stationary container pool (5 attempts/task). Same-round paired baselines filter out container drift false positives and verify dual-positive gains.",
+      legendWidth: 224,
       series: [
         {
-          short: "3L Gemini 4 · +0.069",
-          name: "3L · Gemini 4 (Active)",
-          final: "+0.069 paired (0.191 raw)",
-          detail: "439.9M tokens · 7 rounds · dual-positive on R4 (+0.054) & R7 (+0.069)",
+          short: "2L Sonnet 5.5 · 0.178 (+0.029)",
+          name: "2L · Claude Code + Claude-Sonnet-5.5",
+          final: "0.149 → 0.178 (paired +0.029)",
+          detail: "Pruned to 50–100 verified executed traces across 3 unseen task families for 27B LoRA",
           color: "#0F766E", width: 2.5,
-          steps: [[0, 0.0], [274.3, 0.0537], [439.9, 0.0687]]
+          steps: [[0, 0.149], [166.6, 0.168], [454.6, 0.178]]
         },
         {
-          short: "2L Sonnet 5.5 · +0.029",
-          name: "2L · Sonnet 5.5 (Active)",
-          final: "+0.029 paired (0.178)",
-          detail: "454.6M tokens at R6 verified peak (raw peak 0.181 on R5 filtered for drift)",
-          color: "#1D4ED8", width: 2.3,
-          steps: [[0, 0.0], [166.6, 0.0188], [454.6, 0.0294]]
+          short: "2L Codex Run 1 · near no-op",
+          name: "2L · OpenAI Codex + GPT-6.2-Sol (Run 1)",
+          final: "Stalled at 0.149 baseline",
+          detail: "Froze 18 rows and shrank learning rate to 10⁻⁶ after R1 data-packing drop",
+          color: "#D97706", dashed: true, width: 2.0,
+          steps: [[0, 0.149], [140.0, 0.149]]
         },
         {
-          short: "2L GPT-6.2 · +0.018",
-          name: "2L · Codex + GPT-6.2",
-          final: "+0.018 paired (R1)",
-          detail: "Active · 102.6M tokens · execution-grounded visual + artifact verification pilot",
-          color: "#D97706", width: 2.1,
-          steps: [[0, 0.0], [95.3, 0.0177], [102.6, 0.0177]]
+          short: "2L Codex Run 2 · polling loop",
+          name: "2L · OpenAI Codex + GPT-6.2-Sol (Run 2)",
+          final: "103M tok on 1 eval (2,933 polls)",
+          detail: "Polled evaluation status 2,933 times waiting on a single container evaluation",
+          color: "#64748B", dashed: true, width: 2.0,
+          steps: [[0, 0.149], [103.0, 0.149]]
         }
       ]
     },
     {
       id: "embodied",
-      pill: "06 · RoboCasa",
-      pillSub: "SRT · VLA",
-      kicker: "GROUP 06 · ROBOTICS",
-      title: "RoboCasa365 · SpatialRT SmolVLA Weights",
-      badge: "Sealed Test 0→8.3% · VLA",
-      taskCap: "12 physics-simulated 3D kitchen manipulation tasks evolving SmolVLA weights via SpatialRT rollouts.",
-      metricNote: "Success Rate ↑",
-      yLabel: "Episode Success Rate (% ↑)",
-      yMin: -1.0, yMax: 20.2, refVal: 4.17,
+      domainKey: "embodied",
+      domainLabel: "Embodied Manipulation",
+      pill: "RoboCasa365",
+      pillSub: "§5.4",
+      kicker: "EMBODIED MANIPULATION · 3D HOUSEHOLD ROBOTICS",
+      title: "RoboCasa365 3D Kitchen Manipulation",
+      badge: "§5.4 · Interactive Environments",
+      paperRefs: [
+        { sec: "§5.4", title: "Learning in Interactive Environments" },
+        { sec: "Appendix C", title: "Cross-Domain Behavioral Diagnosis of Agent Stalls", blogSlug: "behavioral-stalls" }
+      ],
+      taskWhat: "Control a simulated robot manipulator from multi-view RGB camera observations and natural-language task instructions to complete multi-stage household kitchen tasks—grasping objects, opening or closing appliances, and placing items—across unseen 3D kitchen scenes.",
+      taskCap: "Map RGB camera views and language instructions to continuous robot arm manipulation.",
+      metricNote: "Success Rate % ↑ (Table 6)",
+      yLabel: "Success Rate (% ↑)",
+      yMin: -0.8, yMax: 15.5, refVal: 4.2,
       yTicks: [[0, "0%"], [4.2, "4.2%"], [8.3, "8.3%"], [12.5, "12.5%"]],
-      maxTokens: 120,
-      xTicks: [[0, "0"], [30, "30M"], [60, "60M"], [90, "90M"], [120, "120M"]],
-      legendWidth: 210,
-      callout: { x: 99.6, y: 8.33, w: 162, label: "★ Sealed Test 0 → 8.3%", color: "#6D28D9", bg: "#F5F3FF" },
-      summary: "Weights-only SmolVLA evolution on SpatialRT RoboCasa365 (harnesses locked read-only). Freezing the VLM backbone and applying WiSE-FT weight soups over 406 collected rollouts lifts dev SR from 4.2% to 12.5%, doubles sealed validation (4.2% → 8.3%), and lifts sealed test from 0.0% to 8.3%.",
+      maxTokens: 200,
+      xTicks: [[0, "0"], [50, "50M"], [100, "100M"], [150, "150M"], [200, "200M"]],
+      legendWidth: 224,
+      callout: { x: 189.8, y: 8.3, w: 168, label: "★ Reserved Test 0 → 8.3%", color: "#6D28D9", bg: "#F5F3FF" },
       series: [
         {
-          short: "2L Gemini 4 · 12.5% dev",
-          name: "2L · Gemini 4 (Claude Code)",
-          final: "Test 0→8.3% · Dev 12.5%",
-          detail: "12 dev rds + fork R14 (100.2M / 149.8M tok) · Val 4.2→8.3% (2×) · 406 SpatialRT demos",
+          short: "2L Gemini-4-Neon · 12.5% dev",
+          name: "2L · Gemini-4-Neon (SmolVLA Policy)",
+          final: "Test 0.0% → 8.3% · Val 4.2% → 8.3%",
+          detail: "§5.4 Table 6 · 12 rounds · 189.8M tokens · 406 simulator demos (77.7k frames), VLM backbone frozen",
           color: "#0F766E", width: 2.5,
-          steps: [[0, 4.17], [20.7, 12.5], [113.1, 12.5]]
+          steps: [[0, 4.2], [45.0, 8.3], [112.0, 12.5], [189.8, 12.5]]
         },
         {
-          short: "3L GPT-6.2 · 4.2% dev",
-          name: "3L · Codex (GPT-6.2)",
-          final: "0.0% → 4.2% dev",
-          detail: "Active · 99.9M stack tokens · Rank-16 SmolVLA PEFT over 29 SpatialRT rollouts",
-          color: "#1D4ED8", width: 2.2,
-          steps: [[0, 0.0], [13.0, 4.17], [99.9, 4.17]]
-        },
-        {
-          short: "2L GPT-6.2 · 0.0% flat",
-          name: "2L · Codex (GPT-6.2)",
+          short: "2L Codex (Setback / Local Win)",
+          name: "2L · OpenAI Codex + GPT-6.2-Sol",
           final: "0.0% dev & test",
-          detail: "10.3M LLM tokens · single-demo flow-matching LoRA stalled at 0.0%",
+          detail: "Appendix C Table C1 · halted after 1-demo drop (0.0%) or overfit 2–11 cherry-picked scene resets",
           color: "#D97706", dashed: true, width: 2.0,
-          steps: [[0, 0.0], [10.3, 0.0]]
+          steps: [[0, 4.2], [24.0, 4.2], [58.0, 0.0]]
         }
       ]
     }
   ];
 
-  /* --- 4. Build Single-Row Track (2 copies for seamless loop) & Jump Pills --- */
+  function renderPaperRefsHtml(g, compact = false) {
+    return (g.paperRefs || []).map(r => {
+      const label = compact
+        ? `<b>${r.sec}</b> · ${r.title}`
+        : `<span class="sc-pref-sec">${r.sec}</span><span class="sc-pref-ttl">${r.title}</span>`;
+      if (r.blogSlug && !compact) {
+        return `<button type="button" class="sc-pref-chip is-link" data-open-post="${r.blogSlug}" title="Read ${r.sec} study in Blog">${label} <span class="sc-pref-arr">→</span></button>`;
+      }
+      return `<span class="sc-pref-chip">${label}</span>`;
+    }).join("");
+  }
+
+  /* --- 4. Build Single-Row Track on Overview & Modal --- */
   let activeIdx = 0;
 
   function openGroupModal(g) {
     if (!dlg || !dlgBody) return;
-    const runsHtml = g.soon
-      ? `<div class="mv-gdlg-run"><div class="mv-gdlg-run-top"><span>Validation Track Queued</span><span style="color:#B45309">Coming Soon</span></div><div class="mv-gdlg-run-sub">Environment &amp; evaluation adapters wired; comparative token-step curves will publish upon completion.</div></div>`
-      : g.series.map(ser => `
-          <div class="mv-gdlg-run">
-            <div class="mv-gdlg-run-top">
-              <span><i class="mv-gdlg-swatch" style="background:${ser.color}"></i>${ser.name}</span>
-              <span style="font-family:var(--mono);font-size:11px;color:${ser.color}">${ser.final}</span>
-            </div>
-            <div class="mv-gdlg-run-sub">${ser.detail}</div>
-          </div>
-        `).join("");
+    const runsHtml = g.series.map(ser => `
+      <div class="mv-gdlg-run">
+        <div class="mv-gdlg-run-top">
+          <span><i class="mv-gdlg-swatch" style="background:${ser.color}"></i>${ser.name}</span>
+          <span style="font-family:var(--mono);font-size:11px;font-weight:700;color:${ser.color}">${ser.final}</span>
+        </div>
+        <div class="mv-gdlg-run-sub">${ser.detail}</div>
+      </div>
+    `).join("");
 
     dlgBody.innerHTML = `
       <button type="button" class="mv-gdlg-close" id="mvGdlgClose" aria-label="Close">×</button>
       <span class="mv-pair-kicker">${g.kicker}</span>
-      <h3 style="margin:4px 0 6px;font-size:20px;font-weight:700;color:#0F172A">${g.title}</h3>
-      <p style="margin:0;font-size:14px;line-height:1.55;color:#475569">${g.summary}</p>
+      <h3 style="margin:4px 0 8px;font-size:20px;font-weight:750;color:#0F172A">${g.title}</h3>
+      <div class="sc-pref-row" style="margin-bottom:10px">${renderPaperRefsHtml(g, false)}</div>
+      <div class="sc-task-what-box">
+        <span class="sc-task-what-lbl">WHAT THE TASK REQUIRES</span>
+        <p class="sc-task-what-p">${g.taskWhat}</p>
+      </div>
       <div class="mv-gdlg-grid">
         <div class="mv-gdlg-box">
-          <div class="mv-pair-subk" style="margin-bottom:8px">REPRESENTATIVE TASK</div>
+          <div class="mv-pair-subk" style="margin-bottom:8px">TASK PROBLEM SCHEMATIC</div>
           ${taskVisualSvg(g.id)}
           <p class="mv-pair-task-cap" style="margin-top:8px">${g.taskCap}</p>
         </div>
         <div class="mv-gdlg-box" style="background:#FFFFFF">
           <div class="mv-pair-step-top" style="margin-bottom:6px">
-            <span class="mv-pair-subk">COMPARATIVE STEP CHART (TOKENS × METRIC)</span>
+            <span class="mv-pair-subk">PAPER TRAJECTORY</span>
             <span class="mv-pair-metric">${g.metricNote}</span>
           </div>
           ${stepChartSvg(g)}
@@ -12018,12 +12463,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     `;
     dlg.showModal();
     document.getElementById("mvGdlgClose")?.addEventListener("click", () => dlg.close());
+    dlgBody.querySelectorAll("[data-open-post]").forEach(btn => {
+      btn.addEventListener("click", () => dlg.close());
+    });
   }
   dlg?.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
   function makePairedCard(g, gIdx, isClone) {
     const card = document.createElement("article");
-    card.className = "mv-pair-card" + (g.soon ? " is-soon" : "");
+    card.className = "mv-pair-card";
     card.dataset.groupIdx = String(gIdx);
     if (isClone) {
       card.setAttribute("aria-hidden", "true");
@@ -12032,24 +12480,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       card.setAttribute("role", "button");
       card.setAttribute("aria-label", g.title);
     }
-    const badgeCls = g.soon ? "mv-pair-badge soon" : "mv-pair-badge";
+    const primaryRef = g.paperRefs[0];
     card.innerHTML = `
       <div class="mv-pair-hdr">
         <div class="mv-pair-hl">
-          <span class="mv-pair-kicker">${g.kicker}</span>
+          <span class="mv-pair-kicker">${g.domainLabel}</span>
           <h3 class="mv-pair-title">${g.title}</h3>
         </div>
-        <span class="${badgeCls}">${g.badge}</span>
+        <span class="mv-pair-badge" title="Paper ${primaryRef.sec}: ${primaryRef.title}">Paper ${primaryRef.sec} · ${primaryRef.title}</span>
       </div>
       <div class="mv-pair-body">
         <div class="mv-pair-task">
-          <span class="mv-pair-subk">Task View</span>
+          <span class="mv-pair-subk">What the Task Requires</span>
           <div class="mv-pair-task-svg">${taskVisualSvg(g.id)}</div>
           <p class="mv-pair-task-cap">${g.taskCap}</p>
         </div>
         <div class="mv-pair-step">
           <div class="mv-pair-step-top">
-            <span class="mv-pair-subk">Metric × Cumulative Tokens</span>
+            <span class="mv-pair-subk">Paper Trajectory</span>
             <span class="mv-pair-metric">${g.metricNote}</span>
           </div>
           <div class="mv-pair-step-svg">${stepChartSvg(g)}</div>
@@ -12074,59 +12522,79 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     GROUPS.forEach((g, idx) => track.appendChild(makePairedCard(g, idx, copy > 0)));
   }
 
-  /* Populate Full Expanded Demos Page (#demosFullStack) from the exact same GROUPS source */
+  /* --- 5. Populate Full Domain-Grouped Showcase Page (#demosFullStack) --- */
   const fullStackEl = document.getElementById("demosFullStack");
   if (fullStackEl) {
-    const CAT_MAP = {
-      tasr: "code-algo",
-      color: "code-algo",
-      pka: "code-algo",
-      cua: "live-agents",
-      wcw: "live-agents",
-      embodied: "embodied"
-    };
-    GROUPS.forEach(g => {
-      const sec = document.createElement("article");
-      sec.className = "demo-full-card";
-      sec.id = "demo-full-" + g.id;
-      sec.dataset.demoCat = CAT_MAP[g.id] || "all";
-      const runsHtml = (g.series || []).map(ser => `
-        <div class="mv-gdlg-run">
-          <div class="mv-gdlg-run-top">
-            <span><i class="mv-gdlg-swatch" style="background:${ser.color}"></i>${ser.name}</span>
-            <span style="font-family:var(--mono);font-size:11.5px;font-weight:700;color:${ser.color}">${ser.final}</span>
-          </div>
-          <div class="mv-gdlg-run-sub">${ser.detail}</div>
-        </div>
-      `).join("");
-      sec.innerHTML = `
-        <div class="demo-full-top">
-          <div>
-            <span class="mv-pair-kicker">${g.kicker}</span>
-            <h2 class="demo-full-title">${g.title}</h2>
-            <p class="demo-full-sum">${g.summary}</p>
-          </div>
-          <span class="mv-pair-badge">${g.badge}</span>
-        </div>
-        <div class="demo-full-vis">
-          <div class="demo-full-vis-left">
-            <div>
-              <span class="mv-pair-subk" style="display:block;margin-bottom:8px">Representative Task</span>
-              ${taskVisualSvg(g.id)}
+    DOMAINS.forEach(dom => {
+      const domTasks = GROUPS.filter(g => g.domainKey === dom.key);
+      if (!domTasks.length) return;
+
+      const domWrap = document.createElement("section");
+      domWrap.className = "sc-domain-section";
+      domWrap.id = "domain-" + dom.key;
+      domWrap.dataset.demoCat = dom.key;
+
+      const tasksHtml = domTasks.map(g => {
+        const runsHtml = g.series.map(ser => `
+          <div class="mv-gdlg-run">
+            <div class="mv-gdlg-run-top">
+              <span><i class="mv-gdlg-swatch" style="background:${ser.color}"></i>${ser.name}</span>
+              <span style="font-family:var(--mono);font-size:11.5px;font-weight:700;color:${ser.color}">${ser.final}</span>
             </div>
-            <p class="mv-pair-task-cap" style="margin-top:10px">${g.taskCap}</p>
+            <div class="mv-gdlg-run-sub">${ser.detail}</div>
           </div>
-          <div class="demo-full-vis-right">
-            <div class="mv-pair-step-top" style="margin-bottom:8px">
-              <span class="mv-pair-subk">Comparative Step Trajectory (Cumulative Stack Tokens × Metric)</span>
-              <span class="mv-pair-metric">${g.metricNote}</span>
+        `).join("");
+
+        return `
+          <article class="demo-full-card" id="demo-full-${g.id}" data-demo-cat="${dom.key}">
+            <div class="demo-full-top">
+              <div class="sc-card-head-main">
+                <div class="sc-card-title-row">
+                  <div>
+                    <span class="mv-pair-kicker">${g.kicker}</span>
+                    <h3 class="demo-full-title">${g.title}</h3>
+                  </div>
+                  <div class="sc-pref-row">${renderPaperRefsHtml(g, false)}</div>
+                </div>
+                <div class="sc-task-what-box">
+                  <span class="sc-task-what-lbl">WHAT THE TASK REQUIRES</span>
+                  <p class="sc-task-what-p">${g.taskWhat}</p>
+                </div>
+              </div>
             </div>
-            ${stepChartSvg(g)}
+            <div class="demo-full-vis">
+              <div class="demo-full-vis-left">
+                <div>
+                  <span class="mv-pair-subk" style="display:block;margin-bottom:8px">Task Problem Schematic</span>
+                  ${taskVisualSvg(g.id)}
+                </div>
+                <p class="mv-pair-task-cap" style="margin-top:10px">${g.taskCap}</p>
+              </div>
+              <div class="demo-full-vis-right">
+                <div class="mv-pair-step-top" style="margin-bottom:8px">
+                  <span class="mv-pair-subk">Empirical Trajectory on Multivac-RSI</span>
+                  <span class="mv-pair-metric">${g.metricNote}</span>
+                </div>
+                ${stepChartSvg(g)}
+              </div>
+            </div>
+            <div class="demo-full-runs">${runsHtml}</div>
+          </article>
+        `;
+      }).join("");
+
+      domWrap.innerHTML = `
+        <header class="sc-domain-hdr">
+          <div class="sc-domain-hdr-top">
+            <span class="sc-domain-num">DOMAIN ${dom.num}</span>
+            <span class="sc-domain-cnt">${domTasks.length} ${domTasks.length === 1 ? "Task" : "Tasks"}</span>
           </div>
-        </div>
-        <div class="demo-full-runs">${runsHtml}</div>
+          <h2 class="sc-domain-title">${dom.title}</h2>
+          <p class="sc-domain-desc">${dom.desc}</p>
+        </header>
+        <div class="sc-domain-cards">${tasksHtml}</div>
       `;
-      fullStackEl.appendChild(sec);
+      fullStackEl.appendChild(domWrap);
     });
   }
 
@@ -12141,16 +12609,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const b = document.createElement("button");
     b.type = "button";
     b.className = "mv-v12-pill" + (idx === 0 ? " is-active" : "");
-    const tag = g.soon
-      ? `<span class="p-soon">Soon</span>`
-      : `<span class="p-sub">${g.pillSub}</span>`;
-    b.innerHTML = `<span>${g.pill}</span>${tag}`;
+    b.innerHTML = `<span>${g.pill}</span><span class="p-sub">${g.pillSub}</span>`;
     b.addEventListener("click", () => jumpToGroup(idx));
     pillsEl.appendChild(b);
   });
 
-  /* --- 5. Smooth Single-Row Glide + Hover Pause + Pill/Arrow Jump + Pointer Drag --- */
-  const CARD_STEP = 820 + 18; // card width + gap
+  /* --- 6. Smooth Single-Row Glide + Hover Pause + Pill/Arrow Jump + Pointer Drag --- */
+  const CARD_STEP = 820 + 18;
   let setW = CARD_STEP * GROUPS.length;
   let pos = 0;
   let vel = 24;
@@ -12182,15 +12647,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function applyTransform() {
     pos = wrapPos(pos);
     track.style.transform = `translate3d(${pos.toFixed(1)}px, 0, 0)`;
-    const approxIdx = Math.round((-pos) / CARD_STEP) % GROUPS.length;
+    const cardW = (track.firstElementChild?.getBoundingClientRect?.().width || 820) + 18;
+    const approxIdx = ((Math.round((-pos) / cardW) % GROUPS.length) + GROUPS.length) % GROUPS.length;
     if (approxIdx !== activeIdx) setActivePill(approxIdx);
   }
 
   function jumpToGroup(idx) {
     setActivePill(idx);
     const vpW = viewport.clientWidth || 1200;
-    const centerOffset = Math.max(18, (vpW - 820) * 0.5);
-    let desired = -(idx * CARD_STEP) + centerOffset;
+    const cardElW = track.firstElementChild?.getBoundingClientRect?.().width || 820;
+    const stepW = cardElW + 18;
+    const centerOffset = Math.max(16, (vpW - cardElW) * 0.5);
+    let desired = -(activeIdx * stepW) + centerOffset;
     desired = wrapPos(desired);
     manualTargetPos = desired;
   }
@@ -12267,7 +12735,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }, { threshold: 0.05 }).observe(rail);
   }
 })();
-
 </script>
 <script>
 (() => {
@@ -12828,14 +13295,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    ================================================================== */
 (function initMultivacSpaRouter() {
   "use strict";
-  const VALID_TABS = ["overview", "highlight", "demos", "news", "blog", "quickstart"];
+  const VALID_TABS = ["overview", "features", "showcase", "blog", "docs"];
+  const TAB_ALIASES = {
+    highlight: "features",
+    mechanisms: "features",
+    demos: "showcase",
+    quickstart: "docs"
+  };
+  const normTab = t => TAB_ALIASES[t] || t;
   const TAB_TITLES = {
     overview: "Multivac-RSI · Recursive Self-Improvement Platform",
-    highlight: "Highlight · Multivac-RSI",
-    demos: "Demos · Multivac-RSI",
-    news: "News · Multivac-RSI",
+    features: "Features · Multivac-RSI",
+    showcase: "Showcase · Multivac-RSI",
     blog: "Blog · Multivac-RSI",
-    quickstart: "Quick Start · Multivac-RSI"
+    docs: "Docs · Multivac-RSI"
   };
 
   const header = document.getElementById("top");
@@ -12917,6 +13390,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   function applyDomSwitch(nextTab, opts = {}) {
     const prevTab = currentTab;
+    nextTab = normTab(nextTab);
     currentTab = VALID_TABS.includes(nextTab) ? nextTab : "overview";
     document.body.dataset.spaView = currentTab;
     document.title = TAB_TITLES[currentTab] || TAB_TITLES.overview;
@@ -12974,6 +13448,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 
   function switchSpaView(nextTab, opts = {}) {
+    nextTab = normTab(nextTab);
     const target = VALID_TABS.includes(nextTab) ? nextTab : "overview";
     const sameTab = target === currentTab;
     const samePost = target !== "blog" || (opts.postSlug === undefined ? true : opts.postSlug === currentPost);
@@ -13112,7 +13587,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     });
   }
 
-  /* Demos Domain Filter */
+  /* Showcase Macro-Domain Filter */
   const demosFilterBar = document.getElementById("demosFilterBar");
   if (demosFilterBar) {
     const btns = Array.from(demosFilterBar.querySelectorAll("[data-demo-filter]"));
@@ -13120,8 +13595,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       btn.addEventListener("click", () => {
         const cat = btn.dataset.demoFilter;
         btns.forEach(b => b.classList.toggle("is-active", b === btn));
-        document.querySelectorAll("#demosFullStack .demo-full-card").forEach(card => {
-          card.style.display = (cat === "all" || card.dataset.demoCat === cat) ? "" : "none";
+        document.querySelectorAll("#demosFullStack .sc-domain-section").forEach(sec => {
+          sec.style.display = (cat === "all" || sec.dataset.demoCat === cat) ? "" : "none";
         });
       });
     });
@@ -13193,7 +13668,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   /* Initial Boot State from URL (?tab=... or #highlight etc.) */
   const initParams = new URLSearchParams(window.location.search);
   const hashName = (window.location.hash || "").replace(/^#/, "");
-  const bootTab = initParams.get("tab") || (VALID_TABS.includes(hashName) ? hashName : "overview");
+  const rawBoot = normTab(initParams.get("tab") || "") || normTab(hashName);
+  const bootTab = VALID_TABS.includes(rawBoot) ? rawBoot : "overview";
   const bootPost = initParams.get("post") || null;
 
   document.body.dataset.spaView = VALID_TABS.includes(bootTab) ? bootTab : "overview";
