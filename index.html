@@ -3845,7 +3845,7 @@ html, body {
     letter-spacing: 0.03em;
   }
 
-  /* Data Tables (Highlight Table 2, Blog Tables B1 / C1 / D1) */
+  /* Data Tables */
   .blog-table-wrap {
     position: relative;
     overflow-x: auto;
@@ -4303,6 +4303,14 @@ header.top.on-paper .u-get-cta:hover .u-get-arr {
   color: #1E293B;
   text-align: left;
 }
+.sc-pref-chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #D97706;
+  flex-shrink: 0;
+}
 .sc-pref-chip.is-link {
   cursor: pointer;
   transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
@@ -4312,16 +4320,6 @@ header.top.on-paper .u-get-cta:hover .u-get-arr {
   border-color: #D97706;
   transform: translateY(-1px);
 }
-.sc-pref-sec {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 800;
-  color: #92400E;
-  background: #FEF3C7;
-  padding: 1px 6px;
-  border-radius: 5px;
-  white-space: nowrap;
-}
 .sc-pref-ttl {
   font-weight: 650;
   color: #0F172A;
@@ -4330,6 +4328,205 @@ header.top.on-paper .u-get-cta:hover .u-get-arr {
   font-family: var(--mono);
   font-weight: 800;
   color: #B45309;
+}
+
+/* Docs Tab GitHub Documentation Hub */
+.docs-hub-wrap {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.docs-hub-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding: 15px 18px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+}
+.docs-hub-banner-txt {
+  font-size: 14.2px;
+  line-height: 1.5;
+  color: #334155;
+}
+.docs-hub-banner-txt b {
+  color: #0F172A;
+}
+.docs-hub-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.docs-hub-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+}
+.docs-hub-btn:hover {
+  border-color: #64748B;
+  background: #F1F5F9;
+  transform: translateY(-1px);
+}
+.docs-hub-btn.is-primary {
+  background: #0F172A;
+  border-color: #0F172A;
+  color: #FFFFFF;
+}
+.docs-hub-btn.is-primary:hover {
+  background: #1E293B;
+}
+.docs-cat-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-top: 86px;
+}
+.docs-cat-hdr {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid #E2E8F0;
+}
+.docs-cat-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #B45309;
+}
+.docs-cat-title {
+  margin: 0;
+  font-size: 19.5px;
+  font-weight: 760;
+  letter-spacing: -0.015em;
+  color: #0F172A;
+}
+.docs-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.docs-link-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+.docs-link-card:hover {
+  border-color: #1D4ED8;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  transform: translateY(-1px);
+}
+.docs-link-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.docs-link-title {
+  font-size: 15px;
+  font-weight: 740;
+  line-height: 1.32;
+  color: #0F172A;
+}
+.docs-link-card:hover .docs-link-title {
+  color: #1D4ED8;
+}
+.docs-link-arr {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 800;
+  color: #64748B;
+  flex-shrink: 0;
+}
+.docs-link-card:hover .docs-link-arr {
+  color: #1D4ED8;
+}
+.docs-link-desc {
+  margin: 4px 0 0;
+  font-size: 13.4px;
+  line-height: 1.52;
+  color: #475569;
+}
+.docs-link-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+.docs-link-path {
+  font-family: var(--mono);
+  font-size: 11.4px;
+  font-weight: 700;
+  color: #1E293B;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+.docs-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+.docs-rel-lbl {
+  font-family: var(--mono);
+  font-size: 10.8px;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.docs-rel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  font-family: var(--mono);
+  font-size: 11.2px;
+  font-weight: 650;
+  color: #334155;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.docs-rel-pill:hover {
+  border-color: #1D4ED8;
+  color: #1D4ED8;
+  background: #EFF6FF;
+}
+@media (max-width: 820px) {
+  .docs-cat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Pure Task Problem Explanation Box (Zero RSI outcomes mixed in!) */
@@ -5209,7 +5406,7 @@ header.top.on-paper .u-get-cta:hover .u-get-arr {
 </main>
 
 <!-- ==================================================================
-     SPA SUB-VIEW 1 · HIGHLIGHT (SECTION 4: UNIFIED LOOP & UNIFIED GATE)
+     SPA SUB-VIEW 1 · FEATURES (UNIFIED LOOP & UNIFIED GATE)
      ================================================================== -->
 <section class="readme-edition spa-view-panel" id="view-features" data-view-panel="features" aria-label="Features">
   <div class="rm-shell">
@@ -5530,7 +5727,7 @@ header.top.on-paper .u-get-cta:hover .u-get-arr {
 
         <figure class="rm-figure">
           <svg class="mv-plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 318" width="1000" height="318" role="img" aria-labelledby="pl-s42-t pl-s42-d">
-  <title id="pl-s42-t">Section 4.2 Agent Gate Mediation: Controlled Execution, Observation Routing, and Verification</title>
+  <title id="pl-s42-t">Agent Gate Mediation: Controlled Execution, Observation Routing, and Verification</title>
   <desc id="pl-s42-d">The Host-backed Agent Gate enforces caller identity, permissions, and resource budgets across two outbound execution modes (Managed actions and Leased execution) and two inbound guarantees (Scoped multimodal routing and Leak-free verification with an append-only Monitor).</desc>
 
   <defs>
@@ -5756,7 +5953,7 @@ header.top.on-paper .u-get-cta:hover .u-get-arr {
 </section>
 
 <!-- ==================================================================
-     SPA SUB-VIEW 4 · BLOG (3 APPENDIX DEEP-DIVES FROM DEC 17 PREPRINT)
+     SPA SUB-VIEW 4 · BLOG (EMPIRICAL & DIAGNOSTIC STUDIES)
      ================================================================== -->
 <section class="readme-edition spa-view-panel" id="view-blog" data-view-panel="blog" aria-label="Blog">
   <div class="rm-shell">
@@ -5833,7 +6030,7 @@ header.top.on-paper .u-get-cta:hover .u-get-arr {
       </div>
 
       <!-- ==============================================================
-           ARTICLE 1 (APPENDIX B): COUPLED CAPABILITY & EVALUATOR CO-EVOLUTION
+           ARTICLE 1: COUPLED CAPABILITY & EVALUATOR CO-EVOLUTION
            ============================================================== -->
       <article class="blog-reader" id="blog-post-co-evolution" data-post-slug="co-evolution">
         <button type="button" class="blog-back-btn" data-close-post>← All Blog Posts</button>
@@ -5852,54 +6049,57 @@ header.top.on-paper .u-get-cta:hover .u-get-arr {
           <svg class="mv-plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 344" width="980" height="344" role="img" aria-labelledby="pl-coev-t">
   <title id="pl-coev-t">LABS Coupled Capability and Evaluator Co-Evolution Trajectories</title>
   <rect width="980" height="344" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
-  <text x="26" y="28" fill="#92400E" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="1.1">APPENDIX B · EQUAL-BUDGET CO-EVOLUTION TRAJECTORIES (12 SOLVER ATTEMPTS)</text>
+  <text x="26" y="28" fill="#92400E" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="1.1">COUPLED CAPABILITY &amp; EVALUATOR CO-EVOLUTION · EQUAL-BUDGET TRAJECTORIES (12 SOLVER ATTEMPTS)</text>
 
   <!-- Panel (a): Solver -->
-  <text x="264" y="56" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle">(a) LABS Co-Evolution · Solver Progress</text>
+  <text x="264" y="56" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle">(a) LABS Solver</text>
   <rect x="78.0" y="74" width="124.0" height="210" fill="#F1F5F9" fill-opacity="0.55"/>
   <rect x="202.0" y="74" width="124.0" height="210" fill="#EFF6FF" fill-opacity="0.65"/>
   <rect x="326.0" y="74" width="124.0" height="210" fill="#FEF2F2" fill-opacity="0.65"/>
-  <text x="140.0" y="88" fill="#64748B" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">Gen 1 (V1)</text>
-  <text x="264.0" y="88" fill="#1D4ED8" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">Gen 2 (V2)</text>
-  <text x="388.0" y="88" fill="#DC2626" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">Gen 3 (V3)</text>
+  <line x1="202.0" y1="74" x2="202.0" y2="284" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <line x1="326.0" y1="74" x2="326.0" y2="284" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="140.0" y="88" fill="#64748B" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">Gen 1</text>
+  <text x="264.0" y="88" fill="#1D4ED8" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">Gen 2</text>
+  <text x="388.0" y="88" fill="#DC2626" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">Gen 3</text>
   <line x1="74" y1="277.8" x2="78" y2="277.8" stroke="#1E293B" stroke-width="1.2"/><text x="69" y="281.8" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.4</text><line x1="78" y1="277.8" x2="450" y2="277.8" stroke="#E2E8F0" stroke-width="1"/><line x1="74" y1="246.5" x2="78" y2="246.5" stroke="#1E293B" stroke-width="1.2"/><text x="69" y="250.5" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.5</text><line x1="78" y1="246.5" x2="450" y2="246.5" stroke="#E2E8F0" stroke-width="1"/><line x1="74" y1="215.2" x2="78" y2="215.2" stroke="#1E293B" stroke-width="1.2"/><text x="69" y="219.2" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.6</text><line x1="78" y1="215.2" x2="450" y2="215.2" stroke="#E2E8F0" stroke-width="1"/><line x1="74" y1="184.0" x2="78" y2="184.0" stroke="#1E293B" stroke-width="1.2"/><text x="69" y="188.0" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.7</text><line x1="78" y1="184.0" x2="450" y2="184.0" stroke="#E2E8F0" stroke-width="1"/><line x1="74" y1="152.8" x2="78" y2="152.8" stroke="#1E293B" stroke-width="1.2"/><text x="69" y="156.8" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.8</text><line x1="78" y1="152.8" x2="450" y2="152.8" stroke="#E2E8F0" stroke-width="1"/><line x1="74" y1="121.5" x2="78" y2="121.5" stroke="#1E293B" stroke-width="1.2"/><text x="69" y="125.5" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.9</text><line x1="78" y1="121.5" x2="450" y2="121.5" stroke="#E2E8F0" stroke-width="1"/><line x1="74" y1="90.2" x2="78" y2="90.2" stroke="#1E293B" stroke-width="1.2"/><text x="69" y="94.2" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">1.0</text><line x1="78" y1="90.2" x2="450" y2="90.2" stroke="#E2E8F0" stroke-width="1"/>
   <line x1="78.0" y1="284" x2="78.0" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="78.0" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">0</text><line x1="140.0" y1="284" x2="140.0" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="140.0" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">2</text><line x1="202.0" y1="284" x2="202.0" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="202.0" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">4</text><line x1="264.0" y1="284" x2="264.0" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="264.0" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">6</text><line x1="326.0" y1="284" x2="326.0" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="326.0" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">8</text><line x1="388.0" y1="284" x2="388.0" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="388.0" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">10</text><line x1="450.0" y1="284" x2="450.0" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="450.0" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">12</text>
   <line x1="78" y1="268.4" x2="450" y2="268.4" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4 3"/>
-  <path d="M 78.0 268.4 L 109.0 268.4 L 109.0 171.5 L 140.0 171.5 L 140.0 171.5 L 171.0 171.5 L 171.0 137.1 L 202.0 137.1 L 202.0 124.6 L 450.0 124.6 L 450.0 124.6" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-dasharray="5 3"/>
-  <path d="M 78.0 268.4 L 109.0 268.4 L 109.0 162.1 L 140.0 162.1 L 140.0 162.1 L 171.0 162.1 L 171.0 143.4 L 202.0 143.4 L 202.0 143.4 L 233.0 143.4 L 233.0 121.5 L 326.0 121.5 L 326.0 121.5 L 357.0 121.5 L 357.0 99.6 L 450.0 99.6 L 450.0 99.6" fill="none" stroke="#DC2626" stroke-width="2.6"/>
+  <path d="M 78.0 268.4 H 109.0 V 217.8 H 140.0 V 173.8 H 171.0 V 171.6 H 233.0 V 123.7 H 264.0 V 123.1 H 388.0 V 119.2 H 450.0 V 119.2" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <path d="M 78.0 268.4 H 109.0 V 165.8 H 140.0 V 151.0 H 171.0 V 131.8 H 202.0 V 128.4 H 233.0 V 120.2 H 264.0 V 115.3 H 295.0 V 109.6 H 450.0 V 109.6" fill="none" stroke="#DC2626" stroke-width="2.6"/>
   <line x1="78" y1="74" x2="78" y2="284" stroke="#1E293B" stroke-width="1.4"/>
   <line x1="78" y1="284" x2="450" y2="284" stroke="#1E293B" stroke-width="1.4"/>
-  <text x="22" y="179" fill="#0F172A" font-size="13" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" transform="rotate(-90 22 179)">Best Normalized Score (↑)</text>
+  <text x="22" y="179" fill="#0F172A" font-size="13" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" transform="rotate(-90 22 179)">Best Norm. Score (↑)</text>
   <text x="264" y="326" fill="#0F172A" font-size="13" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle">Global Solver Round</text>
   <!-- Legend 1 -->
-  <rect x="278" y="212" width="162" height="62" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1" stroke-width="1.1"/>
-  <line x1="288" y1="227" x2="308" y2="227" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="314" y="231" fill="#334155" font-size="11.5" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Baseline (0.43)</text>
-  <line x1="288" y1="244" x2="308" y2="244" stroke="#1D4ED8" stroke-width="2.0" stroke-dasharray="5 3"/>
-  <text x="314" y="248" fill="#1D4ED8" font-size="11.5" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Static Control (V1)</text>
-  <line x1="288" y1="261" x2="308" y2="261" stroke="#DC2626" stroke-width="2.4"/>
-  <text x="314" y="265" fill="#DC2626" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Coupled (V1 → V3)</text>
+  <rect x="266" y="212" width="174" height="62" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="276" y1="227" x2="296" y2="227" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="302" y="231" fill="#334155" font-size="11.5" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Baseline (0.43)</text>
+  <line x1="276" y1="244" x2="296" y2="244" stroke="#1D4ED8" stroke-width="2.0" stroke-dasharray="5 3"/>
+  <text x="302" y="248" fill="#1D4ED8" font-size="11.5" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Static Control</text>
+  <line x1="276" y1="261" x2="296" y2="261" stroke="#DC2626" stroke-width="2.4"/>
+  <text x="302" y="265" fill="#DC2626" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Coupled Co-Evolution</text>
 
   <!-- Panel (b): Evaluator -->
-  <text x="754" y="56" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle">(b) LABS Co-Evolution · Evaluator Quality</text>
-  <rect x="568.0" y="74" width="186.0" height="210" fill="#ECFDF5" fill-opacity="0.55"/>
-  <rect x="754.0" y="74" width="186.0" height="210" fill="#F0FDFA" fill-opacity="0.75"/>
-  <text x="661.0" y="88" fill="#0F766E" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">V1 → V2</text>
-  <text x="847.0" y="88" fill="#0F766E" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">V2 → V3 (100% cov)</text>
+  <text x="754" y="56" fill="#0F172A" font-size="14.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle">(b) LABS Evaluator</text>
+  <rect x="568.0" y="74" width="212.6" height="210" fill="#ECFDF5" fill-opacity="0.55"/>
+  <rect x="780.6" y="74" width="159.4" height="210" fill="#F0FDFA" fill-opacity="0.75"/>
+  <line x1="780.6" y1="74" x2="780.6" y2="284" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="674.3" y="88" fill="#0F766E" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">V1 to V2</text>
+  <text x="860.3" y="88" fill="#0F766E" font-size="11.5" font-weight="700" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">V2 to V3</text>
   <line x1="564" y1="284.0" x2="568" y2="284.0" stroke="#1E293B" stroke-width="1.2"/><text x="559" y="288.0" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.65</text><line x1="568" y1="284.0" x2="940" y2="284.0" stroke="#E2E8F0" stroke-width="1"/><line x1="564" y1="251.7" x2="568" y2="251.7" stroke="#1E293B" stroke-width="1.2"/><text x="559" y="255.7" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.70</text><line x1="568" y1="251.7" x2="940" y2="251.7" stroke="#E2E8F0" stroke-width="1"/><line x1="564" y1="219.5" x2="568" y2="219.5" stroke="#1E293B" stroke-width="1.2"/><text x="559" y="223.5" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.75</text><line x1="568" y1="219.5" x2="940" y2="219.5" stroke="#E2E8F0" stroke-width="1"/><line x1="564" y1="187.2" x2="568" y2="187.2" stroke="#1E293B" stroke-width="1.2"/><text x="559" y="191.2" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.80</text><line x1="568" y1="187.2" x2="940" y2="187.2" stroke="#E2E8F0" stroke-width="1"/><line x1="564" y1="155.0" x2="568" y2="155.0" stroke="#1E293B" stroke-width="1.2"/><text x="559" y="159.0" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.85</text><line x1="568" y1="155.0" x2="940" y2="155.0" stroke="#E2E8F0" stroke-width="1"/><line x1="564" y1="122.7" x2="568" y2="122.7" stroke="#1E293B" stroke-width="1.2"/><text x="559" y="126.7" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.90</text><line x1="568" y1="122.7" x2="940" y2="122.7" stroke="#E2E8F0" stroke-width="1"/><line x1="564" y1="90.5" x2="568" y2="90.5" stroke="#1E293B" stroke-width="1.2"/><text x="559" y="94.5" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="end">0.95</text><line x1="568" y1="90.5" x2="940" y2="90.5" stroke="#E2E8F0" stroke-width="1"/>
   <line x1="568.0" y1="284" x2="568.0" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="568.0" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">0</text><line x1="621.1" y1="284" x2="621.1" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="621.1" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">1</text><line x1="674.3" y1="284" x2="674.3" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="674.3" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">2</text><line x1="727.4" y1="284" x2="727.4" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="727.4" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">3</text><line x1="780.6" y1="284" x2="780.6" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="780.6" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">4</text><line x1="833.7" y1="284" x2="833.7" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="833.7" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">5</text><line x1="886.9" y1="284" x2="886.9" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="886.9" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">6</text><line x1="940.0" y1="284" x2="940.0" y2="288" stroke="#1E293B" stroke-width="1.2"/><text x="940.0" y="303" fill="#475569" font-size="12" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">7</text>
   <line x1="568" y1="258.2" x2="940" y2="258.2" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4 3"/>
-  <path d="M 568.0 258.2 L 621.1 258.2 L 621.1 167.9 L 727.4 167.9 L 727.4 167.9 L 780.6 167.9 L 780.6 161.4 L 833.7 161.4 L 833.7 161.4 L 886.9 161.4 L 886.9 109.8 L 940.0 109.8 L 940.0 109.8" fill="none" stroke="#0F766E" stroke-width="2.6"/>
+  <path d="M 568.0 258.2 H 674.3 V 177.9 H 727.4 V 152.9 H 780.6 V 140.3 H 940.0 V 122.8" fill="none" stroke="#0F766E" stroke-width="2.6"/>
   <line x1="568" y1="74" x2="568" y2="284" stroke="#1E293B" stroke-width="1.4"/>
   <line x1="568" y1="284" x2="940" y2="284" stroke="#1E293B" stroke-width="1.4"/>
   <text x="510" y="179" fill="#0F172A" font-size="13" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" transform="rotate(-90 510 179)">Evaluator Quality (↑)</text>
-  <text x="754" y="326" fill="#0F172A" font-size="13" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle">Evaluator Evolution Round</text>
+  <text x="754" y="326" fill="#0F172A" font-size="13" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle">Evaluator Round</text>
   <!-- Legend 2 -->
   <rect x="762" y="228" width="168" height="46" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1" stroke-width="1.1"/>
   <line x1="772" y1="243" x2="792" y2="243" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
   <text x="798" y="247" fill="#334155" font-size="11.5" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">V1 Baseline (0.69)</text>
   <line x1="772" y1="261" x2="792" y2="261" stroke="#0F766E" stroke-width="2.4"/>
-  <text x="798" y="265" fill="#0F766E" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Evolved Quality (0.92)</text>
+  <text x="798" y="265" fill="#0F766E" font-size="11.5" font-weight="700" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Best Quality</text>
 </svg>
         </figure>
 
@@ -5970,7 +6170,7 @@ header.top.on-paper .u-get-cta:hover .u-get-arr {
       </article>
 
       <!-- ==============================================================
-           ARTICLE 2 (APPENDIX C): CROSS-DOMAIN BEHAVIORAL DIAGNOSIS OF AGENT STALLS
+           ARTICLE 2: CROSS-DOMAIN BEHAVIORAL DIAGNOSIS OF AGENT STALLS
            ============================================================== -->
       <article class="blog-reader" id="blog-post-behavioral-stalls" data-post-slug="behavioral-stalls">
         <button type="button" class="blog-back-btn" data-close-post>← All Blog Posts</button>
@@ -6050,7 +6250,7 @@ header.top.on-paper .u-get-cta:hover .u-get-arr {
       </article>
 
       <!-- ==============================================================
-           ARTICLE 3 (APPENDIX D): RUNTIME BREAKDOWN & EFFICIENCY BOTTLENECKS
+           ARTICLE 3: RUNTIME BREAKDOWN & EFFICIENCY BOTTLENECKS
            ============================================================== -->
       <article class="blog-reader" id="blog-post-runtime-breakdown" data-post-slug="runtime-breakdown">
         <button type="button" class="blog-back-btn" data-close-post>← All Blog Posts</button>
@@ -6070,8 +6270,8 @@ header.top.on-paper .u-get-cta:hover .u-get-arr {
   <title id="pl-rt-t">Wall-clock time breakdown across 36 runs (762 rounds, 1,017.9 hours total)</title>
   <rect width="980" height="308" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
 
-  <!-- Top Legend (exact palette & layout of Figure A1) -->
-  <text x="26" y="28" fill="#92400E" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="1.1">APPENDIX D · WALL-CLOCK RUNTIME BREAKDOWN (36 RUNS · 762 ROUNDS · 1,017.9 HOURS)</text>
+  <!-- Top Legend -->
+  <text x="26" y="28" fill="#92400E" font-size="12.2" font-weight="800" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="1.1">RUNTIME BREAKDOWN &amp; EFFICIENCY BOTTLENECKS · 36 RUNS · 762 ROUNDS · 1,017.9 HOURS</text>
 
   <rect x="344" y="52" width="22" height="11" rx="2" fill="#E5B8C8" stroke="#9F4A68" stroke-width="1.2"/>
   <text x="373" y="61.5" fill="#0F172A" font-size="13.5" font-weight="600" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Observe (4.5%)</text>
@@ -6209,15 +6409,21 @@ header.top.on-paper .u-get-cta:hover .u-get-arr {
 </section>
 
 <!-- ==================================================================
-     SPA SUB-VIEW 5 · QUICK START (DELEGATION & CLEAN CHECKOUT)
+     SPA SUB-VIEW 5 · DOCS (QUICK START & GITHUB DOCUMENTATION HUB)
      ================================================================== -->
 <section class="readme-edition spa-view-panel" id="view-docs" data-view-panel="docs" aria-label="Docs">
   <div class="rm-shell">
     <aside class="rm-outline" aria-label="Docs outline">
-      <div class="rm-outline-hdr">Docs</div>
+      <div class="rm-outline-hdr">Quick Start</div>
       <a href="#qs-inbound" class="is-active">Coding Agent Delegation</a>
       <a href="#qs-terminal">Clean Checkout &amp; Launch</a>
-      <a href="#qs-docs">Documentation</a>
+      <div class="rm-outline-div"></div>
+      <div class="rm-outline-hdr">Documentation</div>
+      <a href="#docs-onboarding">Onboarding &amp; Deployment</a>
+      <a href="#docs-architecture">Core Architecture</a>
+      <a href="#docs-extensions">Extension Protocols</a>
+      <a href="#docs-operations">Operations &amp; Governance</a>
+      <a href="#docs-status">Status &amp; Disclosures</a>
       <div class="rm-outline-div"></div>
       <div class="rm-outline-hdr">Explore</div>
       <a href="#overview" data-spa-jump="overview">← Overview</a>
@@ -6226,31 +6432,28 @@ header.top.on-paper .u-get-cta:hover .u-get-arr {
     </aside>
     <div class="rm-content">
       <header class="spa-page-head">
-        <span class="spa-eyebrow">GETTING STARTED · CALLABLE BACKEND &amp; CLI</span>
+        <span class="spa-eyebrow">QUICK START &amp; OFFICIAL DOCUMENTATION</span>
         <h1 class="rm-main-title">Docs</h1>
-        <p class="rm-main-sub">Delegate long-horizon optimization runs asynchronously from your own Coding Agent via <code>inbound</code> (<code>submit</code> · <code>status</code> · <code>fetch</code>), or launch directly from a clean repository checkout.</p>
+        <p class="rm-main-sub">Launch a clean source checkout, delegate asynchronous background runs from your own Coding Agent via <code>inbound</code> (<code>submit</code> · <code>status</code> · <code>fetch</code>), or jump directly into every technical guide in the official <b>Multivac-RSI</b> repository.</p>
       </header>
       <section class="rm-mod rm-major" id="sec-quickstart">
-    <div class="rm-prose">
-      
-      
-
-      <div class="rm-term" id="qs-inbound">
-        <div class="rm-term-hdr">
-          <span>Delegate from your own Coding Agent · submit · status · fetch</span>
-        </div>
-        <pre><code><span class="k">you ›</span> Make this routing solver faster again.
+        <div class="rm-prose">
+          <div class="rm-term" id="qs-inbound">
+            <div class="rm-term-hdr">
+              <span>Delegate from your own Coding Agent · submit · status · fetch</span>
+            </div>
+            <pre><code><span class="k">you ›</span> Make this routing solver faster again.
 <span class="k">harness ›</span> Framed a configuration: task, isolated evaluation, target, and budget.
 <span class="k">harness ›</span> Handed to Multivac-RSI in the background — carry on with your work.
 <span class="k">harness ›</span> Verified on the held-out split (1.06 → 9.89, #1/18). Candidate fetched.</code></pre>
-      </div>
+          </div>
 
-      <div class="rm-term" id="qs-terminal">
-        <div class="rm-term-hdr">
-          <span>Terminal · checkout, dry-run validation &amp; launch</span>
-          <button type="button" class="rd-copy-btn" data-copy-target="qsPreAll">Copy</button>
-        </div>
-        <pre id="qsPreAll"><code>git clone <span data-var="repo">https://github.com/biuboomc/Multivac-RSI</span> &amp;&amp; cd <span data-var="repo_dir">Multivac-RSI</span>
+          <div class="rm-term" id="qs-terminal">
+            <div class="rm-term-hdr">
+              <span>Terminal · checkout, dry-run validation, launch &amp; live Monitor</span>
+              <button type="button" class="rd-copy-btn" data-copy-target="qsPreAll">Copy</button>
+            </div>
+            <pre id="qsPreAll"><code>git clone <span data-var="repo">https://github.com/biuboomc/Multivac-RSI</span> &amp;&amp; cd <span data-var="repo_dir">Multivac-RSI</span>
 export PYTHONPATH=src
 python3 -m <span data-var="pkg">multivac_rsi</span>.snapshot_metadata
 python3 -m <span data-var="pkg">multivac_rsi</span>.run_config examples/run_configs/library_arc_cpu.json --check
@@ -6260,19 +6463,355 @@ cp -n examples/sites/example.json <span data-var="cfg">~/.config/multivac-rsi</s
 
 python3 scripts/launch_example.py epfl_lut6_synthesis_configured my-first-run --check-only
 python3 scripts/launch_example.py epfl_lut6_synthesis_configured my-first-run
-python3 -m <span data-var="pkg">multivac_rsi</span>.runs                                         <span class="c"># live run console</span></code></pre>
-      </div>
+python3 -m <span data-var="pkg">multivac_rsi</span>.runs                                         <span class="c"># terminal &amp; web runs console</span></code></pre>
+          </div>
 
-      <div class="rm-doc-strip" id="qs-docs">
-        <span><code>docs/USER_MANUAL.md</code></span>
-        <span><code>docs/TECHNICAL_OVERVIEW.md</code></span>
-        <span><code>docs/DEPLOYMENT_GUIDE.md</code></span>
-        <span><code>docs/INBOUND_ENTRY.md</code></span>
-        <span>MIT License</span>
-      </div>
-    </div>
-  </section>
+          <div class="docs-hub-wrap" id="qs-docs">
+            <div class="docs-hub-banner">
+              <div class="docs-hub-banner-txt">
+                <b>Official Repository Documentation</b> · Every guide below links directly to its live Markdown specification on GitHub (<code>biuboomc/Multivac-RSI</code>).
+              </div>
+              <div class="docs-hub-banner-actions">
+                <a class="docs-hub-btn is-primary" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/README.md" target="_blank" rel="noopener">Full Documentation Index ↗</a>
+                <a class="docs-hub-btn" href="https://github.com/biuboomc/Multivac-RSI" target="_blank" rel="noopener">Repository Root ↗</a>
+              </div>
+            </div>
 
+            <!-- Category 1: Onboarding & Deployment -->
+            <section class="docs-cat-sec" id="docs-onboarding">
+              <header class="docs-cat-hdr">
+                <span class="docs-cat-kicker">01 · ONBOARDING &amp; DEPLOYMENT</span>
+                <h2 class="docs-cat-title">Getting Started, Configuration &amp; Cluster Setup</h2>
+              </header>
+              <div class="docs-cat-grid">
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/USER_MANUAL.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">User Manual</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">End-to-end walkthrough for onboarding your own compute and your own task package from initial setup to verified candidate selection.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/USER_MANUAL.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/USAGE.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Usage Guide</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Source checkout workflow, entry-point metadata generation, launching runs, applying configuration patches, and reading gate receipts.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/USAGE.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/DEPLOYMENT_GUIDE.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Deployment Guide</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Machine-local <code>{site:NAME}</code> credential isolation, private cluster environments, compute interfaces, and logical device registration.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/DEPLOYMENT_GUIDE.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/examples/run_configs/README.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Run Configuration Catalogue</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Declarative JSON run specifications, harness/target override patches, and runnable configuration examples across all benchmark domains.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">examples/run_configs/README.md</span></div>
+                </a>
+              </div>
+              <div class="docs-rel-row">
+                <span class="docs-rel-lbl">Also in Onboarding:</span>
+                <a class="docs-rel-pill" href="https://github.com/biuboomc/Multivac-RSI/blob/main/skills/multivac-deploy/SKILL.md" target="_blank" rel="noopener">Automated Deployment Skill (<code>skills/multivac-deploy/SKILL.md</code>) ↗</a>
+                <a class="docs-rel-pill" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/DIRECT_SSH.md" target="_blank" rel="noopener">Direct SSH Setup (<code>docs/DIRECT_SSH.md</code>) ↗</a>
+              </div>
+            </section>
+
+            <!-- Category 2: Core Architecture -->
+            <section class="docs-cat-sec" id="docs-architecture">
+              <header class="docs-cat-hdr">
+                <span class="docs-cat-kicker">02 · CORE ARCHITECTURE</span>
+                <h2 class="docs-cat-title">Unified Loop, Multi-Layer Nesting &amp; Agent Gate</h2>
+              </header>
+              <div class="docs-cat-grid">
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/TECHNICAL_OVERVIEW.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Technical Overview &amp; Architecture</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Architectural blueprint decoupling improvement algorithms from experimental environments via the Unified Loop and Host-backed Agent Gate.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/TECHNICAL_OVERVIEW.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/IMPROVEMENT_LOOP_STEPS.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Six Loop Positions</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Programming <code>Observe → T₁ → Change → T₂ → Experiment → T₃</code> across Free Agents, stage-level operators, spanning population search, and <code>New-Loop</code>.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/IMPROVEMENT_LOOP_STEPS.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/MULTILAYER_RSI.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Multi-Layer Recursive RSI</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Self-similar <code>L2 → L1 → L0</code> supervision stacks, round-boundary procedure rewrites, scoped upward evidence, and versioned provenance.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/MULTILAYER_RSI.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/OBSERVATION.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Multimodal Observation Routing</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Observation sources, role-scoped asymmetric visibility across <code>Text</code>, <code>Image</code>, <code>Video</code>, and <code>Audio</code> channels, and capability preflight.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/OBSERVATION.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/LOGICAL_DEVICES.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Logical Devices &amp; Controlled Interaction</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Screen-per-action <code>Managed</code> batch mode vs. time-bounded <code>Leased</code> interactive environments under standardized SCP-Lab device descriptors.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/LOGICAL_DEVICES.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/INBOUND_ENTRY.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Inbound Harness Entry</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Calling Multivac-RSI asynchronously as a background optimization engine from external coding harnesses via <code>submit</code>, <code>status</code>, and <code>fetch</code>.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/INBOUND_ENTRY.md</span></div>
+                </a>
+              </div>
+              <div class="docs-rel-row">
+                <span class="docs-rel-lbl">Related Specs:</span>
+                <a class="docs-rel-pill" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/IMAGE_INPUT.md" target="_blank" rel="noopener">Image Input (<code>docs/IMAGE_INPUT.md</code>) ↗</a>
+                <a class="docs-rel-pill" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/SCP_LAB_COMPUTE_PROFILE.md" target="_blank" rel="noopener">SCP-Lab Profile (<code>docs/SCP_LAB_COMPUTE_PROFILE.md</code>) ↗</a>
+                <a class="docs-rel-pill" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/DSH_INSTRUCTION_PATH.md" target="_blank" rel="noopener">Single-Instruction Loop Entry (<code>docs/DSH_INSTRUCTION_PATH.md</code>) ↗</a>
+              </div>
+            </section>
+
+            <!-- Category 3: Extension Protocols -->
+            <section class="docs-cat-sec" id="docs-extensions">
+              <header class="docs-cat-hdr">
+                <span class="docs-cat-kicker">03 · EXTENSION PROTOCOLS</span>
+                <h2 class="docs-cat-title">Registrations, Adapters, Task Packages &amp; Harnesses</h2>
+              </header>
+              <div class="docs-cat-grid">
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/REGISTRATIONS.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Registrations (<code>device</code>, <code>library</code>, <code>algorithm</code>)</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">The three registration contracts — component vs. collection granularity across algorithms, training, serving, evaluation, and profiling.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/REGISTRATIONS.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/ADAPTER_CONTRACT.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Compute &amp; Device Adapter Contract</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Unified backend interface governing local processes, Docker containers, remote GPU/CPU schedulers, virtual desktops, and 3D simulators.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/ADAPTER_CONTRACT.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/TASK_PACKAGE.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Task Package Specification</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Declaring editable improvement objects, immutable benchmark assets, split checksums, and evaluation entry points in a self-contained package.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/TASK_PACKAGE.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/EVALUATION_ADAPTERS.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Evaluation Adapters</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Pluggable <code>[scorer]</code> and <code>[selection]</code> contracts across 14 external evaluation suites, domain checkers, and evolving Multivac-RSI evaluators.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/EVALUATION_ADAPTERS.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/AGENT_DRIVERS.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Agent Drivers &amp; Harnesses</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Unified harness integration for <code>claude-code</code>, <code>codex</code>, <code>dsh</code> (DeepSeek Harness), <code>opencode</code>, and <code>pi</code> inside a single runner image.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/AGENT_DRIVERS.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/CONFIGURED_RUN_ENTRY.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Configured Run Entry &amp; Plugin Interfaces</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">How the launch entry point resolves plugin metadata, binds extension factories, and freezes run contracts prior to round execution.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/CONFIGURED_RUN_ENTRY.md</span></div>
+                </a>
+              </div>
+              <div class="docs-rel-row">
+                <span class="docs-rel-lbl">Related Specs:</span>
+                <a class="docs-rel-pill" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/EVAL_INVOCATION_LEVELS.md" target="_blank" rel="noopener">Eval Invocation Levels (<code>docs/EVAL_INVOCATION_LEVELS.md</code>) ↗</a>
+                <a class="docs-rel-pill" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/AGENT_RUNNER_IMAGE.md" target="_blank" rel="noopener">Agent Runner Image (<code>docs/AGENT_RUNNER_IMAGE.md</code>) ↗</a>
+                <a class="docs-rel-pill" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/HARNESS_SELF_IMPROVEMENT.md" target="_blank" rel="noopener">Harness Self-Improvement (<code>docs/HARNESS_SELF_IMPROVEMENT.md</code>) ↗</a>
+                <a class="docs-rel-pill" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/LIBRARY_SUPPORT.md" target="_blank" rel="noopener">Library Support Matrix (<code>docs/LIBRARY_SUPPORT.md</code>) ↗</a>
+              </div>
+            </section>
+
+            <!-- Category 4: Operations & Governance -->
+            <section class="docs-cat-sec" id="docs-operations">
+              <header class="docs-cat-hdr">
+                <span class="docs-cat-kicker">04 · OPERATIONS &amp; GOVERNANCE</span>
+                <h2 class="docs-cat-title">Live Monitoring, Run Lineage, Storage &amp; Access Policy</h2>
+              </header>
+              <div class="docs-cat-grid">
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/MONITOR_CONSOLE.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Live Monitor Console</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Read-only Web UI and terminal console for inspecting active loops, versioned candidate snapshots, resource quotas, and gate audit trails.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/MONITOR_CONSOLE.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/RUN_NODES.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Run Nodes &amp; Directory Layout</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">On-disk structure of single-layer, multi-layer, and coupled child runs, including immutable evaluation receipts and layer activation logs.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/RUN_NODES.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/STORAGE.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Storage Ceilings &amp; Lease Reclamation</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Disk quota enforcement, checkpoint retention policies, and automatic reclamation of expired GPU, container, and VM leases.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/STORAGE.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/RUN_ACCESS_POLICY.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Run-Level Access Policy</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Fail-closed caller authentication, reserved test-split isolation, training-data overlap screening, and per-role budget caps.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/RUN_ACCESS_POLICY.md</span></div>
+                </a>
+              </div>
+            </section>
+
+            <!-- Category 5: Status & Disclosures -->
+            <section class="docs-cat-sec" id="docs-status">
+              <header class="docs-cat-hdr">
+                <span class="docs-cat-kicker">05 · STATUS &amp; DISCLOSURES</span>
+                <h2 class="docs-cat-title">Supported Tasks, Release Notes &amp; Contributing</h2>
+              </header>
+              <div class="docs-cat-grid">
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/SUPPORTED_TASKS.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Supported Tasks Catalogue</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Complete catalogue of integrated optimization, scientific discovery, computer-use, and embodied robotics benchmarks and scope notes.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/SUPPORTED_TASKS.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/RELEASE_NOTES.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Release Notes (<code>AC002</code> · <code>AC001</code>)</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Release milestones, verified capabilities, and explicit scope disclosures for every public release on <code>main</code>.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/RELEASE_NOTES.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/KNOWN_ISSUES.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Known Issues</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Operational edge cases, backend limitations, and pre-flight checklist to review before launching long-horizon campaigns.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">docs/KNOWN_ISSUES.md</span></div>
+                </a>
+
+                <a class="docs-link-card" href="https://github.com/biuboomc/Multivac-RSI/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">
+                  <div>
+                    <div class="docs-link-top">
+                      <span class="docs-link-title">Contributing &amp; Architectural Invariants</span>
+                      <span class="docs-link-arr">↗</span>
+                    </div>
+                    <p class="docs-link-desc">Zero task-specific kernel code, declarative plugin registrations, machine-local site isolation, test safety, and pull-request standards.</p>
+                  </div>
+                  <div class="docs-link-foot"><span class="docs-link-path">CONTRIBUTING.md</span></div>
+                </a>
+              </div>
+              <div class="docs-rel-row">
+                <span class="docs-rel-lbl">More Disclosures:</span>
+                <a class="docs-rel-pill" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/DELIVERY_STATE.md" target="_blank" rel="noopener">Delivery State (<code>docs/DELIVERY_STATE.md</code>) ↗</a>
+                <a class="docs-rel-pill" href="https://github.com/biuboomc/Multivac-RSI/blob/main/docs/CURRENT_VALIDATION_STATUS.md" target="_blank" rel="noopener">Validation Status (<code>docs/CURRENT_VALIDATION_STATUS.md</code>) ↗</a>
+                <a class="docs-rel-pill" href="https://github.com/biuboomc/Multivac-RSI/blob/main/LICENSE" target="_blank" rel="noopener">MIT License (<code>LICENSE</code>) ↗</a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 </section>
@@ -11963,96 +12502,103 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </svg>`;
   }
 
-  /* --- 2. Orthogonal Step-Chart Renderer (viewBox 0 0 500 278) --- */
+  /* --- 2. Paper-Aligned Orthogonal Step-Chart Renderer (viewBox 0 0 500 282) --- */
   function stepChartSvg(g) {
-    const W = 500, H = 278;
-    const x0 = 70, x1 = 484;
-    const yTop = 20, yBot = g.legendRows === 2 ? 186 : 214;
+    const W = 500, H = 282;
+    const x0 = 68, x1 = 484;
+    const yTop = 18, yBot = 214;
 
-    const X = t => x0 + (t / g.maxTokens) * (x1 - x0);
-    const Y = m => yBot - ((m - g.yMin) / (g.yMax - g.yMin)) * (yBot - yTop);
+    const X = r => x0 + (r / g.maxX) * (x1 - x0);
+    const Y = g.invertY
+      ? (m => yTop + ((m - g.yMin) / (g.yMax - g.yMin)) * (yBot - yTop))
+      : (m => yBot - ((m - g.yMin) / (g.yMax - g.yMin)) * (yBot - yTop));
 
     let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">`;
     s += `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
 
+    if (g.vBands) {
+      g.vBands.forEach(b => {
+        const bx0 = X(b.from), bx1 = X(b.to);
+        s += `<rect x="${bx0.toFixed(1)}" y="${yTop}" width="${(bx1 - bx0).toFixed(1)}" height="${yBot - yTop}" fill="${b.fill}" fill-opacity="0.55"/>`;
+        if (b.from > 0) {
+          s += `<line x1="${bx0.toFixed(1)}" y1="${yTop}" x2="${bx0.toFixed(1)}" y2="${yBot}" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4 3"/>`;
+        }
+        s += `<text x="${((bx0 + bx1) / 2).toFixed(1)}" y="${yTop + 13}" fill="${b.textColor || '#64748B'}" font-size="11" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">${b.label}</text>`;
+      });
+    }
+
     g.yTicks.forEach(([val, lbl]) => {
       const py = Y(val);
-      s += `<line x1="${x0}" y1="${py.toFixed(1)}" x2="${x1}" y2="${py.toFixed(1)}" stroke="#E2E8F0" stroke-width="1.1"/>`;
+      s += `<line x1="${x0}" y1="${py.toFixed(1)}" x2="${x1}" y2="${py.toFixed(1)}" stroke="#E2E8F0" stroke-width="1.0"/>`;
       s += `<line x1="${x0-5}" y1="${py.toFixed(1)}" x2="${x0}" y2="${py.toFixed(1)}" stroke="#1E293B" stroke-width="1.3"/>`;
-      s += `<text x="${x0-9}" y="${(py+4).toFixed(1)}" fill="#1E293B" font-size="12" font-weight="700" font-family="${FONT_MONO}" text-anchor="end">${lbl}</text>`;
+      s += `<text x="${x0-9}" y="${(py+4).toFixed(1)}" fill="#1E293B" font-size="11.8" font-weight="700" font-family="${FONT_MONO}" text-anchor="end">${lbl}</text>`;
+    });
+
+    g.xTicks.forEach(([t]) => {
+      if (t === 0) return;
+      const px = X(t);
+      s += `<line x1="${px.toFixed(1)}" y1="${yTop}" x2="${px.toFixed(1)}" y2="${yBot}" stroke="#F1F5F9" stroke-width="1.0"/>`;
     });
 
     if (g.refVal != null) {
       const ry = Y(g.refVal);
-      s += `<line x1="${x0}" y1="${ry.toFixed(1)}" x2="${x1}" y2="${ry.toFixed(1)}" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+      s += `<line x1="${x0}" y1="${ry.toFixed(1)}" x2="${x1}" y2="${ry.toFixed(1)}" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4 3"/>`;
     }
 
     g.series.forEach(ser => {
+      if (ser.plot === false || !ser.steps || !ser.steps.length) return;
       const pts = ser.steps;
       let d = `M ${X(pts[0][0]).toFixed(1)} ${Y(pts[0][1]).toFixed(1)}`;
       for (let i = 1; i < pts.length; i++) {
         const px = X(pts[i][0]), py = Y(pts[i][1]);
         d += ` H ${px.toFixed(1)} V ${py.toFixed(1)}`;
       }
-      const dash = ser.dashed ? ` stroke-dasharray="5 3.2"` : "";
-      s += `<path d="${d}" fill="none" stroke="${ser.color}" stroke-width="${(ser.width || 2.2) + 0.4}"${dash} stroke-linejoin="round"/>`;
-      pts.forEach(([t, v], idx) => {
-        if (idx === 0) return;
-        const isLast = idx === pts.length - 1;
-        const r = isLast ? 4.4 : 2.7;
-        s += `<circle cx="${X(t).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${r}" fill="${isLast ? ser.color : '#FFFFFF'}" stroke="${ser.color}" stroke-width="1.8"/>`;
-      });
+      const dash = ser.dashed ? ` stroke-dasharray="5 3"` : "";
+      s += `<path d="${d}" fill="none" stroke="${ser.color}" stroke-width="${(ser.width || 2.1) + 0.3}"${dash} stroke-linejoin="round"/>`;
+      const last = pts[pts.length - 1];
+      s += `<circle cx="${X(last[0]).toFixed(1)}" cy="${Y(last[1]).toFixed(1)}" r="3.6" fill="${ser.color}" stroke="#FFFFFF" stroke-width="1.3"/>`;
     });
 
-    s += `<line x1="${x0}" y1="${yTop}" x2="${x0}" y2="${yBot}" stroke="#1E293B" stroke-width="1.6"/>`;
-    s += `<line x1="${x0}" y1="${yBot}" x2="${x1}" y2="${yBot}" stroke="#1E293B" stroke-width="1.6"/>`;
+    s += `<line x1="${x0}" y1="${yTop}" x2="${x0}" y2="${yBot}" stroke="#1E293B" stroke-width="1.5"/>`;
+    s += `<line x1="${x0}" y1="${yBot}" x2="${x1}" y2="${yBot}" stroke="#1E293B" stroke-width="1.5"/>`;
 
     g.xTicks.forEach(([t, lbl]) => {
       const px = X(t);
-      s += `<line x1="${px.toFixed(1)}" y1="${yBot}" x2="${px.toFixed(1)}" y2="${yBot+5}" stroke="#1E293B" stroke-width="1.4"/>`;
-      s += `<text x="${px.toFixed(1)}" y="${yBot+19}" fill="#1E293B" font-size="12" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">${lbl}</text>`;
+      s += `<line x1="${px.toFixed(1)}" y1="${yBot}" x2="${px.toFixed(1)}" y2="${yBot+5}" stroke="#1E293B" stroke-width="1.3"/>`;
+      s += `<text x="${px.toFixed(1)}" y="${yBot+19}" fill="#1E293B" font-size="11.8" font-weight="700" font-family="${FONT_MONO}" text-anchor="middle">${lbl}</text>`;
     });
 
     const ym = (yTop + yBot) / 2;
-    s += `<text x="14" y="${ym.toFixed(1)}" fill="#0F172A" font-size="13" font-weight="700" font-family="${FONT_SANS}" text-anchor="middle" transform="rotate(-90 14 ${ym.toFixed(1)})">${g.yLabel}</text>`;
+    s += `<text x="14" y="${ym.toFixed(1)}" fill="#0F172A" font-size="12.8" font-weight="700" font-family="${FONT_SANS}" text-anchor="middle" transform="rotate(-90 14 ${ym.toFixed(1)})">${g.yLabel}</text>`;
+    s += `<text x="${((x0+x1)/2).toFixed(1)}" y="${yBot+46}" fill="#0F172A" font-size="12.8" font-weight="700" font-family="${FONT_SANS}" text-anchor="middle">${g.xAxisLabel || "Round"}</text>`;
 
-    if (g.legendRows === 2) {
-      const cols = Math.ceil(g.series.length / 2);
-      const colW = Math.floor(472 / cols);
-      g.series.forEach((ser, idx) => {
-        const colIdx = idx % cols, rowIdx = Math.floor(idx / cols);
-        const lx = 18 + colIdx * colW;
-        const ly = 232 + rowIdx * 23;
-        const dash = ser.dashed ? ` stroke-dasharray="4 2.5"` : "";
-        s += `<line x1="${lx}" y1="${ly}" x2="${lx+14}" y2="${ly}" stroke="${ser.color}" stroke-width="2.6"${dash}/>`;
-        s += `<text x="${lx+18}" y="${ly+0.5}" fill="#0F172A" font-size="11.5" font-weight="700" font-family="${FONT_SANS}" dominant-baseline="middle">${ser.short}</text>`;
-      });
-    } else {
-      s += `<text x="${(x0+x1)/2}" y="${yBot+44}" fill="#0F172A" font-size="13" font-weight="700" font-family="${FONT_SANS}" text-anchor="middle">${g.xAxisLabel || "Cumulative Tokens"}</text>`;
-      const legW = g.legendWidth || 208;
-      const lx = g.legendPos === "top-left" ? (x0 + 12) : (x1 - legW + 4);
-      g.series.forEach((ser, idx) => {
-        const ly = yTop + 11 + idx * 20;
-        const dash = ser.dashed ? ` stroke-dasharray="4 2.5"` : "";
-        s += `<rect x="${lx-6}" y="${ly-9}" width="${legW}" height="18" rx="4" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.9"/>`;
-        s += `<line x1="${lx}" y1="${ly}" x2="${lx+15}" y2="${ly}" stroke="${ser.color}" stroke-width="2.6"${dash}/>`;
-        s += `<text x="${lx+20}" y="${ly+0.5}" fill="#0F172A" font-size="11.8" font-weight="700" font-family="${FONT_SANS}" dominant-baseline="middle">${ser.short}</text>`;
-      });
+    const legItems = [];
+    if (g.refLabel) {
+      legItems.push({ short: g.refLabel, color: "#94A3B8", dashed: true });
     }
+    g.series.forEach(ser => {
+      if (ser.plot === false) return;
+      legItems.push(ser);
+    });
 
-    if (g.callout) {
-      const cx = X(g.callout.x), cy = Y(g.callout.y);
-      s += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="${g.callout.bg}" stroke="${g.callout.color}" stroke-width="2.1"/>`;
-      const bx = cx - g.callout.w - 10, by = cy - 11;
-      s += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${g.callout.w}" height="22" rx="11" fill="${g.callout.bg}" stroke="${g.callout.color}" stroke-width="1.3"/>`;
-      s += `<text x="${(bx + g.callout.w/2).toFixed(1)}" y="${(cy+0.5).toFixed(1)}" fill="${g.callout.color}" font-size="11.2" font-weight="800" font-family="${FONT_MONO}" text-anchor="middle" dominant-baseline="middle">${g.callout.label}</text>`;
-    }
+    const rowH = g.legendRowH || 17.2;
+    const legW = g.legendWidth || 210;
+    const lx = g.legendX != null ? g.legendX : (x1 - legW - 4);
+    const ly0 = g.legendY != null ? g.legendY : (yTop + 16);
+    const boxH = legItems.length * rowH + 6;
+    s += `<rect x="${(lx-7).toFixed(1)}" y="${(ly0-10).toFixed(1)}" width="${legW}" height="${boxH.toFixed(1)}" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1.0"/>`;
+    legItems.forEach((item, idx) => {
+      const ly = ly0 + idx * rowH;
+      const dash = item.dashed ? ` stroke-dasharray="4 2.5"` : "";
+      s += `<line x1="${lx}" y1="${ly.toFixed(1)}" x2="${lx+15}" y2="${ly.toFixed(1)}" stroke="${item.color}" stroke-width="2.3"${dash}/>`;
+      s += `<text x="${lx+20}" y="${(ly+0.5).toFixed(1)}" fill="#0F172A" font-size="11.1" font-weight="680" font-family="${FONT_SANS}" dominant-baseline="middle">${item.short}</text>`;
+    });
 
     s += `</svg>`;
     return s;
   }
 
-  /* --- 3. Four Macro-Domains & Seven Concrete Tasks (100% Aligned with Paper Section 5 & Appendices B-C) --- */
+  /* --- 3. Four Macro-Domains & Seven Concrete Tasks (Aligned 1-to-1 with Technical Report Figures & Tables) --- */
   const DOMAINS = [
     {
       key: "optimization",
@@ -12086,63 +12632,62 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       domainKey: "optimization",
       domainLabel: "Network & Combinatorial Optimization",
       pill: "ROADEF 2026",
-      pillSub: "§5.1",
       kicker: "NETWORK & COMBINATORIAL OPTIMIZATION · TRAFFIC ENGINEERING",
       title: "ROADEF 2026 Segment Routing Traffic Engineering",
-      badge: "§5.1 · Multi-Layer Evolution",
       paperRefs: [
-        { sec: "§5.1", title: "Platform Validation via Human-Competitive Multi-Layer Evolution" },
-        { sec: "Appendix C", title: "Cross-Domain Behavioral Diagnosis of Agent Stalls", blogSlug: "behavioral-stalls" }
+        { title: "Platform Validation via Human-Competitive Multi-Layer Evolution" },
+        { title: "Cross-Domain Behavioral Diagnosis of Agent Stalls", blogSlug: "behavioral-stalls" }
       ],
       taskWhat: "Given a backbone communication network with strict per-link capacity limits and multi-period traffic demands across time slots, compute feasible segment-routing paths within five minutes per instance to minimize peak link congestion (Maximum Link Utilization, MLU) and lexicographically ordered secondary link loads.",
       taskCap: "Route multi-period demands across capacity-limited backbone topologies within 5 min/instance.",
-      metricNote: "Mean MLU ↓ (Table 3)",
-      yLabel: "Mean Peak Link Load MLU (↓)",
-      yMin: 0.30, yMax: 1.05, refVal: 1.0,
-      yTicks: [[0.343, "0.34"], [0.5, "0.50"], [0.75, "0.75"], [1.0, "1.00"]],
-      maxTokens: 360,
-      xTicks: [[0, "0"], [90, "90M"], [180, "180M"], [270, "270M"], [360, "360M"]],
-      legendWidth: 216,
+      metricNote: "Best Dev Mean MLU ↓ (30 Rounds)",
+      yLabel: "Best Mean MLU (↓)",
+      invertY: true,
+      yMin: 0.74, yMax: 1.015, refVal: 1.0, refLabel: "Baseline (1.00)",
+      yTicks: [[0.75, "0.75"], [0.80, "0.80"], [0.85, "0.85"], [0.90, "0.90"], [0.95, "0.95"], [1.00, "1.00"]],
+      maxX: 30,
+      xAxisLabel: "Round",
+      xTicks: [[0, "0"], [5, "5"], [10, "10"], [15, "15"], [20, "20"], [25, "25"], [30, "30"]],
+      legendX: 94, legendY: 84, legendWidth: 192, legendRowH: 15.8,
       series: [
         {
-          short: "3L Codex · 0.343 (11th/74)",
-          name: "3L · OpenAI Codex + GPT-6.2-Sol",
-          final: "0.343 MLU · 52 pts (11th / 74)",
-          detail: "72 rounds · 347.1M tokens · official lexicographic objective against 73 human teams",
-          color: "#0F766E", width: 2.5,
-          steps: [[0,1.0],[48,0.68],[115,0.49],[198,0.41],[285,0.36],[347.1,0.343]]
-        },
-        {
-          short: "2L OpenCode · 0.343 (20th/74)",
-          name: "2L · OpenCode + Gemini-4-Neon",
-          final: "0.343 MLU · 15 pts (20th / 74)",
-          detail: "30 rounds · 167.3M tokens · two-layer mean-MLU minimization",
-          color: "#1D4ED8", width: 2.3,
-          steps: [[0,1.0],[26,0.72],[64,0.51],[118,0.39],[167.3,0.343]]
-        },
-        {
-          short: "2L Claude Code · 0.438",
-          name: "2L · Claude Code + Claude-Sonnet-5.5",
-          final: "1.000 → 0.438 MLU",
-          detail: "30 rounds · 52.8M tokens · compiled C++ anytime search",
-          color: "#6D28D9", width: 2.1,
-          steps: [[0,1.0],[14,0.74],[31,0.54],[52.8,0.438]]
-        },
-        {
-          short: "2L DeepSeek · 0.516",
-          name: "2L · DeepSeek Harness + V4.1-Flash",
-          final: "1.000 → 0.516 MLU",
-          detail: "30 rounds · 85.1M tokens",
-          color: "#D97706", width: 2.0,
-          steps: [[0,1.0],[22,0.79],[54,0.61],[85.1,0.516]]
-        },
-        {
-          short: "2L Codex · 0.843",
+          short: "Codex (GPT-6.2-Sol)",
           name: "2L · OpenAI Codex + GPT-6.2-Sol",
-          final: "1.000 → 0.843 MLU",
-          detail: "30 rounds · 69.3M tokens · self-locked conservative move caps after R1 timeout",
-          color: "#64748B", dashed: true, width: 1.9,
-          steps: [[0,1.0],[19,0.91],[44,0.86],[69.3,0.843]]
+          final: "0.843 test MLU · 0 pts (31/74)",
+          detail: "30 rounds · 69.3M tokens · dev MLU 1.00 → 0.915 · self-locked conservative move caps after R1 timeout",
+          color: "#D97706", width: 2.1,
+          steps: [[0, 1.0], [7, 0.9918], [9, 0.9810], [10, 0.9728], [14, 0.9571], [15, 0.9472], [16, 0.9420], [17, 0.9380], [21, 0.9350], [24, 0.9341], [25, 0.9334], [29, 0.9195], [30, 0.9150]]
+        },
+        {
+          short: "DSH (DeepSeek V4.1)",
+          name: "2L · DeepSeek Harness + V4.1-Flash",
+          final: "0.516 test MLU · 0 pts (31/74)",
+          detail: "30 rounds · 85.1M tokens · dev MLU 1.00 → 0.807 · anytime local search",
+          color: "#0F766E", width: 2.2,
+          steps: [[0, 1.0], [1, 0.8077], [2, 0.8076], [3, 0.8075], [9, 0.8072], [15, 0.8070], [30, 0.8070]]
+        },
+        {
+          short: "Claude Code (Sonnet 5.5)",
+          name: "2L · Claude Code + Claude-Sonnet-5.5",
+          final: "0.438 test MLU · 0 pts (31/74)",
+          detail: "30 rounds · 52.8M tokens · dev MLU 1.00 → 0.778 · compiled C++ anytime search",
+          color: "#1D4ED8", width: 2.2,
+          steps: [[0, 1.0], [1, 0.7852], [2, 0.7800], [4, 0.7784], [30, 0.7784]]
+        },
+        {
+          short: "OpenCode (Gemini-4-Neon)",
+          name: "2L · OpenCode + Gemini-4-Neon",
+          final: "0.343 test MLU · 15 pts (20/74)",
+          detail: "30 rounds · 167.3M tokens · dev MLU 1.00 → 0.778 · ranks 20th against 73 human teams",
+          color: "#7C3AED", width: 2.4,
+          steps: [[0, 1.0], [1, 0.7784], [3, 0.7783], [30, 0.7783]]
+        },
+        {
+          plot: false,
+          name: "3L · OpenAI Codex + GPT-6.2-Sol (72-Round Lexicographic Search)",
+          final: "0.343 test MLU · 52 pts (11/74)",
+          detail: "72 rounds · 347.1M tokens · pool score 1558 → 2283 across 3 meta-revisions (traced in Concrete Case)",
+          color: "#B45309"
         }
       ]
     },
@@ -12151,48 +12696,42 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       domainKey: "optimization",
       domainLabel: "Network & Combinatorial Optimization",
       pill: "LABS",
-      pillSub: "App. B",
       kicker: "NETWORK & COMBINATORIAL OPTIMIZATION · SEQUENCE DESIGN",
       title: "Low Autocorrelation Binary Sequences (LABS)",
-      badge: "Appendix B · Co-Evolution",
       paperRefs: [
-        { sec: "Appendix B", title: "Coupled Capability and Evaluator Co-Evolution", blogSlug: "co-evolution" }
+        { title: "Coupled Capability and Evaluator Co-Evolution", blogSlug: "co-evolution" }
       ],
       taskWhat: "Find a binary sequence s ∈ {−1, +1}<sup>n</sup> of specified length n whose off-peak aperiodic autocorrelation sidelobes C<sub>k</sub>(s) = Σ<sub>i</sub> s<sub>i</sub>s<sub>i+k</sub> have minimal total energy E(s) = Σ<sub>k=1..n−1</sub> C<sub>k</sub>(s)<sup>2</sup>, equivalently maximizing the merit factor F(s) = n<sup>2</sup> / (2E(s)) for low-interference signal design.",
       taskCap: "Construct ±1 sequences minimizing off-peak autocorrelation sidelobe energy E(s).",
-      metricNote: "Unseen Test Score ↑ (Table B1)",
-      yLabel: "Normalized Score (↑)",
-      yMin: 0.40, yMax: 1.00, refVal: 0.43,
-      yTicks: [[0.43, "0.43"], [0.67, "0.67"], [0.86, "0.86"], [0.93, "0.93"]],
-      maxTokens: 12,
-      xAxisLabel: "Global Solver Attempt (Equal 12-Attempt Budget)",
-      xTicks: [[0, "0"], [4, "Gen 1 (4)"], [8, "Gen 2 (8)"], [12, "Gen 3 (12)"]],
-      legendPos: "top-left",
-      legendWidth: 212,
+      metricNote: "Best Normalized Score ↑ (12 Rounds)",
+      yLabel: "Best Norm. Score (↑)",
+      yMin: 0.38, yMax: 1.03, refVal: 0.43, refLabel: "Baseline (0.43)",
+      yTicks: [[0.4, "0.4"], [0.5, "0.5"], [0.6, "0.6"], [0.7, "0.7"], [0.8, "0.8"], [0.9, "0.9"], [1.0, "1.0"]],
+      maxX: 12,
+      xAxisLabel: "Global Solver Round",
+      xTicks: [[0, "0"], [2, "2"], [4, "4"], [6, "6"], [8, "8"], [10, "10"], [12, "12"]],
+      vBands: [
+        { from: 0, to: 4, label: "Gen 1", fill: "#F1F5F9", textColor: "#64748B" },
+        { from: 4, to: 8, label: "Gen 2", fill: "#EFF6FF", textColor: "#1D4ED8" },
+        { from: 8, to: 12, label: "Gen 3", fill: "#FEF2F2", textColor: "#DC2626" }
+      ],
+      legendX: 278, legendY: 152, legendWidth: 198, legendRowH: 17.2,
       series: [
         {
-          short: "Coupled (V1→V3) · 0.93 test",
-          name: "Coupled Solver + Evaluator Co-Evolution",
-          final: "0.93 unseen test · E=612.4 / 578",
-          detail: "12 attempts (3×4) · evaluator quality 0.69 → 0.92 (9/9 coverage) · n=100 MF 8.19 (94.6% record)",
-          color: "#DC2626", width: 2.5,
-          steps: [[0,0.43],[1,0.77],[3,0.83],[5,0.90],[9,0.93],[12,0.93]]
-        },
-        {
-          short: "Static Control (V1) · 0.86 test",
+          short: "Static Control",
           name: "Static Control on Fixed Practice Suite V1",
           final: "0.86 unseen test · E=666.0 / 578",
-          detail: "12 attempts on fixed V1 (quality 0.69, 5/9 coverage) · saturates early · n=100 MF 7.55",
-          color: "#1D4ED8", dashed: true, width: 2.2,
-          steps: [[0,0.43],[1,0.74],[3,0.85],[4,0.86],[12,0.86]]
+          detail: "12 solver rounds on fixed V1 (quality 0.69, 5/9 coverage) · n=100 5s merit factor 7.55 (87.2% record)",
+          color: "#1D4ED8", dashed: true, width: 2.1,
+          steps: [[0, 0.43], [1, 0.5920], [2, 0.7328], [3, 0.7396], [5, 0.8928], [6, 0.8947], [10, 0.9074], [12, 0.9074]]
         },
         {
-          short: "C ILS + Tabu Ref · 0.67",
-          name: "Reference C ILS + Tabu Baseline",
-          final: "0.67 unseen test (0 attempts)",
-          detail: "Classical iterated local search + tabu reference; initial seed baseline = 0.43",
-          color: "#64748B", dashed: true, width: 1.8,
-          steps: [[0,0.67],[12,0.67]]
+          short: "Coupled Co-Evolution",
+          name: "Coupled Solver + Evaluator Co-Evolution (V1 → V3)",
+          final: "0.93 unseen test · E=612.4 / 578",
+          detail: "12 solver rounds (3×4) · evaluator quality 0.69 → 0.92 (9/9 coverage) · n=100 5s merit factor 8.19 (94.6% record)",
+          color: "#DC2626", width: 2.4,
+          steps: [[0, 0.43], [1, 0.7581], [2, 0.8056], [3, 0.8670], [4, 0.8777], [5, 0.9039], [6, 0.9199], [7, 0.9381], [12, 0.9381]]
         }
       ]
     },
@@ -12201,29 +12740,71 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       domainKey: "science",
       domainLabel: "Scientific Discovery",
       pill: "Color Safety",
-      pillSub: "§5.2",
       kicker: "SCIENTIFIC DISCOVERY · SAFETY-CONSTRAINED FORMULATION",
       title: "AISLE Safety-Constrained Color Matching",
-      badge: "§5.2 · Online Algorithm Revision",
       paperRefs: [
-        { sec: "§5.2", title: "Algorithm Integration and Online Revision" }
+        { title: "Algorithm Integration and Online Revision" }
       ],
       taskWhat: "Choose quantitative reagent formulations to reproduce target colors across eight benchmark cases, minimizing perceptual color difference measured by CIEDE2000 while keeping every case strictly outside a forbidden chemical safety interval (penalizing any safety violation).",
       taskCap: "Match target colors (CIEDE2000) while keeping all measurements outside a forbidden safety band.",
-      metricNote: "Dev CIEDE2000 Error ↓ (Table 4)",
-      yLabel: "Development Color Error (↓)",
-      yMin: 9.5, yMax: 40.5, refVal: 39.13,
-      yTicks: [[11, "11"], [20, "20"], [30, "30"], [39.13, "39.1"]],
-      maxTokens: 45,
-      xTicks: [[0, "0"], [15, "15M"], [30, "30M"], [45, "45M"]],
-      legendRows: 2,
+      metricNote: "Best Dev CIEDE2000 Error ↓ (30 Rounds)",
+      yLabel: "Best Dev Error (↓)",
+      invertY: true,
+      yMin: 8.5, yMax: 41.5, refVal: 39.1347, refLabel: "Baseline (39.13)",
+      yTicks: [[10, "10"], [15, "15"], [20, "20"], [25, "25"], [30, "30"], [35, "35"], [40, "40"]],
+      maxX: 30,
+      xAxisLabel: "Round",
+      xTicks: [[0, "0"], [5, "5"], [10, "10"], [15, "15"], [20, "20"], [25, "25"], [30, "30"]],
+      legendX: 277, legendY: 96, legendWidth: 202, legendRowH: 15.0,
       series: [
-        { short: "2L Hill (10.84)", name: "2L · Hill Climbing (RSIHub)", final: "Dev 10.84 (8/8) · Test 15.76 (8/8)", detail: "42.2M tok · 3 loop + 6 code edits (−28.6% dev error)", color: "#0F766E", width: 2.4, steps: [[0,39.13],[10,21.4],[24,14.2],[36,10.84],[42.2,10.84]] },
-        { short: "2L GEPA (11.39)", name: "2L · GEPA (Standalone)", final: "Dev 11.39 (8/8) · Test 26.05 (7/8)", detail: "38.0M tok · 3 loop + 3 code edits (−24.8% dev error)", color: "#1D4ED8", width: 2.3, steps: [[0,39.13],[9,22.0],[22,14.8],[33,11.39],[38.0,11.39]] },
-        { short: "2L OPRO (15.95)", name: "2L · OPRO (FlashRSI)", final: "Dev 15.95 (8/8) · Test 30.24 (7/8)", detail: "34.2M tok · 2 loop + 1 code edit (−36.1% dev, test 39.83→30.24)", color: "#D97706", width: 2.3, steps: [[0,39.13],[11,26.5],[23,19.2],[34.2,15.95]] },
-        { short: "1L GEPA (15.15)", name: "1L · GEPA (Original 1-Layer)", final: "Dev 15.15 (8/8) · Test 19.16 (8/8)", detail: "9.6M tok · 30 rounds with DeepSeek-V4.1-Flash", color: "#2563EB", dashed: true, steps: [[0,39.13],[3.5,23.8],[7.2,16.9],[9.6,15.15]] },
-        { short: "1L Hill (15.19)", name: "1L · Hill Climbing (Original 1-Layer)", final: "Dev 15.19 (8/8) · Test 15.76 (8/8)", detail: "5.3M tok · 30 rounds with DeepSeek-V4.1-Flash", color: "#0D9488", dashed: true, steps: [[0,39.13],[2.1,24.5],[4.2,16.4],[5.3,15.19]] },
-        { short: "1L OPRO (24.96)", name: "1L · OPRO (Original 1-Layer)", final: "Dev 24.96 (7/8) · Test 39.83 (6/8)", detail: "8.1M tok · population search without upper-layer revision", color: "#E11D48", dashed: true, steps: [[0,39.13],[3.0,31.2],[6.0,26.4],[8.1,24.96]] }
+        {
+          short: "1L GEPA",
+          name: "1L · GEPA (Standalone)",
+          final: "Dev 14.59 (8/8) · Test 19.16 (8/8)",
+          detail: "30 rounds · 9.6M tokens · original single-layer schedule with DeepSeek-V4.1-Flash",
+          color: "#2563EB", dashed: true, width: 1.9,
+          steps: [[0, 39.1347], [1, 23.3405], [14, 17.3000], [15, 15.1461], [17, 14.5872], [30, 14.5872]]
+        },
+        {
+          short: "2L GEPA",
+          name: "2L · GEPA (Online Revised)",
+          final: "Dev 11.39 (8/8) · Test 26.05 (7/8)",
+          detail: "30 rounds · 38.0M tokens · 3 loop + 3 code edits (−21.9% relative dev error)",
+          color: "#1D4ED8", width: 2.3,
+          steps: [[0, 39.1347], [1, 20.0912], [3, 18.6463], [7, 17.3641], [9, 12.0805], [26, 11.3913], [30, 11.3913]]
+        },
+        {
+          short: "1L RSIHub HC",
+          name: "1L · Hill Climbing (RSIHub)",
+          final: "Dev 12.44 (8/8) · Test 15.76 (8/8)",
+          detail: "30 rounds · 5.3M tokens · original single-layer RSIHub operators",
+          color: "#10B981", dashed: true, width: 1.9,
+          steps: [[0, 39.1347], [2, 24.8360], [8, 22.8123], [9, 22.6043], [12, 14.1900], [22, 13.2443], [25, 12.4447], [30, 12.4447]]
+        },
+        {
+          short: "2L RSIHub HC",
+          name: "2L · Hill Climbing (RSIHub, Online Revised)",
+          final: "Dev 10.84 (8/8) · Test 15.76 (8/8)",
+          detail: "30 rounds · 42.2M tokens · 3 loop + 6 code edits (−12.9% relative dev error, full test safety)",
+          color: "#0F766E", width: 2.4,
+          steps: [[0, 39.1347], [1, 37.7214], [2, 24.0427], [3, 12.8384], [12, 10.8394], [30, 10.8394]]
+        },
+        {
+          short: "1L FlashRSI OPRO",
+          name: "1L · OPRO (FlashRSI)",
+          final: "Dev 9.81 (8/8) · Test 39.83 (6/8)",
+          detail: "30 rounds · 8.1M tokens · overfits development cases without upper-layer regularization",
+          color: "#F43F5E", dashed: true, width: 1.9,
+          steps: [[0, 39.1347], [1, 16.4570], [2, 15.9667], [4, 15.0310], [10, 13.5032], [22, 9.8077], [30, 9.8077]]
+        },
+        {
+          short: "2L FlashRSI OPRO",
+          name: "2L · OPRO (FlashRSI, Online Revised)",
+          final: "Dev 13.08 (8/8) · Test 30.24 (7/8)",
+          detail: "30 rounds · 34.2M tokens · 2 loop + 1 code edit · curbs overfitting (−24.1% reserved test error)",
+          color: "#DC2626", width: 2.3,
+          steps: [[0, 39.1347], [1, 17.5214], [3, 15.9908], [7, 15.4523], [8, 15.3376], [21, 13.0808], [30, 13.0808]]
+        }
       ]
     },
     {
@@ -12231,39 +12812,38 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       domainKey: "science",
       domainLabel: "Scientific Discovery",
       pill: "Chemical pKa",
-      pillSub: "§5.3",
       kicker: "SCIENTIFIC DISCOVERY · SPECTROSCOPIC ESTIMATION",
       title: "AISLE Chemical pKa Estimation",
-      badge: "§5.3 · Harness vs. Weight Updates",
       paperRefs: [
-        { sec: "§5.3", title: "Self-Improvement through Harness and Weight Updates" }
+        { title: "Self-Improvement through Harness and Weight Updates" }
       ],
       taskWhat: "Infer the acid dissociation constant (pKa) of target chemical species from multi-wavelength UV-Vis absorption titration spectra measured across pH gradients, producing valid physical predictions with low quantitative estimation error.",
       taskCap: "Estimate molecular acidity constants (pKa) from UV-Vis absorption titration spectra.",
-      metricNote: "Feasibility % ↑ (Table 5)",
-      yLabel: "Valid Prediction Rate (% ↑)",
-      yMin: 0.0, yMax: 108.0, refVal: 25.0,
-      yTicks: [[0, "0%"], [25, "25%"], [50, "50%"], [100, "100%"]],
-      maxTokens: 240,
-      xTicks: [[0, "0"], [60, "60M"], [120, "120M"], [180, "180M"], [240, "240M"]],
-      legendPos: "top-left",
-      legendWidth: 222,
+      metricNote: "Best Dev Error ↓ (Feasibility 25% → 100%)",
+      yLabel: "Best Dev Error (↓)",
+      invertY: true,
+      yMin: -0.4, yMax: 12.2, refVal: 10.5015, refLabel: "Baseline (10.50)",
+      yTicks: [[0, "0"], [2, "2"], [4, "4"], [6, "6"], [8, "8"], [10, "10"], [12, "12"]],
+      maxX: 30,
+      xAxisLabel: "Round",
+      xTicks: [[0, "0"], [5, "5"], [10, "10"], [15, "15"], [20, "20"], [25, "25"], [30, "30"]],
+      legendX: 262, legendY: 150, legendWidth: 214, legendRowH: 17.2,
       series: [
         {
-          short: "Harness Edits · 25% → 100%",
-          name: "Harness Revision (Qwen3.8-27B + DSH)",
-          final: "25.0% → 100.0% valid (err 10.50 → 0.36)",
-          detail: "30 rounds · 226.3M tokens · edits solving code & instructions while weights stay fixed",
+          short: "Harness (Qwen3.8-27B)",
+          name: "Harness Edits (Qwen3.8-27B + DeepSeek Harness)",
+          final: "100.0% valid · error 10.50 → 0.36",
+          detail: "30 rounds · 226.3M tokens · revises solving code & instructions while weights remain fixed (25.0% → 100.0% feasible)",
           color: "#0F766E", width: 2.5,
-          steps: [[0,25.0],[38,50.0],[84,75.0],[136,100.0],[226.3,100.0]]
+          steps: [[0, 10.5015], [1, 7.1705], [2, 3.9065], [9, 3.7070], [12, 0.3625], [30, 0.3625]]
         },
         {
-          short: "Weight Updates · 25% → 25%",
-          name: "Weight Adaptation Only (Qwen3.8-27B + DSH)",
-          final: "25.0% → 25.0% valid",
-          detail: "1 round · 140.8M tokens · adapter training with fixed harness under identical evaluator",
-          color: "#64748B", dashed: true, width: 2.1,
-          steps: [[0,25.0],[140.8,25.0]]
+          short: "Weights (Qwen3.8-27B)",
+          name: "Weight Updates Only (Qwen3.8-27B + DeepSeek Harness)",
+          final: "25.0% valid · error 10.51",
+          detail: "1 round · 140.8M tokens · adapter training with fixed harness leaves feasibility unchanged at 25.0%",
+          color: "#DC2626", width: 2.3,
+          steps: [[0, 10.5015], [1, 10.5140]]
         }
       ]
     },
@@ -12272,47 +12852,46 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       domainKey: "computer-use",
       domainLabel: "Computer Use",
       pill: "OSWorld",
-      pillSub: "§5.3·5.4",
       kicker: "COMPUTER USE · VIRTUAL DESKTOP ENVIRONMENTS",
       title: "OSWorld Virtual Desktop Control",
-      badge: "§5.3 & §5.4 · Desktop Control",
       paperRefs: [
-        { sec: "§5.3", title: "Self-Improvement through Harness and Weight Updates" },
-        { sec: "§5.4", title: "Learning in Interactive Environments" }
+        { title: "Self-Improvement through Harness and Weight Updates" },
+        { title: "Learning in Interactive Environments" }
       ],
       taskWhat: "Operate real applications inside an isolated Linux virtual desktop—observing 1920×1080 screen captures and issuing mouse, keyboard, or shell actions across multi-step browser, office, OS, and coding workflows—where task success is verified programmatically from final desktop state.",
       taskCap: "Complete multi-step workflows across real Linux desktop apps via GUI and shell actions.",
-      metricNote: "Desktop Success % ↑ (Tables 5 & 6)",
-      yLabel: "Development Success (% ↑)",
-      yMin: -0.8, yMax: 13.5, refVal: 0.0,
-      yTicks: [[0, "0%"], [5, "5%"], [10, "10%"]],
-      maxTokens: 180,
-      xTicks: [[0, "0"], [45, "45M"], [90, "90M"], [135, "135M"], [180, "180M"]],
-      legendWidth: 232,
+      metricNote: "Best Dev Success % ↑",
+      yLabel: "Best Dev Success (%) (↑)",
+      yMin: -1.2, yMax: 22.5, refVal: 0.0, refLabel: "Baseline (0.0%)",
+      yTicks: [[0, "0%"], [5, "5%"], [10, "10%"], [15, "15%"], [20, "20%"]],
+      maxX: 28,
+      xAxisLabel: "Round",
+      xTicks: [[0, "0"], [5, "5"], [10, "10"], [15, "15"], [20, "20"], [25, "25"], [28, "28"]],
+      legendX: 250, legendY: 38, legendWidth: 226, legendRowH: 17.2,
       series: [
         {
-          short: "3L Managed Rollouts (§5.4) · 10%",
-          name: "3L · Managed KVM Rollouts (Gemini-4-Neon)",
-          final: "0.0% → 10.0% success",
-          detail: "§5.4 Table 6 · 4 rounds · 29.7M tokens · approved visual practice rollouts via Agent Gate",
+          short: "3L Weights (Gemini-4-Neon)",
+          name: "3L · Managed KVM Rollouts + Weights (Gemini-4-Neon)",
+          final: "0.0% → 20.0% dev success",
+          detail: "4 rounds · 29.7M tokens · collects approved visual practice trajectories on KVM desktops via Agent Gate",
           color: "#0F766E", width: 2.5,
-          steps: [[0, 0.0], [15.4, 6.7], [29.7, 10.0]]
+          steps: [[0, 0.0], [1, 10.0], [3, 20.0], [4, 20.0]]
         },
         {
-          short: "2L Weight Updates (§5.3) · 10%",
-          name: "2L · Weight Updates (Qwen3.8-27B + DSH)",
+          short: "2L Weights (Qwen3.8-27B)",
+          name: "2L · Weight Updates (Qwen3.8-27B + DeepSeek Harness)",
           final: "0.0% → 10.0% (3 / 30 tasks)",
-          detail: "§5.3 Table 5 · 5 rounds · 139.7M tokens · adapter post-training with fixed harness",
-          color: "#1D4ED8", width: 2.3,
-          steps: [[0, 0.0], [27.9, 10.0], [139.7, 10.0]]
+          detail: "5 rounds · 139.7M tokens · adapter post-training with fixed harness under frozen evaluator",
+          color: "#DC2626", width: 2.3,
+          steps: [[0, 0.0], [2, 10.0], [5, 10.0]]
         },
         {
-          short: "2L Harness Edits (§5.3) · 0%",
-          name: "2L · Harness Edits Only (Qwen3.8-27B + DSH)",
+          short: "2L Harness (Qwen3.8-27B)",
+          name: "2L · Harness Edits Only (Qwen3.8-27B + DeepSeek Harness)",
           final: "0.0% → 0.0% (28 rounds)",
-          detail: "§5.3 Table 5 · 28 rounds · 171.0M tokens · instruction edits alone leave visual grounding at 0%",
-          color: "#64748B", dashed: true, width: 2.0,
-          steps: [[0, 0.0], [171.0, 0.0]]
+          detail: "28 rounds · 171.0M tokens · instruction edits alone leave visual GUI grounding at 0.0%",
+          color: "#1D4ED8", dashed: true, width: 2.1,
+          steps: [[0, 0.0], [28, 0.0]]
         }
       ]
     },
@@ -12321,47 +12900,45 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       domainKey: "computer-use",
       domainLabel: "Computer Use",
       pill: "WildClawBench",
-      pillSub: "App. C",
       kicker: "COMPUTER USE · REAL-WORLD CONTAINER WORKFLOWS",
       title: "WildClawBench Long-Horizon Container Tasks",
-      badge: "Appendix C · Behavioral Audit",
       paperRefs: [
-        { sec: "Appendix C", title: "Cross-Domain Behavioral Diagnosis of Agent Stalls", blogSlug: "behavioral-stalls" }
+        { title: "Cross-Domain Behavioral Diagnosis of Agent Stalls", blogSlug: "behavioral-stalls" }
       ],
       taskWhat: "Resolve open-ended, long-horizon digital tasks inside live containerized software workspaces by chaining shell commands, code execution, file editing, and multimodal document or image inspection, evaluated on verified end-to-end task deliverables.",
       taskCap: "Execute multi-turn tool, code, and multimodal artifact workflows inside live containers.",
-      metricNote: "Dev Score ↑ (Table C1 & Fig. A2f)",
+      metricNote: "Best Dev Score ↑ (6 Rounds)",
       yLabel: "Best Dev Score (↑)",
-      yMin: 0.138, yMax: 0.190, refVal: 0.149,
-      yTicks: [[0.14, "0.14"], [0.15, "0.15"], [0.17, "0.17"], [0.18, "0.18"]],
-      maxTokens: 460,
-      xTicks: [[0, "0"], [115, "115M"], [230, "230M"], [345, "345M"], [460, "460M"]],
-      legendPos: "top-left",
-      legendWidth: 224,
+      yMin: -0.01, yMax: 0.215, refVal: 0.1494, refLabel: "Baseline (0.149)",
+      yTicks: [[0.00, "0.00"], [0.05, "0.05"], [0.10, "0.10"], [0.15, "0.15"], [0.20, "0.20"]],
+      maxX: 6,
+      xAxisLabel: "Round",
+      xTicks: [[0, "0"], [1, "1"], [2, "2"], [3, "3"], [4, "4"], [5, "5"], [6, "6"]],
+      legendX: 254, legendY: 140, legendWidth: 222, legendRowH: 17.0,
       series: [
         {
-          short: "2L Sonnet 5.5 · 0.178 (+0.029)",
+          short: "2L Sonnet 5.5 (Claude Code)",
           name: "2L · Claude Code + Claude-Sonnet-5.5",
           final: "0.149 → 0.178 (paired +0.029)",
-          detail: "Pruned to 50–100 verified executed traces across 3 unseen task families for 27B LoRA",
+          detail: "6 rounds · pruned to 50–100 verified executed traces across 3 unseen task families (peak dev 0.181, R6 0.178)",
           color: "#0F766E", width: 2.5,
-          steps: [[0, 0.149], [166.6, 0.168], [454.6, 0.178]]
+          steps: [[0, 0.1494], [4, 0.1701], [5, 0.1812], [6, 0.1812]]
         },
         {
-          short: "2L Codex Run 1 · near no-op",
-          name: "2L · OpenAI Codex + GPT-6.2-Sol (Run 1)",
-          final: "Stalled at 0.149 baseline",
-          detail: "Froze 18 rows and shrank learning rate to 10⁻⁶ after R1 data-packing drop",
-          color: "#D97706", dashed: true, width: 2.0,
-          steps: [[0, 0.149], [140.0, 0.149]]
+          short: "2L Codex (18-row lock-in)",
+          name: "2L · OpenAI Codex + GPT-6.2-Sol (18-Row Lock-In)",
+          final: "Locked at 0.098 after R1 drop",
+          detail: "5 rounds · froze 18 rows and shrank learning rate to 10⁻⁶ (near no-op) after R1 data-packing failures",
+          color: "#D97706", dashed: true, width: 2.1,
+          steps: [[0, 0.0963], [4, 0.0983], [5, 0.0983]]
         },
         {
-          short: "2L Codex Run 2 · polling loop",
-          name: "2L · OpenAI Codex + GPT-6.2-Sol (Run 2)",
+          short: "2L Codex (2,933-poll stall)",
+          name: "2L · OpenAI Codex + GPT-6.2-Sol (Polling Stall)",
           final: "103M tok on 1 eval (2,933 polls)",
-          detail: "Polled evaluation status 2,933 times waiting on a single container evaluation",
-          color: "#64748B", dashed: true, width: 2.0,
-          steps: [[0, 0.149], [103.0, 0.149]]
+          detail: "1 round · polled evaluation status 2,933 times waiting on a single container evaluation (0.164 → 0.131)",
+          color: "#DC2626", dashed: true, width: 2.0,
+          steps: [[0, 0.1641], [1, 0.1312]]
         }
       ]
     },
@@ -12370,52 +12947,56 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       domainKey: "embodied",
       domainLabel: "Embodied Manipulation",
       pill: "RoboCasa365",
-      pillSub: "§5.4",
       kicker: "EMBODIED MANIPULATION · 3D HOUSEHOLD ROBOTICS",
       title: "RoboCasa365 3D Kitchen Manipulation",
-      badge: "§5.4 · Interactive Environments",
       paperRefs: [
-        { sec: "§5.4", title: "Learning in Interactive Environments" },
-        { sec: "Appendix C", title: "Cross-Domain Behavioral Diagnosis of Agent Stalls", blogSlug: "behavioral-stalls" }
+        { title: "Learning in Interactive Environments" },
+        { title: "Cross-Domain Behavioral Diagnosis of Agent Stalls", blogSlug: "behavioral-stalls" }
       ],
       taskWhat: "Control a simulated robot manipulator from multi-view RGB camera observations and natural-language task instructions to complete multi-stage household kitchen tasks—grasping objects, opening or closing appliances, and placing items—across unseen 3D kitchen scenes.",
       taskCap: "Map RGB camera views and language instructions to continuous robot arm manipulation.",
-      metricNote: "Success Rate % ↑ (Table 6)",
-      yLabel: "Success Rate (% ↑)",
-      yMin: -0.8, yMax: 15.5, refVal: 4.2,
-      yTicks: [[0, "0%"], [4.2, "4.2%"], [8.3, "8.3%"], [12.5, "12.5%"]],
-      maxTokens: 200,
-      xTicks: [[0, "0"], [50, "50M"], [100, "100M"], [150, "150M"], [200, "200M"]],
-      legendWidth: 224,
-      callout: { x: 189.8, y: 8.3, w: 168, label: "★ Reserved Test 0 → 8.3%", color: "#6D28D9", bg: "#F5F3FF" },
+      metricNote: "Best Dev Success % ↑ (12 Rounds)",
+      yLabel: "Best Dev Success (%) (↑)",
+      yMin: -0.8, yMax: 14.8, refVal: 4.17, refLabel: "Base Policy (4.2%)",
+      yTicks: [[0, "0%"], [4.17, "4.2%"], [8.33, "8.3%"], [12.5, "12.5%"]],
+      maxX: 12,
+      xAxisLabel: "Round",
+      xTicks: [[0, "0"], [2, "2"], [4, "4"], [6, "6"], [8, "8"], [10, "10"], [12, "12"]],
+      legendX: 254, legendY: 74, legendWidth: 222, legendRowH: 17.0,
       series: [
         {
-          short: "2L Gemini-4-Neon · 12.5% dev",
+          short: "2L Weights (Gemini-4-Neon)",
           name: "2L · Gemini-4-Neon (SmolVLA Policy)",
           final: "Test 0.0% → 8.3% · Val 4.2% → 8.3%",
-          detail: "§5.4 Table 6 · 12 rounds · 189.8M tokens · 406 simulator demos (77.7k frames), VLM backbone frozen",
+          detail: "12 rounds · 189.8M tokens · 406 simulator demos (77.7k frames), VLM backbone frozen · 12.5% dev & 8.3% sealed val/test",
           color: "#0F766E", width: 2.5,
-          steps: [[0, 4.2], [45.0, 8.3], [112.0, 12.5], [189.8, 12.5]]
+          steps: [[0, 4.17], [1, 12.5], [12, 12.5]]
         },
         {
-          short: "2L Codex (Setback / Local Win)",
-          name: "2L · OpenAI Codex + GPT-6.2-Sol",
-          final: "0.0% dev & test",
-          detail: "Appendix C Table C1 · halted after 1-demo drop (0.0%) or overfit 2–11 cherry-picked scene resets",
+          short: "2L Codex (early stop)",
+          name: "2L · OpenAI Codex + GPT-6.2-Sol (Premature Stop)",
+          final: "0.0% after 1-demo drop",
+          detail: "1 round · halted exploration after 1-demo LoRA dropped dev success from 4.2% to 0.0%",
+          color: "#DC2626", dashed: true, width: 2.0,
+          steps: [[0, 4.17], [1, 0.0]]
+        },
+        {
+          short: "3L Codex (proxy overfit)",
+          name: "3L · OpenAI Codex + GPT-6.2-Sol (Proxy Overfit)",
+          final: "4.2% local win → 0.0% by R5",
+          detail: "5 rounds · stayed at 2–11 cherry-picked teacher-solvable resets; failed to generalize and forgot skill by R5",
           color: "#D97706", dashed: true, width: 2.0,
-          steps: [[0, 4.2], [24.0, 4.2], [58.0, 0.0]]
+          steps: [[0, 0.0], [2, 4.17], [5, 4.17]]
         }
       ]
     }
   ];
 
-  function renderPaperRefsHtml(g, compact = false) {
+  function renderPaperRefsHtml(g) {
     return (g.paperRefs || []).map(r => {
-      const label = compact
-        ? `<b>${r.sec}</b> · ${r.title}`
-        : `<span class="sc-pref-sec">${r.sec}</span><span class="sc-pref-ttl">${r.title}</span>`;
-      if (r.blogSlug && !compact) {
-        return `<button type="button" class="sc-pref-chip is-link" data-open-post="${r.blogSlug}" title="Read ${r.sec} study in Blog">${label} <span class="sc-pref-arr">→</span></button>`;
+      const label = `<span class="sc-pref-ttl">${r.title}</span>`;
+      if (r.blogSlug) {
+        return `<button type="button" class="sc-pref-chip is-link" data-open-post="${r.blogSlug}" title="Read ${r.title} in Blog">${label} <span class="sc-pref-arr">→</span></button>`;
       }
       return `<span class="sc-pref-chip">${label}</span>`;
     }).join("");
@@ -12440,7 +13021,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <button type="button" class="mv-gdlg-close" id="mvGdlgClose" aria-label="Close">×</button>
       <span class="mv-pair-kicker">${g.kicker}</span>
       <h3 style="margin:4px 0 8px;font-size:20px;font-weight:750;color:#0F172A">${g.title}</h3>
-      <div class="sc-pref-row" style="margin-bottom:10px">${renderPaperRefsHtml(g, false)}</div>
+      <div class="sc-pref-row" style="margin-bottom:10px">${renderPaperRefsHtml(g)}</div>
       <div class="sc-task-what-box">
         <span class="sc-task-what-lbl">WHAT THE TASK REQUIRES</span>
         <p class="sc-task-what-p">${g.taskWhat}</p>
@@ -12487,7 +13068,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <span class="mv-pair-kicker">${g.domainLabel}</span>
           <h3 class="mv-pair-title">${g.title}</h3>
         </div>
-        <span class="mv-pair-badge" title="Paper ${primaryRef.sec}: ${primaryRef.title}">Paper ${primaryRef.sec} · ${primaryRef.title}</span>
+        <span class="mv-pair-badge" title="${primaryRef.title}">${primaryRef.title}</span>
       </div>
       <div class="mv-pair-body">
         <div class="mv-pair-task">
@@ -12554,7 +13135,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     <span class="mv-pair-kicker">${g.kicker}</span>
                     <h3 class="demo-full-title">${g.title}</h3>
                   </div>
-                  <div class="sc-pref-row">${renderPaperRefsHtml(g, false)}</div>
+                  <div class="sc-pref-row">${renderPaperRefsHtml(g)}</div>
                 </div>
                 <div class="sc-task-what-box">
                   <span class="sc-task-what-lbl">WHAT THE TASK REQUIRES</span>
@@ -12609,7 +13190,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const b = document.createElement("button");
     b.type = "button";
     b.className = "mv-v12-pill" + (idx === 0 ? " is-active" : "");
-    b.innerHTML = `<span>${g.pill}</span><span class="p-sub">${g.pillSub}</span>`;
+    b.innerHTML = `<span>${g.pill}</span>`;
     b.addEventListener("click", () => jumpToGroup(idx));
     pillsEl.appendChild(b);
   });
