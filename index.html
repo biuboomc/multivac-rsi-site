@@ -6078,38 +6078,41 @@ html:lang(zh) .hud-txt.layer-hi {
 </section>
 
 <!-- ==================================================================
-     SPA SUB-VIEW 2 · SHOWCASE (4 MACRO-DOMAINS -> 7 CONCRETE TASKS)
+     SPA SUB-VIEW 2 · SHOWCASE (5 DOMAINS -> 7 CONCRETE TASKS)
      ================================================================== -->
 <section class="readme-edition spa-view-panel" id="view-showcase" data-view-panel="showcase" aria-label="Showcase">
   <div class="rm-shell">
     <aside class="rm-outline" aria-label="Showcase outline">
-      <div class="rm-outline-hdr">01 · Optimization</div>
+      <div class="rm-outline-hdr">01 · Engineering</div>
       <a href="#demo-full-tasr" class="is-active">ROADEF 2026 Routing</a>
+      <div class="rm-outline-div"></div>
+      <div class="rm-outline-hdr">02 · Optimization</div>
       <a href="#demo-full-labs">LABS Sequences</a>
       <div class="rm-outline-div"></div>
-      <div class="rm-outline-hdr">02 · Scientific Discovery</div>
+      <div class="rm-outline-hdr">03 · Chemistry</div>
       <a href="#demo-full-color">AISLE Color Safety</a>
       <a href="#demo-full-pka">AISLE Chemical pKa</a>
       <div class="rm-outline-div"></div>
-      <div class="rm-outline-hdr">03 · Computer Use</div>
+      <div class="rm-outline-hdr">04 · Computer Use</div>
       <a href="#demo-full-cua">OSWorld Desktop</a>
       <a href="#demo-full-wcw">WildClawBench</a>
       <div class="rm-outline-div"></div>
-      <div class="rm-outline-hdr">04 · Embodied Robotics</div>
+      <div class="rm-outline-hdr">05 · Robotics</div>
       <a href="#demo-full-embodied">RoboCasa365 Kitchen</a>
     </aside>
     <div class="rm-content">
       <header class="spa-page-head">
-        <span class="spa-eyebrow">BENCHMARK SHOWCASE · 4 MACRO-DOMAINS · 7 CONCRETE TASKS</span>
+        <span class="spa-eyebrow">BENCHMARK SHOWCASE · 5 DOMAINS · 7 CONCRETE TASKS</span>
         <h1 class="rm-main-title">Showcase</h1>
-        <p class="rm-main-sub">Tasks evaluated on Multivac-RSI organized by macro-domain and concrete benchmark problem—defining what each task itself requires alongside its corresponding experimental section in the paper and verified evolution trajectories.</p>
+        <p class="rm-main-sub">Tasks evaluated on Multivac-RSI organized across five domains and seven concrete benchmarks—defining what each task itself requires alongside its corresponding experimental section in the paper and verified evolution trajectories.</p>
       </header>
       <div class="spa-filter-bar" id="demosFilterBar" role="group" aria-label="Filter showcase domains">
         <button type="button" class="spa-filter-btn is-active" data-demo-filter="all">All Domains (7 Tasks)</button>
-        <button type="button" class="spa-filter-btn" data-demo-filter="optimization">Network &amp; Combinatorial Optimization (2)</button>
-        <button type="button" class="spa-filter-btn" data-demo-filter="science">Scientific Discovery (2)</button>
+        <button type="button" class="spa-filter-btn" data-demo-filter="engineering">Engineering (1)</button>
+        <button type="button" class="spa-filter-btn" data-demo-filter="optimization">Optimization (1)</button>
+        <button type="button" class="spa-filter-btn" data-demo-filter="chemistry">Chemistry (2)</button>
         <button type="button" class="spa-filter-btn" data-demo-filter="computer-use">Computer Use (2)</button>
-        <button type="button" class="spa-filter-btn" data-demo-filter="embodied">Embodied Manipulation (1)</button>
+        <button type="button" class="spa-filter-btn" data-demo-filter="robotics">Robotics (1)</button>
       </div>
       <div class="demos-full-stack" id="demosFullStack"></div>
     </div>
@@ -6928,7 +6931,7 @@ python3 -m <span data-var="pkg">multivac_rsi</span>.runs                        
                       <span class="docs-link-title">Supported Tasks Catalogue</span>
                       <span class="docs-link-arr">↗</span>
                     </div>
-                    <p class="docs-link-desc">Complete catalogue of integrated optimization, scientific discovery, computer-use, and embodied robotics benchmarks and scope notes.</p>
+                    <p class="docs-link-desc">Complete catalogue of integrated engineering, optimization, chemistry, computer-use, and robotics benchmarks and scope notes.</p>
                   </div>
                   <div class="docs-link-foot"><span class="docs-link-path">docs/SUPPORTED_TASKS.md</span></div>
                 </a>
@@ -12562,7 +12565,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </script>
 <script>
 /* ==================================================================
-   DOMAIN-GROUPED SHOWCASE & OVERVIEW CAROUSEL (4 MACRO-DOMAINS · 7 TASKS)
+   DOMAIN-GROUPED SHOWCASE & OVERVIEW CAROUSEL (5 DOMAINS · 7 TASKS)
    ================================================================== */
 (function initPairedGroupDemos() {
   const track = document.getElementById("mvV12Track");
@@ -12828,52 +12831,60 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return s;
   }
 
-  /* --- 3. Four Macro-Domains & Seven Concrete Tasks (Aligned 1-to-1 with Technical Report Figures & Tables) --- */
+  /* --- 3. Five Concrete Domains & Seven Benchmarks (Aligned 1-to-1 with Technical Report Figures & Tables) --- */
   const DOMAINS = [
     {
-      key: "optimization",
+      key: "engineering",
       num: "01",
-      title: "Network & Combinatorial Optimization",
-      titleZh: "网络与组合优化",
-      desc: "Hard discrete and continuous combinatorial search problems evaluated by deterministic feasibility checkers and objective solvers on CPU.",
-      descZh: "由 CPU 上的确定性可行性校验器与目标函数评分器评估的高难度离散与连续组合搜索问题。"
+      title: "Engineering",
+      titleZh: "工程",
+      desc: "Industrial backbone network engineering problems evaluated under strict link capacity constraints and per-instance runtime caps.",
+      descZh: "在严格单链路容量约束与单算例运行时限下评测的工业级骨干网流量工程问题。"
     },
     {
-      key: "science",
+      key: "optimization",
       num: "02",
-      title: "Scientific Discovery",
-      titleZh: "科学发现",
-      desc: "Quantitative physical-chemistry estimation and safety-constrained experimental formulation problems.",
-      descZh: "面向定量物理化学参数估算与安全约束实验配方的科学发现问题。"
+      title: "Optimization",
+      titleZh: "优化",
+      desc: "Hard discrete combinatorial optimization problems evaluated by exact mathematical sidelobe-energy and merit-factor objectives.",
+      descZh: "由精确数学旁瓣能量与品质因数目标函数评估的高难度离散组合优化问题。"
+    },
+    {
+      key: "chemistry",
+      num: "03",
+      title: "Chemistry",
+      titleZh: "化学",
+      desc: "Quantitative physical-chemistry parameter inference from titration spectra and safety-constrained reagent formulation.",
+      descZh: "基于滴定光谱的定量物理化学参数反演与严格安全约束下的化学试剂配比寻优。"
     },
     {
       key: "computer-use",
-      num: "03",
+      num: "04",
       title: "Computer Use",
       titleZh: "计算机操控",
       desc: "Interactive multi-step software tasks executed inside live virtual Linux desktops and isolated container workspaces.",
       descZh: "在真实虚拟 Linux 桌面与隔离容器工作区中执行的多步交互式软件操控任务。"
     },
     {
-      key: "embodied",
-      num: "04",
-      title: "Embodied Manipulation",
-      titleZh: "具身智能操作",
+      key: "robotics",
+      num: "05",
+      title: "Robotics",
+      titleZh: "机器人",
       desc: "Vision-language-action robotic manipulation tasks evaluated in physics-simulated 3D household environments.",
-      descZh: "在三维物理仿真家庭场景中评测的视觉-语言-动作（VLA）机器人操作任务。"
+      descZh: "在三维物理仿真家庭场景中评测的视觉-语言-动作（VLA）机器人灵巧操作任务。"
     }
   ];
 
   const GROUPS = [
     {
       id: "tasr",
-      domainKey: "optimization",
-      domainLabel: "Network & Combinatorial Optimization",
-      domainLabelZh: "网络与组合优化",
+      domainKey: "engineering",
+      domainLabel: "Engineering",
+      domainLabelZh: "工程",
       pill: "ROADEF 2026",
       pillZh: "ROADEF 2026 路由",
-      kicker: "NETWORK & COMBINATORIAL OPTIMIZATION · TRAFFIC ENGINEERING",
-      kickerZh: "网络与组合优化 · 骨干网流量工程",
+      kicker: "ENGINEERING · NETWORK TRAFFIC ENGINEERING",
+      kickerZh: "工程 · 骨干网流量工程",
       title: "ROADEF 2026 Segment Routing Traffic Engineering",
       titleZh: "ROADEF 2026 分段路由骨干网流量工程",
       paperRefs: [
@@ -12956,12 +12967,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     {
       id: "labs",
       domainKey: "optimization",
-      domainLabel: "Network & Combinatorial Optimization",
-      domainLabelZh: "网络与组合优化",
+      domainLabel: "Optimization",
+      domainLabelZh: "优化",
       pill: "LABS",
       pillZh: "LABS 二元序列",
-      kicker: "NETWORK & COMBINATORIAL OPTIMIZATION · SEQUENCE DESIGN",
-      kickerZh: "网络与组合优化 · 低干扰信号序列设计",
+      kicker: "OPTIMIZATION · COMBINATORIAL SEQUENCE DESIGN",
+      kickerZh: "优化 · 组合序列设计",
       title: "Low Autocorrelation Binary Sequences (LABS)",
       titleZh: "低自相关二元序列设计 (LABS)",
       paperRefs: [
@@ -13016,13 +13027,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     },
     {
       id: "color",
-      domainKey: "science",
-      domainLabel: "Scientific Discovery",
-      domainLabelZh: "科学发现",
+      domainKey: "chemistry",
+      domainLabel: "Chemistry",
+      domainLabelZh: "化学",
       pill: "Color Safety",
       pillZh: "安全约束调色",
-      kicker: "SCIENTIFIC DISCOVERY · SAFETY-CONSTRAINED FORMULATION",
-      kickerZh: "科学发现 · 安全受限化学配方寻优",
+      kicker: "CHEMISTRY · SAFETY-CONSTRAINED FORMULATION",
+      kickerZh: "化学 · 安全受限试剂配方",
       title: "AISLE Safety-Constrained Color Matching",
       titleZh: "AISLE 安全约束定量调色配方",
       paperRefs: [
@@ -13121,13 +13132,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     },
     {
       id: "pka",
-      domainKey: "science",
-      domainLabel: "Scientific Discovery",
-      domainLabelZh: "科学发现",
+      domainKey: "chemistry",
+      domainLabel: "Chemistry",
+      domainLabelZh: "化学",
       pill: "Chemical pKa",
       pillZh: "化学 pKa 测定",
-      kicker: "SCIENTIFIC DISCOVERY · SPECTROSCOPIC ESTIMATION",
-      kickerZh: "科学发现 · 光谱酸度常数估算",
+      kicker: "CHEMISTRY · SPECTROSCOPIC ESTIMATION",
+      kickerZh: "化学 · 光谱酸度常数估算",
       title: "AISLE Chemical pKa Estimation",
       titleZh: "AISLE 化学酸度常数 (pKa) 光谱估算",
       paperRefs: [
@@ -13283,7 +13294,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           final: "0.149 → 0.178 (paired +0.029)",
           finalZh: "0.149 → 0.178（配对增益 +0.029）",
           detail: "6 rounds · pruned to 50–100 verified executed traces across 3 unseen task families (peak dev 0.181, R6 0.178)",
-          detailZh: "6 轮 · 跨 3 类未见任务族清洗出 50–100 条真实执行轨迹微调 27B LoRA（开发峰值 0.181，第 6 轮 0.178）",
+          detailZh: "6 轮 · 跨 3 类未见任务族清洗出 50–100 条真实执行轨迹微调 27B 权重（开发峰值 0.181，第 6 轮 0.178）",
           color: "#0F766E", width: 2.5,
           steps: [[0, 0.1494], [4, 0.1701], [5, 0.1812], [6, 0.1812]]
         },
@@ -13315,13 +13326,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     },
     {
       id: "embodied",
-      domainKey: "embodied",
-      domainLabel: "Embodied Manipulation",
-      domainLabelZh: "具身智能操作",
+      domainKey: "robotics",
+      domainLabel: "Robotics",
+      domainLabelZh: "机器人",
       pill: "RoboCasa365",
-      pillZh: "RoboCasa365 具身",
-      kicker: "EMBODIED MANIPULATION · 3D HOUSEHOLD ROBOTICS",
-      kickerZh: "具身智能操作 · 三维家庭机器人仿真",
+      pillZh: "RoboCasa365 机器人",
+      kicker: "ROBOTICS · 3D HOUSEHOLD MANIPULATION",
+      kickerZh: "机器人 · 三维家庭灵巧操作",
       title: "RoboCasa365 3D Kitchen Manipulation",
       titleZh: "RoboCasa365 三维厨房机器人灵巧操作",
       paperRefs: [
@@ -13363,7 +13374,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           nameZh: "2 层 · OpenAI Codex + GPT-6.2-Sol（单示教跌落后早停）",
           final: "0.0% after 1-demo drop",
           finalZh: "单条示教微调跌至 0.0% 后早停",
-          detail: "1 round · halted exploration after 1-demo LoRA dropped dev success from 4.2% to 0.0%",
+          detail: "1 round · halted exploration after 1-demo weight update dropped dev success from 4.2% to 0.0%",
           detailZh: "1 轮 · 仅用 1 条示教微调导致开发集成功率从 4.2% 跌至 0.0% 后即停止探索",
           color: "#DC2626", dashed: true, width: 2.0,
           steps: [[0, 4.17], [1, 0.0]]
@@ -14928,24 +14939,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     "Profiling": "性能剖析",
 
     /* Showcase (#view-showcase) */
-    "01 · Optimization": "01 · 组合与网络优化",
+    "01 · Engineering": "01 · 工程",
     "ROADEF 2026 Routing": "ROADEF 2026 分段路由",
+    "02 · Optimization": "02 · 优化",
     "LABS Sequences": "LABS 二元序列",
-    "02 · Scientific Discovery": "02 · 科学发现",
+    "03 · Chemistry": "03 · 化学",
     "AISLE Color Safety": "AISLE 安全约束调色",
     "AISLE Chemical pKa": "AISLE 化学 pKa 测定",
-    "03 · Computer Use": "03 · 计算机操控",
+    "04 · Computer Use": "04 · 计算机操控",
     "OSWorld Desktop": "OSWorld 虚拟桌面",
     "WildClawBench": "WildClaw 容器工作流",
-    "04 · Embodied Robotics": "04 · 具身智能操作",
+    "05 · Robotics": "05 · 机器人",
     "RoboCasa365 Kitchen": "RoboCasa365 三维厨房",
-    "BENCHMARK SHOWCASE · 4 MACRO-DOMAINS · 7 CONCRETE TASKS": "基准实验案例库 · 4 大宏观领域 · 7 项具体任务",
-    "Tasks evaluated on Multivac-RSI organized by macro-domain and concrete benchmark problem—defining what each task itself requires alongside its corresponding experimental section in the paper and verified evolution trajectories.": "按宏观领域与具体基准问题组织 Multivac-RSI 上的全部实验任务——清晰界定每项任务本身的问题定义，并与技术报告对应实验章节及真实演化轨迹一一对齐。",
+    "BENCHMARK SHOWCASE · 5 DOMAINS · 7 CONCRETE TASKS": "基准实验案例库 · 5 大领域 · 7 项具体任务",
+    "Tasks evaluated on Multivac-RSI organized across five domains and seven concrete benchmarks—defining what each task itself requires alongside its corresponding experimental section in the paper and verified evolution trajectories.": "按五大领域与七项具体基准任务组织 Multivac-RSI 上的全部实证评测——清晰界定每项任务本身的问题定义，并与技术报告对应实验章节及真实演化轨迹一一对齐。",
     "All Domains (7 Tasks)": "全部领域（7 项任务）",
-    "Network & Combinatorial Optimization (2)": "网络与组合优化 (2)",
-    "Scientific Discovery (2)": "科学发现 (2)",
+    "Engineering (1)": "工程 (1)",
+    "Optimization (1)": "优化 (1)",
+    "Chemistry (2)": "化学 (2)",
     "Computer Use (2)": "计算机操控 (2)",
-    "Embodied Manipulation (1)": "具身智能操作 (1)",
+    "Robotics (1)": "机器人 (1)",
 
     /* Blog (#view-blog) */
     "Research Notes": "专题研究",
@@ -15109,7 +15122,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     "05 · STATUS & DISCLOSURES": "05 · 支持任务与版本说明",
     "Supported Tasks, Release Notes & Contributing": "已支持基准任务清单、版本发布说明与贡献指南",
     "Supported Tasks Catalogue": "已支持基准任务清单",
-    "Complete catalogue of integrated optimization, scientific discovery, computer-use, and embodied robotics benchmarks and scope notes.": "已集成的组合优化、科学发现、计算机操控与具身机器人基准任务完整目录及适用范围说明。",
+    "Complete catalogue of integrated engineering, optimization, chemistry, computer-use, and robotics benchmarks and scope notes.": "已集成的工程、优化、化学、计算机操控与机器人基准任务完整目录及适用范围说明。",
     "Known Issues": "已知问题与注意事项",
     "Operational edge cases, backend limitations, and pre-flight checklist to review before launching long-horizon campaigns.": "在启动长程演化实验前建议核对的运行边界情况、后端限制说明与起任务前检查清单。",
     "Contributing & Architectural Invariants": "贡献指南与核心架构不变量",
@@ -15311,6 +15324,30 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     });
   });
 
+  const docLinkBindings = [];
+  document.querySelectorAll("#view-docs a[href*='github.com/biuboomc/Multivac-RSI/blob/main/']").forEach(a => {
+    const enHref = a.getAttribute("href");
+    let zhHref = enHref;
+    if (enHref.includes("/blob/main/docs/") && !enHref.includes("/blob/main/docs/zh/")) {
+      zhHref = enHref.replace("/blob/main/docs/", "/blob/main/docs/zh/");
+    } else if (enHref.endsWith("/blob/main/examples/run_configs/README.md")) {
+      zhHref = enHref.replace("/README.md", "/README_zh.md");
+    } else if (enHref.endsWith("/blob/main/README.md")) {
+      zhHref = enHref.replace("/README.md", "/README_zh.md");
+    }
+    if (zhHref !== enHref) {
+      const pathEl = a.querySelector(".docs-link-path, code");
+      const enPath = pathEl ? pathEl.textContent : null;
+      let zhPath = enPath;
+      if (enPath) {
+        if (enPath.startsWith("docs/")) zhPath = enPath.replace(/^docs\//, "docs/zh/");
+        else if (enPath === "examples/run_configs/README.md") zhPath = "examples/run_configs/README_zh.md";
+        else if (enPath === "README.md") zhPath = "README_zh.md";
+      }
+      docLinkBindings.push({ a, enHref, zhHref, pathEl, enPath, zhPath });
+    }
+  });
+
   function applyBilingualDom(lang) {
     const useZh = lang === "zh";
     for (let i = 0; i < htmlBindings.length; i++) {
@@ -15334,6 +15371,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     for (let i = 0; i < attrBindings.length; i++) {
       const b = attrBindings[i];
       b.el.setAttribute(b.attr, useZh ? b.zh : b.en);
+    }
+    for (let i = 0; i < docLinkBindings.length; i++) {
+      const d = docLinkBindings[i];
+      d.a.setAttribute("href", useZh ? d.zhHref : d.enHref);
+      if (d.pathEl && d.zhPath) d.pathEl.textContent = useZh ? d.zhPath : d.enPath;
     }
     if (window.MVSpaRouter && typeof window.MVSpaRouter.positionNavGlide === "function") {
       requestAnimationFrame(window.MVSpaRouter.positionNavGlide);
